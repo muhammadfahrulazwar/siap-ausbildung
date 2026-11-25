@@ -938,6 +938,35 @@ więc tablica krótsza o jeden element niczego nie wywraca: jedno ćwiczenie po 
 poprzednim języku. Skrypt porównuje kształt (klucze i długości, nie treść) każdej nakładki z włoską
 i kończy się kodem 1 przy różnicy.
 
+### Język ukryty: pisany na `main`, widoczny dopiero na końcu (specs/009-lingua-russa)
+
+**Lista języków istnieje w jednym miejscu**: `LANGS` w `assets/js/i18n.js`. Skrypty i testy
+czytają ją przez `scripts/languages.mjs` (`ALL`, `RELEASED`, `LOCALES`, `isHidden`), który
+uruchamia `i18n.js` w `node:vm`. Wcześniej osiem kopii `["it", "en", "es", "fr", "pl"]` leżało
+po skryptach i testach, a kopia, która nie zna nowego języka, nie pada: liczy go jako nieobecny,
+co wygląda jak zero błędów.
+
+**Wpis z `hidden: true`** (dziś `ru`) to język w trakcie pisania. `I18n.LANGS` zawiera tylko
+widoczne i to czytają przełączniki (`app.js`, `views-welcome.js`); `I18n.ALL_LANGS` zawiera
+wszystkie. `pickLang` pomija ukryte, więc rosyjska przeglądarka nie otworzy kursu z pustymi
+objaśnieniami, a do pracy wystarczy zapisany profil z `settings.lang = "ru"`. **Udostępnienie
+to usunięcie jednej właściwości** i nic więcej.
+
+Bramki traktują język ukryty tak:
+
+- `parity.mjs` bez argumentu bierze katalogi **i** `ALL`. Brakujący plik języka ukrytego
+  wypisuje jako `pending: <plik>` i kończy się kodem 0, a pliki obecne porównuje tak samo
+  surowo jak każde inne. Po usunięciu `hidden` brakujący plik znów jest błędem.
+- `check_porting.mjs` przyjmuje język ukryty w etapach jednostek i modułów (`--stage ru`),
+  ale `--level` bez `--stage` i `--all` sprawdzają tylko `RELEASED`. Cel fałszywych przyjaciół
+  dla języka, którego kurs włoski nie miał, stoi w `scripts/own-target.json` (`interference`)
+  i nie może nadpisać celu z upstreamu.
+- Etap `human-<lang>` (`scripts/porting-human.mjs`) czyta `<id>-human-<lang>.md` i wymaga
+  wierszy `ESITO:` i `REVISORE:`: język dopisany po recenzji kursu ma własną próbkę, a jego
+  autorem jest model, więc recenzent musi być nazwany (albo `in attesa`).
+- Testy interfejsu i lista `UI` w `_harness.mjs` biorą język ukryty, gdy tylko istnieje jego
+  `ui-<lang>.js`.
+
 Do testów w przeglądarce służy `scripts/serve.mjs`, nie `python3 -m http.server`.
 Ten drugi trzyma stare skrypty mimo zmian na dysku, więc strona pokazuje nieprawdę,
 a błędu szuka się w kodzie, który już jest poprawiony. `serve.mjs` odpowiada zawsze
