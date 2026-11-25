@@ -225,7 +225,7 @@ function checkModules({ root, course, target, ids, stages }) {
     const module = moduleDefinition(id, course, target);
     for (const stage of stages) {
       let errors = [], notes = [];
-      if (stage === 'core') errors = moduleCoreErrors(module, languages.length ? languages : LANGUAGES);
+      if (stage === 'core') errors = moduleCoreErrors(module, languages.length ? languages : RELEASED);
       else if (LANGUAGES.includes(stage)) {
         errors = moduleOverlayErrors({ root, module, lang: stage,
           bundle: module.files.length ? buildModuleBundle({ root, module: id, lang: stage }) : null });

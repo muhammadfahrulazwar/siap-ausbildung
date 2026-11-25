@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { join } from 'node:path';
 import { scanValues } from './neutral-letters.mjs';
-import { ALL } from './languages.mjs';
+import { RELEASED } from './languages.mjs';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const GROUPS = { a: ['A1', 'A2'], b: ['B1', 'B2'], c: ['C1', 'C2'] };
@@ -73,18 +73,19 @@ export function moduleDefinition(id, course, target) {
 /**
  * Structural errors of a module's neutral layer.
  *
- * `languages` limits the per-language interference counts: a run that names
- * languages (--all names the released ones) does not enforce the count of a
- * hidden language still being written.
+ * `languages` are the languages whose interference counts are enforced: the
+ * ones the run names, or the released ones. A hidden language still being
+ * written is checked only when named (`--stage core,ru`).
  */
-export function moduleCoreErrors(module, languages = ALL) {
+export function moduleCoreErrors(module, languages = RELEASED) {
   const errors = scanValues(module.items).map(f => `${f.path}: ${f.kind} ${f.values.join(', ')}`);
   if (module.id === 'interference') {
     for (const lang of languages) {
       // The Italian-course target's German learner count is the Italian learner count here.
       const expected = module.count[lang === 'it' ? 'de' : lang];
       const actual = module.items.filter(item => (item.for || []).includes(lang)).length;
-      if (expected !== undefined && actual !== expected) errors.push(`${lang}: ${actual} of ${expected}`);
+      if (expected === undefined) errors.push(`${lang}: no interference target`);
+      else if (actual !== expected) errors.push(`${lang}: ${actual} of ${expected}`);
     }
   } else if (module.items.length !== module.count) errors.push(`${module.items.length} of ${module.count}`);
   const ids = module.items.map(item => item.id);

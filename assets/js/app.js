@@ -94,7 +94,8 @@
   function renderLangPicker() {
     var box = document.getElementById("langPicker");
     if (!box) return;
-    var cur = I18n.LANGS.filter(function (l) { return l.code === I18n.lang; })[0] || I18n.LANGS[0];
+    /* ALL_LANGS: a hidden language set from a saved profile still names itself on the button. */
+    var cur = (I18n.ALL_LANGS || I18n.LANGS).filter(function (l) { return l.code === I18n.lang; })[0] || I18n.LANGS[0];
 
     box.setAttribute("aria-label", I18n.t("lang.group"));
     box.innerHTML =

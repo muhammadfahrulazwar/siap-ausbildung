@@ -68,18 +68,28 @@ test('interference uses the German target count for Italian learners', t => {
 });
 
 /* specs/009-lingua-russa: a language the Italian course never had gets its
-   interference target from own-target.json. Its count is enforced when the
-   language is requested, or when no language is (the module's own gate), but
-   not by a run that names other languages, such as --all before release. */
+   interference target from own-target.json. A hidden language's count is
+   enforced only when the run names it, so --all and a bare --stage core stay
+   green while it is being written. */
 test('interference target of an own language comes from own-target.json', t => {
   const root = fixture(t);
   put(root, 'scripts/porting-target.json', JSON.stringify({secondary:{interference:{de:0,en:0,es:0,fr:0,pl:0}}}));
   put(root, 'scripts/own-target.json', JSON.stringify({levels:{},units:{},interference:{ru:1}}));
   put(root, 'data/core/interference.js', 'window.INTERFERENCE=[];');
-  assert.match(check(root, 'interference', '--stage', 'core').stdout, /ru: 0 of 1/);
-  assert.doesNotMatch(check(root, 'interference', '--stage', 'core,it').stdout, /ru: 0 of 1/);
+  assert.match(check(root, 'interference', '--stage', 'core,ru').stdout, /ru: 0 of 1/);
+  assert.doesNotMatch(check(root, 'interference', '--stage', 'core').stdout, /ru: 0 of 1/);
   put(root, 'data/core/interference.js', "window.INTERFERENCE=[{id:'bud',it:'das Butterbrot',for:['ru']}];");
-  assert.equal(check(root, 'interference', '--stage', 'core').status, 0);
+  assert.doesNotMatch(check(root, 'interference', '--stage', 'core,ru').stdout, /ru: \d+ of/);
+});
+
+/* A declared language with no target used to be skipped, so it passed with
+   zero entries: an absent target is an error, not a free pass. */
+test('a declared language without an interference target is reported', t => {
+  const root = fixture(t);
+  put(root, 'scripts/porting-target.json', JSON.stringify({secondary:{interference:{de:0,en:0,es:0,fr:0}}}));
+  put(root, 'data/core/interference.js', 'window.INTERFERENCE=[];');
+  assert.match(check(root, 'interference', '--stage', 'core,pl').stdout, /pl: no interference target/);
+  assert.doesNotMatch(check(root, 'interference', '--stage', 'core,en').stdout, /no interference target/);
 });
 
 test('own-target.json may not redefine an upstream interference language', t => {
