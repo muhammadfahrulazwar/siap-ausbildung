@@ -1,0 +1,18 @@
+{
+  "bundleHash": "63b72ee11f7ebdc3671fd36bf34d4b6f9b4c2e6e31586101c131cebb0cdeb464",
+  "findings": [
+    {
+      "kind": "contraddizione e ambiguità del dialogo",
+      "msg": "Il dialogo comunica informazioni sul paziente dopo la sola dichiarazione del nome, mentre la spiegazione finale precisa correttamente che il nome nella cartella non verifica l’identità della chiamante. Inserire nel dialogo una verifica dell’identità secondo la procedura della struttura prima di comunicare come è trascorsa la notte.",
+      "path": "merged[8].turns[5]"
+    },
+    {
+      "kind": "risposte accettate incomplete",
+      "msg": "La consegna chiede il nome completo e la data di nascita, ma le alternative «Wie ist Ihr Name …» e «Wie heißen Sie …» non richiedono esplicitamente il nome completo. Accettare formulazioni che includano «vollständiger Name» oppure modificare la consegna se il nome completo non è richiesto.",
+      "path": "merged[7].turns[3].accept"
+    }
+  ],
+  "lang": "ru",
+  "unit": "conv-2",
+  "verdict": "fail"
+}

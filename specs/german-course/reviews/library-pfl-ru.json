@@ -1,0 +1,18 @@
+{
+  "bundleHash": "e24527620b34fc5f8811a18970eb7af5b45584334bce728bae58c6db7b5bfc9b",
+  "findings": [
+    {
+      "kind": "идиоматика",
+      "msg": "Выражение «zum nächsten Zeitpunkt» здесь неестественно и не уточняет, когда именно следует принять следующую дозу. Замените на «zum nächsten vorgesehenen Einnahmezeitpunkt»; соответствующий вариант ответа также нужно исправить.",
+      "path": "neutral[0].sentences[23]"
+    },
+    {
+      "kind": "идиоматика",
+      "msg": "«Für Uhren werden deshalb Ansteckuhren zur Verfügung gestellt» ошибочно представляет часы заменой часам. Например: «Als Ersatz für Armbanduhren werden deshalb Ansteckuhren zur Verfügung gestellt».",
+      "path": "neutral[2].sentences[15]"
+    }
+  ],
+  "lang": "ru",
+  "unit": "library-pfl",
+  "verdict": "fail"
+}
