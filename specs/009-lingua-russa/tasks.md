@@ -61,7 +61,7 @@ virgolette «», `ё` scritta.
 - [ ] T5.4 D8 a1-u04..u07 | 0,5-1h | verify: come T5.2 | integrazione | dip: T5.3 | R11 | par: seq | rollback: revert
 - [x] T5.5 `ru/a1-03.js` (a1-u08..u10) | 1-1,5h | verify: come T5.1 su `a1-03.js` | integrazione | dip: T5.1 | R8, R9 | par: ok | rollback: revert
 - [ ] T5.6 D8 a1-u08..u10 | 0,5-1h | verify: `npm run check:porting -- --level A1 --stage ru,review` esce 0 | integrazione | dip: T5.5 | R11 | par: seq | rollback: revert
-- [ ] T5.7 Ri-stima F6-F10 in `plan.md` col costo misurato di T5.1-T5.2 (ore per 100 KB, giri D8) | 0,25h | verify: `grep -c "Misurato" specs/009-lingua-russa/plan.md` > 0 (rosso: 0) | - | dip: T5.2 | - | par: seq | rollback: revert
+- [x] T5.7 Ri-stima F6-F10 in `plan.md` col costo misurato di T5.1-T5.2 (ore per 100 KB, giri D8) | 0,25h | verify: `grep -c "Misurato" specs/009-lingua-russa/plan.md` > 0 (rosso: 0) | - | dip: T5.2 | - | par: seq | rollback: revert
 
 ## F6 - A2
 

@@ -153,6 +153,17 @@ l'ordine dei file condivisi (`sw.js`, `own-target.json`); F11 dipende da tutte.
 | `tests/dom/lang-ru.spec.js`, `tests/dom/fonts-cyrillic.spec.js` | nuovo | interfaccia russa e font |
 | `404.html`, `CLAUDE.md` | modifica | esposizione |
 
+## Ri-stima dopo A1 (T5.7)
+
+Misurato sui tre lotti A1 (2026-11-25/26), un agent per file: a1-01 138 KB in 8 min, a1-02 170 KB
+in 8 min, a1-03 114 KB in 5,5 min di orologio, cioè circa 5 minuti ogni 100 KB scritti, contro le
+1,5-2 h per 100 KB stimate. Il costo vero è il contesto dell'agent: sopra ~130 KB di file l'agent
+supera i 250k token, quindi da A2 in poi un file oltre 120 KB in polacco si divide fra due agent che
+scrivono metà delle unità ciascuno in un file di appoggio, e i due pezzi si concatenano nel file
+`ru`. Il giudice D8 resta il collo di bottiglia: 1-3 minuti a chiamata e 2-6 giri per convergere,
+con falsi positivi oltre il quarto giro (T3.2). Stima residua F6-F10: circa 4-6 h di orologio,
+quasi tutte di D8.
+
 ## Rischi
 
 - Poiché `\b` è solo ASCII (causa), altre regex del motore applicate al testo dello studente possono non scattare sul russo (rischio), con un filtro che passa in silenzio (effetto, 2-4h di caccia tardiva). Mitigazione: T2.1 cerca tutti i `\b` e `\w` in `assets/js/` (oggi in `cils-report.js`, `exercises-text.js`, `router.js`, `i18n.js`) e classifica quali vedono testo russo; solo `cils-report.js` lo vede (BASIS: inferred, da confermare nel task).
