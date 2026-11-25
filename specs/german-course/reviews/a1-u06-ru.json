@@ -1,0 +1,18 @@
+{
+  "bundleHash": "23d0362fbe14f3f021788a6caaee1567ada252efa439849588fdaacda3c6c2eb",
+  "findings": [
+    {
+      "kind": "spiegazione contrastiva errata",
+      "msg": "La distinzione russa tra «идти/ехать» e «ходить/ездить» non coincide semplicemente con movimento singolo e ripetuto: riguarda anzitutto movimento unidirezionale e multidirezionale, con ulteriori usi abituali. Correggere la spiegazione e precisare che gehen e fahren non codificano questa distinzione nello stesso modo.",
+      "path": "merged.lessons[1].theory[3].contrast"
+    }
+  ],
+  "lang": "ru",
+  "unit": "a1-u06",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "23d0362fbe14f3f021788a6caaee1567ada252efa439849588fdaacda3c6c2eb"
+  }
+}

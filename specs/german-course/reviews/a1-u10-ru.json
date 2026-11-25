@@ -1,0 +1,28 @@
+{
+  "bundleHash": "5db334ee9563e6e3a1e35fc7bfa3220431b53cf0ffd6a1b1ae96891b6d145670",
+  "findings": [
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La regola attribuisce sein a tutti i verbi intransitivi di movimento o cambiamento di stato, ma esistono eccezioni, per esempio tanzen e arbeiten, e alcuni verbi ammettono entrambi gli ausiliari secondo il contesto. Presentare il criterio come orientativo e invitare a imparare l'ausiliare insieme al verbo.",
+      "path": "merged.lessons[1].theory[0].p"
+    },
+    {
+      "kind": "reggenza",
+      "msg": "La traduzione «звонить» non segnala che anrufen regge direttamente l'accusativo, a differenza del dativo russo «звонить кому». Aggiungere la reggenza, per esempio «звонить кому-либо: jemanden anrufen» e «Ich rufe meine Mutter an».",
+      "path": "merged.lessons[1].vocab[9].tr"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La frase secondo cui i verbi di movimento richiedono sein generalizza troppo: per esempio tanzen usa normalmente haben. Precisare che sein è frequente con i verbi intransitivi che esprimono uno spostamento, ma che l'ausiliare dipende dal verbo e dal suo uso.",
+      "path": "merged.lessons[1].theory[2].contrast"
+    }
+  ],
+  "lang": "ru",
+  "unit": "a1-u10",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "5db334ee9563e6e3a1e35fc7bfa3220431b53cf0ffd6a1b1ae96891b6d145670"
+  }
+}

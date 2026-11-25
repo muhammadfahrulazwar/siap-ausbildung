@@ -1,43 +1,38 @@
 {
-  "bundleHash": "40c08a887a58bbdb679190455c32370841a42efc5e4e5d6c86be609ac42d85dc",
+  "bundleHash": "82af8456697cc0ffe32f0038b34207711e7aa6df65b27c447e672107cab04ad6",
   "findings": [
     {
-      "kind": "Произношение",
-      "msg": "Утверждение о нейтральном конечном звуке [ə] неверно: в Kaffee конечное e произносится как долгое [eː]. Исправьте описание; различие ударения между Kaffee и Café не связано с заменой этого гласного на [ə].",
-      "path": "merged.lessons[0].theory[8].trap"
+      "kind": "pronuncia",
+      "msg": "La spiegazione generalizza erroneamente il suono di ch dopo e: in Rechnung si pronuncia [ç], ma dopo e esistono anche eccezioni come machen? No: per esempio Dach e Fach mostrano il suono [x] dopo a, mentre in loanword come Technik il gruppo ch può pronunciarsi [k]. Precisare che si tratta di una regola indicativa per parole tedesche comuni.",
+      "path": "merged.lessons[0].theory[5].list[5]"
     },
     {
-      "kind": "Произношение",
-      "msg": "Буква z не всегда читается как «ц»: в некоторых заимствованиях она обозначает [z], например в Jazz. Уточните правило: в немецких словах z обычно читается как «ц».",
-      "path": "merged.lessons[0].theory[6].list[0]"
+      "kind": "spiegazione grammaticale",
+      "msg": "La frase «при заказе после числа существительное часто остаётся без изменений» è troppo generale: la forma invariata riguarda alcuni nomi di bevande e piatti nelle ordinazioni, non i sostantivi dopo un numero in generale. Limitare esplicitamente la spiegazione a questo uso, mantenendo «zwei Tees» come forma ordinaria.",
+      "path": "merged.test.exercises[6].why"
     },
     {
-      "kind": "Произношение",
-      "msg": "Утверждение, что z всегда читается как «ц», не учитывает заимствования, например Jazz. Замените «всегда» на «обычно в немецких словах».",
-      "path": "merged.lessons[1].theory[6].trap"
+      "kind": "traduzione lessicale",
+      "msg": "«Пирожное» indica generalmente una porzione individuale, mentre Kuchen indica normalmente una torta o un dolce da forno, intero o a fette. Sostituire con «пирог, кекс» o un equivalente contestuale.",
+      "path": "merged.lessons[1].vocab[9].tr"
     },
     {
-      "kind": "Перевод",
-      "msg": "Das Café означает «кафе», а не обязательно «бар». Исправьте перевод на «Кафе маленькое».",
-      "path": "merged.lessons[0].grammar.examples[5].tr"
+      "kind": "spiegazione grammaticale",
+      "msg": "L'affermazione secondo cui in russo «быть» non si usa al presente è assoluta e viene contraddetta dalla successiva eccezione «есть». Specificare che la copula al presente di norma si omette nelle frasi nominali e aggettivali.",
+      "path": "merged.lessons[3].theory[6].contrast"
     },
     {
-      "kind": "Ключ ответа",
-      "msg": "Подсказка прямо признаёт вариант с bitte перед einen Kaffee, но ключ его не принимает. Добавьте как минимум «Guten Tag, bitte einen Kaffee» и соответствующий вариант с Guten Morgen.",
-      "path": "merged.lessons[0].exercises[4].a"
-    },
-    {
-      "kind": "Грамматическое объяснение",
-      "msg": "Контраст утверждает, что в русском отрицание всегда выражается словом «не», хотя собственный пример использует «нет». Кроме того, nicht может отрицать и именную группу, например определённую: Das ist nicht der Kaffee. Переформулируйте правило с разграничением kein для неопределённой именной группы и nicht для других случаев.",
-      "path": "merged.lessons[2].theory[4].contrast"
-    },
-    {
-      "kind": "Грамматическое объяснение",
-      "msg": "«Если в русском предложении нет глагола, в немецком всё равно нужен sein» даёт неверный способ проверки: русскому «мне хорошо» соответствует Mir geht es gut с gehen. Ограничьте правило именными и прилагательными сказуемыми, приведёнными в примерах.",
-      "path": "merged.lessons[3].theory[7].contrast"
+      "kind": "pronuncia",
+      "msg": "L'indicazione che ü non palatalizza la consonante precedente è troppo categorica: la realizzazione fonetica può comportare una certa palatalizzazione. Spiegare invece che ü è una vocale anteriore arrotondata e non la sequenza russa [ju].",
+      "path": "merged.lessons[0].theory[5].list[4]"
     }
   ],
   "lang": "ru",
   "unit": "a1-u01",
-  "verdict": "fail"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "82af8456697cc0ffe32f0038b34207711e7aa6df65b27c447e672107cab04ad6"
+  }
 }
