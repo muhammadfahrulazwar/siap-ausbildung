@@ -1,0 +1,38 @@
+{
+  "bundleHash": "2479024a4839ebb5451a1dccca52b6e3ca9e1889d27260ce5198ddbb32dc1983",
+  "findings": [
+    {
+      "kind": "spiegazione fonetica",
+      "msg": "La nota afferma che ö in «möglichst» è lunga, ma la pronuncia standard è [ˈmœklɪçst], con vocale breve. Sostituire la spiegazione con «ö краткое».",
+      "path": "merged.lessons[3].exercises[10].why"
+    },
+    {
+      "kind": "risposte ambigue",
+      "msg": "«Ich stelle den Rollator neben dem Bett» è grammaticalmente possibile con valore locativo: l'azione di collocare avviene accanto al letto. Poiché la domanda chiede quali frasi siano corrette senza specificare una destinazione, anche l'opzione 1 può essere corretta. Precisare il significato richiesto o sostituire il distrattore.",
+      "path": "merged.lessons[1].exercises[3]"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La nota sostiene che il pronome riflessivo stia dopo il verbo coniugato nella frase principale, ma con inversione e soggetto pronominale segue normalmente il soggetto: «Heute wasche ich mich». Precisare la regola e aggiungere un esempio con inversione.",
+      "path": "merged.lessons[0].theory[1].p"
+    },
+    {
+      "kind": "traduzione e registro",
+      "msg": "«die Toilette» non indica soltanto il WC: può indicare anche la cura e l'igiene personale, soprattutto in espressioni come «die morgendliche Toilette». Eliminare l'affermazione assoluta e spiegare che «Körperpflege» è più chiaro nel contesto assistenziale.",
+      "path": "merged.lessons[0].theory[3].trap"
+    },
+    {
+      "kind": "grammatica tedesca",
+      "msg": "«über aktivierende Pflege» richiede l'accusativo; qui il sintagma nominale va flesso: «über aktivierende Pflege» è possibile senza articolo, ma «об aktivierende Pflege» mescola la preposizione russa con una forma tedesca non integrata nella frase. Riformulare in russo, per esempio «В немецком уходе используют понятие aktivierende Pflege».",
+      "path": "merged.lessons[3].theory[0].p"
+    }
+  ],
+  "lang": "ru",
+  "unit": "pfl-u03",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "2479024a4839ebb5451a1dccca52b6e3ca9e1889d27260ce5198ddbb32dc1983"
+  }
+}

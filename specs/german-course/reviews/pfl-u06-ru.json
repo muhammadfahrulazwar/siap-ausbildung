@@ -1,0 +1,23 @@
+{
+  "bundleHash": "77a2e191668b69e63d5932e2601a3f8e66e7c736871b065a4b210c59005b19af",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "L’accento di «Dekubitus» cade su «bi», non su «ku»: la vocale accentata è una i lunga. Correggere la spiegazione russa di conseguenza.",
+      "path": "merged.lessons[2].exercises[10].why"
+    },
+    {
+      "kind": "pronuncia",
+      "msg": "In «unauffällig» l’accento principale cade su «fäl», non su «un». Correggere l’indicazione dell’accento nella spiegazione russa.",
+      "path": "merged.lessons[3].exercises[9].why"
+    }
+  ],
+  "lang": "ru",
+  "unit": "pfl-u06",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "77a2e191668b69e63d5932e2601a3f8e66e7c736871b065a4b210c59005b19af"
+  }
+}

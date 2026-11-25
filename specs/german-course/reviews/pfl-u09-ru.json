@@ -1,0 +1,28 @@
+{
+  "bundleHash": "53cb3414495205569dd7f1b480adaa74b56e548c9f8e9f697c9c8dbeaabed1f6",
+  "findings": [
+    {
+      "kind": "chiave di risposta ambigua",
+      "msg": "La seconda lacuna accetta solo «wird», ma anche «wurde» è grammaticalmente corretta: il ritrovamento e l’isolamento possono entrambi riferirsi al passato. La traduzione russa non distingue necessariamente i due tempi. Indicare esplicitamente che l’isolamento è attuale oppure accettare anche «wurde» e adattare la spiegazione.",
+      "path": "merged.test.exercises[5].gaps[1]"
+    },
+    {
+      "kind": "distrattore valido",
+      "msg": "«Ich erkläre Ihnen ihn gleich» è grammaticalmente possibile, anche se l’ordine «ihn Ihnen» è più neutro. Poiché l’esercizio ammette una sola risposta, sostituire questa opzione con una frase chiaramente scorretta oppure accettarla come alternativa.",
+      "path": "merged.test.exercises[9].lines[1].choices[2]"
+    },
+    {
+      "kind": "nota di pronuncia errata",
+      "msg": "In «Patientenkontakt» la sequenza «ti» di «Patient» si pronuncia [ti̯], non [tsi]. Correggere la trascrizione e la spiegazione.",
+      "path": "merged.test.exercises[11].why"
+    }
+  ],
+  "lang": "ru",
+  "unit": "pfl-u09",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "53cb3414495205569dd7f1b480adaa74b56e548c9f8e9f697c9c8dbeaabed1f6"
+  }
+}

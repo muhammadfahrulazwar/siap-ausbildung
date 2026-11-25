@@ -1,0 +1,28 @@
+{
+  "bundleHash": "6940c6924fd7bb4e900ded8b943f462ca8e152f9e31060fdae3a661b287e45ca",
+  "findings": [
+    {
+      "kind": "answer_key",
+      "msg": "Il russo dice che la paziente era sdraiata sul pavimento, ma la seconda lacuna accetta anche «war» e «saß», che significano rispettivamente «era» e «era seduta». Conservare soltanto «lag» per rispettare la traduzione e la spiegazione.",
+      "path": "merged.test.exercises[6].gaps[1]"
+    },
+    {
+      "kind": "grammar_explanation",
+      "msg": "La spiegazione presenta l’infinito come forma generale dell’imperativo con Sie. È una semplificazione scorretta per «sein»: si dice «Seien Sie», non «sein Sie». Precisare che normalmente la forma coincide con l’infinito e indicare l’eccezione.",
+      "path": "merged.lessons[2].grammar.note"
+    },
+    {
+      "kind": "grammar_explanation",
+      "msg": "«Wann» non introduce soltanto domande dirette: si usa anche nelle interrogative indirette, come riconosce la nota contrastiva della stessa lezione. Sostituire «wann: вопрос» con una formulazione che includa entrambe.",
+      "path": "merged.lessons[1].grammar.note"
+    }
+  ],
+  "lang": "ru",
+  "unit": "pfl-u04",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "6940c6924fd7bb4e900ded8b943f462ca8e152f9e31060fdae3a661b287e45ca"
+  }
+}

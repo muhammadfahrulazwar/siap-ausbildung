@@ -1,0 +1,28 @@
+{
+  "bundleHash": "78fcc465d180050489782aaab586a894d7bbf58f6d8fbbc7744d26e2b3d0d06a",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "La spiegazione indica [ç] per la g di «erkundigt» davanti a t. Nella pronuncia standard la sequenza finale è [ɪkt]: correggere l’indicazione in [k].",
+      "path": "merged.lessons[2].exercises[10].why"
+    },
+    {
+      "kind": "terminologia medica",
+      "msg": "«Ein Blutbild abnehmen» attribuisce il prelievo all’esame anziché al sangue. Per insegnare una formulazione clinica precisa, usare «Bei Herrn Wolf wird heute Blut für ein Blutbild abgenommen» oppure «Heute wird bei Herrn Wolf ein Blutbild erstellt». La formulazione ricorre anche nel dialogo, negli esercizi e nel test: adeguarli insieme, comprese le traduzioni e le risposte accettate.",
+      "path": "neutral.lessons[0].grammar.examples[0].it"
+    },
+    {
+      "kind": "risposte accettate",
+      "msg": "La traduzione russa chiede di prelevare sangue per un emocromo, ma la chiave non accetta la formulazione diretta «Morgen früh wird Blut für ein Blutbild abgenommen». Aggiungerla con il relativo ordine alternativo.",
+      "path": "merged.lessons[0].exercises[8].a"
+    }
+  ],
+  "lang": "ru",
+  "unit": "pfl-u08",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "78fcc465d180050489782aaab586a894d7bbf58f6d8fbbc7744d26e2b3d0d06a"
+  }
+}
