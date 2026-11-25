@@ -731,7 +731,7 @@ LINGUAI.addStrings("ru", {
     objectives: [
       "спрягать sein и haben в настоящем времени",
       "называть возраст фразой «Ich bin ... Jahre alt»",
-      "считать десятками до 100 и составлять числа вроде <em>fünfundzwanzig</em>"
+      "считать десятками до 100 и составлять числа вроде fünfundzwanzig"
     ],
     theory: [
       {

@@ -1245,7 +1245,7 @@ LINGUAI.addStrings("ru", {
       "узнавать латинизмы, типичные для образованной речи (These, Prämisse, obsolet, konsistent)",
       "образовывать множественное число Fremdwörter на -um (Kriterien, Gremien)",
       "образовывать существительные от латинских прилагательных (konsistent, Konsistenz)",
-      "не путать <em>ordinär</em> с «ординарный» и различать <em>Konfession</em> (вероисповедание) и <em>Beichte</em> (исповедь)"
+      "не путать ordinär с «ординарный» и различать Konfession (вероисповедание) и Beichte (исповедь)"
     ],
     theory: [
       {

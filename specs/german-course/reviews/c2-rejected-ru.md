@@ -34,3 +34,6 @@ Giudice non convergente: a ogni giro rilievi nuovi, spesso su punti già corrett
 - data/i18n/ru/c2-02.js (lessons[1].exercises[9].why): accento di «beunruhigt» su «ru» -> infondato: [bəˈʔʊnʁuːɪçt], accento su un (be-UN-ruhigt secondo il lessico del corso, che segue Duden).
 - data/i18n/ru/c2-02.js (test.exercises[5], giri precedenti): «auf welcher» come distrattore -> core: distrattore nel neutro, non si tocca.
 - data/i18n/ru/c2-02.js (lessons[0].exercises[1].why, giro precedente): «deren» e «чья» -> infondato: il giudice si contraddice, чья concorda con Chefin e spinge proprio verso deren.
+
+## c2-u03 (riarchiviata dopo la rimozione dei tag `<em>` dagli obiettivi, 2026-11-25)
+- lessons[2].exercises[5]: «dalla premessa falsa non segue che i risultati siano invalidi» -> stilistico: obiezione di logica sul contesto dell'esercizio, la struttura linguistica insegnata è corretta.
