@@ -22,8 +22,8 @@ const { test, expect } = require("@playwright/test");
 /** The prefix the site is published at, as it appears inside 404.html. */
 const PREFIKS = "/lerne-deutsch/";
 
-/** The five languages of explanation, in the order of I18n.LANGS. */
-const JEZYKI = ["it", "en", "es", "fr", "pl"];
+/** The six languages of explanation, in the order of I18n.LANGS. */
+const JEZYKI = ["it", "en", "es", "fr", "pl", "ru"];
 
 /**
  * Serves the page the way Pages does: everything under the publication
@@ -58,7 +58,7 @@ test("the page draws, styled, and reports nothing broken", async ({ page }) => {
   expect(bledy, `błędy na stronie 404: ${bledy.join(" | ")}`).toEqual([]);
 });
 
-test("the sentence stands in all five languages of explanation", async ({ page }) => {
+test("the sentence stands in all six languages of explanation", async ({ page }) => {
   await bezPrefiksu(page);
   await page.goto("/404.html");
 

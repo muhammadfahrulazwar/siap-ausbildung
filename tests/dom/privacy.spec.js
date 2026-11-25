@@ -1,5 +1,5 @@
 /* ============================================================
-   The privacy notice: it draws in all five languages, it is reachable
+   The privacy notice: it draws in all six languages, it is reachable
    without knowing its address, and the switch it promises exists.
 
    Three things here fail silently, which is why each has its own test.
@@ -25,8 +25,8 @@
    ============================================================ */
 const { test, expect } = require("@playwright/test");
 
-/** The five languages of explanation, in the order of I18n.LANGS. */
-const JEZYKI = ["it", "en", "es", "fr", "pl"];
+/** The six languages of explanation, in the order of I18n.LANGS. */
+const JEZYKI = ["it", "en", "es", "fr", "pl", "ru"];
 
 async function otworz(page) {
   await page.goto("/index.html");
@@ -39,7 +39,7 @@ async function naJezyk(page, kod) {
   await page.waitForFunction((k) => window.I18n.lang === k, kod);
 }
 
-test("the notice draws in all five languages, with no key falling back", async ({ page }) => {
+test("the notice draws in all six languages, with no key falling back", async ({ page }) => {
   await otworz(page);
 
   for (const kod of JEZYKI) {

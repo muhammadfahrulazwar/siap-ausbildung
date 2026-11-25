@@ -155,11 +155,11 @@ test("the translation runs on ordinary exercises and counts the result", async (
   await expect(page.locator("#writeSum .summary__score")).toHaveText("1/3");
 });
 
-test("the brief and the checklist exist in five languages", async ({ page }) => {
+test("the brief and the checklist exist in six languages", async ({ page }) => {
   await lista(page);
   const braki = await page.evaluate(async () => {
     const out = {};
-    for (const lang of ["it", "en", "es", "fr", "pl"]) {
+    for (const lang of ["it", "en", "es", "fr", "pl", "ru"]) {
       await new Promise(r => window.Core.setLanguage(lang, r));
       window.I18n.set(lang);
       window.App.go("scrittura");

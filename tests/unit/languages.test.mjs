@@ -42,16 +42,16 @@ describe("languages.mjs", () => {
     assert.deepEqual(langs.released, ["it", "pl"]);
   });
 
-  test("the real engine: Italian first, the five released languages", () => {
+  test("the real engine: Italian first, the six released languages", () => {
     assert.equal(ALL[0], "it");
-    assert.deepEqual(RELEASED, ["it", "en", "es", "fr", "pl"]);
+    assert.deepEqual(RELEASED, ["it", "en", "es", "fr", "pl", "ru"]);
     assert.equal(isHidden("pl"), false);
     assert.equal(LOCALES.pl, "pl-PL");
   });
 
-  test("the real engine: Russian is declared and hidden", () => {
+  test("the real engine: Russian is declared and released", () => {
     assert.deepEqual(ALL, ["it", "en", "es", "fr", "pl", "ru"]);
-    assert.equal(isHidden("ru"), true);
+    assert.equal(isHidden("ru"), false);
     assert.equal(LOCALES.ru, "ru-RU");
   });
 });

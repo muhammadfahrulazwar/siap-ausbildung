@@ -140,7 +140,7 @@ test("the oral row reads what the student wrote, and says whose words they are",
 
   /* The sentence saying whose words these are, compared against the
      interface string rather than against a word: the course draws this
-     screen in five languages, and an Italian word hard-coded here would
+     screen in six languages, and an Italian word hard-coded here would
      pass only as long as nobody switched language. */
   const zdanie = await page.evaluate(() => window.I18n.t("cils.oralOwnWords"));
   expect(zdanie.length, "the key resolves to a real sentence").toBeGreaterThan(20);

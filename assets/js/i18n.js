@@ -43,7 +43,7 @@
     { code: "es", flag: "🇪🇸", name: "Español" },
     { code: "fr", flag: "🇫🇷", name: "Français" },
     { code: "pl", flag: "🇵🇱", name: "Polski" },
-    { code: "ru", flag: "🇷🇺", name: "Русский", hidden: true }
+    { code: "ru", flag: "🇷🇺", name: "Русский" }
   ];
   var LANGS = ALL_LANGS.filter(function (l) { return !l.hidden; });
 

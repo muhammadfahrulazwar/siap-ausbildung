@@ -61,6 +61,7 @@ test('advanced modules require human review and recorded readings require audio'
 test('interference uses the German target count for Italian learners', t => {
   const root = fixture(t);
   put(root, 'scripts/porting-target.json', JSON.stringify({secondary:{interference:{de:1,en:0,es:0,fr:0,pl:0}}}));
+  put(root, 'scripts/own-target.json', JSON.stringify({levels:{},units:{},interference:{ru:0}}));
   put(root, 'data/core/interference.js', "window.INTERFERENCE=[{id:'ente',it:'die Ente',for:['it']}];");
   assert.equal(check(root, 'interference', '--stage', 'core').status, 0);
   put(root, 'data/core/interference.js', 'window.INTERFERENCE=[];');
@@ -68,16 +69,15 @@ test('interference uses the German target count for Italian learners', t => {
 });
 
 /* specs/009-lingua-russa: a language the Italian course never had gets its
-   interference target from own-target.json. A hidden language's count is
-   enforced only when the run names it, so --all and a bare --stage core stay
-   green while it is being written. */
+   interference target from own-target.json. Russian is released, so a bare
+   --stage core enforces its count like any other released language. */
 test('interference target of an own language comes from own-target.json', t => {
   const root = fixture(t);
   put(root, 'scripts/porting-target.json', JSON.stringify({secondary:{interference:{de:0,en:0,es:0,fr:0,pl:0}}}));
   put(root, 'scripts/own-target.json', JSON.stringify({levels:{},units:{},interference:{ru:1}}));
   put(root, 'data/core/interference.js', 'window.INTERFERENCE=[];');
   assert.match(check(root, 'interference', '--stage', 'core,ru').stdout, /ru: 0 of 1/);
-  assert.doesNotMatch(check(root, 'interference', '--stage', 'core').stdout, /ru: 0 of 1/);
+  assert.match(check(root, 'interference', '--stage', 'core').stdout, /ru: 0 of 1/);
   put(root, 'data/core/interference.js', "window.INTERFERENCE=[{id:'bud',it:'das Butterbrot',for:['ru']}];");
   assert.doesNotMatch(check(root, 'interference', '--stage', 'core,ru').stdout, /ru: \d+ of/);
 });

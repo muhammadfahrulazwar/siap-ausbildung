@@ -113,12 +113,12 @@ test("from scratch lands on the first lesson of the course, not on the list", as
   await expect(page.locator("#main h1")).toBeVisible();
 });
 
-test("the welcome strings exist in five languages", async ({ page }) => {
+test("the welcome strings exist in six languages", async ({ page }) => {
   await page.goto("/index.html");
   await gotowe(page);
   const braki = await page.evaluate(async () => {
     const out = {};
-    for (const lang of ["pl", "en", "es", "fr", "it"]) {
+    for (const lang of ["pl", "en", "es", "fr", "ru", "it"]) {
       await new Promise(r => window.Core.setLanguage(lang, r));
       window.I18n.set(lang);
       window.App.go("benvenuto");

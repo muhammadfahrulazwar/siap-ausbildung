@@ -441,7 +441,7 @@
    * An import error carries a string KEY, not ready-made text.
    *
    * The reason: this message is read by a student trying to restore a
-   * backup, and the course speaks five languages. A sentence written here
+   * backup, and the course speaks six languages. A sentence written here
    * in Polish would reach a Spaniard in Polish too — exactly at the moment
    * they most need to understand what went wrong.
    */

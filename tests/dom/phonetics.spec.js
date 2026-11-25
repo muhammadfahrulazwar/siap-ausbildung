@@ -81,11 +81,11 @@ test("both options of the pair are shown and only one word is played", async ({ 
   expect(new Set(opcje).size, "two different words").toBe(2);
 });
 
-test("the sound strings exist in five languages", async ({ page }) => {
+test("the sound strings exist in six languages", async ({ page }) => {
   await suoni(page);
   const braki = await page.evaluate(async () => {
     const out = {};
-    for (const lang of ["it", "en", "es", "fr", "pl"]) {
+    for (const lang of ["it", "en", "es", "fr", "pl", "ru"]) {
       await new Promise(r => window.Core.setLanguage(lang, r));
       window.I18n.set(lang);
       window.App.go("suoni");

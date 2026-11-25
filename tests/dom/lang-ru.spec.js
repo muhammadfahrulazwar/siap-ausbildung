@@ -1,11 +1,9 @@
 /* ============================================================
-   Russian, the hidden sixth language (specs/009-lingua-russa).
+   Russian, the sixth language (specs/009-lingua-russa).
 
-   While Russian is hidden it is reachable only through a saved profile:
-   that is how it is worked on, and it must then render as a whole language
-   (lang attribute, menu strings, Cyrillic that fits the rail on a phone).
-   A first visit from a Russian browser must NOT land in it, because the
-   lessons are still being written; it opens in the default language.
+   A saved profile must render it as a whole language (lang attribute, menu
+   strings, Cyrillic that fits the rail on a phone), and a first visit from
+   a Russian browser lands in it.
    ============================================================ */
 const { test, expect } = require("@playwright/test");
 
@@ -46,9 +44,10 @@ test.describe("a saved Russian profile", () => {
 test.describe("a first visit from a Russian browser", () => {
   test.use({ locale: "ru-RU" });
 
-  test("opens in the default language while Russian is hidden", async ({ page }) => {
+  test("opens in Russian now that Russian is released", async ({ page }) => {
     await page.goto("/index.html");
     await ready(page);
-    expect(await page.evaluate(() => window.I18n.lang)).toBe("it");
+    expect(await page.evaluate(() => window.I18n.lang)).toBe("ru");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ru-RU");
   });
 });

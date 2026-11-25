@@ -86,11 +86,11 @@ test("the placement test can be started from the guide", async ({ page }) => {
   await expect(page).toHaveURL(/#\/piazzamento/);
 });
 
-test("the guide strings exist in five languages", async ({ page }) => {
+test("the guide strings exist in six languages", async ({ page }) => {
   await przewodnik(page);
   const braki = await page.evaluate(async () => {
     const out = {};
-    for (const lang of ["it", "en", "es", "fr", "pl"]) {
+    for (const lang of ["it", "en", "es", "fr", "pl", "ru"]) {
       await new Promise(r => window.Core.setLanguage(lang, r));
       window.I18n.set(lang);
       window.App.go("guida");

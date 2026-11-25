@@ -7,7 +7,7 @@
 
    Why at all: a student who confuses "dem" with "den" needs two hundred
    repetitions, not four. The course has four, because each has to be
-   written and translated into five languages. Here the content comes from
+   written and translated into six languages. Here the content comes from
    the lexicon and the rules, so it costs neither a string nor a recording.
 
    The exercises are WRITTEN ONLY. A generated sentence is not in the
@@ -229,7 +229,7 @@
   /**
    * `tags` are ids of the German GRAMMAR_REF (specs/german-course/curriculum.md),
    * so that the mistake notebook names the topic in words already translated
-   * into five languages. The first one is the primary tag, shown under the
+   * into six languages. The first one is the primary tag, shown under the
    * topic; a generator that mixes grammar points tags each task with the one
    * it asked about (`ex.tag`, moved to the item by make), so a mistake lands
    * under the right point. Numbers, dates and times go under `g-temporalangaben`:

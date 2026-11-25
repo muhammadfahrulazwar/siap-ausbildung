@@ -77,7 +77,7 @@ test.describe("false friends", () => {
      card: with the German word and an empty explanation. parity.mjs checks
      the keys; this checks what the student sees, in every language. */
   test("in every language each card of its set has an explanation", async ({ page }) => {
-    for (const lang of ["it", "en", "es", "fr", "pl"]) {
+    for (const lang of ["it", "en", "es", "fr", "pl", "ru"]) {
       await otworz(page, lang);
       const ile = await page.evaluate(l => window.INTERFERENCE.filter(w => w.for.includes(l)).length, lang);
       expect(ile, lang).toBeGreaterThanOrEqual(30);

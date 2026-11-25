@@ -46,7 +46,7 @@ async function otworz(page, sekundy) {
 }
 
 test.describe("simulazione d'esame", () => {
-  for (const lang of ["it", "en", "es", "fr", "pl"]) {
+  for (const lang of ["it", "en", "es", "fr", "pl", "ru"]) {
     test(`unofficial disclaimer is visible on entry and report in ${lang}`, async ({ page }) => {
       await page.goto("/index.html#/esame");
       await page.waitForSelector(".js-start");

@@ -7,7 +7,7 @@
    somebody pastes into a message. A dialog would give none of that.
 
    The source text is docs/PRIVACY.it.md, in Italian, because that is the
-   language in which the owner can sign what the document claims. The five
+   language in which the owner can sign what the document claims. The six
    translations are the `privacy.*` keys, and every sentence in them traces
    back to a line in specs/004-lancio-pubblico/riscontri.md - a table of
    claims with the command that verified each one against the code. A claim
@@ -17,7 +17,7 @@
 
    THE ADDRESS AND THE NAME ARE NOT TRANSLATED STRINGS. They stand once here
    and travel into the sentences as variables, so changing the contact means
-   changing this file and not five dictionaries - and so no dictionary can
+   changing this file and not six dictionaries - and so no dictionary can
    drift into holding a stale address in one language only.
 
    It loads AFTER views.js, because `Views.shell` is created at the end of
@@ -35,12 +35,12 @@
   /** The data controller, as they answer. */
   var TYTULAR = "Andrea Bonacci";
 
-  /** The only address in the notice. One place, five languages. */
+  /** The only address in the notice. One place, six languages. */
   var KONTAKT = "andreabonacci95@protonmail.com";
 
   /* The day the text was last written, and the only date on the page. It is
-     formatted for the reader's language rather than translated: five copies
-     of one date would be five chances to leave four of them behind. Pinned
+     formatted for the reader's language rather than translated: six copies
+     of one date would be six chances to leave five of them behind. Pinned
      to UTC, or a student west of Greenwich would read the day before. */
   var AKTUALIZACJA = Date.UTC(2026, 8, 10);
 
