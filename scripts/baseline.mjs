@@ -27,11 +27,13 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { RELEASED } from "./languages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /* The languages the course speaks, in the order the document lists them. */
-const LANGS = ["it", "en", "es", "fr", "pl"];
+/* The repository as a student sees it: a hidden language is still being written. */
+const LANGS = RELEASED;
 
 /* ---------------- The course data, in a sandbox ---------------- */
 

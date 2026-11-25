@@ -9,12 +9,15 @@ import { buildBundle, buildModuleBundle, hashBundle } from './review-bundle.mjs'
 
 import { moduleDefinition, moduleCoreErrors, moduleOverlayErrors } from './porting-modules.mjs';
 import { checkAll, formatResult } from './porting-all.mjs';
+import { ALL, RELEASED } from './languages.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
-export const LANGUAGES = ['it', 'en', 'es', 'fr', 'pl'];
+/* Per-unit stages accept every declared language, a hidden one included, so its
+   batches can be checked before release; the level gate defaults to released ones. */
+export const LANGUAGES = ALL;
 export const ADVANCED_LEVELS = ['B2', 'C1', 'C2'];
 const STAGES = ['core', ...LANGUAGES, 'audio', 'review', 'human'];
-const LEVEL_STAGES = ['core', ...LANGUAGES, 'review'];
+const LEVEL_STAGES = ['core', ...RELEASED, 'review'];
 const EXERCISE_TOLERANCE = 0.15;
 const HELP = `Usage: node scripts/check_porting.mjs [module ...] [--root <dir>] [--unit <id>]
   [--level <A1..C2>] [--stage core,it,en,es,fr,pl,audio,review,human] [--curriculum] [--all] [--help]

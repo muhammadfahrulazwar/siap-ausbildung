@@ -8,7 +8,10 @@
    this file only decides WHAT --all runs and how a line is printed, so it
    does not import its own caller. */
 
-const LANGUAGES = ['it', 'en', 'es', 'fr', 'pl'];
+import { RELEASED } from './languages.mjs';
+
+/* --all is the whole-course gate: it requires only the languages a student can pick. */
+const LANGUAGES = RELEASED;
 const ALL_STAGES = ['core', ...LANGUAGES, 'audio', 'human'];
 /* Module ids per key of target.secondary: a module runs only when the
    snapshot declares a count for it. */

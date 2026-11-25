@@ -26,9 +26,12 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
 import { rejectedLetters } from "./neutral-letters.mjs";
+import { RELEASED } from "./languages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const LANGS = ["it", "en", "es", "fr", "pl"];
+/* Released languages only: a hidden one is checked per batch by check_porting
+   (interference --stage core,<lang>), and its threshold applies once it is released. */
+const LANGS = RELEASED;
 const MIN_NA_JEZYK = 30;
 const GATE = process.argv.includes("--gate");
 

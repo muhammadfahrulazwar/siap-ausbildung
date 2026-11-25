@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { join } from 'node:path';
 import { scanValues } from './neutral-letters.mjs';
+import { ALL } from './languages.mjs';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const GROUPS = { a: ['A1', 'A2'], b: ['B1', 'B2'], c: ['C1', 'C2'] };
@@ -72,7 +73,7 @@ export function moduleDefinition(id, course, target) {
 export function moduleCoreErrors(module) {
   const errors = scanValues(module.items).map(f => `${f.path}: ${f.kind} ${f.values.join(', ')}`);
   if (module.id === 'interference') {
-    for (const lang of ['it', 'en', 'es', 'fr', 'pl']) {
+    for (const lang of ALL) {
       // The Italian-course target's German learner count is the Italian learner count here.
       const expected = module.count[lang === 'it' ? 'de' : lang];
       const actual = module.items.filter(item => (item.for || []).includes(lang)).length;
