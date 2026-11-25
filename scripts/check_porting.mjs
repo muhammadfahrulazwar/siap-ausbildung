@@ -229,7 +229,7 @@ function checkModules({ root, course, target, ids, stages }) {
     const module = moduleDefinition(id, course, target);
     for (const stage of stages) {
       let errors = [], notes = [];
-      if (stage === 'core') errors = moduleCoreErrors(module);
+      if (stage === 'core') errors = moduleCoreErrors(module, languages.length ? languages : LANGUAGES);
       else if (LANGUAGES.includes(stage)) {
         errors = moduleOverlayErrors({ root, module, lang: stage,
           bundle: module.files.length ? buildModuleBundle({ root, module: id, lang: stage }) : null });
@@ -300,6 +300,12 @@ function main() {
   for (const [key, count] of Object.entries(own.extra || {})) {
     if (!upstreamSecondary.has(key)) throw new Error(`own-target.json extra ${key} has no upstream count`);
     target.extra[key] = count;
+  }
+  /* Interference targets of languages the Italian course never had (ru). */
+  const upstreamInterference = target.secondary.interference || {};
+  for (const [lang, count] of Object.entries(own.interference || {})) {
+    if (lang in upstreamInterference) throw new Error(`own-target.json redefines upstream interference ${lang}`);
+    target.secondary.interference = { ...target.secondary.interference, [lang]: count };
   }
   const checkOwnUnits = args => checkUnits({ ...args, ownLevels });
   const results = options.all ? checkAll({ root, target, course,

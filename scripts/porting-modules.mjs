@@ -70,10 +70,17 @@ export function moduleDefinition(id, course, target) {
   return { id, items, count, files, prefix, levels, advanced, ownLevel, pairCount: secondary.minimalPairs?.pairs ?? 21 };
 }
 
-export function moduleCoreErrors(module) {
+/**
+ * Structural errors of a module's neutral layer.
+ *
+ * `languages` limits the per-language interference counts: a run that names
+ * languages (--all names the released ones) does not enforce the count of a
+ * hidden language still being written.
+ */
+export function moduleCoreErrors(module, languages = ALL) {
   const errors = scanValues(module.items).map(f => `${f.path}: ${f.kind} ${f.values.join(', ')}`);
   if (module.id === 'interference') {
-    for (const lang of ALL) {
+    for (const lang of languages) {
       // The Italian-course target's German learner count is the Italian learner count here.
       const expected = module.count[lang === 'it' ? 'de' : lang];
       const actual = module.items.filter(item => (item.for || []).includes(lang)).length;

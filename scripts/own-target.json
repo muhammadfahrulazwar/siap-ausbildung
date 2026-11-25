@@ -886,5 +886,8 @@
   "extra": {
     "chat": 3,
     "conversations": 2
+  },
+  "interference": {
+    "ru": 30
   }
 }
