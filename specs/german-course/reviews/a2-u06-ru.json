@@ -1,0 +1,23 @@
+{
+  "bundleHash": "f81c079dcdf3e250ac08c44c185efda65a88556416319e1730274a54bc39f68d",
+  "findings": [
+    {
+      "kind": "punctuation",
+      "msg": "После обращения с запятой основной текст письма начинается со строчной буквы. Исправить на «Sehr geehrte Frau Keller, vielen Dank für Ihre E-Mail» во всех вариантах ответа и объяснении.",
+      "path": "merged.lessons[1].exercises[6]"
+    },
+    {
+      "kind": "punctuation",
+      "msg": "После обращения с запятой необходимо писать «vielen» со строчной буквы. Исправить текст упражнения; ту же ошибку содержит немецкий текст задания на аудирование.",
+      "path": "merged.lessons[1].exercises[7].text"
+    }
+  ],
+  "lang": "ru",
+  "unit": "a2-u06",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "f81c079dcdf3e250ac08c44c185efda65a88556416319e1730274a54bc39f68d"
+  }
+}

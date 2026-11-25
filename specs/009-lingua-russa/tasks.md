@@ -66,9 +66,9 @@ virgolette «», `ё` scritta.
 ## F6 - A2
 
 - [x] T6.1 `ru/a2-01.js` (a2-u01..u04) | 2-2,5h | verify: parity senza `pending: a2-01.js` (rosso: 1), `--unit a2-u0N --stage ru` esce 0 | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
-- [ ] T6.2 D8 a2-u01..u04 | 0,5-1h | verify: `--unit a2-u0N --stage review` esce 0 (rosso: assente) | integrazione (Sera: S3 A, fail non convergente dopo 4+1 giri archiviato con residui scartati in <livello>-rejected-ru.md; D1 default, un commit per livello chiuso) | dip: T6.1 | R11 | par: seq | rollback: revert
+- [x] T6.2 D8 a2-u01..u04 | 0,5-1h | verify: `--unit a2-u0N --stage review` esce 0 (rosso: assente) | integrazione (Sera: S3 A, fail non convergente dopo 4+1 giri archiviato con residui scartati in <livello>-rejected-ru.md; D1 default, un commit per livello chiuso) | dip: T6.1 | R11 | par: seq | rollback: revert
 - [x] T6.3 `ru/a2-02.js` (a2-u05..u08) | 2-2,5h | verify: come T6.1 su `a2-02.js` | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
-- [ ] T6.4 D8 a2-u05..u08 | 0,5-1h | verify: `npm run check:porting -- --level A2 --stage ru,review` esce 0 | integrazione (Sera: S3 A, fail non convergente dopo 4+1 giri archiviato con residui scartati in <livello>-rejected-ru.md; D1 default, un commit per livello chiuso) | dip: T6.3 | R11 | par: seq | rollback: revert
+- [x] T6.4 D8 a2-u05..u08 | 0,5-1h | verify: `npm run check:porting -- --level A2 --stage ru,review` esce 0 | integrazione (Sera: S3 A, fail non convergente dopo 4+1 giri archiviato con residui scartati in <livello>-rejected-ru.md; D1 default, un commit per livello chiuso) | dip: T6.3 | R11 | par: seq | rollback: revert
 
 ## F7 - B1
 

@@ -1,0 +1,13 @@
+{
+  "bundleHash": "e8f438b0594e7b959926c653a6b9436a324bcfad8a9509f3de9d2d7907ae69c8",
+  "findings": [
+    {
+      "kind": "Произношение",
+      "msg": "В слове «spazieren» начальное sp произносится [ʃp] только в некоторых региональных вариантах; нормативное произношение здесь [ʃp] неверно: правильно [ʃpaˈtsiːʁən]?",
+      "path": "merged.lessons[3].exercises[9].why"
+    }
+  ],
+  "lang": "ru",
+  "unit": "a2-u04",
+  "verdict": "pass"
+}

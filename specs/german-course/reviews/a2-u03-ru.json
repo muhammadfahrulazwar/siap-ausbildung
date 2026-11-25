@@ -1,0 +1,38 @@
+{
+  "bundleHash": "414236b35bd76a8205fd77934bc267bdc5113ed5e8bd9a51820714a01b544b7b",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "In «zusammen» la s di «-sam-» è sorda [s], non sonora [z]. Correggere la spiegazione indicando [tsuˈzamən] e distinguendo la z iniziale dalla s finale del gruppo «zus».",
+      "path": "merged.lessons[3].exercises[8].why"
+    },
+    {
+      "kind": "grammatica",
+      "msg": "La spiegazione esclude erroneamente «Es gebe ich ihm»: il pronome es può occupare il primo posto quando è accentato o contrastivo. Precisare che la posizione iniziale è insolita per es non accentato, ma possibile con enfasi.",
+      "path": "merged.lessons[2].theory[0].p"
+    },
+    {
+      "kind": "risposte alternative",
+      "msg": "La frase a lacune non specifica il destinatario: oltre a «dir» sono possibili, per esempio, «ihm», «ihr» e «euch». Indicare esplicitamente il destinatario nella consegna oppure accettare le alternative coerenti.",
+      "path": "merged.lessons[0].exercises[5]"
+    },
+    {
+      "kind": "risposte alternative",
+      "msg": "La frase a lacune non specifica chi viene invitato: oltre a «mich» sono possibili «dich», «ihn», «uns» e altre forme. La consegna russa nel bundle merged specifica «ich», ma il testo neutro da solo resta dipendente da tale consegna; verificare che venga sempre mostrata.",
+      "path": "neutral.lessons[0].exercises[5]"
+    },
+    {
+      "kind": "traduzione",
+      "msg": "«Ich gebe es ihm» non specifica che es sia una Buch. La traduzione russa aggiunge «книгу» senza contesto nel testo tedesco; fornire un contesto comune per le coppie o usare un referente neutro esplicitato anche in tedesco.",
+      "path": "merged.lessons[2].exercises[6].pairs[0].tr"
+    }
+  ],
+  "lang": "ru",
+  "unit": "a2-u03",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "414236b35bd76a8205fd77934bc267bdc5113ed5e8bd9a51820714a01b544b7b"
+  }
+}
