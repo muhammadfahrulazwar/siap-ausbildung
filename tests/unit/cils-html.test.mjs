@@ -21,6 +21,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { loadEngine, CORE, VERBS, UI } from "./_harness.mjs";
+import { RELEASED } from "../../scripts/languages.mjs";
 
 const PLIKI = [
   ...CORE, ...VERBS,
@@ -331,7 +332,7 @@ test("Sprachbausteine escape markup in the text and in the options", () => {
     .includes("a. &lt;b&gt;&amp;"));
 });
 
-for (const lang of ["it", "en", "es", "fr", "pl"]) {
+for (const lang of RELEASED) {
   test(`each Sprachbausteine gap is a named radio group in ${lang}`, () => {
     const { sandbox: box } = loadEngine({ files: [...PLIKI, ...UI] });
     box.I18n.set(lang);

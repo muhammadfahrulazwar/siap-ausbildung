@@ -5,14 +5,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import vm from 'node:vm';
+import { RELEASED } from '../../scripts/languages.mjs';
 
 function fixture(files) {
   const root = mkdtempSync(join(tmpdir(), 'german-tooling-'));
-  for (const name of ['validate.mjs', 'neutral-letters.mjs', 'parity.mjs', 'check-falsi-amici.mjs']) {
+  for (const name of ['validate.mjs', 'neutral-letters.mjs', 'parity.mjs', 'check-falsi-amici.mjs', 'languages.mjs']) {
     const target = join(root, 'scripts', name);
     mkdirSync(join(root, 'scripts'), { recursive: true });
     copyFileSync(new URL(`../../scripts/${name}`, import.meta.url), target);
   }
+  /* languages.mjs reads the language list from the engine; a fixture may override it below. */
+  mkdirSync(join(root, 'assets', 'js'), { recursive: true });
+  copyFileSync(new URL('../../assets/js/i18n.js', import.meta.url), join(root, 'assets', 'js', 'i18n.js'));
   for (const [path, content] of Object.entries(files)) {
     mkdirSync(join(root, path, '..'), { recursive: true });
     writeFileSync(join(root, path), content);
@@ -148,10 +152,10 @@ test('parity uses Italian as reference and reports shape differences against it'
 
 test('false friends checks the five explanation languages, excluding German', () => {
   const files = { 'data/core/interference.js': 'window.INTERFERENCE = [];', 'data/audio-index.js': 'window.AUDIO_INDEX = "";' };
-  for (const lang of ['it', 'en', 'es', 'fr', 'pl']) files[`data/i18n/${lang}/interference.js`] = '';
+  for (const lang of RELEASED) files[`data/i18n/${lang}/interference.js`] = '';
   const result = run(fixture(files), 'check-falsi-amici.mjs');
   assert.equal(result.status, 0, result.stderr + result.stdout);
-  for (const lang of ['it', 'en', 'es', 'fr', 'pl']) assert.match(result.stdout, new RegExp(` ${lang}: 0`));
+  for (const lang of RELEASED) assert.match(result.stdout, new RegExp(` ${lang}: 0`));
 });
 
 /* Contrastive notes are written per language (CLAUDE.md), so an example may

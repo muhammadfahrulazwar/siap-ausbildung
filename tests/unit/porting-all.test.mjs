@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { buildBundle } from '../../scripts/review_lot.mjs';
 import { fixture, put, cli } from './fixtures/porting/helpers.mjs';
 import { formatResult } from '../../scripts/porting-all.mjs';
+import { RELEASED } from '../../scripts/languages.mjs';
 
 const check = (root, ...args) => cli('check_porting.mjs', ['--root', root, ...args]);
 
@@ -35,7 +36,7 @@ test('--all fails on a structural gap and reports missing reviews without failin
   const gap = check(root, '--all');
   assert.equal(gap.status, 1);
   assert.match(gap.stdout, /a1-u01 it: Missing it overlay/);
-  for (const lang of ['it', 'en', 'es', 'fr', 'pl']) put(root, `data/i18n/${lang}/a1-01.js`, `LINGUAI.addStrings('${lang}', {});`);
+  for (const lang of RELEASED) put(root, `data/i18n/${lang}/a1-01.js`, `LINGUAI.addStrings('${lang}', {});`);
   const full = check(root, '--all');
   assert.equal(full.status, 0, full.stdout + full.stderr);
   assert.match(full.stdout, /a1-u01 audio: pass/);

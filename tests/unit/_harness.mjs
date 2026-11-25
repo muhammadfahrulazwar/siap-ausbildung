@@ -12,7 +12,8 @@
    real 180 ms is a test about the clock, not about saving: hence time is
    supplied here rather than measured.
    ============================================================ */
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
+import { ALL } from "../../scripts/languages.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
@@ -58,10 +59,11 @@ export const CORE = [
  */
 export const VERBS = ["assets/js/verbs-data.js", "assets/js/verbs.js"];
 
+/* Every declared language whose dictionary exists: a hidden language joins as
+   soon as its ui-<lang>.js is written, before it is released. */
 export const UI = [
   "assets/js/i18n.js",
-  "data/i18n/ui-it.js", "data/i18n/ui-en.js", "data/i18n/ui-es.js",
-  "data/i18n/ui-fr.js", "data/i18n/ui-pl.js"
+  ...ALL.map(l => `data/i18n/ui-${l}.js`).filter(f => existsSync(join(ROOT, f)))
 ];
 
 /**

@@ -6,6 +6,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { existsSync } from "node:fs";
+import { ALL, isHidden } from "../../scripts/languages.mjs";
+
+/* A hidden language is checked once its interface file exists. */
+const LANGS = ALL.filter(l => !isHidden(l) || existsSync(new URL(`../../data/i18n/ui-${l}.js`, import.meta.url)));
 
 const root = new URL("../../", import.meta.url);
 const box = { window: {} };
@@ -22,7 +27,7 @@ export function labelProblems(source, lang) {
 }
 
 test("every language names the modules with their Goethe names", () => {
-  for (const lang of ["it", "en", "es", "fr", "pl"]) {
+  for (const lang of LANGS) {
     const src = readFileSync(new URL(`data/i18n/ui-${lang}.js`, root), "utf8");
     assert.deepEqual(labelProblems(src, lang), []);
   }
@@ -34,7 +39,7 @@ test("a CILS-style label is reported", () => {
 });
 
 test("every language calls an exam part a Teil, as the Goethe format does", () => {
-  for (const lang of ["it", "en", "es", "fr", "pl"]) {
+  for (const lang of LANGS) {
     const src = readFileSync(new URL(`data/i18n/ui-${lang}.js`, root), "utf8");
     assert.match(src, /"cils\.testN": "Teil \{n\}"/, lang);
   }

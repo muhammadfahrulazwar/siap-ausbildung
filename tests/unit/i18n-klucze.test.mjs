@@ -25,9 +25,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { existsSync } from "node:fs";
+import { ALL, isHidden } from "../../scripts/languages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const LANGS = ["pl", "en", "es", "fr", "it"];
+/* Polish first: the other languages are compared with it. A hidden language is
+   checked once its interface file exists. */
+const LANGS = ["pl", ...ALL.filter(l => l !== "pl" && (!isHidden(l) || existsSync(join(ROOT, "data", "i18n", `ui-${l}.js`))))];
 
 /** The dictionary of one language, loaded the way the page loads it. */
 function slownik(lang) {

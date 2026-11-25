@@ -7,6 +7,7 @@ import { buildBundle } from '../../scripts/review_lot.mjs';
 import { hashBundle } from '../../scripts/review-bundle.mjs';
 import { createHash } from 'node:crypto';
 import { fixture, put, cli, target } from './fixtures/porting/helpers.mjs';
+import { RELEASED } from '../../scripts/languages.mjs';
 
 const check = (root, ...args) => cli('check_porting.mjs', ['--root', root, ...args]);
 
@@ -161,7 +162,7 @@ test('--level checks every unit of the level in every language and its reviews',
   const missing = check(root, '--level', 'A1');
   assert.equal(missing.status, 1);
   assert.match(missing.stdout, /a1-u01 it: Missing it overlay/);
-  for (const lang of ['it', 'en', 'es', 'fr', 'pl']) {
+  for (const lang of RELEASED) {
     put(root, `data/i18n/${lang}/a1-01.js`, `LINGUAI.addStrings('${lang}', {});`);
     savePass(root, lang);
   }

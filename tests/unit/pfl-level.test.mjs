@@ -4,9 +4,12 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { existsSync } from "node:fs";
+import { ALL, isHidden } from "../../scripts/languages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const LANGS = ["it", "en", "es", "fr", "pl"];
+/* A hidden language is checked once its interface file exists. */
+const LANGS = ALL.filter(l => !isHidden(l) || existsSync(join(ROOT, `data/i18n/ui-${l}.js`)));
 
 /* Reads the registered levels the way the browser does: by running the index. */
 function registeredLevels() {

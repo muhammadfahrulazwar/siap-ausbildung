@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture, put, cli, target } from './fixtures/porting/helpers.mjs';
+import { RELEASED } from '../../scripts/languages.mjs';
 
 const check = (root, ...args) => cli('check_porting.mjs', ['--root', root, ...args]);
 
@@ -15,7 +16,7 @@ test('own units join the target and require a named human review', t => {
   put(root, 'specs/german-course/reviews/pfl-u01-human.md', 'ESITO: ok\nREVISORE: in attesa\n');
   assert.equal(check(root, '--unit', 'pfl-u01', '--stage', 'human').status, 0);
   assert.equal(check(root, '--unit', 'a1-u01', '--stage', 'human').status, 0);
-  for (const lang of ['it', 'en', 'es', 'fr', 'pl']) {
+  for (const lang of RELEASED) {
     for (const file of ['a1-01.js', 'pfl-01.js']) put(root, `data/i18n/${lang}/${file}`, `LINGUAI.addStrings('${lang}', {});`);
   }
   const digest = 'c55d3f778c4663fa';
