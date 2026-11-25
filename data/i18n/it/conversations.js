@@ -313,7 +313,7 @@ LINGUAI.addStrings("it", {
         { tr: "Mi mostri le confezioni, per favore, così le trascrivo." }
       ] },
       { tr: "Sì, eccolo. Me l'ha stampato il medico di base la settimana scorsa." },
-      { tr: "Ecco: un diuretico, un anticoagulante e una pastiglia per la pressione." },
+      { tr: "Ecco: un diuretico, un farmaco per fluidificare il sangue e una pastiglia per la pressione." },
       { tr: "Le pastiglie qui devo prenderle da solo?" },
       { task: "Di' che i farmaci glieli date voi.", tr: "No, qui i farmaci glieli diamo noi." },
       { tr: "Bene. E se di notte ho bisogno di qualcosa?" },

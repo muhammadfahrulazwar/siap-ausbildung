@@ -312,11 +312,11 @@ LINGUAI.addStrings("fr", {
         { tr: "Montrez-moi les boîtes, s'il vous plaît, je les recopie." }
       ] },
       { tr: "Oui, la voici. Mon médecin traitant me l'a imprimée la semaine dernière." },
-      { tr: "Voilà : un diurétique, un anticoagulant et quelque chose pour la tension." },
+      { tr: "Voilà : un diurétique, un médicament pour fluidifier le sang et quelque chose pour la tension." },
       { tr: "Ici, je dois prendre mes cachets moi-même ?" },
       { task: "Dites-lui que c'est le service qui donne les médicaments.", tr: "Non, ici, vos médicaments, c'est nous qui vous les donnons." },
       { tr: "Bien. Et si j'ai besoin de quelque chose la nuit ?" },
-      { task: "Montrez-lui la sonnette près du lit.", tr: "Alors appuyez sur la sonnette, ici près du lit, s'il vous plaît." },
+      { task: "Dites-lui d'appuyer sur la sonnette près du lit s'il a besoin de quelque chose.", tr: "Alors appuyez sur la sonnette, ici près du lit, s'il vous plaît." },
       { tr: "Le bouton rouge, là ? Ça, je peux m'en souvenir." },
       { task: "Proposez-lui de l'essayer, ou demandez s'il a besoin d'autre chose.", opts: [
         { tr: "Exactement. Vous voulez l'essayer une fois ?" },

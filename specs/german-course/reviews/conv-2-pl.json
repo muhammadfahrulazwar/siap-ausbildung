@@ -1,28 +1,33 @@
 {
-  "bundleHash": "1d904b0752f512cf6844fc864dd9a93778a9b9307a08cd07ac5bcc9bde5f8317",
+  "bundleHash": "c83bcb08864dd29b5c66971fee93709a11d4d128b0d87e0536a6d9270b09ead3",
   "findings": [
     {
+      "kind": "progressione e coerenza",
+      "msg": "Nel ramo senza prenotazione l'alternativa «nein wir sind zu zweit» viene accettata senza negare esplicitamente la prenotazione: indica solo il numero di persone. Mantieni una risposta che includa «nein» alla domanda sulla prenotazione; questa alternativa lo include già, ma «wir sind zu zweit haben sie noch einen tisch frei» non lo include e lascia ambigua la risposta. Eliminala o aggiungi «nein».",
+      "path": "neutral[3].turns[1].opts[1].accept[2]"
+    },
+    {
+      "kind": "chiave di risposta",
+      "msg": "L'alternativa «ich sage ihnen bescheid» non esprime la decisione di riflettere, richiesta dalla consegna e necessaria per distinguere questa scelta dall'accettazione dell'appartamento. Richiedi anche «ich überlege es mir» oppure modifica la consegna.",
+      "path": "merged[5].turns[9].opts[1].accept[2]"
+    },
+    {
       "kind": "spiegazione grammaticale",
-      "msg": "La spiegazione implica che qualsiasi subordinata introdotta da «als» richieda il verbo alla fine, ma «als» può anche introdurre una comparazione senza subordinata. Precisare che il verbo finito va alla fine quando «als» introduce una frase subordinata completa, come nell'esempio.",
-      "path": "merged[5].closing"
-    },
-    {
-      "kind": "accuratezza della spiegazione",
-      "msg": "L'affermazione che chiunque viva in Germania debba registrare il proprio indirizzo è troppo assoluta: esistono eccezioni. Sostituirla con una formulazione non assoluta, per esempio «zazwyczaj trzeba zameldować adres po wprowadzeniu się do mieszkania».",
-      "path": "merged[1].setting"
-    },
-    {
-      "kind": "accuratezza della spiegazione",
-      "msg": "La spiegazione presenta l'invio elettronico del certificato alla cassa malattia come universale, senza distinguere i casi in cui la procedura elettronica non si applica. Specificare che riguarda normalmente le persone assicurate presso una cassa malattia pubblica e che possono esistere eccezioni.",
+      "msg": "La spiegazione afferma che «seit» va con il presente, ma può comparire anche con altri tempi, per esempio «Seit einer Woche hatte ich Schmerzen». Precisa che, per una situazione iniziata nel passato e ancora in corso, il tedesco usa normalmente il presente.",
       "path": "merged[6].closing"
     },
     {
-      "kind": "progressione CEFR",
-      "msg": "La conversazione è etichettata B2, ma le risposte richieste sono brevi e usano prevalentemente strutture e lessico da B1. Per rendere l'attività coerente con B2, introdurre nelle battute e nelle risposte richieste argomentazioni più articolate, concessioni o sfumature, mantenendo il formato breve.",
-      "path": "neutral[2].turns"
+      "kind": "chiave di risposta",
+      "msg": "«Wie ist bitte Ihr Name?» chiede soltanto il nome e omette la verifica dell'autorizzazione indicata nell'opzione. Poiché la consegna permette esplicitamente di chiedere il nome, allinea il testo dell'opzione a questa risposta breve oppure richiedi anche la seconda frase.",
+      "path": "merged[8].turns[3].opts[0].accept[1]"
     }
   ],
   "lang": "pl",
   "unit": "conv-2",
-  "verdict": "fail"
+  "verdict": "fail",
+  "archived": {
+    "decision": "N1",
+    "date": "2026-11-25",
+    "bundleHash": "c83bcb08864dd29b5c66971fee93709a11d4d128b0d87e0536a6d9270b09ead3"
+  }
 }

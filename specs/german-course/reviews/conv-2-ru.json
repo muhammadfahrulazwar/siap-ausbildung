@@ -1,18 +1,28 @@
 {
-  "bundleHash": "63b72ee11f7ebdc3671fd36bf34d4b6f9b4c2e6e31586101c131cebb0cdeb464",
+  "bundleHash": "78dd775787b5fee65c3a8cd2d938a56591aa2e91e580235b5cbf113f3ca6073d",
   "findings": [
     {
-      "kind": "contraddizione e ambiguità del dialogo",
-      "msg": "Il dialogo comunica informazioni sul paziente dopo la sola dichiarazione del nome, mentre la spiegazione finale precisa correttamente che il nome nella cartella non verifica l’identità della chiamante. Inserire nel dialogo una verifica dell’identità secondo la procedura della struttura prima di comunicare come è trascorsa la notte.",
-      "path": "merged[8].turns[5]"
+      "kind": "idioma",
+      "msg": "«Dann schreibe ich sie ab» si riferisce grammaticalmente alle confezioni e suggerisce di copiarle, non di trascrivere i dati. Usare «dann schreibe ich die Angaben ab» e aggiornare le alternative corrispondenti.",
+      "path": "neutral[7].turns[11].opts[1].hintIt"
     },
     {
-      "kind": "risposte accettate incomplete",
-      "msg": "La consegna chiede il nome completo e la data di nascita, ma le alternative «Wie ist Ihr Name …» e «Wie heißen Sie …» non richiedono esplicitamente il nome completo. Accettare formulazioni che includano «vollständiger Name» oppure modificare la consegna se il nome completo non è richiesto.",
-      "path": "merged[7].turns[3].accept"
+      "kind": "ambiguità",
+      "msg": "«Muss ich die Tabletten hier selbst nehmen?» chiede se il paziente debba assumerle personalmente, mentre la risposta chiarisce soltanto chi le fornisce. Formulare la domanda, per esempio, come «Muss ich meine eigenen Tabletten nehmen?» e adeguare la traduzione russa.",
+      "path": "neutral[7].turns[14].it"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La nota afferma che nelle subordinate comparative tedesche il verbo finito è sempre alla fine. Esistono comparative con ordine da frase principale, per esempio «Er ist größer, als ich dachte» rispetto a «Er ist größer, als dachte ich» in registri particolari; limitare la regola al tipo illustrato e distinguere i semplici gruppi comparativi senza verbo.",
+      "path": "merged[5].closing"
     }
   ],
   "lang": "ru",
   "unit": "conv-2",
-  "verdict": "fail"
+  "verdict": "fail",
+  "archived": {
+    "decision": "N1",
+    "date": "2026-11-25",
+    "bundleHash": "78dd775787b5fee65c3a8cd2d938a56591aa2e91e580235b5cbf113f3ca6073d"
+  }
 }

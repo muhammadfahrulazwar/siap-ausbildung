@@ -317,8 +317,8 @@ LINGUAI.addStrings("es", {
       { tr: "¿Aquí tengo que tomarme yo las pastillas?" },
       { task: "Dile que la medicación se la da la planta.", tr: "No, aquí la medicación se la damos nosotros." },
       { tr: "Bien. ¿Y si por la noche necesito algo?" },
-      { task: "Enséñale el timbre junto a la cama.", tr: "Entonces pulse el timbre que tiene aquí junto a la cama, por favor." },
-      { tr: "¿El botón rojo de aquí? Eso me lo puedo acordar." },
+      { task: "Dile que pulse el timbre junto a la cama si necesita algo.", tr: "Entonces pulse el timbre que tiene aquí junto a la cama, por favor." },
+      { tr: "¿El botón rojo de aquí? De eso me puedo acordar." },
       { task: "Propón que lo pruebe, o pregunta si necesita algo más.", opts: [
         { tr: "Exacto. ¿Quiere probarlo una vez?" },
         { tr: "Exacto. ¿Necesita algo más ahora mismo?" }

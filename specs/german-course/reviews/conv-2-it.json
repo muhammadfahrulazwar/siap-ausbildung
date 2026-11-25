@@ -1,7 +1,33 @@
 {
-  "bundleHash": "17cff58f9948d8ae13b59422843591edf7086aa5ae6bbe17bdbe85482a27d663",
-  "findings": [],
+  "bundleHash": "a96ed505a29a42cd58e6a7375676c016737bdf528f9dae36f98f0a7829059d11",
+  "findings": [
+    {
+      "kind": "risposta accettata incompatibile con la diramazione",
+      "msg": "«Wir sind zu zweit, haben Sie noch einen Tisch frei?» non dice se sia stata effettuata una prenotazione, ma viene accettato per il ramo senza prenotazione. Elimina questa alternativa oppure richiedi un «Nein» esplicito.",
+      "path": "neutral[3].turns[1].opts[1].accept[2]"
+    },
+    {
+      "kind": "coerenza della diramazione",
+      "msg": "L'alternativa «Ja, ich kann kaum schlucken» non afferma necessariamente che deglutire faccia molto male, mentre il ramo presuppone quella risposta. Sostituiscila con una frase che esprima il dolore, per esempio «Ja, beim Schlucken habe ich starke Schmerzen».",
+      "path": "neutral[6].turns[6].opts[0].accept[2]"
+    },
+    {
+      "kind": "traduzione non fedele",
+      "msg": "«Etwas für den Blutdruck» indica genericamente qualcosa per la pressione, non necessariamente una pastiglia. Traduci «qualcosa per la pressione».",
+      "path": "merged[7].turns[13].tr"
+    },
+    {
+      "kind": "formulazione tedesca",
+      "msg": "«Die Packungen abschreiben» significa letteralmente trascrivere le confezioni. Per dire che si annotano i farmaci, usa «Zeigen Sie mir bitte die Packungen, dann schreibe ich die Medikamente auf» e aggiorna le risposte accettate.",
+      "path": "neutral[7].turns[11].opts[1].hintIt"
+    }
+  ],
   "lang": "it",
   "unit": "conv-2",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "N1",
+    "date": "2026-11-25",
+    "bundleHash": "a96ed505a29a42cd58e6a7375676c016737bdf528f9dae36f98f0a7829059d11"
+  }
 }

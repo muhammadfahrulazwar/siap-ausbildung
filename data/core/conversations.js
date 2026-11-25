@@ -703,13 +703,13 @@ window.CONVERSATIONS = [
       {
         sp: "TY",
         hintIt: "Guten Tag, ich bin Lena, Ihre Pflegekraft. Ich nehme Sie jetzt auf.",
-        accept: ["guten tag ich bin lena ihre pflegekraft ich nehme sie jetzt auf", "ich bin lena ihre pflegekraft ich nehme sie jetzt auf", "guten tag ich bin lena ihre pflegekraft"]
+        accept: ["guten tag ich bin lena ihre pflegekraft ich nehme sie jetzt auf", "ich bin lena ihre pflegekraft ich nehme sie jetzt auf", "ich bin lena ihre pflegekraft und nehme sie jetzt auf"]
       },
       { sp: "A", it: "Ach, gut. Ich bin ein bisschen aufgeregt, wissen Sie." },
       {
         sp: "TY",
         hintIt: "Wie ist Ihr vollständiger Name, und wann sind Sie geboren?",
-        accept: ["wie ist ihr vollständiger name und wann sind sie geboren", "wie ist ihr vollständiger name und ihr geburtsdatum", "ihr vollständiger name und ihr geburtsdatum bitte"]
+        accept: ["wie ist ihr vollständiger name und wann sind sie geboren", "wie lauten ihr vollständiger name und ihr geburtsdatum", "ihr vollständiger name und ihr geburtsdatum bitte"]
       },
       { sp: "A", it: "Heinrich Wagner, geboren am zwölften März neunzehnhundertvierundvierzig." },
       {
@@ -804,7 +804,7 @@ window.CONVERSATIONS = [
         opts: [
           {
             hintIt: "Wie ist bitte Ihr Name? Ich muss nachsehen, ob Ihr Vater Sie als Ansprechpartnerin angegeben hat.",
-            accept: ["wie ist bitte ihr name ich muss nachsehen ob ihr vater sie als ansprechpartnerin angegeben hat", "wie ist bitte ihr name", "ich muss nachsehen ob ihr vater sie als ansprechpartnerin angegeben hat"],
+            accept: ["wie ist bitte ihr name ich muss nachsehen ob ihr vater sie als ansprechpartnerin angegeben hat", "wie ist bitte ihr name", "wie ist ihr name ich muss nachsehen ob ihr vater sie als ansprechpartnerin angegeben hat"],
             go: "name"
           },
           {
@@ -820,13 +820,13 @@ window.CONVERSATIONS = [
         sp: "TY",
         id: "stand",
         hintIt: "Danke, Frau Schneider, Ihr Name steht in der Akte. Zur Sicherheit: Wie lautet das Kennwort, das bei der Aufnahme vereinbart wurde?",
-        accept: ["danke frau schneider ihr name steht in der akte zur sicherheit wie lautet das kennwort das bei der aufnahme vereinbart wurde", "zur sicherheit wie lautet das kennwort das bei der aufnahme vereinbart wurde", "wie lautet das kennwort das bei der aufnahme vereinbart wurde"]
+        accept: ["danke frau schneider ihr name steht in der akte zur sicherheit wie lautet das kennwort das bei der aufnahme vereinbart wurde", "ihr name steht in der akte wie lautet das kennwort das bei der aufnahme vereinbart wurde", "ihr name steht in der akte wie lautet das vereinbarte kennwort"]
       },
       { sp: "A", it: "Das Kennwort ist Sonnenblume." },
       {
         sp: "TY",
         hintIt: "Danke, das stimmt. Ihr Vater hat die Nacht ruhig verbracht.",
-        accept: ["danke das stimmt ihr vater hat die nacht ruhig verbracht", "das stimmt ihr vater hat die nacht ruhig verbracht", "ihr vater hat die nacht ruhig verbracht"]
+        accept: ["danke das stimmt ihr vater hat die nacht ruhig verbracht", "das stimmt ihr vater hat die nacht ruhig verbracht", "das kennwort stimmt ihr vater hat die nacht ruhig verbracht"]
       },
       { sp: "A", it: "Gott sei Dank. Und die Diagnose? Ist es das Herz? Muss er operiert werden?" },
       {

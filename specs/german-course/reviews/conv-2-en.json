@@ -1,7 +1,43 @@
 {
-  "bundleHash": "1607ca5e7970d5bd8e4db42c43c17121bf6ecf3fea3e3f041862ab1fae80e84f",
-  "findings": [],
+  "bundleHash": "3f0186738110e7410bedffd254382c85a78ab655d12ebd01fc2c4b3acbfb5253",
+  "findings": [
+    {
+      "kind": "grammatica",
+      "msg": "«Abhängen» regge «von», ma «davon» non è una semplice fusione di «abhängen» e «von»: è un avverbio pronominale formato da «da(r)» + «von», che riprende qui la proposizione introdotta da «wie». Riformulare la spiegazione.",
+      "path": "merged[2].closing"
+    },
+    {
+      "kind": "spiegazione",
+      "msg": "«Seit» è una preposizione che regge il dativo, non il tempo presente. Spiegare separatamente che, per una situazione iniziata nel passato e ancora in corso, il tedesco usa normalmente il presente con «seit», mentre l'inglese usa il present perfect.",
+      "path": "merged[6].closing"
+    },
+    {
+      "kind": "spiegazione",
+      "msg": "«Always Sie» è una regola assoluta fuorviante: «Sie» è la forma professionale abituale con un paziente adulto, ma «du» può essere appropriato se concordato o in contesti specifici. Distinguere questa convenzione dalla scelta di dare del tu senza consenso.",
+      "path": "merged[7].closing"
+    },
+    {
+      "kind": "lessico",
+      "msg": "«Die Packungen abschreiben» significa copiare le confezioni e non esprime chiaramente che si annotano i farmaci o i loro dati. Sostituire con «Zeigen Sie mir bitte die Packungen, dann schreibe ich die Namen der Medikamente auf» e aggiornare le risposte accettate e la traduzione.",
+      "path": "neutral[7].turns[10].opts[1].hintIt"
+    },
+    {
+      "kind": "chiarezza",
+      "msg": "«Muss ich die Tabletten hier selbst nehmen?» può chiedere se il paziente debba ingerirle da solo, mentre la risposta riguarda chi le fornisce. Usare «Muss ich meine eigenen Tabletten hier selbst mitbringen und einnehmen?» oppure chiedere esplicitamente chi fornisce i farmaci, e allineare la traduzione.",
+      "path": "neutral[7].turns[13].it"
+    },
+    {
+      "kind": "spiegazione",
+      "msg": "L'essere indicati come persona di riferimento non equivale necessariamente al consenso a comunicare informazioni cliniche, e un nome più una password non sostituiscono la verifica dell'autorizzazione. Distinguere identificazione e consenso del paziente, facendo riferimento alla procedura della struttura; applicare la stessa distinzione alle battute precedenti.",
+      "path": "merged[8].closing"
+    }
+  ],
   "lang": "en",
   "unit": "conv-2",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "N1",
+    "date": "2026-11-25",
+    "bundleHash": "3f0186738110e7410bedffd254382c85a78ab655d12ebd01fc2c4b3acbfb5253"
+  }
 }

@@ -1,7 +1,33 @@
 {
-  "bundleHash": "a5916482cdb472533f264fff47b5762954b75dbc5d8b34d0f8f4e6b45f2d759d",
-  "findings": [],
+  "bundleHash": "b33af4ff6ef704d0d34630c1cbb34914f54995f147d286abe9a83d8066e1b111",
+  "findings": [
+    {
+      "kind": "ambigüedad",
+      "msg": "La pregunta alemana puede entenderse como si el paciente tuviera que ingerir él mismo los comprimidos, mientras que la respuesta «Nein» puede sugerir que otra persona los tomará por él. Para preguntar por la autoadministración, usa «Muss ich mich hier selbst um die Einnahme meiner Tabletten kümmern?» y ajusta la traducción española en consecuencia.",
+      "path": "neutral[7].turns[13].it"
+    },
+    {
+      "kind": "traducción",
+      "msg": "«Station sieben» identifica la unidad o sala siete, no necesariamente la planta séptima. Sustituye «planta siete» por «unidad siete» también en el resto de este diálogo y en el diálogo telefónico.",
+      "path": "merged[7].turns[0].tr"
+    },
+    {
+      "kind": "progresión y respuesta aceptada",
+      "msg": "Se acepta «ich überlege es mir noch», pero el interlocutor continúa con «Meine Nummer haben Sie ja», aunque el alumno no haya dicho que avisará. Añade una respuesta específica para esa alternativa o exige una formulación que incluya avisar.",
+      "path": "neutral[5].turns[10].opts[1].accept[1]"
+    },
+    {
+      "kind": "explicación",
+      "msg": "La explicación presenta como absoluto que todas las bajas se envían electrónicamente a la aseguradora. Matiza que es el procedimiento habitual para quienes tienen seguro público y que existen excepciones, por ejemplo para personas con seguro privado.",
+      "path": "merged[6].closing"
+    }
+  ],
   "lang": "es",
   "unit": "conv-2",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "N1",
+    "date": "2026-11-25",
+    "bundleHash": "b33af4ff6ef704d0d34630c1cbb34914f54995f147d286abe9a83d8066e1b111"
+  }
 }

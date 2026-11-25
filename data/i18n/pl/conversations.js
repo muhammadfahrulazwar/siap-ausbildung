@@ -316,7 +316,7 @@ LINGUAI.addStrings("pl", {
       { tr: "Czy tutaj mam sam brać tabletki?" },
       { task: "Powiedz, że leki podaje oddział.", tr: "Nie, leki dostanie pan tutaj od nas." },
       { tr: "Dobrze. A jeśli w nocy będę czegoś potrzebował?" },
-      { task: "Pokaż mu dzwonek przy łóżku.", tr: "Wtedy proszę nacisnąć dzwonek, tutaj przy łóżku." },
+      { task: "Powiedz mu, żeby w razie potrzeby nacisnął dzwonek przy łóżku.", tr: "Wtedy proszę nacisnąć dzwonek, tutaj przy łóżku." },
       { tr: "Ten czerwony przycisk? To zapamiętam." },
       { task: "Zaproponuj, żeby spróbował, albo zapytaj, czy czegoś jeszcze potrzebuje.", opts: [
         { tr: "Właśnie. Chce pan raz spróbować?" },

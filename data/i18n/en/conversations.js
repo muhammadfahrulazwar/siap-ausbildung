@@ -317,7 +317,7 @@ LINGUAI.addStrings("en", {
       { tr: "Do I have to take the pills myself here?" },
       { task: "Tell him the ward gives him his medications.", tr: "No, you'll get your medications from us here." },
       { tr: "Good. And if I need something at night?" },
-      { task: "Show him the call button by the bed.", tr: "Then please press the call button here by the bed." },
+      { task: "Tell him to press the call button by the bed if he needs anything.", tr: "Then please press the call button here by the bed." },
       { tr: "The red button here? I can remember that." },
       { task: "Suggest he try it, or ask whether he needs anything else.", opts: [
         { tr: "Exactly. Would you like to try it once?" },
