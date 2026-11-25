@@ -29,5 +29,11 @@
   ],
   "lang": "ru",
   "unit": "ui-ru",
-  "verdict": "fail"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S1",
+    "date": "2026-11-25",
+    "bundleHash": "17ecfd59eef01b6e28bf58b684361100d60b52cd84c6bb91797105931a982e83",
+    "note": "phrases sent to the native Russian reviewer of the human-ru sample (ui-ru-rejected-ru.md)"
+  }
 }
