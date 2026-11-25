@@ -4,9 +4,9 @@
    język. To nie jest niekompletne tłumaczenie: pułapka istnieje albo nie
    istnieje, zależnie od tego, co uczeń ma w głowie. */
 LINGUAI.addStrings("pl", {
-  "int:mappe": { looks: "mapa", mean: "teczka", why: "To TECZKA na dokumenty albo tornister szkolny. Mapa to „die Karte” albo „der Stadtplan”." },
+  "int:mappe": { looks: "mapa", mean: "teczka", why: "To TECZKA albo okładka na dokumenty. Mapa to „die Karte” albo „der Stadtplan”." },
   "int:gymnasium": { looks: "gimnazjum", mean: "liceum, szkoła średnia kończąca się maturą", why: "To szkoła średnia, która prowadzi do matury (Abitur). Dawne polskie gimnazjum było szkołą niższego stopnia, więc to nie to samo." },
-  "int:dom": { looks: "dom", mean: "katedra", why: "To KATEDRA, duży kościół. Dom jako budynek mieszkalny to „das Haus”." },
+  "int:dom": { looks: "dom", mean: "katedra, duży kościół", why: "To duży, ważny KOŚCIÓŁ, często katedra, jak w Kolonii; katedra w ścisłym sensie to też „die Kathedrale”. Dom jako budynek mieszkalny to „das Haus”." },
   "int:kuchen": { looks: "kuchnia", mean: "ciasto", why: "To CIASTO. Kuchnia jako pomieszczenie to „die Küche”." },
   "int:pension": { looks: "pensja", mean: "pensjonat, emerytura", why: "To PENSJONAT, mały hotel, albo EMERYTURA urzędnika. Pensja jako wypłata to „das Gehalt”." },
   "int:rente": { looks: "renta", mean: "emerytura", why: "To przede wszystkim EMERYTURA, pieniądze wypłacane po zakończeniu pracy. Polska renta z tytułu niezdolności do pracy to po niemiecku dłuższe „die Erwerbsminderungsrente”." },
@@ -32,6 +32,6 @@ LINGUAI.addStrings("pl", {
   "int:kater": { looks: "katar", mean: "kocur; kac", why: "To KOCUR, samiec kota, a potocznie także KAC. Katar to „der Schnupfen”." },
   "int:tor": { looks: "tor", mean: "brama; gol", why: "To BRAMA, a w piłce nożnej BRAMKA albo GOL. Tor kolejowy to „das Gleis”, a tor wyścigowy „die Rennstrecke”." },
   "int:wal": { looks: "wał", mean: "wieloryb", why: "To WIELORYB. Wał przeciwpowodziowy to „der Deich”." },
-  "int:sturm": { looks: "szturm", mean: "wichura, sztorm", why: "To WICHURA, bardzo silny wiatr, na morzu SZTORM. Burza z piorunami to „das Gewitter”. Szturm, czyli atak na pozycję, to „der Angriff”." },
+  "int:sturm": { looks: "szturm", mean: "wichura, sztorm", why: "To WICHURA, bardzo silny wiatr, na morzu SZTORM. Burza z piorunami to „das Gewitter”. Znaczenie wojskowe jest wspólne: „der Sturm auf eine Festung” to szturm twierdzy, ale bez takiego kontekstu Niemiec słyszy wichurę." },
   "int:pass": { looks: "pas", mean: "paszport", why: "To PASZPORT; bywa też przełęczą w górach. Pas do spodni to „der Gürtel”, a pas ruchu „die Fahrspur”." }
 });
