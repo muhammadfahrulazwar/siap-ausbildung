@@ -21,20 +21,20 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Konjunktiv I",
-        p: "Газеты, протоколы и отчёты передают чужие слова в <strong>Konjunktiv I</strong>: пишущий показывает, что это версия самого говорившего. Форма образуется от <strong>основы инфинитива</strong> + <em>-e</em> и используется в основном в третьем лице единственного числа, где она отличается от изъявительного наклонения: <em>er habe, er komme, er wisse, er könne, er werde</em>. Глагол <em>sein</em> неправильный: <em>er sei, sie seien</em>. <em>Der Minister sagte, er sei mit dem Ergebnis zufrieden.</em>"
+        p: "Газеты, протоколы и отчёты передают чужие слова в <strong>Konjunktiv I</strong>: пишущий показывает, что это версия самого говорившего. Форма образуется от <strong>основы инфинитива</strong> + <em>-e</em> и используется особенно часто в третьем лице единственного числа (но и в других лицах, когда форма отличается от изъявительной: <em>sie seien</em>), где она отличается от изъявительного наклонения: <em>er habe, er komme, er wisse, er könne, er werde</em>. Глагол <em>sein</em> неправильный: <em>er sei, sie seien</em>. <em>Der Minister sagte, er sei mit dem Ergebnis zufrieden.</em>"
       },
       {
         h: "Прошедшее время и замена",
         p: "Прошедшее время образуется с <strong>habe</strong> или <strong>sei</strong> + причастие: <em>Die Zeugin erklärte, sie habe nichts gesehen. Laut Polizei sei der Fahrer zu schnell gefahren.</em> Будущее: <strong>werde</strong> + инфинитив: <em>Die Firma werde keine Stellen streichen.</em> Если Konjunktiv I звучит так же, как изъявительное наклонение, особенно во множественном числе (<em>sie haben</em>), берут <strong>Konjunktiv II</strong>: <em>Sie sagten, sie hätten keine Zeit.</em>"
       },
       {
-        contrast: "В русском косвенная речь не меняет ни время, ни наклонение: <em>«Я больна»</em> → <em>она сказала, что больна</em>. В немецком время тоже сохраняется, но в письменных текстах меняется наклонение: <em>sie sagte, sie sei krank</em>. Чтобы показать, что это чужая версия, русский прибегает к словам: <em>якобы</em>, <em>по словам полиции</em>, <em>дескать</em>. Немецкий может обойтись одной формой глагола: <em>Laut Polizei sei der Fahrer zu schnell gefahren</em>, «по данным полиции, водитель ехал слишком быстро». Русский аналог формы <em>sei</em> — это скорее частица <em>якобы</em>, а не наклонение: не пытайся искать её в самом глаголе."
+        contrast: "В русском косвенная речь не меняет ни время, ни наклонение: <em>«Я больна»</em> → <em>она сказала, что больна</em>. В немецком время тоже сохраняется, но в письменных текстах меняется наклонение: <em>sie sagte, sie sei krank</em>. Чтобы показать, что это чужая версия, русский прибегает к словам: <em>якобы</em>, <em>по словам полиции</em>, <em>дескать</em>. Немецкий может обойтись одной формой глагола: <em>Laut Polizei sei der Fahrer zu schnell gefahren</em>, «по данным полиции, водитель ехал слишком быстро». Русские слова вроде <em>по словам полиции</em> нейтрально называют источник; <em>якобы</em> добавляет оттенок сомнения, которого сама форма <em>sei</em> не несёт: Konjunktiv I только отмечает чужое высказывание."
       },
       {
         trap: "Konjunktiv I не выражает сомнения: он лишь показывает, что слова принадлежат кому-то другому. В разговорной речи он редок: <em>Er hat gesagt, er ist krank</em> — нормальная фраза в разговоре. В письменной речи Konjunktiv I чётко указывает на источник; изъявительное наклонение тоже возможно, особенно с <em>dass</em> и названным источником, и оно не означает, что пишущий ручается за сказанное. Не путай эту форму с русским сослагательным «бы»: <em>sie sei krank</em> не значит «она была бы больна»."
       },
       {
-        tip: "У глаголов на <em>-en</em> третье лицо единственного числа Konjunktiv I получается отбрасыванием <em>-n</em> от инфинитива: <em>haben → habe, kommen → komme, wissen → wisse, können → könne</em>. Исключения: <em>sein → sei</em>, а также глаголы на <em>-eln</em> и типа <em>tun</em> (<em>er handle, er tue</em>)."
+        tip: "У глаголов на <em>-en</em> третье лицо единственного числа Konjunktiv I получается отбрасыванием <em>-n</em> от инфинитива: <em>haben → habe, kommen → komme, wissen → wisse, können → könne</em>. Исключение: <em>sein → sei</em>. У глаголов на <em>-eln</em> безударное <em>e</em> сокращается (<em>handeln → er handle</em>), у <em>tun</em> форма такая: <em>er tue</em>."
       }
     ],
     grammar: {
@@ -71,7 +71,7 @@ LINGUAI.addStrings("ru", {
       "подчёркивать",
       "сообщать (über + Akkusativ: о)",
       "согласно, по данным (+ Dativ или Genitiv)",
-      "мнимый, якобы (die angebliche Krankheit, мнимая болезнь)"
+      "якобы, по утверждению (die angebliche Krankheit, болезнь, о которой говорят)"
     ],
     exercises: [
       {
@@ -160,16 +160,16 @@ LINGUAI.addStrings("ru", {
       },
       {
         h: "Что не меняется",
-        p: "Сохраняется <strong>временное соотношение</strong> прямой речи: настоящее остаётся настоящим, будущее будущим, а любая форма прошедшего (Präteritum, Perfekt, Plusquamperfekt) даёт одну прошедшую форму Konjunktiv I: <em>habe</em> / <em>sei</em> + причастие. Настоящее → Konjunktiv I настоящего времени («Ich kenne ihn nicht.» → <em>sie kenne ihn nicht</em>); прошедшее → Konjunktiv I прошедшего («Ich war gestern hier.» → <em>sie sei am Tag davor dort gewesen</em>); будущее → <em>werde</em> + инфинитив («Ich werde anrufen.» → <em>er werde anrufen</em>)."
+        p: "Сохраняется <strong>временное соотношение</strong> прямой речи: настоящее остаётся настоящим, будущее будущим, а любая форма прошедшего (Präteritum, Perfekt, Plusquamperfekt) обычно даёт одну прошедшую форму Konjunktiv I: <em>habe</em> / <em>sei</em> + причастие; если важно, что одно действие предшествовало другому, это показывает контекст. Настоящее → Konjunktiv I настоящего времени («Ich kenne ihn nicht.» → <em>sie kenne ihn nicht</em>); прошедшее → Konjunktiv I прошедшего («Ich war gestern hier.» → <em>sie sei am Tag davor dort gewesen</em>); будущее → <em>werde</em> + инфинитив («Ich werde anrufen.» → <em>er werde anrufen</em>)."
       },
       {
-        contrast: "Здесь немецкий близок к русскому: по-русски время тоже не сдвигается (<em>«Я его не знаю»</em> → <em>она сказала, что не знает его</em>; <em>«Я позвоню»</em> → <em>он сказал, что позвонит</em>), а замены лица, времени и места такие же (<em>вчера → накануне</em>, <em>здесь → там</em>). Разница одна: в немецком письменном тексте глагол переходит в Konjunktiv I: <em>sie kenne</em>, <em>er werde anrufen</em>. А вот русские видовые пары здесь не помогают: «позвонит» (совершенный вид) и «будет звонить» (несовершенный) в немецком передаются одной и той же формой <em>werde anrufen</em>."
+        contrast: "Здесь немецкий близок к русскому: по-русски время тоже не сдвигается (<em>«Я его не знаю»</em> → <em>она сказала, что не знает его</em>; <em>«Я позвоню»</em> → <em>он сказал, что позвонит</em>), а замены лица, времени и места такие же (<em>вчера → накануне</em>, <em>здесь → там</em>). Разница одна: в немецком письменном тексте глагол переходит в Konjunktiv I: <em>sie kenne</em>, <em>er werde anrufen</em>. А вот русские видовые пары здесь не помогают: «позвонит» (совершенный вид) и «будет звонить» (несовершенный) в немецком чаще всего передаются одной и той же формой <em>werde anrufen</em>; русский вид глагола зависит от контекста и на <em>werde anrufen</em> автоматически не переносится, а если важна повторяемость, её выражают словами (<em>immer wieder</em>)."
       },
       {
         trap: "Переданное будущее — это <em>er werde anrufen</em>. Во множественном числе <em>sie werden</em> звучит как изъявительное наклонение, поэтому его заменяют формой <em>sie würden anrufen</em>; это по-прежнему пересказ «что позвонят», а не русское «позвонили бы». А «накануне» — это <em>am Tag davor</em> или <em>am Vortag</em>, а не <em>der Tag vorher</em> в роли обстоятельства времени."
       },
       {
-        tip: "Прежде чем передавать фразу, подчеркни в прямой речи местоимения и слова времени и места: меняются только они, не считая наклонения глагола."
+        tip: "Прежде чем передавать фразу, подчеркни в прямой речи местоимения и слова времени и места: меняются они, а затем проверь и остальное, включая форму глагола."
       }
     ],
     grammar: {
@@ -234,7 +234,7 @@ LINGUAI.addStrings("ru", {
           "Er sagte, das sei mein Auto.",
           "Er sagte, das ist sein Auto sei."
         ],
-        why: "Притяжательное местоимение меняется вместе с лицом: <i>mein → sein</i>; глагол переходит в Konjunktiv I: <b>sei</b>."
+        why: "Притяжательное местоимение меняется вместе с лицом: <i>mein → sein</i> (машина принадлежит тому, чьи слова передают); глагол переходит в Konjunktiv I: <b>sei</b>."
       },
       {
         q: "«Ich kenne ihn nicht.» → «Sie sagte, sie ___ ihn nicht.»",
@@ -249,7 +249,7 @@ LINGUAI.addStrings("ru", {
       {
         q: "Дополни предложение.",
         tr: "«Ich werde nächste Woche anrufen.» → Он сказал, что позвонит на следующей неделе.",
-        why: "<i>Er sagte, er werde in der folgenden Woche anrufen</i>: переданное будущее — это <i>werde</i> + инфинитив, а не сослагательное наклонение."
+        why: "<i>Er sagte, er werde in der folgenden Woche anrufen</i>: переданное будущее — это <i>werde</i> + инфинитив (форма косвенной речи, а не гипотеза)."
       },
       {
         q: "Какие предложения правильно передают в газетном стиле «Ich bin müde», сказанное ею?",
@@ -282,7 +282,7 @@ LINGUAI.addStrings("ru", {
   },
   "lesson:b2-u05-l3": {
     theme: "Косвенные вопросы и приказы",
-    title: "Он спросил, не...; она сказала, чтобы я...",
+    title: "Он спросил, ... ли; она сказала, чтобы я...",
     objectives: [
       "передавать общий вопрос с ob",
       "передавать вопрос с вопросительным словом",
@@ -296,13 +296,13 @@ LINGUAI.addStrings("ru", {
       },
       {
         h: "Косвенные приказы и просьбы",
-        p: "Приказ передают с <strong>sollen</strong> в Konjunktiv I: «Warte hier!» → <em>Sie sagte, ich solle hier warten.</em> <em>Der Arzt sagte, ich solle mehr schlafen.</em> Возможен и инфинитив с лицом в роли дополнения: <em>Sie sagte mir, hier zu warten.</em> Вежливую просьбу часто передают через <strong>jemanden bitten</strong> или <strong>jemanden auffordern</strong>, <em>etwas zu tun</em>: «Rufen Sie mich bitte an!» → <em>Er bat mich, ihn anzurufen.</em> <em>Er forderte mich auf, zu warten.</em>"
+        p: "Приказ передают с <strong>sollen</strong> в Konjunktiv I: «Warte hier!» → <em>Sie sagte, ich solle hier warten.</em> <em>Der Arzt sagte, ich solle mehr schlafen.</em> Возможен и инфинитив с лицом в роли дополнения: <em>Sie sagte mir, hier zu warten.</em> Просьбу часто передают через <strong>jemanden bitten</strong>, а требование или побуждение через <strong>jemanden auffordern</strong>, <em>etwas zu tun</em>: «Rufen Sie mich bitte an!» → <em>Er bat mich, ihn anzurufen.</em> <em>Er forderte mich auf, zu warten.</em>"
       },
       {
-        contrast: "По-русски косвенный вопрос вводится частицей <em>ли</em> (<em>он спросил, есть ли у меня время</em>), а приказ — союзом <em>чтобы</em> с прошедшим временем (<em>она сказала, чтобы я подождал</em>). Немецкое <em>ob</em> соответствует <em>ли</em>, но стоит в начале придаточного, а не после слова, о котором спрашивают, и глагол уходит в конец, в Konjunktiv (<em>ob ich Zeit hätte</em>). Порядок «слово + ли» (<em>есть ли</em>) в немецком невозможен. Аналога <em>чтобы</em> нет: приказ передаёт глагол <em>sollen</em> (<em>Sie sagte, ich solle warten</em>, или <em>dass ich warten solle</em>). Русское прошедшее время после <em>чтобы</em> («подождал») не имеет отношения к прошлому, поэтому не переноси его в немецкий."
+        contrast: "По-русски косвенный вопрос вводится частицей <em>ли</em> (<em>он спросил, есть ли у меня время</em>), а приказ — союзом <em>чтобы</em> с прошедшим временем (<em>она сказала, чтобы я подождал</em>). Немецкое <em>ob</em> соответствует <em>ли</em>, но стоит в начале придаточного, а не после слова, о котором спрашивают, и глагол уходит в конец; в косвенной речи его обычно ставят в Konjunktiv (<em>ob ich Zeit hätte</em>). Порядок «слово + ли» (<em>есть ли</em>) в немецком невозможен. Для приказа и просьбы в косвенной речи отдельного аналога <em>чтобы</em> нет (целевое <em>damit</em> или <em>um ... zu</em> выражают цель, а не приказ): придаточное вводит <em>dass</em> (или обходятся без него), а значение просьбы или приказа в этой конструкции несёт глагол <em>sollen</em> (просьбу можно передать и вводящим глаголом: <em>Sie bat mich zu warten</em>), с <em>dass</em> или без него (<em>Sie sagte, ich solle warten</em>, или <em>dass ich warten solle</em>). Русское прошедшее время после <em>чтобы</em> («подождал») не имеет отношения к прошлому, поэтому не переноси его в немецкий."
       },
       {
-        trap: "<em>ob</em> — это не <em>dass</em>: <em>Er fragte, dass ich Zeit hätte</em> бессмысленно, как и «спросил, что у меня есть время». А после <em>ob</em> или вопросительного слова глагол уходит в конец, а не стоит на втором месте, как в прямом вопросе: <em>wann der Zug fahre</em>, а не <em>wann fährt der Zug</em>. Русский порядок слов свободный, немецкий нет: <em>ob ich Zeit hätte</em> нельзя переставить."
+        trap: "<em>ob</em> — это не <em>dass</em>: <em>Er fragte, dass ich Zeit hätte</em> бессмысленно, как и «спросил, что у меня есть время». А после <em>ob</em> или вопросительного слова глагол уходит в конец, а не стоит на втором месте, как в прямом вопросе: <em>wann der Zug fahre</em>, а не <em>wann fährt der Zug</em>. Русский порядок слов свободный, а в этом придаточном спрягаемый глагол остаётся в конце: <em>ob ich Zeit hätte</em>."
       },
       {
         tip: "В разговорной речи в косвенных вопросах часто хватает изъявительного наклонения (<em>Er hat gefragt, ob ich Zeit habe</em>); Konjunktiv — форма письменных текстов и пересказов."
@@ -321,11 +321,11 @@ LINGUAI.addStrings("ru", {
         ]
       },
       examples: [
-        { tr: "Он спросил меня, есть ли у меня время.", note: "ob + глагол в конце, Konjunktiv II вместо ich habe" },
+        { tr: "Он спросил, есть ли у меня время.", note: "ob + глагол в конце, Konjunktiv II вместо ich habe" },
         { tr: "Она спросила, когда отходит поезд.", note: "вопросительное слово + fahre" },
         { tr: "Она сказала, чтобы я подождал здесь.", note: "приказ: ich solle" },
         { tr: "Он попросил меня позвонить ему.", note: "bitten + zu + инфинитив" },
-        { tr: "Она хотела знать, пойду ли я с ними.", note: "wissen wollen, ob ..." },
+        { tr: "Она хотела знать, пойду ли я тоже.", note: "wissen wollen, ob ..." },
         { tr: "Врач сказал, чтобы я больше спал.", note: "совет, переданный через sollen" }
       ]
     },
@@ -354,7 +354,7 @@ LINGUAI.addStrings("ru", {
         why: "Общий вопрос: <b>ob</b> + глагол в конце. <i>dass</i> не вводит вопросы, а после <i>ob</i> глагол должен уходить в конец, а не стоять сразу за ним."
       },
       {
-        q: "Как ты передашь «Warte hier!» (она мне)?",
+        q: "Как передать приказ «Warte hier!» (она мне), сохранив его значение?",
         opts: [
           "Sie sagte, ich solle hier warten.",
           "Sie sagte, ich warte hier.",
@@ -451,7 +451,7 @@ LINGUAI.addStrings("ru", {
         why: "Основа инфинитива <i>könn-</i> + <i>-e</i>: <b>er könne</b>. <i>könnte</i> — это Konjunktiv II."
       },
       {
-        q: "Как ты передашь «Bring mir das Buch!» (он мне)?",
+        q: "Как передать приказ «Bring mir das Buch!» (он мне), сохранив его значение?",
         opts: [
           "Er sagte, ich solle ihm das Buch bringen.",
           "Er sagte, ich bringe ihm das Buch.",

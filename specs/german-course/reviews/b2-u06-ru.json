@@ -1,0 +1,23 @@
+{
+  "bundleHash": "027e5a4cf15b3fd3c83750ea70043ad552e7f7fad6f2caf2509604d112972b22",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "In «Kosten» la vocale «o» è lunga, non breve: [ˈkoːstən]. Correggere la spiegazione russa in «o долгое».",
+      "path": "merged.test.exercises[11].why"
+    },
+    {
+      "kind": "traduzione",
+      "msg": "«Die Ergebnisse sind noch nicht sicher» significa che i risultati non sono ancora certi o affidabili, non che non sono ancora definitivi. Sostituire «результаты пока не окончательны» con «результаты пока недостаточно надёжны» o una formulazione equivalente.",
+      "path": "merged.lessons[2].exercises[9].tr"
+    }
+  ],
+  "lang": "ru",
+  "unit": "b2-u06",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "027e5a4cf15b3fd3c83750ea70043ad552e7f7fad6f2caf2509604d112972b22"
+  }
+}
