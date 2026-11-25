@@ -1,7 +1,23 @@
 {
-  "bundleHash": "ba8c83bd6fb98dd49ce7bd615debe78f374a9cac0fae8bf5ac998be1a2a11713",
-  "findings": [],
+  "bundleHash": "90aa9bcb25a2be5c21d168ce554d686fa759050837c5aa2a584bc115ef019f74",
+  "findings": [
+    {
+      "kind": "idioma e traduzione",
+      "msg": "«Das Vitamin B» non è idiomatico per indicare le conoscenze personali: l'espressione si usa normalmente senza articolo, «Vitamin B». Correggere la voce in «Vitamin B».",
+      "path": "neutral[0].glossIt[3]"
+    },
+    {
+      "kind": "costruzione verbale",
+      "msg": "«Die Last trägt fast ausschließlich, wer …» suggerisce che l'onere ricada quasi solo sulle persone con meno risorse, ma la frase successiva non sostiene questa esclusività. Per una formulazione più precisa: «Die Last trifft besonders diejenigen, die über die geringsten Mittel verfügen, sich zu wehren.»",
+      "path": "neutral[0].sentences[5]"
+    }
+  ],
   "lang": "ru",
   "unit": "library-c1",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "90aa9bcb25a2be5c21d168ce554d686fa759050837c5aa2a584bc115ef019f74"
+  }
 }

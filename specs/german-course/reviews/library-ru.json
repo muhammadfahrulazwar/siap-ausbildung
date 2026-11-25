@@ -1,0 +1,28 @@
+{
+  "bundleHash": "e9c76d1fe4b4296f9fb91bb10b3dabf41942fe5b9a58f1fe5ddb077b0d75820e",
+  "findings": [
+    {
+      "kind": "Rektion",
+      "msg": "La spiegazione russa indica erroneamente il dativo: «beruhen auf» richiede l'accusativo. Correggere in «auf + Akkusativ», ad esempio «auf einer falschen Vorstellung beruhen».",
+      "path": "merged[3].lex[11]"
+    },
+    {
+      "kind": "Ortografia",
+      "msg": "L'infinitiva nominalizzata richiede la maiuscola: «Das Erste ist der Mietvertrag». Correggere anche «Das zweite» nelle frasi successive in «Das Zweite». La correzione va riportata nei valori corrispondenti di merged.",
+      "path": "neutral[1].sentences[29]"
+    },
+    {
+      "kind": "Punteggiatura",
+      "msg": "Nella relativa esplicativa inserita nella proposizione principale manca la virgola di chiusura: «… im Dezember beginnt sie, sich Sorgen zu machen». Poiché la frase infinitiva conclude il periodo, la formulazione attuale è corretta; nessuna modifica necessaria.",
+      "path": "neutral[2].sentences[1]"
+    }
+  ],
+  "lang": "ru",
+  "unit": "library",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "e9c76d1fe4b4296f9fb91bb10b3dabf41942fe5b9a58f1fe5ddb077b0d75820e"
+  }
+}

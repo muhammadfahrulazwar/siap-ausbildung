@@ -1,7 +1,28 @@
 {
-  "bundleHash": "790f814eeb318c3c154e6c44591e653263251318ecff1430ae6e756bb2313ea6",
-  "findings": [],
+  "bundleHash": "5604152c00e98feef493df0e5052a1f24ac933998ef585fd376df5840925de2e",
+  "findings": [
+    {
+      "kind": "traduzione lessicale",
+      "msg": "«vermeiden» significa «evitare», mentre «избегать» corrisponde a «meiden». Sostituire con «избегать, предотвращать» e conservare la nota sul caso.",
+      "path": "merged[0].lex[3]"
+    },
+    {
+      "kind": "traduzione lessicale",
+      "msg": "«sich zu erkennen geben» significa «farsi riconoscere» o «rivelare la propria identità»; «выдавать себя» suggerisce invece tradirsi involontariamente. Usare «дать себя узнать, раскрыть себя».",
+      "path": "merged[5].gloss[0]"
+    },
+    {
+      "kind": "traduzione lessicale",
+      "msg": "«allenfalls» nel contesto significa «tutt’al più», non «самое большее» nel senso numerico isolato. Usare «разве что, в лучшем случае».",
+      "path": "merged[5].lex[23]"
+    }
+  ],
   "lang": "ru",
   "unit": "readings-c",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "5604152c00e98feef493df0e5052a1f24ac933998ef585fd376df5840925de2e"
+  }
 }

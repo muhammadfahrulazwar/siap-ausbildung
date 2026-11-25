@@ -9,5 +9,14 @@ Lettore: modello (Claude), non madrelingua. Rilievi per il revisore umano:
 - readings.js r-c2-lob, glossa «artig»: «вежливо, учтиво» perde l'ironia (lett. «da bravo bambino»), meglio «послушно, чинно»
 - r-a2-kaernten, r-b2-redaktion: nessun rilievo (non conta nei rilievi)
 
+Corretto il 2026-11-25 (Q10 A):
+- Krankenkasse: tolto il paragone con l'ОМС, resta «организация медицинского страхования, которую застрахованный выбирает сам».
+- Praktikum: tolta la parentesi su Praxis.
+- Mündung: «устье».
+- Schutzmaßnahme: «мера защиты».
+- artig: «послушно, чинно (как примерный ребёнок)».
+- (dal giudice) tagelang «несколько дней подряд», Bürgerbefragung «опрос жителей», Arbeitszeugnis: nota sulla трудовая книжка più accurata.
+Non corretto: nessuno dei cinque rilievi. Residui del giudice D8 archiviati (S3), vedi modules-rejected-ru.md.
+
 ESITO: lettore modello, 5 rilievi da confermare
 REVISORE: in attesa

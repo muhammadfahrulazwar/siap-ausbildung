@@ -1,0 +1,23 @@
+{
+  "bundleHash": "967085e9cb6c81cb46842c7bac958733db55a56a26071cef9fe27659c561e568",
+  "findings": [
+    {
+      "kind": "spiegazione grammaticale errata",
+      "msg": "La nota afferma che Schweiz ha sempre l’articolo, ma esistono usi senza articolo, per esempio «Schweiz und Österreich». Specificare che nei normali complementi geografici si usa generalmente l’articolo: «in der Schweiz», «aus der Schweiz».",
+      "path": "merged[13].lex[12]"
+    },
+    {
+      "kind": "traduzione lessicale",
+      "msg": "«brauchen» significa «нуждаться», «быть нужным» nella costruzione passiva; la glossa presenta soltanto «gebraucht werden» come se fosse il significato dell’infinito attivo. Tradurre «нуждаться в, нуждаться; нуждаться в ком-то/чём-то» oppure «нуждаться; быть необходимым» e distinguere il passivo contestuale «gebraucht werden» = «быть нужным».",
+      "path": "merged[22].lex[28]"
+    }
+  ],
+  "lang": "ru",
+  "unit": "readings",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "967085e9cb6c81cb46842c7bac958733db55a56a26071cef9fe27659c561e568"
+  }
+}
