@@ -57,7 +57,7 @@ virgolette «», `ё` scritta.
 
 - [x] T5.1 `ru/a1-01.js` (a1-u01..u03) | 1,5-2h | verify: `node scripts/parity.mjs ru | grep -c "pending: a1-01.js"` dà 0 (rosso: 1) e `npm run check:porting -- --unit a1-u01 --stage ru` esce 0 per u01-u03 | integrazione | dip: T1.6 | R8, R9 | par: ok | rollback: revert
 - [ ] T5.2 D8 a1-u01..u03 in russo | 0,5-1h | verify: `npm run check:porting -- --unit a1-u0N --stage review` esce 0 con verdetto `ru` (rosso: assente) | integrazione | dip: T5.1 | R11 | par: seq | rollback: revert
-- [ ] T5.3 `ru/a1-02.js` (a1-u04..u07) | 1,5-2h | verify: come T5.1 su `a1-02.js` e u04-u07 | integrazione | dip: T5.1 | R8, R9 | par: ok | rollback: revert
+- [x] T5.3 `ru/a1-02.js` (a1-u04..u07) | 1,5-2h | verify: come T5.1 su `a1-02.js` e u04-u07 | integrazione | dip: T5.1 | R8, R9 | par: ok | rollback: revert
 - [ ] T5.4 D8 a1-u04..u07 | 0,5-1h | verify: come T5.2 | integrazione | dip: T5.3 | R11 | par: seq | rollback: revert
 - [ ] T5.5 `ru/a1-03.js` (a1-u08..u10) | 1-1,5h | verify: come T5.1 su `a1-03.js` | integrazione | dip: T5.1 | R8, R9 | par: ok | rollback: revert
 - [ ] T5.6 D8 a1-u08..u10 | 0,5-1h | verify: `npm run check:porting -- --level A1 --stage ru,review` esce 0 | integrazione | dip: T5.5 | R11 | par: seq | rollback: revert
