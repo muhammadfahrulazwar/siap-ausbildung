@@ -39,7 +39,10 @@ describe("cils-report: every verdict stem is cut, in every language it lists", (
     "Moim zdaniem zdałbyś.", "Egzamin zdany.", "Raczej oblany.", "Poziom jest wystarczający.",
     "You would pass this part.", "I think you pass.", "You passed the writing.", "This would fail.",
     "Estarías aprobado.", "Me temo que suspenso.", "Serías admis.", "Tu as échoué.", "C'est suffisant.",
-    "Sie haben bestanden.", "Leider durchgefallen.", "Das ist ausreichend."
+    "Sie haben bestanden.", "Leider durchgefallen.", "Das ist ausreichend.",
+    "Ты бы сдал этот модуль.", "Экзамен сдан.", "Ты сдашь без труда.", "Вы сдадите экзамен.",
+    "Она сдаст письменную часть.", "Боюсь, это провал.", "Получишь зачёт.", "Это зачет.",
+    "Моя оценка невысокая.", "Здесь не хватает одного балла."
   ];
   for (const zdanie of ZDANIA) {
     test(`"${zdanie}" does not reach the student`, () => {
@@ -129,6 +132,38 @@ describe("cils-report: what may not pass", () => {
       assert.ok(out.includes("Hai citato bene"), out);
       assert.equal(out.indexOf(zdanie.slice(0, 6)), -1, `a mark survived: ${out}`);
     }
+  });
+
+  /* JavaScript's \b knows ASCII letters only: between a space and a Cyrillic
+     letter there is no boundary, so every rule written as \b(word) misses
+     Russian. These go through rules written without \b. */
+  test("a Russian mark is dropped, with digits or in words", () => {
+    const R = raport();
+    for (const zdanie of [
+      "Я бы поставил восемь баллов из двенадцати.",
+      "Примерно 9 из 12.",
+      "Всего 27 из 48.",
+      "Это 75 процентов.",
+      "Получаешь 8 баллов.",
+      "Набрано тридцать баллов из сорока восьми.",
+      /* no "балл" in these two: only the denominator gives them away */
+      "Я бы дал восемь из двенадцати.",
+      "Итого тридцать из сорока восьми."
+    ]) {
+      const out = R.pulisci("Структура текста ясная. " + zdanie);
+      assert.ok(out.includes("Структура текста ясная."), out);
+      assert.equal(out.indexOf(zdanie.slice(0, 6)), -1, `a mark survived: ${out}`);
+    }
+  });
+
+  test("Russian feedback with a count stays", () => {
+    const R = raport();
+    for (const tekst of [
+      "Ошибка в двух словах из двадцати, и обе в артиклях.",
+      "Ты трижды использовал Perfekt, и всегда правильно.",
+      "Тебе нужно больше связующих слов: недостаточно примеров с weil.",
+      "Три предложения из четырёх кончаются одинаково."
+    ]) assert.equal(R.pulisci(tekst), tekst);
   });
 
   test("an ordinary count is not a mark, even next to a number", () => {

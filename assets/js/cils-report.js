@@ -37,7 +37,7 @@
   var MAX_CHARS = 700;
 
   /**
-   * Words that turn a description into a verdict, in the six languages this
+   * Words that turn a description into a verdict, in every language this
    * course can be read in plus the Italian the model is looking at.
    *
    * A CLOSED LIST on purpose. A general rule ("anything that sounds like a
@@ -55,7 +55,10 @@
     /* english */ "would pass", "you pass", "passed the", "fail", "sufficient",
     /* español */ "aprobad", "suspens", "suficient",
     /* français */ "reçu à", "recu a", "admis", "échou", "echou", "suffisant",
-    /* deutsch */ "bestanden", "durchgefallen", "ausreichend"
+    /* deutsch */ "bestanden", "durchgefallen", "ausreichend",
+    /* русский: no "достаточн" - "недостаточно примеров" is the feedback we
+       want, and the adverb is too common to mean a verdict */
+    "сдал", "сдан", "сдаш", "сдад", "сдаст", "провал", "зачёт", "зачет", "оценк", "балл"
   ];
 
   /* A mark wearing its most common clothes. Four shapes, and the last two
@@ -73,11 +76,11 @@
      to deliver - would be thrown away as a score. */
   var UŁAMEK = /\d+\s*\/\s*\d+/;
   /* The words end at a boundary: "3 percentuali" counts things, it is no mark. */
-  var PROCENT = /\d+\s*(%|(?:percent|per cent|per ?cento|por ciento|pour ?cent|prozent|procent)\b)/i;
+  var PROCENT = /\d+\s*(%|процент|(?:percent|per cent|per ?cento|por ciento|pour ?cent|prozent|procent)\b)/i;
   var PUNKTY = /\d+\s*(punt|point|punkt|puntos|punkte|punkty|pkt\b|pts\b)/i;
   /* A CEFR level said of the text is a verdict on it ("das entspricht B2"). */
   var POZIOM = /\b[ABC][12]\b/;
-  var NA_ILE = /\d+\s*(su|na|out of|sur|von|de)\s*(12|48)\b/i;
+  var NA_ILE = /\d+\s*(su|na|out of|sur|von|de|из)\s*(12|48)\b/i;
 
   /* The same thing with the denominator written out. "Ti darei otto punti su
      dodici" carries no digit at all, so every rule above misses it, and the
@@ -85,6 +88,12 @@
      of twelve is what this exam is marked out of, and nothing else in a
      reading of somebody's Italian is measured in twelfths. */
   var NA_SLOWNIE = /\b(su|na|out of|sur|von|de)\s+(dodici|dwunastu|dwanaście|twelve|doce|douze|zwölf|zwolf)\b/i;
+
+  /* The same in Russian, with the boundary written by hand: JavaScript's \b
+     knows ASCII letters only, so between a space and "из" it finds no
+     boundary and a \b rule never fires on Cyrillic. Lookbehind would say it
+     shorter and is missing from Safari before 16.4. */
+  var NA_SLOWNIE_RU = /(^|[^а-яё])из\s+(двенадцати|сорока\s+восьми)(?![а-яё])/i;
 
   /* The words that mean "a mark", with or without a number beside them.
      Only the unambiguous ones: the Spanish "nota" and the French "note" also
@@ -116,6 +125,7 @@
     if (UŁAMEK.test(zdanie) || PROCENT.test(zdanie) || PUNKTY.test(zdanie)) return true;
     if (POZIOM.test(zdanie)) return true;
     if (NA_ILE.test(zdanie) || NA_SLOWNIE.test(zdanie) || OCENA.test(zdanie)) return true;
+    if (NA_SLOWNIE_RU.test(zdanie)) return true;
     var male = zdanie.toLowerCase();
     for (var i = 0; i < WERDYKT.length; i++) {
       if (male.indexOf(WERDYKT[i]) >= 0) return true;

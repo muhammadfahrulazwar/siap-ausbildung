@@ -424,6 +424,13 @@ const MUTACJE = [
   { plik: RAPORT, test: T_RAPORT, opis: "report: a mark said in words passes (9 su 12, otto punti su dodici)",
     z: "    if (NA_ILE.test(zdanie) || NA_SLOWNIE.test(zdanie) || OCENA.test(zdanie)) return true;",
     na: "" },
+  { plik: RAPORT, test: T_RAPORT, opis: "report: a Russian mark in words passes (из двенадцати)",
+    z: "    if (NA_SLOWNIE_RU.test(zdanie)) return true;", na: "" },
+  { plik: RAPORT, test: T_RAPORT, opis: "report: the Russian boundary written as \\b, which never fires on Cyrillic",
+    z: "  var NA_SLOWNIE_RU = /(^|[^а-яё])из\\s+(двенадцати|сорока\\s+восьми)(?![а-яё])/i;",
+    na: "  var NA_SLOWNIE_RU = /\\bиз\\s+(двенадцати|сорока\\s+восьми)\\b/i;" },
+  { plik: RAPORT, test: T_RAPORT, opis: "report: a Russian percentage passes (75 процентов)",
+    z: "  var PROCENT = /\\d+\\s*(%|процент|", na: "  var PROCENT = /\\d+\\s*(%|" },
 
   /* ---- chat-rules.js: a conversation the student pays for ---- */
   { plik: CHAT, test: T_CHAT, opis: "chat: the partner's replies counted against the ceiling too",
