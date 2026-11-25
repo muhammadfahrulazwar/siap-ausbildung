@@ -30,7 +30,8 @@ export function readLanguages(path = ENGINE) {
   vm.createContext(sandbox);
   vm.runInContext(readFileSync(path, "utf8"), sandbox, { filename: "i18n.js" });
   const engine = sandbox.I18n;
-  const declared = Array.from(engine.ALL_LANGS || engine.LANGS);
+  /* A test fixture may stub the engine with LOCALE only: no declared languages then. */
+  const declared = Array.from(engine.ALL_LANGS || engine.LANGS || []);
   const hidden = new Set(declared.filter(l => l.hidden).map(l => l.code));
   const all = declared.map(l => l.code);
   return {

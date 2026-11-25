@@ -10,13 +10,22 @@
    Italian is the reference explanation language for the German course.
 
    Usage:  node scripts/parity.mjs [language-code …]
-   With no arguments it checks every directory in data/i18n/.
+   With no arguments it checks every directory in data/i18n/ plus every
+   language declared in assets/js/i18n.js.
    It exits with code 1 on any difference — suitable for CI.
+
+   A HIDDEN language (`hidden: true` in i18n.js) is being written file by
+   file on main. Its absent files are printed as `pending:` and do not fail,
+   so CI stays green between batches; every file it does have is compared as
+   strictly as a released language's. Releasing the language turns the
+   pending files into errors, because a released language takes the normal
+   path where an absent file is a missing entry.
    ============================================================ */
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { ALL, isHidden } from "./languages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const I18N = join(ROOT, "data", "i18n");
@@ -39,17 +48,29 @@ function engineLocales() {
 
 /* ---------------- Loading one language's overlays ---------------- */
 
+/** Overlay file names of one language; none when the directory does not exist yet. */
+function overlayFiles(lang) {
+  const dir = join(I18N, lang);
+  return existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(".js")).sort() : [];
+}
+
+/** One language's overlays, merged, plus the keys each file brought. */
 function loadLang(lang) {
   const bag = {};
-  const sandbox = { window: {}, console, LINGUAI: { addStrings(_l, map) { Object.assign(bag, map); } } };
+  const byFile = {};
+  let current = null;
+  const sandbox = { window: {}, console, LINGUAI: { addStrings(_l, map) {
+    Object.assign(bag, map);
+    byFile[current].push(...Object.keys(map));
+  } } };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  const dir = join(I18N, lang);
-  const files = readdirSync(dir).filter(f => f.endsWith(".js")).sort();
-  for (const f of files) {
-    vm.runInContext(readFileSync(join(dir, f), "utf8"), sandbox, { filename: `${lang}/${f}` });
+  for (const f of overlayFiles(lang)) {
+    current = f;
+    byFile[f] = [];
+    vm.runInContext(readFileSync(join(I18N, lang, f), "utf8"), sandbox, { filename: `${lang}/${f}` });
   }
-  return bag;
+  return { bag, byFile };
 }
 
 /* ---------------- Interface strings: data/i18n/ui-<lang>.js ---------------- */
@@ -171,7 +192,8 @@ function diff(a, b, path, out) {
 /* ---------------- The run ---------------- */
 
 const wanted = process.argv.slice(2);
-const langs = (wanted.length ? wanted : readdirSync(I18N).filter(f => statSync(join(I18N, f)).isDirectory()))
+const dirs = readdirSync(I18N).filter(f => statSync(join(I18N, f)).isDirectory());
+const langs = (wanted.length ? wanted : [...new Set([...dirs, ...ALL])])
   .filter(l => l !== REFERENCE);
 
 if (!existsSync(join(I18N, REFERENCE))) {
@@ -207,18 +229,27 @@ function oczekiwany(klucz, lang) {
   return f ? f.has(lang) : true;
 }
 
-const ref = loadLang(REFERENCE);
+const { bag: ref, byFile: refByFile } = loadLang(REFERENCE);
 const refKeys = Object.keys(ref).sort();
 const refUI = loadUI(REFERENCE);
 const LOCALES = engineLocales();
 let bad = 0;
 
 for (const lang of langs) {
-  const bag = loadLang(lang);
+  const { bag } = loadLang(lang);
   const problems = [];
 
+  /* A hidden language skips what it has not written yet: the keys of every
+     reference file it lacks, and the interface if ui-<lang>.js is absent. */
+  const hidden = isHidden(lang);
+  const own = new Set(overlayFiles(lang));
+  const pending = hidden ? Object.keys(refByFile).filter(f => !own.has(f)) : [];
+  const skipped = new Set(pending.flatMap(f => refByFile[f]));
+  const uiPending = hidden && !existsSync(join(I18N, `ui-${lang}.js`));
+  if (uiPending) pending.push(`ui-${lang}.js`);
+
   /* The "int:" keys take a separate path: presence is decided by `for`, not by Italian. */
-  const zwykle = refKeys.filter(k => !INT.has(k));
+  const zwykle = refKeys.filter(k => !INT.has(k) && !skipped.has(k));
 
   zwykle.filter(k => !(k in bag)).forEach(k => problems.push(`${k}: brak całego wpisu`));
   Object.keys(bag).filter(k => !INT.has(k) && !(k in ref))
@@ -227,6 +258,7 @@ for (const lang of langs) {
     .forEach(k => diff(shape(withoutFreeFields(ref[k])), shape(withoutFreeFields(bag[k])), k, problems));
 
   for (const [klucz] of INT) {
+    if (skipped.has(klucz)) continue;
     const jest = klucz in bag;
     const ma = oczekiwany(klucz, lang);
     if (ma && !jest) problems.push(`${klucz}: brak wyjaśnienia, choć „for" wymienia ${lang}`);
@@ -239,10 +271,11 @@ for (const lang of langs) {
   }
 
   if (!LOCALES[lang]) problems.push(`ui-${lang}.js: brak wpisu w LOCALE w assets/js/i18n.js`);
-  else checkUI(lang, LOCALES[lang], refUI, problems);
+  else if (!uiPending) checkUI(lang, LOCALES[lang], refUI, problems);
 
   const covered = refKeys.filter(k => k in bag).length;
   console.log(`\n=== ${lang} ===  ${covered}/${refKeys.length} wpisów, ${problems.length} różnic`);
+  pending.forEach(f => console.log("  pending: " + f));
   if (problems.length) {
     bad++;
     problems.slice(0, MAX_SHOWN).forEach(p => console.log("  x " + p));

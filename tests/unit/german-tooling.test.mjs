@@ -150,6 +150,55 @@ test('parity uses Italian as reference and reports shape differences against it'
   assert.match(mismatch.stdout, /lesson.extra/);
 });
 
+/* specs/009-lingua-russa: a hidden language is written file by file on main.
+   Its absent files are pending (exit 0), so CI stays green between batches;
+   what is present is compared as strictly as any language. A released
+   language with the same gap stays red. */
+function hiddenLanguageFixture(extra) {
+  return fixture({
+    'assets/js/i18n.js': `window.I18n = { LOCALE: { it: "it-IT", en: "en-US", ru: "ru-RU" },
+      ALL_LANGS: [{ code: "it" }, { code: "en" }, { code: "ru", hidden: true }],
+      LANGS: [{ code: "it" }, { code: "en" }] };`,
+    'data/core/interference.js': 'window.INTERFERENCE = [];',
+    'data/i18n/it/a.js': 'LINGUAI.addStrings("it", { lessonA: { title: "A" } });',
+    'data/i18n/it/b.js': 'LINGUAI.addStrings("it", { lessonB: { title: "B" } });',
+    'data/i18n/ui-it.js': 'LINGUAI.addUI("it", { hello: "Ciao" });',
+    'data/i18n/en/a.js': 'LINGUAI.addStrings("en", { lessonA: { title: "A" } });',
+    'data/i18n/ui-en.js': 'LINGUAI.addUI("en", { hello: "Hello" });',
+    ...extra
+  });
+}
+
+test('parity: a hidden language with absent files is pending, not red', () => {
+  const root = hiddenLanguageFixture({ 'data/i18n/ru/a.js': 'LINGUAI.addStrings("ru", { lessonA: { title: "А" } });' });
+  const result = run(root, 'parity.mjs', ['ru']);
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /pending: b\.js/);
+  assert.match(result.stdout, /pending: ui-ru\.js/);
+  assert.doesNotMatch(result.stdout, /pending: a\.js/);
+});
+
+test('parity: a hidden language with a wrong file is red', () => {
+  const root = hiddenLanguageFixture({ 'data/i18n/ru/a.js': 'LINGUAI.addStrings("ru", { lessonA: { title: "А", extra: "x" } });' });
+  const result = run(root, 'parity.mjs', ['ru']);
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stdout, /lessonA\.extra/);
+});
+
+test('parity: a released language with an absent file is red', () => {
+  const result = run(hiddenLanguageFixture({}), 'parity.mjs', ['en']);
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stdout, /lessonB: brak całego wpisu/);
+  assert.doesNotMatch(result.stdout, /pending:/);
+});
+
+test('parity with no arguments includes a hidden language without a directory', () => {
+  const result = run(hiddenLanguageFixture({ 'data/i18n/en/b.js': 'LINGUAI.addStrings("en", { lessonB: { title: "B" } });' }), 'parity.mjs');
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /=== ru ===/);
+  assert.match(result.stdout, /pending: a\.js/);
+});
+
 test('false friends checks the five explanation languages, excluding German', () => {
   const files = { 'data/core/interference.js': 'window.INTERFERENCE = [];', 'data/audio-index.js': 'window.AUDIO_INDEX = "";' };
   for (const lang of RELEASED) files[`data/i18n/${lang}/interference.js`] = '';
