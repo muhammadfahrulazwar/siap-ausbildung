@@ -92,7 +92,7 @@ virgolette «», `ё` scritta.
 
 ## F10 - PFL
 
-- [ ] T10.1 `ru/pfl-01.js` .. `ru/pfl-03.js` | 2-3h | verify: parity senza `pending:` per i tre file (rosso: 3) | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
+- [x] T10.1 `ru/pfl-01.js` .. `ru/pfl-03.js` | 2-3h | verify: parity senza `pending:` per i tre file (rosso: 3) | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
 - [ ] T10.2 `ru/pfl-04.js` .. `ru/pfl-06.js` | 2-3h | verify: come T10.1 | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
 - [ ] T10.3 `ru/pfl-07.js` .. `ru/pfl-09.js` | 2-3h | verify: come T10.1 | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
 - [ ] T10.4 D8 pfl-u01..u09 in russo | 1-1,5h | verify: `npm run check:porting -- --level PFL --stage ru,review` esce 0 | integrazione | dip: T10.1, T10.2, T10.3 | R11 | par: seq | rollback: revert
