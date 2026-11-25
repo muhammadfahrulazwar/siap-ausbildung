@@ -1,7 +1,18 @@
 {
-  "bundleHash": "00172972a826cf865a06e79a1566cc36aba2aa2b2836e27591a27ef801534163",
-  "findings": [],
+  "bundleHash": "2d40e7fb63f9cd12ba96b7dc3a5bf9699bfcc5420b68bfecca71d9c26c453c82",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "La spiegazione indica erroneamente l'accento sulla prima sillaba di «Angebot». L'accento cade sull'ultima sillaba: AngeBOТ, [ˈanɡəˌboːt] con accento principale su «An»? Correggere indicando «Gebot» come parte accentata: [anɡəˈboːt].",
+      "path": "merged.lessons[0].exercises[8].why"
+    }
+  ],
   "lang": "ru",
   "unit": "b2-u02",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "2d40e7fb63f9cd12ba96b7dc3a5bf9699bfcc5420b68bfecca71d9c26c453c82"
+  }
 }

@@ -37,3 +37,18 @@ Giudice non convergente: a ogni giro rilievi nuovi, spesso su punti già corrett
 
 ## c2-u03 (riarchiviata dopo la rimozione dei tag `<em>` dagli obiettivi, 2026-11-25)
 - lessons[2].exercises[5]: «dalla premessa falsa non segue che i risultati siano invalidi» -> stilistico: obiezione di logica sul contesto dell'esercizio, la struttura linguistica insegnata è corretta.
+
+## Aggiunte 2026-11-25 (Q10 A, dopo le correzioni del lettore modello)
+
+### c2-u01
+- c2-01.js test.exercises[0].q, lesson:c2-u01-l2 exercises[0].why, theory[3].trap, test.exercises[5].why: «geprüften/befragt» presentato come già concluso (Partizip II passivo non sempre compiuto) -> stilistico: già attenuato nel testo («обычно», «значение зависит от глагола»), il giudice chiede un «sempre/mai» in meno.
+- c2-01.js l1 exercises[2].a (test «Kosten» con o lunga) -> infondato: [ˈkɔstn̩], o breve.
+
+### c2-u02
+- c2-01.js lesson:c2-u02-l1 exercises[8].why: accento di «Angestellter» su stell -> infondato: [ˈanɡəʃtɛltɐ], accento principale su An.
+- c2-01.js lesson:c2-u02-l3 exercises[4].gaps[1]: «Effektivität» accettato per wirksam -> core: chiave neutra.
+- c2-01.js merged.lessons: livello C2 degli esercizi -> core.
+
+### c2-u04
+- c2-02.js l1 exercises[10].why («zurückgezogen» accento su rück) e l2 exercises[9].why («beunruhigt» accento su un): -> infondato: [tsuˈʁʏkɡətsoːɡn̩], [bəˈʔʊnʁuːɪçt].
+- c2-02.js l2 grammar.note «wo(r)- + предлог»: notazione abbreviata corrente (come da(r)-) -> stilistico.

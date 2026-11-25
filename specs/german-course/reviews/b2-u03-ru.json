@@ -1,7 +1,28 @@
 {
-  "bundleHash": "28acf6f5ce93294160df87e49079778ce7549967ab9649ef979a1860d7ef47c9",
-  "findings": [],
+  "bundleHash": "636caaae278b918593bcfbae2e3705bbb03a930df1d6a0e98a7ee7e040b90611",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "La vocale di «sollten» è lunga [oː], non breve. Correggere la spiegazione in «гласная o долгая».",
+      "path": "merged.lessons[2].exercises[9].why"
+    },
+    {
+      "kind": "pronuncia",
+      "msg": "In «achtzehnten» il gruppo «ch» si pronuncia [ç], non [x]. Correggere la trascrizione.",
+      "path": "merged.test.exercises[8].why"
+    },
+    {
+      "kind": "traduzione",
+      "msg": "La risposta tedesca omette «к тому времени» e quindi non rende esplicito il riferimento temporale richiesto. Aggiungere «bis dahin» alla risposta corretta, per esempio «Die Brücke war bis dahin schon gesperrt worden», oppure eliminare «К тому времени» dalla domanda.",
+      "path": "merged.test.exercises[5].opts[0]"
+    }
+  ],
   "lang": "ru",
   "unit": "b2-u03",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "636caaae278b918593bcfbae2e3705bbb03a930df1d6a0e98a7ee7e040b90611"
+  }
 }

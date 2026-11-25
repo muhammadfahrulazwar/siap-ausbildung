@@ -10,5 +10,12 @@ Lettore: modello (Claude), non madrelingua. Rilievi per il revisore umano:
 - b2-u06-l2 exercises[2] (residuo archiviato): «Obwohl es morgen regnet»; la consegna dice «ещё не знаешь, будет ли дождь», ma obwohl presuppone il fatto.
 - b2-u06-l2 theory[2].contrast (residuo archiviato): affermazione sulla particella «бы» già riformulata in modo ristretto, da confermare che non suoni assoluta.
 
+Corretto il 2026-11-25 (Q10 A):
+- hingegen: «напротив, в отличие от этого» in vocab, pairs, tabella e theory[0].p.
+- zwar ... aber: «правда, ..., но» in tabella, vocab[11] e hint (coerente con b2-u04).
+- theory[2].contrast: «в разговорной речи часто смешиваются» al posto di «на слух».
+
+- Non corretto: residui archiviati su «однако/впрочем», «пока не окончательны» e «бы» (sfumature accettabili, già riformulate); l2 exercises[2] «Obwohl es morgen regnet»: la consegna è coerente, il why spiega che obwohl presuppone il fatto e per questo la risposta giusta è auch wenn.
+
 ESITO: lettore modello, 7 rilievi da confermare
 REVISORE: in attesa

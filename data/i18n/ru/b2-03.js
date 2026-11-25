@@ -289,14 +289,14 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Противопоставление и ограничение",
-        p: "<strong>jedoch</strong> («однако») типично для письменного языка: оно ведёт себя как наречие и может стоять на первом месте, с глаголом сразу за ним, или внутри предложения. <em>Der Vorschlag klingt gut. Er ist jedoch zu teuer.</em> <strong>allerdings</strong> («правда, впрочем») сужает только что сказанное: <em>Die Wohnung ist schön, allerdings ziemlich laut.</em> <strong>hingegen</strong> («зато, напротив») противопоставляет два элемента или две ситуации: <em>Ich trinke Kaffee, meine Frau hingegen trinkt Tee.</em> <strong>zwar ... aber</strong> сначала признаёт, потом возражает: <em>Das Auto ist zwar alt, aber es fährt gut.</em>"
+        p: "<strong>jedoch</strong> («однако») типично для письменного языка: оно ведёт себя как наречие и может стоять на первом месте, с глаголом сразу за ним, или внутри предложения. <em>Der Vorschlag klingt gut. Er ist jedoch zu teuer.</em> <strong>allerdings</strong> («правда, впрочем») сужает только что сказанное: <em>Die Wohnung ist schön, allerdings ziemlich laut.</em> <strong>hingegen</strong> («напротив, в отличие от этого») противопоставляет два элемента или две ситуации: <em>Ich trinke Kaffee, meine Frau hingegen trinkt Tee.</em> <strong>zwar ... aber</strong> сначала признаёт, потом возражает: <em>Das Auto ist zwar alt, aber es fährt gut.</em>"
       },
       {
         h: "Исправление",
         p: "<strong>sondern</strong> следует за отрицанием (<em>nicht</em>, <em>kein</em>) и ставит верный элемент на место отрицаемого: <em>Das Problem ist nicht das Geld, sondern die Zeit.</em> Встречается и в <em>nicht nur ... sondern auch</em>: <em>Er ist nicht nur Arzt, sondern auch Musiker.</em> <strong>vielmehr</strong> («скорее, напротив») исправляет сильнее, часто в новом предложении: <em>Das war kein Zufall. Vielmehr hatte er alles geplant.</em>"
       },
       {
-        contrast: "Русскому здесь проще и сложнее одновременно. Проще: <em>а</em> после отрицания исправляет (<em>не сегодня, а завтра</em> = <em>nicht heute, sondern morgen</em>), а <em>не только ..., но и</em> — это <em>nicht nur ... sondern auch</em>. Сложнее: русское <em>но</em> и <em>а</em> часто взаимозаменяемы на слух, а в немецком нет: <em>aber</em> добавляет оговорку (<em>он небогат, но счастлив</em> = <em>Er ist nicht reich, aber er ist glücklich</em>), а <em>sondern</em> ставит верный элемент на место отрицаемого. Выбор определяется логической связью, а не русским союзом: если обе части остаются верными, это <em>aber</em>; если вторая часть заменяет первую, это <em>sondern</em>. Русские <em>однако</em> и <em>впрочем</em> можно поставить довольно свободно, а <em>jedoch</em> и <em>allerdings</em> на первом месте требуют глагол сразу за собой."
+        contrast: "Русскому здесь проще и сложнее одновременно. Проще: <em>а</em> после отрицания исправляет (<em>не сегодня, а завтра</em> = <em>nicht heute, sondern morgen</em>), а <em>не только ..., но и</em> — это <em>nicht nur ... sondern auch</em>. Сложнее: русские <em>но</em> и <em>а</em> в разговорной речи часто смешиваются, а в немецком нет: <em>aber</em> добавляет оговорку (<em>он небогат, но счастлив</em> = <em>Er ist nicht reich, aber er ist glücklich</em>), а <em>sondern</em> ставит верный элемент на место отрицаемого. Выбор определяется логической связью, а не русским союзом: если обе части остаются верными, это <em>aber</em>; если вторая часть заменяет первую, это <em>sondern</em>. Русские <em>однако</em> и <em>впрочем</em> можно поставить довольно свободно, а <em>jedoch</em> и <em>allerdings</em> на первом месте требуют глагол сразу за собой."
       },
       {
         trap: "<em>sondern</em> вводит поправку после отрицания (<em>Er kommt nicht heute, sondern morgen</em>); в <em>nicht nur ..., sondern auch</em> оно, наоборот, добавляет второй элемент. Если первое утверждение остаётся верным, а ты добавляешь ограничение, нужно <em>aber</em> или <em>allerdings</em>: <em>Das Essen war gut, aber teuer.</em> Перед <em>sondern</em> в немецком всегда есть запятая, как и перед русским <em>а</em>, но выбирать между ними нужно по смыслу."
@@ -313,8 +313,8 @@ LINGUAI.addStrings("ru", {
         rows: [
           ["jedoch", "однако", "письменный язык; на первом месте или внутри предложения"],
           ["allerdings", "правда, впрочем (оговорка)", "сужает только что сказанное"],
-          ["hingegen", "зато, в противоположность этому", "противопоставляет два элемента или ситуации"],
-          ["zwar ... aber", "хотя ..., но", "признаёт, затем возражает"],
+          ["hingegen", "напротив, в отличие от этого", "противопоставляет два элемента или ситуации"],
+          ["zwar ... aber", "правда, ..., но", "признаёт, затем возражает"],
           ["sondern", "а, но (после отрицания)", "после nicht или kein, исправляет"],
           ["vielmehr", "скорее, вернее", "исправляет сильнее, часто в новом предложении"]
         ]
@@ -339,8 +339,8 @@ LINGUAI.addStrings("ru", {
       "правда, впрочем (оговорка)",
       "а, но (после отрицания)",
       "скорее, вернее",
-      "зато, в противоположность этому",
-      "хотя (zwar ... aber)"
+      "напротив, в отличие от этого",
+      "правда (zwar ... aber)"
     ],
     exercises: [
       {
@@ -377,7 +377,7 @@ LINGUAI.addStrings("ru", {
       },
       {
         q: "Заполни пропуск: «Das Auto ist ___ alt, aber es fährt gut.»",
-        hint: "хотя ..., но",
+        hint: "правда ..., но",
         why: "<b>zwar</b> ... <i>aber</i>: ты признаёшь, что она старая, а потом добавляешь оговорку."
       },
       {
@@ -391,7 +391,7 @@ LINGUAI.addStrings("ru", {
           "однако",
           "правда, впрочем (оговорка)",
           "скорее, вернее",
-          "зато, в противоположность этому"
+          "напротив, в отличие от этого"
         ]
       },
       {

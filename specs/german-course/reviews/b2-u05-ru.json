@@ -1,7 +1,48 @@
 {
-  "bundleHash": "889f06c98848bd4efd356432f92e73e3eee60696c9d3537d675f231e571f61c5",
-  "findings": [],
+  "bundleHash": "856ceba2d3025a5d2c562bcdf671cb2711de8c5c44bc7a629948e2bc12027c82",
+  "findings": [
+    {
+      "kind": "ambiguità grammaticale",
+      "msg": "«Sie» può riferirsi a una donna o a più persone. Anche «sie hätten keine Zeit» è quindi una soluzione corretta, ma non viene accettata. Specificare nel testo che parla una donna oppure accettare entrambe le forme.",
+      "path": "merged.test.exercises[0]"
+    },
+    {
+      "kind": "traduzione imprecisa",
+      "msg": "«Am folgenden Montag» indica il lunedì successivo rispetto alla conferenza, non necessariamente il prossimo lunedì rispetto a chi legge. Usare «в последующий понедельник» o «в следующий после этого понедельник».",
+      "path": "merged.lessons[1].exercises[9].tr"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La nota afferma che il Konjunktiv I si forma con tema dell'infinito più -e in generale, ma la desinenza varia secondo la persona, per esempio «du habest», «ihr habet». Limitare esplicitamente la formula alla prima e alla terza persona singolare e spiegare che «sein» è irregolare.",
+      "path": "merged.lessons[0].grammar.note"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "L'affermazione che «в русском косвенная речь не меняет ни время, ни наклонение» è troppo generale: le richieste riportate con «чтобы», trattate nel terzo capitolo, richiedono una forma in -л. Limitare il confronto alle dichiarazioni esemplificate.",
+      "path": "merged.lessons[0].theory[2].contrast"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La nota presenta il cambio di persona come obbligatorio, anche se dipende dalla prospettiva e può non avvenire. Precisare che persona, riferimenti temporali e spaziali cambiano quando lo richiede il contesto.",
+      "path": "merged.lessons[1].grammar.note"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "«Die» presentazioni secondo cui qualsiasi passato diventa habe/sein più participio e il rapporto temporale si conserva sono troppo assolute: la forma unica non distingue di per sé anteriorità e contemporaneità tra eventi passati. Precisare il limite e spiegare che il rapporto va ricostruito dal contesto o esplicitato.",
+      "path": "merged.lessons[1].theory[1].p"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "L'affermazione che il Konjunktiv I non esprime dubbio è troppo categorica. Segnala principalmente la provenienza dell'enunciato, ma nel contesto può anche contribuire a un effetto di distanza o scetticismo. Distinguere questa possibile sfumatura dal suo valore fondamentale.",
+      "path": "merged.lessons[0].theory[3].trap"
+    }
+  ],
   "lang": "ru",
   "unit": "b2-u05",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "856ceba2d3025a5d2c562bcdf671cb2711de8c5c44bc7a629948e2bc12027c82"
+  }
 }

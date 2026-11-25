@@ -1,7 +1,18 @@
 {
-  "bundleHash": "6507c702e21e4b61dc9b2c82723c26e83eb9df90c8fbed8b26a29d96c8d3aba5",
-  "findings": [],
+  "bundleHash": "a3cc5cd7c6d95bc4e9a3bc8c5333e7c40306136559415c1fe964b138628ae985",
+  "findings": [
+    {
+      "kind": "livello CEFR",
+      "msg": "La progressione resta prevalentemente su strutture e lessico di livello intermedio: le attività chiedono soprattutto di riconoscere o riprodurre espressioni isolate e forme già fornite. Per un’unità C1, aumentare la difficoltà degli esempi e dei quesiti, includendo distinzioni di registro e significato, contesti meno prevedibili e distrattori più plausibili, mantenendo il formato breve previsto.",
+      "path": "merged.lessons"
+    }
+  ],
   "lang": "ru",
   "unit": "c1-u02",
-  "verdict": "pass"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "a3cc5cd7c6d95bc4e9a3bc8c5333e7c40306136559415c1fe964b138628ae985"
+  }
 }

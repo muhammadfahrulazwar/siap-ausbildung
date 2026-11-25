@@ -8,5 +8,11 @@ Lettore: modello (Claude), non madrelingua. Rilievi per il revisore umano:
 - c1-01.js lesson:c1-u02-l3 exercises[4] (cloze): «Центр» per Innenstadt, meglio «центр города»
 - residui D8 archiviati (c1-rejected-ru.md): nessuno per questa unità
 
+Corretto il 2026-11-25 (Q10 A):
+- theory[2].contrast: «не по нутру» al posto di «поперёк горла».
+- vocab[2] Umweg «окольный путь, крюк», vocab[4] Umleitung «объездной маршрут» (niente più sovrapposizione su «объезд»).
+- theory[3].trap: periodo riscritto, tolto l'esempio «вы сбили пробку».
+- exercises[4] (testo con Innenstadt): «Центр города».
+
 ESITO: lettore modello, 4 rilievi da confermare
 REVISORE: in attesa

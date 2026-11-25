@@ -1,23 +1,7 @@
 {
-  "bundleHash": "f8464cf8c7524e9b8fc8d441e9ec1186d7c08804432d41819cf74c0520fdb977",
-  "findings": [
-    {
-      "kind": "chiave di risposta",
-      "msg": "«Nach Bedarf wird ein neuer Termin vereinbart» è una frase corretta e plausibile nel contesto: significa che si concorderà una nuova data secondo necessità. L'esercizio chiede soltanto di inserire preposizioni, ma la spiegazione esclude esplicitamente «Nach Bedarf». Accettare «Nach» oppure precisare nella consegna che si richiede l'espressione condizionale «bei Bedarf».",
-      "path": "merged.lessons[1].exercises[5]"
-    },
-    {
-      "kind": "spiegazione grammaticale",
-      "msg": "La spiegazione esclude «sobald» perché esprimerebbe un rapporto temporale anziché una condizione. In questa frase, «sobald der Vorstand zugestimmt hat und die Finanzierung gesichert ist» esprime che la firma avverrà non appena entrambe le condizioni saranno soddisfatte: è una soluzione grammaticalmente corretta, con una sfumatura temporale più precisa. Accettare «sobald» oppure specificare che si cerca il solo equivalente condizionale di «если».",
-      "path": "merged.lessons[2].exercises[5]"
-    }
-  ],
+  "bundleHash": "c66958e5239083d249dd6e368b5279acbe396f578ee98ecc4fc5b6be3e406c51",
+  "findings": [],
   "lang": "ru",
   "unit": "c1-u05",
-  "verdict": "fail",
-  "archived": {
-    "decision": "S3",
-    "date": "2026-11-25",
-    "bundleHash": "f8464cf8c7524e9b8fc8d441e9ec1186d7c08804432d41819cf74c0520fdb977"
-  }
+  "verdict": "pass"
 }

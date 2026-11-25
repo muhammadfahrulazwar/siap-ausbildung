@@ -1,15 +1,10 @@
 {
-  "bundleHash": "027e5a4cf15b3fd3c83750ea70043ad552e7f7fad6f2caf2509604d112972b22",
+  "bundleHash": "56320d954b220b9be52f97ae11f08884f8ac26e1f19b8b7c8738f56e39e02037",
   "findings": [
     {
       "kind": "pronuncia",
-      "msg": "In «Kosten» la vocale «o» è lunga, non breve: [ˈkoːstən]. Correggere la spiegazione russa in «o долгое».",
-      "path": "merged.test.exercises[11].why"
-    },
-    {
-      "kind": "traduzione",
-      "msg": "«Die Ergebnisse sind noch nicht sicher» significa che i risultati non sono ancora certi o affidabili, non che non sono ancora definitivi. Sostituire «результаты пока не окончательны» con «результаты пока недостаточно надёжны» o una formulazione equivalente.",
-      "path": "merged.lessons[2].exercises[9].tr"
+      "msg": "La spiegazione indica erroneamente che «ch» in «Technik» si pronuncia [ç]. In tedesco standard si pronuncia [k]: correggere la nota in «ch звучит как [k]».",
+      "path": "merged.lessons[2].exercises[9].why"
     }
   ],
   "lang": "ru",
@@ -18,6 +13,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "027e5a4cf15b3fd3c83750ea70043ad552e7f7fad6f2caf2509604d112972b22"
+    "bundleHash": "56320d954b220b9be52f97ae11f08884f8ac26e1f19b8b7c8738f56e39e02037"
   }
 }

@@ -1,15 +1,25 @@
 {
-  "bundleHash": "67438d48143e9144a5600e0cc94b26a7a494186b6a405b8fb2960d00a507ed81",
+  "bundleHash": "e32be1c348ba9c39abd18f0d62895ad95ac587c9697a04f2a9a678a8b6fcad09",
   "findings": [
     {
-      "kind": "pronuncia",
-      "msg": "В слове «ausschließlich» ударение падает на «schließ», а не на «aus». Исправить указание об ударении.",
-      "path": "merged.lessons[0].exercises[8].why"
+      "kind": "CEFR",
+      "msg": "Per un'unità C1, la lezione verifica soprattutto la comprensione di formule amministrative isolate e la conversione diretta tra espressioni già presentate. Introduci contrasti di registro più sottili, formulazioni nominali meno trasparenti e distrattori plausibili che richiedano di valutare il contesto.",
+      "path": "merged.lessons[0].exercises"
     },
     {
-      "kind": "pronuncia",
-      "msg": "В слове «hinweisen» ударение падает на «weis», а не на «hin». Исправить указание об ударении.",
-      "path": "merged.lessons[2].exercises[9].why"
+      "kind": "CEFR",
+      "msg": "Gli esercizi sulle particelle richiedono soprattutto di riconoscere funzioni elementari già esplicitate e contrappongono il parlato a formulazioni burocratiche caricaturali. Per il C1, proponi contesti in cui intonazione, rapporto tra interlocutori e posizione della particella cambiano la sfumatura, con alternative realistiche.",
+      "path": "merged.lessons[1].exercises"
+    },
+    {
+      "kind": "CEFR",
+      "msg": "La lezione si limita prevalentemente a correlati e connettivi frequenti, con recupero diretto di forme come «darauf», «ein» e «zunächst». Per il C1, aggiungi scelte contestuali tra legami più sfumati e casi in cui la ripresa o il connettivo modificano la relazione logica.",
+      "path": "merged.lessons[2].exercises"
+    },
+    {
+      "kind": "CEFR",
+      "msg": "Il test verifica in gran parte forme e associazioni elementari già esercitate, senza accertare la padronanza C1 di sfumature di registro, particelle e coesione. Mantieni il formato breve, ma usa contesti e alternative più vicini tra loro e richiedi distinzioni linguistiche più fini.",
+      "path": "merged.test.exercises"
     }
   ],
   "lang": "ru",
@@ -18,6 +28,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "67438d48143e9144a5600e0cc94b26a7a494186b6a405b8fb2960d00a507ed81"
+    "bundleHash": "e32be1c348ba9c39abd18f0d62895ad95ac587c9697a04f2a9a678a8b6fcad09"
   }
 }

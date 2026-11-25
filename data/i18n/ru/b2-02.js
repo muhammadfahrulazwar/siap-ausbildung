@@ -156,14 +156,14 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Что меняется",
-        p: "Когда ты передаёшь чужие слова в другое время или в другом месте, меняются <strong>лицо</strong> (<em>ich → er/sie, mein → sein/ihr</em>), указания <strong>времени</strong> (<em>heute → an diesem Tag, morgen → am nächsten Tag / am folgenden Tag, gestern → am Tag davor / am Vortag, nächste Woche → in der folgenden Woche</em>) и <strong>места</strong> (<em>hier → dort</em>). Если ты пересказываешь в тот же день или на том же месте, <em>heute</em> и <em>hier</em> могут остаться. «Ich komme morgen.» → <em>Er sagte, er komme am nächsten Tag.</em> «Das ist mein Auto.» → <em>Er sagte, das sei sein Auto.</em>"
+        p: "Когда ты передаёшь чужие слова в другое время или в другом месте, обычно меняются <strong>лицо</strong> (<em>ich → er/sie, mein → sein/ihr</em>; это зависит от того, кто говорит и кто пересказывает, и иногда лицо остаётся прежним), указания <strong>времени</strong> (<em>heute → an diesem Tag, morgen → am nächsten Tag / am folgenden Tag, gestern → am Tag davor / am Vortag, nächste Woche → in der folgenden Woche</em>) и <strong>места</strong> (<em>hier → dort</em>). Если ты пересказываешь в тот же день или на том же месте, <em>heute</em> и <em>hier</em> могут остаться. «Ich komme morgen.» → <em>Er sagte, er komme am nächsten Tag.</em> «Das ist mein Auto.» → <em>Er sagte, das sei sein Auto.</em>"
       },
       {
         h: "Что не меняется",
         p: "Сохраняется <strong>временное соотношение</strong> прямой речи: настоящее остаётся настоящим, будущее будущим, а любая форма прошедшего (Präteritum, Perfekt, Plusquamperfekt) обычно даёт одну прошедшую форму Konjunktiv I: <em>habe</em> / <em>sei</em> + причастие; если важно, что одно действие предшествовало другому, это показывает контекст. Настоящее → Konjunktiv I настоящего времени («Ich kenne ihn nicht.» → <em>sie kenne ihn nicht</em>); прошедшее → Konjunktiv I прошедшего («Ich war gestern hier.» → <em>sie sei am Tag davor dort gewesen</em>); будущее → <em>werde</em> + инфинитив («Ich werde anrufen.» → <em>er werde anrufen</em>)."
       },
       {
-        contrast: "Здесь немецкий близок к русскому: по-русски время тоже не сдвигается (<em>«Я его не знаю»</em> → <em>она сказала, что не знает его</em>; <em>«Я позвоню»</em> → <em>он сказал, что позвонит</em>), а замены лица, времени и места такие же (<em>вчера → накануне</em>, <em>здесь → там</em>). Разница одна: в немецком письменном тексте глагол переходит в Konjunktiv I: <em>sie kenne</em>, <em>er werde anrufen</em>. А вот русские видовые пары здесь не помогают: «позвонит» (совершенный вид) и «будет звонить» (несовершенный) в немецком чаще всего передаются одной и той же формой <em>werde anrufen</em>; русский вид глагола зависит от контекста и на <em>werde anrufen</em> автоматически не переносится, а если важна повторяемость, её выражают словами (<em>immer wieder</em>)."
+        contrast: "Здесь немецкий близок к русскому: по-русски время тоже не сдвигается (<em>«Я его не знаю»</em> → <em>она сказала, что не знает его</em>; <em>«Я позвоню»</em> → <em>он сказал, что позвонит</em>), а замены лица, времени и места такие же (<em>вчера → накануне</em>, <em>здесь → там</em>). Разница одна: в немецком письменном тексте глагол переходит в Konjunktiv I: <em>sie kenne</em>, <em>er werde anrufen</em>. А вот русские видовые пары здесь не помогают: «позвонит» (совершенный вид) и «будет звонить» (несовершенный) в немецком не различаются формой Konjunktiv I: оба случая могут передаваться как <em>werde anrufen</em>. Если разница важна, её показывают контекст и лексика (<em>immer wieder</em> для повторяемости, <em>werde telefonieren</em> для длящейся деятельности)."
       },
       {
         trap: "Переданное будущее — это <em>er werde anrufen</em>. Во множественном числе <em>sie werden</em> звучит как изъявительное наклонение, поэтому его заменяют формой <em>sie würden anrufen</em>; это по-прежнему пересказ «что позвонят», а не русское «позвонили бы». А «накануне» — это <em>am Tag davor</em> или <em>am Vortag</em>, а не <em>der Tag vorher</em> в роли обстоятельства времени."
@@ -296,10 +296,10 @@ LINGUAI.addStrings("ru", {
       },
       {
         h: "Косвенные приказы и просьбы",
-        p: "Приказ передают с <strong>sollen</strong> в Konjunktiv I: «Warte hier!» → <em>Sie sagte, ich solle hier warten.</em> <em>Der Arzt sagte, ich solle mehr schlafen.</em> Возможен и инфинитив с лицом в роли дополнения: <em>Sie sagte mir, hier zu warten.</em> Просьбу часто передают через <strong>jemanden bitten</strong>, а требование или побуждение через <strong>jemanden auffordern</strong>, <em>etwas zu tun</em>: «Rufen Sie mich bitte an!» → <em>Er bat mich, ihn anzurufen.</em> <em>Er forderte mich auf, zu warten.</em>"
+        p: "Приказ передают с <strong>sollen</strong> в Konjunktiv I: «Warte hier!» → <em>Sie sagte, ich solle hier warten.</em> <em>Der Arzt sagte, ich solle mehr schlafen.</em> В разговорной речи возможен и инфинитив с лицом в роли дополнения: <em>Sie sagte mir, hier zu warten.</em> Просьбу часто передают через <strong>jemanden bitten</strong>, а требование или побуждение через <strong>jemanden auffordern</strong>, <em>etwas zu tun</em>: «Rufen Sie mich bitte an!» → <em>Er bat mich, ihn anzurufen.</em> <em>Er forderte mich auf, zu warten.</em>"
       },
       {
-        contrast: "По-русски косвенный вопрос вводится частицей <em>ли</em> (<em>он спросил, есть ли у меня время</em>), а приказ — союзом <em>чтобы</em> с прошедшим временем (<em>она сказала, чтобы я подождал</em>). Немецкое <em>ob</em> соответствует <em>ли</em>, но стоит в начале придаточного, а не после слова, о котором спрашивают, и глагол уходит в конец; в косвенной речи его обычно ставят в Konjunktiv (<em>ob ich Zeit hätte</em>). Порядок «слово + ли» (<em>есть ли</em>) в немецком невозможен. Для приказа и просьбы в косвенной речи отдельного аналога <em>чтобы</em> нет (целевое <em>damit</em> или <em>um ... zu</em> выражают цель, а не приказ): придаточное вводит <em>dass</em> (или обходятся без него), а значение просьбы или приказа в этой конструкции несёт глагол <em>sollen</em> (просьбу можно передать и вводящим глаголом: <em>Sie bat mich zu warten</em>), с <em>dass</em> или без него (<em>Sie sagte, ich solle warten</em>, или <em>dass ich warten solle</em>). Русское прошедшее время после <em>чтобы</em> («подождал») не имеет отношения к прошлому, поэтому не переноси его в немецкий."
+        contrast: "По-русски косвенный вопрос вводится частицей <em>ли</em> (<em>он спросил, есть ли у меня время</em>), а приказ — союзом <em>чтобы</em> с прошедшим временем (<em>она сказала, чтобы я подождал</em>). Немецкое <em>ob</em> соответствует <em>ли</em>, но стоит в начале придаточного, а не после слова, о котором спрашивают, и глагол уходит в конец; в косвенной речи его обычно ставят в Konjunktiv (<em>ob ich Zeit hätte</em>). Порядок «слово + ли» (<em>есть ли</em>) в немецком невозможен. Для приказа и просьбы в косвенной речи отдельного аналога <em>чтобы</em> нет (целевое <em>damit</em> или <em>um ... zu</em> выражают цель, а не приказ): приказ чаще всего передаёт глагол <em>sollen</em>, а придаточное вводится союзом <em>dass</em> или обходится без него (<em>Sie sagte, ich solle warten</em>, или <em>Sie sagte, dass ich warten solle</em>). Значение просьбы или требования может нести и сам вводящий глагол: <em>Sie bat mich zu warten</em>, <em>Sie verlangte, dass ich warte</em>; такое <em>dass</em>-придаточное требуется глаголом, оно не выражает цель, как <em>damit</em>. Русское прошедшее время после <em>чтобы</em> («подождал») не имеет отношения к прошлому, поэтому не переноси его в немецкий."
       },
       {
         trap: "<em>ob</em> — это не <em>dass</em>: <em>Er fragte, dass ich Zeit hätte</em> бессмысленно, как и «спросил, что у меня есть время». А после <em>ob</em> или вопросительного слова глагол уходит в конец, а не стоит на втором месте, как в прямом вопросе: <em>wann der Zug fahre</em>, а не <em>wann fährt der Zug</em>. Русский порядок слов свободный, а в этом придаточном спрягаемый глагол остаётся в конце: <em>ob ich Zeit hätte</em>."
@@ -325,7 +325,7 @@ LINGUAI.addStrings("ru", {
         { tr: "Она спросила, когда отходит поезд.", note: "вопросительное слово + fahre" },
         { tr: "Она сказала, чтобы я подождал здесь.", note: "приказ: ich solle" },
         { tr: "Он попросил меня позвонить ему.", note: "bitten + zu + инфинитив" },
-        { tr: "Она хотела знать, пойду ли я тоже.", note: "wissen wollen, ob ..." },
+        { tr: "Она хотела знать, пойду ли я с ней.", note: "wissen wollen, ob ..." },
         { tr: "Врач сказал, чтобы я больше спал.", note: "совет, переданный через sollen" }
       ]
     },
@@ -335,7 +335,7 @@ LINGUAI.addStrings("ru", {
       "приказ",
       "справка, информация (Auskunft geben: давать справку)",
       "допрос",
-      "призывать (кого-то к чему-то)",
+      "побуждать (кого-то сделать что-то)",
       "просить (um + Akkusativ: о чём-то)",
       "справляться, узнавать (nach + Dativ: о)",
       "хотеть знать",
@@ -374,7 +374,7 @@ LINGUAI.addStrings("ru", {
       {
         q: "Заполни пропуск: «Er fragte, ___ ich mitkommen wolle.»",
         hint: "косвенный общий вопрос",
-        why: "<b>ob</b>: вводит косвенный общий вопрос и переносит глагол в конец, как русское <i>ли</i>."
+        why: "<b>ob</b>: вводит косвенный общий вопрос и переносит глагол в конец (по смыслу это русское «ли», но стоит оно в начале придаточного)."
       },
       {
         q: "Заполни пропуск: «Der Arzt sagte, ich ___ mehr schlafen.»",
@@ -390,7 +390,7 @@ LINGUAI.addStrings("ru", {
         q: "Соотнеси каждый глагол с его значением.",
         pairs: [
           "просить",
-          "призывать (кого-то к чему-то)",
+          "побуждать (кого-то сделать что-то)",
           "справляться, узнавать",
           "требовать"
         ]

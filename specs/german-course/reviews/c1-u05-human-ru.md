@@ -8,5 +8,12 @@ Lettore: modello (Claude), non madrelingua. Rilievi per il revisore umano:
 - residuo D8 archiviato (c1-rejected-ru.md, c1-u05): exercises[5] accetta «sobald» e «nachdem» nel core, ma il why russo dice che esprimono un rapporto temporale e non una condizione; la spiegazione contraddice una risposta accettata
 - accento di «Referentin» (archiviato come infondato): il russo «ударение на ren» è corretto
 
+Corretto il 2026-11-25 (Q10 A):
+- grammar.examples[4] e vocab[10]: «убедительны», «показательный, убедительный» al posto di «значимый».
+- grammar.examples[2], exercises[10].q e tr di ascolto: «Если вдруг ...» per rendere Sollte.
+- theory[2].contrast: periodo su ohne zu / um ... zu accorciato, tolto «Подъезжая к станции».
+- exercises[5].why: riformulato senza affermazioni su sobald/nachdem («wenn вводит условие, при котором договор будет подписан»).
+- Accento di Referentin: già infondato, nessuna modifica.
+
 ESITO: lettore modello, 4 rilievi da confermare
 REVISORE: in attesa

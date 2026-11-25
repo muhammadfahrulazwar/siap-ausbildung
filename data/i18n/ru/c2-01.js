@@ -20,7 +20,7 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Придаточное, сжатое перед существительным",
-        p: "В письменном немецком причастие может взять с собой свои зависимые слова и встать между артиклем и существительным: <em>die seit Jahren von Fachleuten geforderte Reform</em>. Это сжатое придаточное определительное: <em>die Reform, die seit Jahren von Fachleuten gefordert wird</em>. Артикль открывает скобку, существительное её закрывает, а всё, что между ними, относится к причастию (кроме сочинённых с ним определений), которое стоит прямо перед существительным и получает окончание прилагательного. <strong>Partizip II</strong> у переходных глаголов имеет пассивное значение, и оно не всегда указывает на завершённость (<em>die vorgelegten Daten</em>, представленные данные), а у непереходных обозначает завершённое действие (<em>die gestiegenen Kosten</em>, выросшие расходы); <strong>Partizip I</strong> обозначает действие активное и одновременное (<em>die vorliegenden Gutachten</em>, имеющиеся в распоряжении экспертные заключения)."
+        p: "В письменном немецком причастие может взять с собой свои зависимые слова и встать между артиклем и существительным: <em>die seit Jahren von Fachleuten geforderte Reform</em>. Это сжатое придаточное определительное: <em>die Reform, die seit Jahren von Fachleuten gefordert wird</em>. Артикль открывает скобку, существительное её закрывает, а всё, что между ними, относится к причастию (кроме сочинённых с ним определений), которое стоит прямо перед существительным и получает окончание прилагательного. <strong>Partizip II</strong> у переходных глаголов имеет пассивное значение, и оно не всегда указывает на завершённость (<em>die vorgelegten Daten</em>, представленные данные), а у непереходных, как правило, обозначает завершённое действие, но значение зависит от глагола и контекста (<em>die gestiegenen Kosten</em>, выросшие расходы); <strong>Partizip I</strong> обозначает действие активное и одновременное (<em>die vorliegenden Gutachten</em>, имеющиеся в распоряжении экспертные заключения)."
       },
       {
         h: "Как это читать",
@@ -33,7 +33,7 @@ LINGUAI.addStrings("ru", {
         trap: "Причастие страдательного залога в Perfekt в определении обычно обходится без <em>worden</em>: <em>die Daten, die erhoben worden sind</em> превращается в <em>die erhobenen Daten</em>, а не в <em>die erhoben wordenen Daten</em>. И не путай два причастия: <em>die steigenden Kosten</em> ещё растут, <em>die gestiegenen Kosten</em> уже выросли."
       },
       {
-        tip: "Переводя на русский, разверни определение в придаточное или в причастный оборот после существительного. Когда пишешь по-немецки, начни с придаточного и определи роль существительного: если оно само совершает действие, которое ещё идёт, нужен Partizip I (<em>die steigenden Kosten</em>); если действие уже завершилось у непереходного глагола, нужен Partizip II (<em>die gestiegenen Kosten</em>); если действие совершается над существительным, тоже Partizip II (<em>die Daten, die die Kommission vorlegt</em> → <em>die von der Kommission vorgelegten Daten</em>, не <em>die vorlegenden Daten</em>). Затем убери относительное местоимение, склони причастие и поставь его прямо перед существительным; если исполнитель действия назван, он чаще всего вводится через <em>von</em> (иногда через <em>durch</em>)."
+        tip: "Переводя на русский, разверни определение в придаточное или в причастный оборот после существительного. Когда пишешь по-немецки, начни с придаточного и определи роль существительного: если оно само совершает действие, одновременное с контекстом или обычное для него, нужен Partizip I (<em>die steigenden Kosten</em>); если действие уже завершилось у непереходного глагола, нужен Partizip II (<em>die gestiegenen Kosten</em>); если действие совершается над существительным, тоже Partizip II (<em>die Daten, die die Kommission vorgelegt hat</em> → <em>die von der Kommission vorgelegten Daten</em>, не <em>die vorlegenden Daten</em>). Затем убери относительное местоимение, склони причастие и поставь его прямо перед существительным; если исполнитель действия назван, он чаще всего вводится через <em>von</em> (иногда через <em>durch</em>)."
       }
     ],
     grammar: {
@@ -167,7 +167,7 @@ LINGUAI.addStrings("ru", {
         trap: "Не путай <em>die zu prüfenden Anträge</em> (заявления, которые предстоит рассмотреть, ещё открытые) и <em>die geprüften Anträge</em> (заявления, уже рассмотренные). В русском это тоже две разные формы, но привычка читать «рассматриваемые» как нечто среднее подводит: у немецкого <em>zu</em> всегда есть долженствование или возможность. Глаголы с отделяемой приставкой принимают <em>zu</em> между приставкой и глаголом, в одном слове: <em>einzureichenden, vorzunehmenden, abzugebenden</em>, а не <em>zu einreichenden</em>."
       },
       {
-        tip: "Чтобы проверить Gerundivum, верни его в предикативную форму, а затем в модальный пассив: <em>die zu erwartenden Kosten</em> → <em>die Kosten sind zu erwarten</em> → <em>die Kosten können erwartet werden</em>. Если переход получается, форма верна."
+        tip: "Чтобы проверить Gerundivum, верни его в предикативную форму, а затем в модальный пассив: <em>die zu lösende Aufgabe</em> → <em>die Aufgabe ist zu lösen</em> → <em>die Aufgabe muss gelöst werden</em> (модальный глагол зависит от контекста: <em>muss</em> или <em>kann</em>). Если переход получается, форма верна."
       }
     ],
     grammar: {
@@ -286,7 +286,7 @@ LINGUAI.addStrings("ru", {
         p: "Многие Funktionsverbgefüge существуют парами. <strong>zur Anwendung kommen</strong> имеет пассивное значение (<em>wird angewendet</em>), <strong>zur Anwendung bringen</strong> активное (<em>anwenden</em>). <strong>Berücksichtigung finden</strong> и <strong>auf Kritik stoßen</strong> заменяют пассив: <em>Die Einwände fanden Berücksichtigung</em> = <em>wurden berücksichtigt</em>; <em>Der Plan stieß auf Kritik</em> = <em>wurde kritisiert</em>. Другие стоят рядом с простым глаголом почти того же значения: <em>Rechnung tragen</em> (учитывать, с дативом) обычно равно <em>berücksichtigen</em>, с различиями только в контексте и регистре. А у <em>zur Debatte stehen</em> нет одного устойчивого глагола-эквивалента: в зависимости от контекста подходят <em>diskutiert werden</em> или <em>debattiert werden</em>."
       },
       {
-        contrast: "Русский знает такие обороты хорошо, это целый пласт официально-делового стиля: <em>находить применение</em> (<em>zur Anwendung kommen</em>), <em>подвергаться критике</em> (<em>auf Kritik stoßen</em>), <em>ставить под сомнение</em> (<em>in Zweifel ziehen</em>), <em>принимать во внимание</em> (<em>in Betracht ziehen</em>), <em>брать на себя ответственность</em>. Но функциональный глагол не переводится слово в слово, и русская модель тут подводит: русское <em>ставить под сомнение</em> имеет глагол «ставить», а немецкое <em>in Zweifel ziehen</em> «тянет» (<em>ziehen</em>); <em>unter Beweis stellen</em> это не «поставить под доказательство», а «доказать, продемонстрировать»; <em>zur Sprache bringen</em> это «поднять (вопрос)»; <em>in Abrede stellen</em> это «отрицать». Предлог и артикль закреплены: <em>zur Anwendung</em>, никогда не <em>in die Anwendung</em>. Кроме того, падеж закреплён за каждым оборотом: <em>zur Anwendung kommen</em> (<em>zu</em> + Dativ), но <em>in Zweifel ziehen</em>, <em>in Betracht ziehen</em>, <em>in Abrede stellen</em> (<em>in</em> + Akkusativ; артикля в этих оборотах нет, поэтому падеж по форме не виден, и его запоминают вместе с оборотом, как и русское <em>под сомнение</em> с винительным). Падеж не выводится из русского предлога, его запоминают вместе с оборотом."
+        contrast: "Русский знает такие обороты хорошо, это целый пласт официально-делового стиля: <em>находить применение</em> (<em>zur Anwendung kommen</em>), <em>подвергаться критике</em> (<em>auf Kritik stoßen</em>), <em>ставить под сомнение</em> (<em>in Zweifel ziehen</em>), <em>брать в расчёт</em> (<em>in Betracht ziehen</em>), <em>брать на себя ответственность</em>. Но функциональный глагол не переводится слово в слово, и русская модель тут подводит: русское <em>ставить под сомнение</em> имеет глагол «ставить», а немецкое <em>in Zweifel ziehen</em> «тянет» (<em>ziehen</em>); <em>unter Beweis stellen</em> это не «поставить под доказательство», а «доказать, продемонстрировать»; <em>zur Sprache bringen</em> это «поднять (вопрос)»; <em>in Abrede stellen</em> это «отрицать». Предлог и артикль закреплены: <em>zur Anwendung</em>, никогда не <em>in die Anwendung</em>. Кроме того, падеж закреплён за каждым оборотом: <em>zur Anwendung kommen</em> (<em>zu</em> + Dativ), но <em>in Zweifel ziehen</em>, <em>in Betracht ziehen</em>, <em>in Abrede stellen</em> (<em>in</em> + Akkusativ; артикля в них нет, поэтому падеж по форме не виден). Он не выводится из русского предлога и запоминается вместе с оборотом."
       },
       {
         trap: "<em>in Abrede stellen</em> означает «отрицать»; поэтому <em>Sie stellt nicht in Abrede, dass ...</em> значит «она не отрицает, что ...»: осторожная уступка, которая не обязательно равна прямому признанию. И <em>Rechnung tragen</em> требует датива без предлога: <em>den Bedenken Rechnung tragen</em>, а не <em>auf die Bedenken</em>; русское «учитывать (что?)» с винительным падежом тут вводит в заблуждение."
@@ -330,7 +330,7 @@ LINGUAI.addStrings("ru", {
       "отрицать, оспаривать",
       "быть предметом обсуждения",
       "позиция, заключение",
-      "обычай, традиция"
+      "заведённая практика, принятый обычай"
     ],
     exercises: [
       {
@@ -340,7 +340,7 @@ LINGUAI.addStrings("ru", {
           "verzweifeln",
           "überziehen"
         ],
-        why: "<b>bezweifeln</b>, «ставить под сомнение». <i>verzweifeln</i> означает «приходить в отчаяние»; <i>überziehen</i> «перегибать палку» или «уйти в минус» на счёте."
+        why: "<b>bezweifeln</b>, «ставить под сомнение». <i>verzweifeln</i> означает «приходить в отчаяние»; <i>überziehen</i> «превысить лимит», например «уйти в минус» на счёте."
       },
       {
         q: "В отчёте: «Die Methode wird in drei Kliniken angewendet.» Какая перефразировка с Funktionsverbgefüge имеет тот же смысл?",
@@ -393,7 +393,7 @@ LINGUAI.addStrings("ru", {
         why: "В <i>Studie</i> начальное <b>st</b> произносится [ʃt]; в <i>Autoren</i> ударение падает на <b>to</b>; в <i>Sprache</i> <b>sp</b> произносится [ʃp]."
       },
       {
-        tr: "Министр отвергла всякую ответственность.",
+        tr: "Министр отрицала всякую ответственность.",
         why: "В <i>Ministerin</i> ударение падает на <b>nis</b>; в <i>Verantwortung</i> ударение падает на <b>ant</b>; в <i>Abrede</i> ударение падает на <b>Ab</b>, а <b>b</b> произносится как [p]."
       }
     ]
@@ -750,11 +750,11 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Суффиксы, определяющие род",
-        p: "Суффикс переводит слово в другую часть речи и фиксирует род. <em>-ung</em> образует существительные от глаголов: <em>verbessern</em> → <em>die Verbesserung</em>. <em>-heit</em>, <em>-keit</em> и <em>-igkeit</em> образуют существительные от прилагательных: <em>frei</em> → <em>die Freiheit</em>, <em>nachhaltig</em> → <em>die Nachhaltigkeit</em>, <em>genau</em> → <em>die Genauigkeit</em>. Существительные на <strong>-ung, -heit, -keit, -schaft</strong> всегда женского рода, и если множественное число употребляется, оно, как правило, оканчивается на <em>-en</em>."
+        p: "Суффиксы <em>-ung, -heit, -keit</em> чаще всего образуют существительные от глаголов и прилагательных и фиксируют род. <em>-ung</em> образует существительные от глаголов: <em>verbessern</em> → <em>die Verbesserung</em>. <em>-heit</em>, <em>-keit</em> и <em>-igkeit</em> образуют существительные от прилагательных: <em>frei</em> → <em>die Freiheit</em>, <em>nachhaltig</em> → <em>die Nachhaltigkeit</em>, <em>genau</em> → <em>die Genauigkeit</em>. Существительные, образованные суффиксами <strong>-ung, -heit, -keit, -schaft</strong>, всегда женского рода (слова вроде <em>der Sprung</em> или <em>der Schwung</em> образованы иначе), и если множественное число употребляется, оно, как правило, оканчивается на <em>-en</em>."
       },
       {
         h: "-heit или -keit?",
-        p: "<strong>-keit</strong> идёт за прилагательными на <em>-bar, -ig, -lich, -sam</em> (<em>Dankbarkeit, Nachhaltigkeit, Höflichkeit, Wirksamkeit</em>) и обычно за прилагательными на <em>-el</em> и <em>-er</em> (<em>Eitelkeit, Sauberkeit</em>), с исключениями вроде <em>Sicherheit</em> и <em>Dunkelheit</em>. <strong>-heit</strong> чаще всего употребляется в остальных случаях (<em>Freiheit, Gelassenheit, Schönheit</em>). <strong>-igkeit</strong> присоединяется к прилагательным на <em>-los</em> и к некоторым другим: <em>Arbeitslosigkeit, Genauigkeit, Müdigkeit</em>."
+        p: "<strong>-keit</strong> идёт за прилагательными на <em>-bar, -ig, -lich, -sam</em> (<em>Dankbarkeit, Nachhaltigkeit, Höflichkeit, Wirksamkeit</em>) и обычно за прилагательными на <em>-el</em> и <em>-er</em> (<em>Eitelkeit, Sauberkeit</em>), с исключениями вроде <em>Sicherheit</em> и <em>Dunkelheit</em>. <strong>-heit</strong> чаще встречается в остальных случаях (<em>Freiheit, Gelassenheit, Schönheit</em>), но это лишь тенденции: бывают и <em>Traurigkeit, Schnelligkeit</em>, поэтому образование лучше проверять по словарю. <strong>-igkeit</strong> присоединяется к прилагательным на <em>-los</em> и к некоторым другим: <em>Arbeitslosigkeit, Genauigkeit, Müdigkeit</em>."
       },
       {
         h: "Неотделяемые глагольные приставки",
@@ -762,10 +762,10 @@ LINGUAI.addStrings("ru", {
       },
       {
         h: "Fremdwörter: суффикс даёт род",
-        p: "И в иностранных словах суффикс подсказывает род: <em>-ion, -ität, -ur, -ie</em> как правило женского рода (<em>die Nation, die Qualität, die Kultur, die Demokratie</em>); <em>-ismus</em> мужского (<em>der Realismus</em>); <em>-ment</em> почти всегда среднего (<em>das Dokument, das Argument</em>). Многие глаголы на <em>-ieren</em> образуют существительные на <em>-ierung</em> (<em>digitalisieren</em> → <em>die Digitalisierung</em>), но не все: <em>studieren</em> даёт <em>das Studium</em>."
+        p: "И в иностранных словах суффикс подсказывает род: <em>-ion, -ität, -ur, -ie</em> как правило женского рода (<em>die Nation, die Qualität, die Kultur, die Demokratie</em>); <em>-ismus</em> мужского (<em>der Realismus</em>); <em>-ment</em> почти всегда среднего (<em>das Dokument, das Argument</em>). Многие глаголы на <em>-ieren</em> образуют существительные на <em>-ierung</em> (<em>digitalisieren</em> → <em>die Digitalisierung</em>), но не все: от <em>studieren</em> обычно образуют <em>das Studium</em>."
       },
       {
-        contrast: "Для русскоговорящего суффиксы знакомы: <em>-ung</em> ≈ <em>-ние</em> (<em>Verbesserung</em> — <em>улучшение</em>), <em>-keit/-heit</em> ≈ <em>-ость</em> (<em>Dankbarkeit</em> — <em>благодарность</em>), <em>-ion</em> ≈ <em>-ция</em> (<em>Nation</em> — <em>нация</em>), <em>-ismus</em> ≈ <em>-изм</em>. Но род не копируется: русские <em>-ние</em> и <em>-ство</em> среднего рода, а немецкие <em>-ung</em> и <em>-schaft</em> женского; русские <em>документ</em> и <em>аргумент</em> мужского рода, а <em>das Dokument</em> и <em>das Argument</em> среднего. Приставка <em>zer-</em> похожа на русскую <em>раз-/рас-</em> (<em>разорвать</em> — <em>zerreißen</em>), а возвратное <em>sich verschreiben</em> передаёт русское <em>описаться</em>. И есть ложный друг: <em>der Konkurs</em> — банкротство, а не <em>конкурс</em> (<em>der Wettbewerb</em>)."
+        contrast: "Для русскоговорящего суффиксы знакомы: <em>-ung</em> ≈ <em>-ние</em> (<em>Verbesserung</em> — <em>улучшение</em>), <em>-keit/-heit</em> ≈ <em>-ость</em> (<em>Dankbarkeit</em> — <em>благодарность</em>), <em>-ion</em> ≈ <em>-ция</em> (<em>Nation</em> — <em>нация</em>), <em>-ismus</em> ≈ <em>-изм</em>. Но род не копируется: русские <em>-ние</em> и <em>-ство</em> среднего рода, а немецкие <em>-ung</em> и <em>-schaft</em> женского; русские <em>документ</em> и <em>аргумент</em> мужского рода, а <em>das Dokument</em> и <em>das Argument</em> (суффикс <em>-ment</em>) среднего. Приставка <em>zer-</em> похожа на русскую <em>раз-/рас-</em> (<em>разорвать</em> — <em>zerreißen</em>), а возвратное <em>sich verschreiben</em> передаёт русское <em>описаться</em>. И есть ложный друг: <em>der Konkurs</em> — банкротство, а не <em>конкурс</em> (<em>der Wettbewerb</em>)."
       },
       {
         trap: "<em>ver-</em> не всегда обозначает ошибку: <em>verkaufen</em> — продавать, <em>verschreiben</em> без возвратного местоимения — выписывать (<em>ein Medikament verschreiben</em>), а <em>sich einer Sache verschreiben</em> значит посвятить себя чему-то. И <em>verreißen</em> не то же, что <em>zerreißen</em>: критик <em>verreißt</em> книгу, то есть разносит её, а не рвёт."
@@ -1257,10 +1257,10 @@ LINGUAI.addStrings("ru", {
         p: "У многих существительных среднего рода на <em>-um</em> окончание <em>-um</em> отпадает, и на его место приходит <strong>-en</strong>: <em>Gremi|um → Gremi|en</em>, <em>Kriteri|um → Kriteri|en</em>, <em>Spektr|um → Spektr|en</em>, <em>Muse|um → Muse|en</em>. Это не единственная модель: <em>das Visum</em> даёт <em>die Visa</em> (или <em>Visen</em>), <em>das Praktikum</em> — <em>die Praktika</em>, а некоторые недавно вошедшие слова принимают <em>-s</em>. Множественное число проверяют по каждому слову отдельно. Две частые схемы словообразования, не правила без исключений: многие глаголы на <em>-ieren</em> дают существительные на <em>-ation</em> или <em>-ierung</em> (<em>verifizieren → die Verifikation, die Verifizierung</em>); многие прилагательные на <em>-ent</em> и <em>-ant</em> дают существительные на <em>-enz</em> и <em>-anz</em>: <em>konsistent → die Konsistenz</em>, <em>ambivalent → die Ambivalenz</em>, <em>tolerant → die Toleranz</em>. Эти существительные женского рода; производное всё равно нужно проверять по словарю."
       },
       {
-        contrast: "Для русскоговорящего Bildungssprache самый прозрачный регистр немецкого: <em>Prämisse, Konsequenz, obsolet, ambivalent</em> понятны сразу, как <em>тезис, феномен, критерий, консеквенция</em>. Но род и множественное число не копируются: <em>das Kriterium</em> среднего рода, а русское <em>критерий</em> мужского; <em>das Dokument</em> среднего рода, а <em>документ</em> мужского. Опасность в <strong>ложных друзьях</strong>: <em>ordinär</em>, сказанное о человеке или поведении, значит «вульгарный, грубый», а не «ординарный, обычный»; <em>die Konfession</em> — вероисповедание и совпадает с русским <em>конфессия</em> (это не ложный друг), а исповедь в церкви — <em>die Beichte</em>. И латинское множественное число не следует русскому: <em>die Kriterien</em>, а не <em>Kriteria</em>."
+        contrast: "Для русскоговорящего Bildungssprache самый прозрачный регистр немецкого: <em>Prämisse, Konsequenz, obsolet, ambivalent</em> понятны сразу (<em>предпосылка, последствие, устаревший, амбивалентный</em>), как и <em>тезис, феномен, критерий</em>. Но род и множественное число не копируются: <em>das Kriterium</em> среднего рода, а русское <em>критерий</em> мужского; <em>das Dokument</em> среднего рода, а <em>документ</em> мужского. Опасность в <strong>ложных друзьях</strong>: <em>ordinär</em>, сказанное о человеке или поведении, значит «вульгарный, грубый», а не «ординарный, обычный»; <em>die Konfession</em> — вероисповедание и совпадает с русским <em>конфессия</em> (это не ложный друг), а исповедь в церкви — <em>die Beichte</em>. И латинское множественное число не следует русскому: <em>die Kriterien</em>, а не <em>Kriteria</em>."
       },
       {
-        trap: "Не образуй множественное число с <em>-s</em> или исконными окончаниями там, где словарь даёт латинское: <em>die Gremiums</em> и <em>die Kriteriume</em> не существуют. И проверяй ударение: в словах вроде этих Fremdwörter оно падает ближе к концу слова: <em>Phäno<b>men</b>, Prä<b>mis</b>se, konsis<b>tent</b>, verifi<b>zie</b>ren</em>. Русскоговорящий склонен ставить ударение как в русском аналоге, а оно в немецком часто другое."
+        trap: "Не образуй множественное число с <em>-s</em> или исконными окончаниями там, где словарь даёт латинское: <em>die Gremiums</em> и <em>die Kriteriume</em> не существуют. И проверяй ударение по словарю: у Fremdwörter оно падает на разные слоги, ср. <em>Phäno<b>men</b>, Prä<b>mis</b>se, konsis<b>tent</b>, verifi<b>zie</b>ren</em> и <em><b>Gre</b>mium, <b>Spek</b>trum</em>."
       },
       {
         tip: "Один латинизм на абзац даёт точность; пять в одном предложении дают педантизм. Если немецкий эквивалент говорит то же самое, в научно-популярных текстах он часто лучший выбор."
@@ -1281,7 +1281,7 @@ LINGUAI.addStrings("ru", {
         ]
       },
       examples: [
-        { tr: "Этот тезис едва ли можно эмпирически проверить.", note: "verifizieren: глагол на -ieren" },
+        { tr: "Этот тезис едва ли можно эмпирически подтвердить.", note: "verifizieren: глагол на -ieren" },
         { tr: "Предложение было единогласно принято коллегиальным органом.", note: "das Gremium, множественное число die Gremien" },
         { tr: "Его аргументация внутренне непоследовательна.", note: "konsistent, существительное: die Konsistenz" },
         { tr: "Это явление нельзя объяснить одной-единственной причиной.", note: "monokausal: одна причина; ударение падает на sal" },

@@ -298,7 +298,7 @@ LINGUAI.addStrings("ru", {
         p: "Многие немецкие глаголы и прилагательные требуют постоянного предлога, и падеж после него входит в управление: <em>zweifeln an</em> + Dativ, <em>stolz auf</em> + Akkusativ, <em>angewiesen auf</em> + Akkusativ, <em>sich erkundigen nach</em> + Dativ. Один и тот же глагол меняет значение вместе с предлогом: <em>bestehen auf</em> (настаивать на), <em>bestehen aus</em> (состоять из), <em>bestehen in</em> (заключаться в)."
       },
       {
-        contrast: "Для русскоговорящего здесь две ловушки. Первая: предлоги и падежи не совпадают с русскими, и перевод слово в слово даёт ошибку. «Сомневаться <em>в</em> чём-то» это <em>zweifeln an</em> + Dativ, «гордиться <em>чем</em>» (творительный падеж!) это <em>stolz sein auf</em> + Akkusativ, «зависеть <em>от</em>» это <em>abhängen von</em>, «привыкать <em>к</em>» это <em>sich gewöhnen an</em> + Akkusativ. Русский творительный падеж без предлога (<em>гордиться успехом</em>, <em>интересоваться музыкой</em>) по-немецки обычно требует предлога: <em>stolz auf den Erfolg</em>, <em>sich für Musik interessieren</em>. Вторая ловушка: родительный падеж. В русском «нуждаться <em>в</em>», «обвинять <em>в</em>», «отдавать себе отчёт <em>в</em>» требуют предлога, а немецкий формальный язык использует просто родительный: <em>der Hilfe bedürfen</em>, <em>des Betrugs beschuldigen</em>, <em>sich der Risiken bewusst sein</em>. Не бойся родительного: здесь он ещё жив, в отличие от повседневной речи, где его вытесняют предлоги."
+        contrast: "Для русскоговорящего здесь две ловушки. Первая: предлоги и падежи не совпадают с русскими, и перевод слово в слово даёт ошибку. «Сомневаться <em>в</em> чём-то» это <em>zweifeln an</em> + Dativ, «гордиться <em>чем</em>» (творительный падеж!) это <em>stolz sein auf</em> + Akkusativ, «зависеть <em>от</em>» это <em>abhängen von</em>, «привыкать <em>к</em>» это <em>sich gewöhnen an</em> + Akkusativ. Русский творительный падеж без предлога нередко соответствует немецкому обороту с предлогом (<em>гордиться успехом</em> — <em>stolz auf den Erfolg</em>, <em>интересоваться музыкой</em> — <em>sich für Musik interessieren</em>), но не всегда: «пользоваться чем-то» — <em>etwas benutzen</em>, «владеть» — <em>besitzen</em>, и там предлога нет. Вторая ловушка: родительный падеж. В русском «нуждаться <em>в</em>», «обвинять <em>в</em>», «отдавать себе отчёт <em>в</em>» требуют предлога, а немецкий формальный язык использует просто родительный: <em>der Hilfe bedürfen</em>, <em>des Betrugs beschuldigen</em>, <em>sich der Risiken bewusst sein</em>. Не бойся родительного: здесь он ещё жив, в отличие от повседневной речи, где его вытесняют предлоги."
       },
       {
         trap: "<em>sich interessieren für</em>, но <em>interessiert an</em>: у глагола и прилагательного разные предлоги. А с <em>bedürfen</em> дополнение никогда не стоит в аккузативе: <em>Der Plan bedarf einer Überarbeitung</em>, а не <em>eine Überarbeitung</em>. Русское «нуждаться в чём-то» (предложный падеж) здесь сбивает: тянет написать <em>bedürfen an</em> или <em>bedürfen für</em>, но предлога нет."
@@ -337,7 +337,7 @@ LINGUAI.addStrings("ru", {
       "поминать, чтить память (+ Genitiv)",
       "убеждаться в (+ Genitiv)",
       "сомневаться в",
-      "зависеть от, нуждаться в",
+      "зависеть от, быть вынужденным полагаться на",
       "осознающий",
       "гордый (чем-то)",
       "достойный (+ Genitiv)",
@@ -375,12 +375,12 @@ LINGUAI.addStrings("ru", {
       {
         q: "Дополни: «Sie ist sich ___ Risiken durchaus bewusst.»",
         hint: "sich bewusst sein + родительный падеж множественного числа",
-        why: "<b>der</b>: <i>sich einer Sache bewusst sein</i> требует родительного падежа, а родительный падеж множественного числа артикля <i>der</i>."
+        why: "<b>der</b>: <i>sich einer Sache bewusst sein</i> требует родительного падежа; в родительном падеже множественного числа артикль имеет форму <i>der</i>."
       },
       {
         q: "Дополни: «Viele Rentner sind ___ die Hilfe ihrer Kinder angewiesen.»",
         hint: "предлог при angewiesen",
-        why: "<b>auf</b>: <i>angewiesen sein auf</i> + Akkusativ, «зависеть от, нуждаться в»."
+        why: "<b>auf</b>: <i>angewiesen sein auf</i> + Akkusativ, «зависеть от, быть вынужденным полагаться на»."
       },
       {
         q: "Дополни: в первом пропуске относительное местоимение, во втором предлог при bestehen.",

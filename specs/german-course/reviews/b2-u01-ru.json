@@ -1,18 +1,7 @@
 {
-  "bundleHash": "de17653d79da8858332a62d060cab9df18e3bf5699bea99cc311f2f0092d5801",
-  "findings": [
-    {
-      "kind": "spiegazione grammaticale",
-      "msg": "La spiegazione afferma che il Konjunktiv II passato descrive ciò che «avrebbe potuto accadere, ma non è accaduto». La regola non copre correttamente le frasi negative: «Ich hätte das nicht gemacht» può implicare che l’azione sia stata invece compiuta. Descrivere la forma come riferita a una situazione ipotetica o contraria alla realtà nel passato, precisando che la realtà può essere l’opposto anche per le frasi negative.",
-      "path": "merged.lessons[0].theory[0].p"
-    }
-  ],
+  "bundleHash": "a274d887f29e8b01f1ceec1acd78f7d220870251a832a5c5710ecdec493836b5",
+  "findings": [],
   "lang": "ru",
   "unit": "b2-u01",
-  "verdict": "fail",
-  "archived": {
-    "decision": "S3",
-    "date": "2026-11-25",
-    "bundleHash": "de17653d79da8858332a62d060cab9df18e3bf5699bea99cc311f2f0092d5801"
-  }
+  "verdict": "pass"
 }

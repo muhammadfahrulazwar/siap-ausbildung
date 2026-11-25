@@ -27,13 +27,13 @@ LINGUAI.addStrings("ru", {
         p: "Если и условие, и следствие относятся к прошлому, в обеих частях стоит Konjunktiv II в прошедшем: <em>Wenn ich das gewusst hätte, wäre ich früher gekommen</em>. Если следствие относится к настоящему, в нём стоит Konjunktiv II настоящего времени: <em>Hätte ich die Gelegenheit genutzt, wäre ich jetzt in Berlin.</em> После <em>wenn</em> вспомогательный глагол уходит в конец, после Partizip II; в главном предложении, которое идёт следом, вспомогательный глагол стоит на втором месте (после <em>dann</em> он тоже остаётся вторым). Можно опустить <em>wenn</em> и начать с глагола: <em>Hätte ich das gewusst, wäre ich früher gekommen.</em> С частицами <strong>bloß</strong>, <strong>nur</strong> или <strong>doch</strong> та же форма превращается в сожаление: <em>Hätte ich bloß mehr gelernt!</em>"
       },
       {
-        contrast: "Здесь вам знакомо одно: русское условное наклонение тоже стоит в обеих частях, <em>если бы я знал, я бы пришёл</em>. Но у русского «бы» нет различия между настоящим и прошлым: <em>если бы у меня было время</em> может значить и «сейчас», и «тогда». В немецком это разные формы: <em>Wenn ich Zeit hätte</em> (сейчас) и <em>Wenn ich Zeit gehabt hätte</em> (тогда). Второе отличие: в русском «бы» не требует выбора вспомогательного глагола, а в немецком в составных формах его нужно выбрать, <em>hätte</em> или <em>wäre</em>, и поставить после Partizip II: в придаточном с <em>wenn</em> вспомогательный глагол замыкает предложение, а Partizip II стоит перед ним."
+        contrast: "Здесь тебе знакомо одно: русское условное наклонение тоже стоит в обеих частях, <em>если бы я знал, я бы пришёл</em>. Но у русского «бы» нет различия между настоящим и прошлым: <em>если бы у меня было время</em> может значить и «сейчас», и «тогда». В немецком это разные формы: <em>Wenn ich Zeit hätte</em> (сейчас) и <em>Wenn ich Zeit gehabt hätte</em> (тогда). Второе отличие: в русском «бы» не требует выбора вспомогательного глагола, а в немецком в составных формах его нужно выбрать, <em>hätte</em> или <em>wäre</em>, и поставить после Partizip II: в придаточном с <em>wenn</em> вспомогательный глагол замыкает предложение, а Partizip II стоит перед ним."
       },
       {
-        trap: "Из-за русского «бы» легко сказать <em>Wenn ich das wüsste, wäre ich gekommen</em>: форма настоящего в условии, а следствие в прошлом (смешанное условие возможно, но не в этом смысле). Когда и условие, и следствие относятся к прошлому и событие уже не изменить, нужен Konjunktiv II прошедшего в обеих частях: <em>Wenn ich das gewusst hätte, wäre ich gekommen</em>. И <em>Wenn ich das gewusst habe</em> это обычный Perfekt в изъявительном наклонении: он не говорит, что вы не знали. Следите и за глаголами движения: <em>Ich wäre gekommen</em>, а не «Ich hätte gekommen», потому что в Perfekt говорят <em>ich bin gekommen</em>."
+        trap: "Из-за русского «бы» легко сказать <em>Wenn ich das wüsste, wäre ich gekommen</em>: форма настоящего в условии, а следствие в прошлом (смешанное условие возможно, но не в этом смысле). Когда и условие, и следствие относятся к прошлому и событие уже не изменить, нужен Konjunktiv II прошедшего в обеих частях: <em>Wenn ich das gewusst hätte, wäre ich gekommen</em>. И <em>Wenn ich das gewusst habe</em> это обычный Perfekt в изъявительном наклонении: он не говорит, что ты не знал. Следи и за глаголами движения: <em>Ich wäre gekommen</em>, а не «Ich hätte gekommen», потому что в Perfekt говорят <em>ich bin gekommen</em>."
       },
       {
-        tip: "Чтобы не ошибиться с вспомогательным глаголом, сначала подумайте о Perfekt: <em>ich habe gemacht</em> превращается в <em>ich hätte gemacht</em>, <em>ich bin geblieben</em> превращается в <em>ich wäre geblieben</em>. Вспомогательный глагол заменяется своей формой Konjunktiv II, а Partizip II остаётся прежним."
+        tip: "Чтобы не ошибиться с вспомогательным глаголом, сначала подумай о Perfekt: <em>ich habe gemacht</em> превращается в <em>ich hätte gemacht</em>, <em>ich bin geblieben</em> превращается в <em>ich wäre geblieben</em>. Вспомогательный глагол заменяется своей формой Konjunktiv II, а Partizip II остаётся прежним."
       }
     ],
     grammar: {
@@ -94,7 +94,7 @@ LINGUAI.addStrings("ru", {
         why: "Для прошлого нужен Konjunktiv II в прошедшем в обеих частях: <b>gewusst hätte</b> и <b>wäre gekommen</b>. Вторая фраза это реальный факт в Perfekt, третья предположение о настоящем."
       },
       {
-        q: "Вставьте: «Wir ___ gern länger geblieben.» (мы бы остались)",
+        q: "Вставь: «Wir ___ gern länger geblieben.» (мы бы остались)",
         opts: [
           "wären",
           "hätten",
@@ -103,22 +103,22 @@ LINGUAI.addStrings("ru", {
         why: "<i>bleiben</i> в Perfekt берёт <i>sein</i> (<i>wir sind geblieben</i>), значит <b>wären</b>. Конструкции <i>würden ... geblieben</i> в таком виде не существует."
       },
       {
-        q: "Вставьте: «Ich ___ das nicht gemacht.» (я бы этого не сделал)",
+        q: "Вставь: «Ich ___ das nicht gemacht.» (я бы этого не сделал)",
         hint: "Konjunktiv II от haben, ich",
         why: "<b>Hätte</b>: <i>machen</i> в Perfekt берёт <i>haben</i>, а Partizip II <i>gemacht</i> стоит в конце."
       },
       {
-        q: "Вставьте: «Sie ___ fast zu spät gekommen.» (она чуть не опоздала)",
+        q: "Вставь: «Sie ___ fast zu spät gekommen.» (она чуть не опоздала)",
         hint: "Konjunktiv II от sein, sie (она)",
         why: "<b>Wäre</b>: <i>kommen</i> берёт <i>sein</i>. <i>fast</i> с Konjunktiv II указывает на событие, которое почти произошло, но в действительности не произошло."
       },
       {
-        q: "Закончите предложение.",
+        q: "Закончи предложение.",
         tr: "Если бы у нас было больше времени, мы остались бы подольше.",
         why: "<i>Wenn wir mehr Zeit gehabt hätten</i>: после <i>wenn</i> сначала Partizip II <i>gehabt</i>, потом вспомогательный <i>hätten</i> в самом конце."
       },
       {
-        q: "Переведите: «Если бы ты пришёл раньше, ты бы его увидел.» (ты, он)",
+        q: "Переведи: «Если бы ты пришёл раньше, ты бы его увидел.» (ты, он)",
         why: "<i>Wenn du früher gekommen wärst, hättest du ihn gesehen</i>. <i>kommen</i> берёт <i>wäre</i>, <i>sehen</i> берёт <i>hätte</i>. Без <i>wenn</i>: <i>Wärst du früher gekommen, hättest du ihn gesehen</i>."
       },
       {
@@ -222,27 +222,27 @@ LINGUAI.addStrings("ru", {
         why: "С двойным инфинитивом вспомогательный глагол встаёт <b>перед</b> двумя инфинитивами: <i>hätte fragen sollen</i>. В третьем варианте смешаны Partizip II и инфинитив."
       },
       {
-        q: "Вставьте: «Du ___ mir Bescheid sagen sollen.» (тебе надо было)",
+        q: "Вставь: «Du ___ mir Bescheid sagen sollen.» (тебе надо было)",
         hint: "Konjunktiv II от haben, du",
         why: "<b>Hättest</b>: вспомогательный глагол двойного инфинитива всегда <i>haben</i>, здесь во втором лице."
       },
       {
-        q: "Вставьте модальный глагол: «Wir hätten früher losfahren ___.» (мы могли бы выехать)",
+        q: "Вставь модальный глагол: «Wir hätten früher losfahren ___.» (мы могли бы выехать)",
         hint: "мочь, в инфинитиве",
         why: "<b>können</b> в инфинитиве, в самом конце после <i>losfahren</i>: это и есть двойной инфинитив."
       },
       {
-        q: "Закончите предложение.",
+        q: "Закончи предложение.",
         tr: "Мне надо было позвонить тебе вчера.",
         why: "<i>Ich hätte dich gestern anrufen sollen</i>: <i>hätte</i> на втором месте, <i>anrufen sollen</i> в конце. Подойдёт и <i>müssen</i>, он делает обязанность более сильной."
       },
       {
-        q: "Закончите предложение в Perfekt.",
+        q: "Закончи предложение в Perfekt.",
         tr: "Вчера он не смог прийти.",
         why: "<i>Er hat gestern nicht kommen können</i>: вспомогательный <i>hat</i>, потом два инфинитива. Правильно и Präteritum <i>Er konnte gestern nicht kommen</i>, но в этом упражнении нужен Perfekt."
       },
       {
-        q: "Переведите: «Ты должен был мне это сказать.»",
+        q: "Переведи: «Ты должен был мне это сказать.»",
         why: "<i>Du hättest es mir sagen sollen</i> (или <i>müssen</i>): <i>hättest</i> на втором месте, <i>sagen sollen</i> в конце. Можно начать и с <i>Das</i>: <i>Das hättest du mir sagen sollen</i>."
       },
       {
@@ -267,17 +267,17 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "als ob, als wenn",
-        p: "<strong>als ob</strong> и <strong>als wenn</strong> значат <em>как будто, словно</em> и вводят гипотетическое сравнение: впечатление, которое может быть ложным или в истинности которого не уверены. Обычно требуют <strong>Konjunktiv II</strong>, форму которого вы изучаете здесь, и глагол в конце: <em>Er tut so, als ob er nichts wüsste</em> (он делает вид, что ничего не знает). Часто встречаются после <em>so tun</em> (делать вид), <em>aussehen</em> (выглядеть), <em>klingen</em> (звучать), <em>sich benehmen</em> (вести себя)."
+        p: "<strong>als ob</strong> и <strong>als wenn</strong> значат <em>как будто, словно</em> и вводят гипотетическое сравнение: впечатление, которое может быть ложным или в истинности которого не уверены. Обычно требуют <strong>Konjunktiv II</strong>, форму которого ты изучаешь здесь, и глагол в конце: <em>Er tut so, als ob er nichts wüsste</em> (он делает вид, что ничего не знает). Часто встречаются после <em>so tun</em> (делать вид), <em>aussehen</em> (выглядеть), <em>klingen</em> (звучать), <em>sich benehmen</em> (вести себя)."
       },
       {
         h: "Одновременность или предшествование",
         p: "Если воображаемое событие <strong>одновременно</strong>, ставят Konjunktiv II настоящего времени: <em>Du siehst aus, als ob du müde wärst</em>. Если оно <strong>предшествует</strong>, ставят прошедшее: <em>Sie sieht aus, als ob sie nicht geschlafen hätte</em>. Когда <strong>als</strong> стоит один, спрягаемый глагол идёт <strong>сразу после него</strong>, как в вопросе: <em>Du redest, als wärst du der Chef. Mir ist, als hätte ich ihn schon einmal gesehen.</em>"
       },
       {
-        contrast: "По-русски после <em>как будто, словно, будто бы</em> часто стоит обычный индикатив: <em>он делает вид, как будто ничего не знает</em>, <em>она выглядит так, как будто не спала</em>. В немецком на B2 здесь ожидают Konjunktiv II, и различаются два времени: <em>als ob er nichts wüsste</em> (в данный момент ничего не знает) и <em>als ob sie nicht geschlafen hätte</em> (не спала раньше). Сравните <em>как будто он не знает</em> (сейчас) и <em>как будто он не знал</em> (раньше): по-русски разницу несёт время глагола, а по-немецки её передают две формы Konjunktiv II, <em>wüsste</em> и <em>gewusst hätte</em>, и их нужно выбрать. Порядок слов тоже другой: после <em>als ob</em> глагол в конце, после одинокого <em>als</em> сразу следом."
+        contrast: "По-русски после <em>как будто, словно, будто бы</em> часто стоит обычный индикатив: <em>он делает вид, как будто ничего не знает</em>, <em>она выглядит так, как будто не спала</em>. В немецком на B2 здесь ожидают Konjunktiv II, и различаются два времени: <em>als ob er nichts wüsste</em> (в данный момент ничего не знает) и <em>als ob sie nicht geschlafen hätte</em> (не спала раньше). Сравни <em>как будто он не знает</em> (сейчас) и <em>как будто он не знал</em> (раньше): по-русски разницу несёт время глагола, а по-немецки её передают две формы Konjunktiv II, <em>wüsste</em> и <em>gewusst hätte</em>, и их нужно выбрать. Порядок слов тоже другой: после <em>als ob</em> глагол в конце, после одинокого <em>als</em> сразу следом."
       },
       {
-        trap: "Не смешивайте две конструкции: <em>als ob er krank wäre</em> или <em>als wäre er krank</em>, но не «als ob wäre er krank» и не «als er krank wäre». Не путайте этот <em>als</em> и с <em>als</em> сравнительной степени (<em>größer als</em>, «больше, чем»), и с временным <em>als</em> (<em>Als ich jung war</em>, «когда я был молод»): здесь сразу после него стоит глагол в Konjunktiv II. Русский индикатив после «как будто» переносить в немецкий не стоит: Konjunktiv II подчёркивает гипотетичность сравнения, и на уровне B2 ожидают <em>wüsste</em>; <em>als ob er nichts weiß</em> встречается, но в учебном задании это не лучший выбор."
+        trap: "Не смешивай две конструкции: <em>als ob er krank wäre</em> или <em>als wäre er krank</em>, но не «als ob wäre er krank» и не «als er krank wäre». Не путай этот <em>als</em> и с <em>als</em> сравнительной степени (<em>größer als</em>, «больше, чем»), и с временным <em>als</em> (<em>Als ich jung war</em>, «когда я был молод»): здесь сразу после него стоит глагол в Konjunktiv II. Русский индикатив после «как будто» переносить в немецкий не стоит: Konjunktiv II подчёркивает гипотетичность сравнения, и на уровне B2 ожидают <em>wüsste</em>; <em>als ob er nichts weiß</em> встречается в живой речи, но в письменной работе на уровне B2 ожидают Konjunktiv II."
       },
       {
         tip: "В разговорной речи часто слышится <em>würde</em> + инфинитив вместо собственной формы: <em>Sie tut so, als ob sie mich nicht kennen würde.</em> Но с <em>sein</em>, <em>haben</em> и модальными лучше собственная форма: <em>als ob er krank wäre</em>."
@@ -337,17 +337,17 @@ LINGUAI.addStrings("ru", {
         why: "С <b>als ob</b> глагол стоит в конце; с одиноким <b>als</b> он идёт сразу следом (<i>als hätte sie nicht geschlafen</i>). Второй и третий варианты смешивают обе конструкции."
       },
       {
-        q: "Вставьте: «Du redest, als ___ du der Chef.» (был бы)",
+        q: "Вставь: «Du redest, als ___ du der Chef.» (был бы)",
         hint: "Konjunktiv II от sein, du; после als глагол идёт сразу",
         why: "<b>Wärst</b> (или <i>wärest</i>): после одинокого <i>als</i> спрягаемый глагол стоит сразу за ним."
       },
       {
-        q: "Вставьте: «Er benimmt sich, als ob nichts passiert ___.» (как будто ничего не случилось)",
+        q: "Вставь: «Er benimmt sich, als ob nichts passiert ___.» (как будто ничего не случилось)",
         hint: "Konjunktiv II от sein",
         why: "<b>Wäre</b>: <i>passieren</i> в Perfekt берёт <i>sein</i>, а после <i>als ob</i> вспомогательный глагол замыкает предложение."
       },
       {
-        q: "Закончите предложение.",
+        q: "Закончи предложение.",
         tr: "У меня такое чувство, что я его уже когда-то видел.",
         why: "<i>Mir ist, als hätte ich ihn schon einmal gesehen</i>: после <i>als</i> глагол <i>hätte</i> идёт сразу, а Partizip II <i>gesehen</i> в конце."
       },
@@ -363,12 +363,12 @@ LINGUAI.addStrings("ru", {
         why: "Первые три верны: <i>als ob</i> и <i>als wenn</i> с глаголом в конце, <i>als</i> с глаголом сразу после. В 4 и 5 смешаны две конструкции."
       },
       {
-        q: "Расставьте слова по порядку.",
+        q: "Расставь слова по порядку.",
         tr: "Она делает вид, что меня не знает.",
         why: "<i>Sie tut so, als ob sie mich nicht kennen würde.</i> После <i>als ob</i> спрягаемый глагол <i>würde</i> замыкает предложение, перед ним инфинитив."
       },
       {
-        q: "Переведите: «Он ведёт себя так, как будто ничего не случилось.» (он; допустим и вариант с «делает вид»)",
+        q: "Переведи: «Он ведёт себя так, как будто ничего не случилось.»",
         why: "<i>Er benimmt sich, als ob nichts passiert wäre</i>, или <i>als wäre nichts passiert</i>. Вместо <i>passiert</i> подойдёт <i>geschehen</i>, а вместо <i>sich benehmen</i> можно сказать <i>so tun</i>, тогда смысл смещается к «делает вид»."
       },
       {
@@ -389,7 +389,7 @@ LINGUAI.addStrings("ru", {
     ],
     theory: [
       {
-        p: "Десять вопросов по всему разделу. Чтобы пройти, нужно набрать 70%. Не заглядывайте в уроки, пока отвечаете: если что-то не помните, лучше вернуться и повторить."
+        p: "Десять вопросов по всему разделу. Чтобы пройти, нужно набрать 70%. Не заглядывай в уроки, пока отвечаешь: если что-то не помнишь, лучше вернуться и повторить."
       }
     ],
     exercises: [
@@ -402,22 +402,22 @@ LINGUAI.addStrings("ru", {
         why: "<i>lernen</i> в Perfekt берёт <i>haben</i>: <i>hätte gelernt</i>."
       },
       {
-        q: "Вставьте: «Wenn ich das gewusst ___, wäre ich gekommen.»",
+        q: "Вставь: «Wenn ich das gewusst ___, wäre ich gekommen.»",
         hint: "Konjunktiv II от haben, ich",
         why: "<b>Hätte</b> в конце предложения с <i>wenn</i>, после Partizip II <i>gewusst</i>."
       },
       {
-        q: "Вставьте модальный глагол: «Du hättest mich anrufen ___.» (ты мог бы)",
+        q: "Вставь модальный глагол: «Du hättest mich anrufen ___.» (ты мог бы)",
         hint: "мочь, в инфинитиве",
         why: "<b>können</b>: двойной инфинитив, модальный глагол остаётся в инфинитиве в конце."
       },
       {
-        q: "Вставьте: «Er tut so, als ob er nichts ___.» (знал бы)",
+        q: "Вставь: «Er tut so, als ob er nichts ___.» (знал бы)",
         hint: "Konjunktiv II от wissen",
         why: "<b>Wüsste</b>: Konjunktiv II от <i>wissen</i>, в конце после <i>als ob</i>."
       },
       {
-        q: "Вставьте: «Ich ___ nie weggefahren.» (я бы никогда не уехал)",
+        q: "Вставь: «Ich ___ nie weggefahren.» (я бы никогда не уехал)",
         opts: [
           "wäre",
           "hätte",
@@ -484,7 +484,7 @@ LINGUAI.addStrings("ru", {
         trap: "В русском порядок слов свободен, поэтому после придаточного можно сказать <em>если идёт дождь, мы остаёмся</em>. В немецком предложение с <em>wenn</em> занимает первое место, и глагол идёт сразу за ним: <em>Wenn es regnet, bleiben wir</em>, а не «Wenn es regnet, wir bleiben». С <em>haben</em> и <em>sein</em> в предложении с <em>wenn</em> обычно ставят <em>hätte</em> и <em>wäre</em>: <em>Wenn ich Zeit hätte</em> встречается чаще, чем <em>Wenn ich Zeit haben würde</em>, которое возможно, но тяжеловесно."
       },
       {
-        tip: "Чтобы выбрать тип, спросите себя, как вы представляете условие. Открытое, то есть возможное: изъявительное наклонение. Воображаемое, маловероятное или противоречащее сегодняшним фактам: <em>hätte, wäre, würde</em>. Противоречащее тому, что было: Partizip II и <em>hätte</em> или <em>wäre</em> (в придаточном с <em>wenn</em>: <em>Wenn ich Zeit gehabt hätte</em>, в главном: <em>wäre ich gekommen</em>)."
+        tip: "Чтобы выбрать тип, спроси себя, как ты представляешь условие. Открытое, то есть возможное: изъявительное наклонение. Воображаемое, маловероятное или противоречащее сегодняшним фактам: <em>hätte, wäre, würde</em>. Противоречащее тому, что было: Partizip II и <em>hätte</em> или <em>wäre</em> (в придаточном с <em>wenn</em>: <em>Wenn ich Zeit gehabt hätte</em>, в главном: <em>wäre ich gekommen</em>)."
       }
     ],
     grammar: {
@@ -560,22 +560,22 @@ LINGUAI.addStrings("ru", {
         why: "Смешанный случай: условие относится к прошлому (<b>angenommen hätte</b>), следствие к настоящему (<b>würde ... wohnen</b>), как говорит <i>jetzt</i>."
       },
       {
-        q: "Вставьте: «Wenn ich du ___, würde ich das Angebot annehmen.»",
+        q: "Вставь: «Wenn ich du ___, würde ich das Angebot annehmen.»",
         hint: "Konjunktiv II от sein, ich",
         why: "<b>Wäre</b>: <i>Wenn ich du wäre</i> это устойчивая формула совета, с <i>wäre</i> в конце предложения с <i>wenn</i>."
       },
       {
-        q: "Закончите предложение.",
+        q: "Закончи предложение.",
         tr: "Если погода хорошая, мы идём в поход.",
         why: "<i>Wenn das Wetter schön ist, gehen wir wandern</i>: <i>ist</i> в конце предложения с <i>wenn</i>, потом главное предложение начинается с глагола <i>gehen</i>."
       },
       {
-        q: "Закончите предложение.",
+        q: "Закончи предложение.",
         tr: "Если бы ты меня спросил, я бы тебе помог.",
         why: "<i>Wenn du mich gefragt hättest, hätte ich dir geholfen</i>: Konjunktiv II в прошедшем в обеих частях."
       },
       {
-        q: "Переведите: «Если бы у меня было больше денег, я работал бы меньше.»",
+        q: "Переведи: «Если бы у меня было больше денег, я работал бы меньше.»",
         why: "<i>Wenn ich mehr Geld hätte, würde ich weniger arbeiten</i>. Без <i>wenn</i>: <i>Hätte ich mehr Geld, würde ich weniger arbeiten</i>."
       },
       {
@@ -600,7 +600,7 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Другие союзы условия",
-        p: "<strong>falls</strong> (<em>в случае, если</em>) подаёт условие как возможное, но не обязательное: <em>Falls du Hilfe brauchst, ruf mich an.</em> <strong>sofern</strong> (<em>при условии, что; если только</em>) более официальный союз: <em>Sofern nichts dazwischenkommt, sind wir um acht da.</em> <strong>vorausgesetzt</strong> (<em>при условии, что</em>) употребляется с <em>dass</em> и глаголом в конце или с главным предложением после запятой: <em>Wir grillen, vorausgesetzt, das Wetter ist gut.</em> После <strong>es sei denn</strong> (<em>разве что, если только не</em>) идёт предложение с глаголом на втором месте: <em>Wir fahren morgen los, es sei denn, es schneit.</em>"
+        p: "<strong>falls</strong> (<em>в случае, если</em>) подаёт условие как возможное, но не обязательное: <em>Falls du Hilfe brauchst, ruf mich an.</em> <strong>sofern</strong> (<em>при условии, что; если</em>) более официальный союз: <em>Sofern nichts dazwischenkommt, sind wir um acht da.</em> <strong>vorausgesetzt</strong> (<em>при условии, что</em>) употребляется с <em>dass</em> и глаголом в конце или с главным предложением после запятой: <em>Wir grillen, vorausgesetzt, das Wetter ist gut.</em> После <strong>es sei denn</strong> (<em>разве что, если только не</em>) идёт предложение с глаголом на втором месте: <em>Wir fahren morgen los, es sei denn, es schneit.</em>"
       },
       {
         h: "Условие без wenn и официальный регистр",
@@ -610,7 +610,7 @@ LINGUAI.addStrings("ru", {
         contrast: "После <em>в случае, если</em>, <em>при условии, что</em>, <em>если только не</em> русский не требует особого наклонения: условие стоит в обычном изъявительном наклонении, <em>в случае, если у вас возникнут вопросы</em>. Так же и в немецком: открытое условие с <em>falls</em> и <em>sofern</em> выражается <strong>изъявительным наклонением</strong>, <em>falls es regnet</em>, <em>sofern nichts dazwischenkommt</em>. Если нужно подать его как более отдалённое, можно поставить Konjunktiv II: <em>Falls du Hilfe brauchen solltest, ...</em> Официальное <em>Sollten Sie Fragen haben</em> соответствует русскому «в случае, если у вас возникнут вопросы» или «если у вас вдруг появятся вопросы»."
       },
       {
-        trap: "Здесь русский обманывает: <em>если только не пойдёт дождь</em> содержит настоящее отрицание «не», и по-русски оно логично. По-немецки <em>es sei denn</em> уже само означает «разве что», и <em>nicht</em> обычно не нужно: <em>es sei denn, es regnet</em>. Здесь с <em>nicht</em> фраза скажет обратное: «если только дождя не будет». И после <em>es sei denn</em> глагол стоит на втором месте, а не в конце."
+        trap: "Здесь русский обманывает: <em>если только не пойдёт дождь</em> содержит настоящее отрицание «не», и по-русски оно логично. По-немецки <em>es sei denn</em> уже само означает «разве что», и <em>nicht</em> обычно не нужно: <em>es sei denn, es regnet</em> («разве что пойдёт дождь»). Добавленное <em>nicht</em> перевернуло бы исключение: <em>es sei denn, es regnet nicht</em> значит «разве что дождя не будет». И после <em>es sei denn</em> глагол стоит на втором месте, а не в конце."
       },
       {
         tip: "В разговорной речи почти всегда хватает <em>wenn</em>; <em>falls</em> полезен, когда хочется подчеркнуть, что этого может и не случиться (<em>Falls ich mich verspäte, ...</em>). В официальных письмах <em>Sollten Sie ...</em> сразу звучит профессионально."
@@ -623,7 +623,7 @@ LINGUAI.addStrings("ru", {
         head: ["", "пример", "по-русски"],
         rows: [
           ["falls", "Falls du Hilfe brauchst, ruf mich an.", "в случае, если"],
-          ["sofern", "Sofern nichts dazwischenkommt, ...", "при условии, что; если только"],
+          ["sofern", "Sofern nichts dazwischenkommt, ...", "при условии, что; если"],
           ["es sei denn", "..., es sei denn, es schneit.", "разве что, если только не"],
           ["без wenn", "Sollten Sie Fragen haben, ...", "в случае, если"]
         ]
@@ -631,7 +631,7 @@ LINGUAI.addStrings("ru", {
       examples: [
         { tr: "Если тебе понадобится помощь, позвони мне.", note: "falls: возможное условие, изъявительное наклонение" },
         { tr: "Если ничего не помешает, мы будем там в восемь.", note: "sofern: официально; dazwischenkommen = случиться чему-то непредвиденному" },
-        { tr: "Мы выезжаем завтра, если только не пойдёт снег.", note: "es sei denn: никакого «не» по-немецки" },
+        { tr: "Мы выезжаем завтра, если только не пойдёт снег.", note: "es sei denn: «не» из русского «если только не» по-немецки не повторяется" },
         { tr: "Если бы я знал, я бы пришёл.", note: "без wenn: глагол на первом месте" },
         { tr: "В случае, если у вас возникнут вопросы, обращайтесь к нам.", note: "Sollten Sie ...: формула писем" },
         { tr: "В экстренном случае звоните по этому номеру.", note: "im Notfall: существительное вместо предложения" }
@@ -671,22 +671,22 @@ LINGUAI.addStrings("ru", {
         why: "<b>Sollten Sie ...</b> на первом месте, с <i>Sie</i> и <i>sich wenden an</i>, это формула писем и деловой почты. Две другие фразы на «ты» и разговорные."
       },
       {
-        q: "Вставьте: «___ du Hilfe brauchst, ruf mich an.» (в случае, если; не wenn)",
+        q: "Вставь: «___ du Hilfe brauchst, ruf mich an.» (в случае, если; не wenn)",
         hint: "союз для возможного условия",
         why: "<b>Falls</b>: подаёт условие как возможное, но не обязательное, и отправляет глагол <i>brauchst</i> в конец."
       },
       {
-        q: "Вставьте без wenn: «___ ich das gewusst, wäre ich gekommen.»",
+        q: "Вставь без wenn: «___ ich das gewusst, wäre ich gekommen.»",
         hint: "глагол на первом месте, Konjunktiv II от haben",
         why: "<b>Hätte</b>: без <i>wenn</i> спрягаемый глагол открывает предложение, а главное предложение начинается с <i>wäre</i>."
       },
       {
-        q: "Закончите предложение.",
+        q: "Закончи предложение.",
         tr: "Мы выезжаем завтра, если только не пойдёт снег.",
         why: "<i>es sei denn</i> это устойчивая формула: после <i>es</i> два слова, потом запятая и предложение с глаголом на втором месте."
       },
       {
-        q: "Сопоставьте каждое выражение с его значением.",
+        q: "Сопоставь каждое выражение с его значением.",
         pairs: [
           "в случае, если",
           "при условии, что",
@@ -695,12 +695,12 @@ LINGUAI.addStrings("ru", {
         ]
       },
       {
-        q: "Расставьте слова по порядку.",
+        q: "Расставь слова по порядку.",
         tr: "В случае, если у вас возникнут вопросы, обращайтесь к нам.",
         why: "<i>Sollten Sie Fragen haben, wenden Sie sich bitte an uns.</i> <i>Sollten</i> открывает условие, <i>haben</i> его закрывает; главное предложение начинается с глагола <i>wenden</i>."
       },
       {
-        q: "Переведите без wenn: «Если бы я знал это, я бы пришёл.»",
+        q: "Переведи без wenn: «Если бы я знал это, я бы пришёл.»",
         why: "<i>Hätte ich das gewusst, wäre ich gekommen</i>. Можно добавить <i>dann</i>: <i>Hätte ich das gewusst, dann wäre ich gekommen</i>."
       },
       {
@@ -725,7 +725,7 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Нереальные желания",
-        p: "Желание, поданное как далёкое от сегодняшней действительности, или сожаление о прошлом, имеет форму условия без следствия, с <strong>Konjunktiv II</strong> и обычно с частицей, которая усиливает желание или сожаление (она не обязательна): <strong>bloß</strong>, <strong>nur</strong> или <strong>doch</strong>. С <em>wenn</em> глагол уходит в конец: <em>Wenn ich bloß mehr Zeit hätte!</em> Без <em>wenn</em> глагол идёт на первое место: <em>Hätte ich nur nicht so viel gegessen! Wäre ich doch zu Hause geblieben!</em> Для настоящего употребляют и <em>würde</em>: <em>Wenn es doch endlich regnen würde!</em>"
+        p: "Желание, нереальное для настоящего, или сожаление о прошлом, имеет форму условия без следствия, с <strong>Konjunktiv II</strong> и обычно с частицей, которая усиливает желание или сожаление (она не обязательна): <strong>bloß</strong>, <strong>nur</strong> или <strong>doch</strong>. С <em>wenn</em> глагол уходит в конец: <em>Wenn ich bloß mehr Zeit hätte!</em> Без <em>wenn</em> глагол идёт на первое место: <em>Hätte ich nur nicht so viel gegessen! Wäre ich doch zu Hause geblieben!</em> Для настоящего употребляют и <em>würde</em>: <em>Wenn es doch endlich regnen würde!</em>"
       },
       {
         h: "bloß в приказах и nur в условии",
@@ -735,10 +735,10 @@ LINGUAI.addStrings("ru", {
         contrast: "Русский выражает то же желание с помощью <em>если бы только</em>, <em>вот бы</em>, <em>эх, если бы</em>, <em>лучше бы</em>: <em>Если бы только у меня было больше времени! Лучше бы я остался дома!</em> Немецкие <em>bloß</em>, <em>nur</em> и <em>doch</em> не стоят в начале, как <em>если бы только</em>: они вставляются внутрь предложения, обычно после подлежащего и местоимений и перед отрицанием: <em>Hätte ich nur nicht so viel gegessen! Wenn du es mir bloß früher gesagt hättest!</em> Точное место зависит и от того, что хочется выделить. Русское «бы» здесь тоже есть, но в немецком его роль целиком берёт Konjunktiv II."
       },
       {
-        trap: "<em>nur</em> и <em>bloß</em> здесь не значат «только» в смысле «лишь»: <em>Wenn ich bloß mehr Zeit hätte!</em> не ограничивает время («только больше времени и ничего больше»), это желание «если бы у меня было больше времени!». А <em>doch</em> в желании это не <em>doch</em> ответа: <em>Doch!</em> на отрицательный вопрос значит «нет, как раз да» (по-русски обычное «да» тут двусмысленно), а в желании <em>doch</em> лишь усиливает его. Приказ <em>Mach das bloß nicht!</em> русский слышит как «только не делай этого!», с тем же настойчивым тоном."
+        trap: "<em>nur</em> и <em>bloß</em> здесь не значат «только» в смысле «лишь»: <em>Wenn ich bloß mehr Zeit hätte!</em> не ограничивает время («только больше времени и ничего больше»), это желание «если бы у меня было больше времени!». А <em>doch</em> в желании это не <em>doch</em> ответа: <em>Doch!</em> на отрицательный вопрос значит «да, вопреки отрицанию в вопросе» (по-русски простое «да» тут двусмысленно), а в желании <em>doch</em> лишь усиливает его. Приказ <em>Mach das bloß nicht!</em> русский слышит как «только не делай этого!», с тем же настойчивым тоном."
       },
       {
-        tip: "Три частицы в желаниях почти взаимозаменяемы; <em>doch</em> усиливает желание или сожаление так же, как и остальные, а выбор зависит от контекста и интонации, а не от регистра: <em>Hätte ich doch ...!</em> слышится и в повседневной беседе. Чтобы не ошибиться в порядке слов, сначала запишите фразу без частицы, а потом вставьте её после подлежащего и возможных местоимений."
+        tip: "Три частицы в желаниях близки по значению и различаются лишь оттенком: выбор зависит от контекста и интонации, а не от регистра: <em>Hätte ich doch ...!</em> слышится и в повседневной беседе. Чтобы не ошибиться в порядке слов, сначала запиши фразу без частицы, а потом вставь её после подлежащего и возможных местоимений."
       }
     ],
     grammar: {
@@ -757,7 +757,7 @@ LINGUAI.addStrings("ru", {
         { tr: "Если бы я только не съел так много!", note: "глагол на первом месте, nur перед nicht" },
         { tr: "Лучше бы я остался дома!", note: "doch: желание о прошлом" },
         { tr: "Если бы наконец пошёл дождь!", note: "würde + инфинитив в настоящем" },
-        { tr: "Только не делай этого!", note: "bloß в приказе: настойчивое предупреждение: тон, тревожный или угрожающий, зависит от контекста" },
+        { tr: "Только не делай этого!", note: "bloß в приказе: настойчивое предупреждение, тон (тревожный или угрожающий) зависит от контекста" },
         { tr: "Будь у тебя хоть немного терпения, ты бы справился.", note: "nur в полном условном предложении: ограничивает то, что следует дальше" }
       ]
     },
@@ -795,22 +795,22 @@ LINGUAI.addStrings("ru", {
         why: "В приказе <b>bloß</b> делает запрет настойчивым; тон зависит от контекста (тревога или угроза). Здесь оно не ограничивает действие, как «лишь»; «только не» передаёт предостережение."
       },
       {
-        q: "Вставьте частицу: «Hätte ich ___ nicht so viel gegessen!»",
+        q: "Вставь частицу: «Hätte ich ___ nicht so viel gegessen!»",
         hint: "частица сожаления, перед nicht",
         why: "<b>nur</b>, <b>bloß</b> или <b>doch</b>: все три усиливают сожаление и стоят перед <i>nicht</i>."
       },
       {
-        q: "Вставьте: «___ ich doch zu Hause geblieben!»",
+        q: "Вставь: «___ ich doch zu Hause geblieben!»",
         hint: "глагол на первом месте, Konjunktiv II от sein",
         why: "<b>Wäre</b>: <i>bleiben</i> берёт <i>sein</i>, а без <i>wenn</i> спрягаемый глагол открывает предложение."
       },
       {
-        q: "Закончите предложение.",
+        q: "Закончи предложение.",
         tr: "Если бы наконец пошёл дождь!",
         why: "<i>Wenn es doch endlich regnen würde!</i> В настоящем часто употребляют <i>würde</i> + инфинитив; <i>würde</i> замыкает предложение с <i>wenn</i>."
       },
       {
-        q: "Сопоставьте каждое выражение с его значением.",
+        q: "Сопоставь каждое выражение с его значением.",
         pairs: [
           "Если бы только ...!",
           "наконец",
@@ -819,12 +819,12 @@ LINGUAI.addStrings("ru", {
         ]
       },
       {
-        q: "Расставьте слова по порядку.",
+        q: "Расставь слова по порядку.",
         tr: "Если бы я только не съел так много!",
         why: "<i>Hätte ich nur nicht so viel gegessen!</i> Глагол на первом месте, потом подлежащее, частица <i>nur</i>, отрицание и Partizip II в конце."
       },
       {
-        q: "Переведите: «Если бы ты только сказал мне это раньше!»",
+        q: "Переведи: «Если бы ты только сказал мне это раньше!»",
         why: "<i>Wenn du es mir bloß früher gesagt hättest!</i> или <i>Hättest du es mir bloß früher gesagt!</i> Вместо <i>bloß</i> подойдут <i>nur</i> и <i>doch</i>."
       },
       {
@@ -845,22 +845,22 @@ LINGUAI.addStrings("ru", {
     ],
     theory: [
       {
-        p: "Десять вопросов по всему разделу. Чтобы пройти, нужно набрать 70%. Не заглядывайте в уроки, пока отвечаете: если что-то не помните, лучше вернуться и повторить."
+        p: "Десять вопросов по всему разделу. Чтобы пройти, нужно набрать 70%. Не заглядывай в уроки, пока отвечаешь: если что-то не помнишь, лучше вернуться и повторить."
       }
     ],
     exercises: [
       {
-        q: "Вставьте: «Wenn er früher losgefahren ___, hätte er den Zug erreicht.»",
+        q: "Вставь: «Wenn er früher losgefahren ___, hätte er den Zug erreicht.»",
         hint: "Konjunktiv II от sein, er",
         why: "<b>Wäre</b>: <i>losfahren</i> берёт <i>sein</i>, а Konjunktiv II в прошедшем замыкает предложение с <i>wenn</i>."
       },
       {
-        q: "Вставьте: «Wir kommen, es sei denn, es ___ etwas dazwischen.»",
+        q: "Вставь: «Wir kommen, es sei denn, es ___ etwas dazwischen.»",
         hint: "dazwischenkommen, изъявительное наклонение, настоящее время",
         why: "<b>kommt</b>: в этом примере после <i>es sei denn</i> идёт предложение в изъявительном наклонении, с глаголом на втором месте и частицей <i>dazwischen</i> в конце."
       },
       {
-        q: "Вставьте официальную формулу: «___ Sie Fragen haben, wenden Sie sich an uns.»",
+        q: "Вставь официальную формулу: «___ Sie Fragen haben, wenden Sie sich an uns.»",
         hint: "модальный глагол на первом месте",
         why: "<b>Sollten</b>: условие без <i>wenn</i> из официальных писем, с <i>haben</i> в конце."
       },
@@ -883,7 +883,7 @@ LINGUAI.addStrings("ru", {
         why: "<i>es sei denn</i> уже значит «если только не», поэтому <i>nicht</i> здесь обратило бы условие; глагол стоит на втором месте (<i>ich bin krank</i>)."
       },
       {
-        q: "Закончите следствием, которое относится к настоящему (смешанное условие): «Hätte ich gestern nicht so viel gearbeitet, ...»",
+        q: "Закончи следствием, которое относится к настоящему (смешанное условие): «Hätte ich gestern nicht so viel gearbeitet, ...»",
         opts: [
           "wäre ich jetzt nicht so müde.",
           "wäre ich jetzt nicht so müde gewesen.",
@@ -892,12 +892,12 @@ LINGUAI.addStrings("ru", {
         why: "Смешанный случай: условие в прошлом, следствие относится к настоящему (<i>jetzt</i>), значит Konjunktiv II настоящего: <b>wäre ... müde</b>."
       },
       {
-        q: "Закончите предложение.",
+        q: "Закончи предложение.",
         tr: "Если бы у меня было больше времени, я бы чаще занимался спортом.",
         why: "<i>Wenn ich mehr Zeit hätte, würde ich öfter Sport machen</i>: нереальное в настоящем, <i>hätte</i> в конце и <i>würde</i> в начале главного предложения."
       },
       {
-        q: "Закончите предложение без wenn.",
+        q: "Закончи предложение без wenn.",
         tr: "Если бы я знал, я бы тебе помог.",
         why: "<i>Hätte ich das gewusst, hätte ich dir geholfen</i>: первое <i>hätte</i> открывает условие, второе открывает главное предложение."
       },
@@ -1180,11 +1180,11 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "ohne ... zu, statt ... zu",
-        p: "<strong>ohne ... zu</strong> (<em>без того чтобы</em> + инфинитив) и <strong>statt / anstatt ... zu</strong> (<em>вместо того чтобы</em> + инфинитив) образуют инфинитивный оборот, чей подразумеваемый субъект (в примерах ниже) совпадает с <strong>подлежащим</strong> главного предложения. <em>zu</em> + инфинитив стоит в конце: <em>Er ging, ohne sich zu verabschieden. Statt zu warten, rief sie sofort an. Anstatt zu lernen, sieht er fern.</em> С отделяемой приставкой <em>zu</em> встаёт между приставкой и глаголом: <em>ohne nachzudenken, statt fernzusehen</em>."
+        p: "<strong>ohne ... zu</strong> (<em>без того чтобы</em> + инфинитив) и <strong>statt / anstatt ... zu</strong> (<em>вместо того чтобы</em> + инфинитив) образуют инфинитивный оборот, чей подразумеваемый субъект совпадает с <strong>подлежащим</strong> главного предложения. <em>zu</em> + инфинитив стоит в конце: <em>Er ging, ohne sich zu verabschieden. Statt zu warten, rief sie sofort an. Anstatt zu lernen, sieht er fern.</em> С отделяемой приставкой <em>zu</em> встаёт между приставкой и глаголом: <em>ohne nachzudenken, statt fernzusehen</em>."
       },
       {
         h: "ohne dass, anstatt dass",
-        p: "Если у действия во второй части <strong>другой</strong> субъект, чем в главном предложении, и его нужно назвать, вместо инфинитива нужны <strong>ohne dass</strong> или <strong>anstatt dass</strong> со спрягаемым глаголом в конце. <em>Er ging, ohne dass ich es merkte</em> (он ушёл так, что я этого не заметил). <em>Anstatt dass du alles allein machst, helfen wir dir</em> (вместо того чтобы ты всё делал один, мы тебе поможем; в немецком презенс со значением будущего). Конструкция с <em>dass</em> возможна и при одном подлежащем (<em>Anstatt dass du hilfst, schaust du nur zu</em>), но тогда естественнее оборот с <em>zu</em>."
+        p: "Если у действия во второй части <strong>другой</strong> субъект, чем в главном предложении, и его нужно назвать, вместо инфинитива нужны <strong>ohne dass</strong> или <strong>anstatt dass</strong> со спрягаемым глаголом в конце. <em>Er ging, ohne dass ich es merkte</em> (он ушёл, а я этого не заметил). <em>Anstatt dass du alles allein machst, helfen wir dir</em> (вместо того чтобы ты всё делал один, мы тебе поможем). Конструкция с <em>dass</em> возможна и при одном подлежащем (<em>Anstatt dass du hilfst, schaust du nur zu</em>), но тогда естественнее оборот с <em>zu</em>."
       },
       {
         contrast: "Русскому «не попрощавшись» соответствует <em>ohne sich zu verabschieden</em>, а «вместо того чтобы ждать» — <em>statt zu warten</em>, и русский деепричастный оборот тоже требует одного и того же подлежащего. Но есть различия. Во-первых, в русском «не» входит в деепричастие («не прочитав»), а в немецком отрицание уже заключено в <em>ohne</em>, поэтому второго <em>nicht</em> не нужно. Во-вторых, при другом подлежащем деепричастие невозможно, и по-русски приходится менять конструкцию («так, что я не заметил»); по-немецки для этого есть <em>ohne dass ich es merkte</em> с глаголом в конце. В-третьих, <em>zu</em> + инфинитив уходит в конец своего инфинитивного оборота, после всех его дополнений: <em>ohne den Vertrag zu lesen</em>, «не прочитав договор»."
@@ -1212,7 +1212,7 @@ LINGUAI.addStrings("ru", {
         { tr: "Вместо того чтобы ждать, она сразу позвонила.", note: "statt ... zu в начале, затем глагол главного предложения" },
         { tr: "Она подписала договор, не прочитав его.", note: "zu + инфинитив после всех дополнений" },
         { tr: "Вместо того чтобы учиться, он смотрит телевизор.", note: "anstatt ... zu; fernsehen отделяемый" },
-        { tr: "Он ушёл так, что я этого не заметил.", note: "ohne dass: другое подлежащее, обычно индикатив" },
+        { tr: "Он ушёл, а я этого не заметил.", note: "ohne dass: другое подлежащее, обычно индикатив" },
         { tr: "Вместо того чтобы помогать, ты только смотришь.", note: "anstatt dass: возможно и при одном подлежащем" }
       ]
     },
@@ -1224,7 +1224,7 @@ LINGUAI.addStrings("ru", {
       "подпись",
       "подписывать",
       "прощаться",
-      "наблюдать со стороны, бездействовать",
+      "наблюдать, смотреть со стороны",
       "размышлять (über + Akkusativ: о)",
       "замечать",
       "просто, попросту",
@@ -1241,7 +1241,7 @@ LINGUAI.addStrings("ru", {
         why: "<b>ohne ... zu</b> + инфинитив в конце: <i>ohne sich zu verabschieden</i>. Возвратное местоимение стоит перед <i>zu</i>, а само <i>zu</i> опускать нельзя."
       },
       {
-        q: "Как сказать «Он ушёл так, что я этого не заметил»?",
+        q: "Как сказать «Он ушёл, а я этого не заметил»?",
         opts: [
           "Er ging, ohne dass ich es merkte.",
           "Er ging, ohne mich es zu merken.",
@@ -1379,7 +1379,7 @@ LINGUAI.addStrings("ru", {
         p: "<strong>Herr</strong> тоже склоняется так: <em>-n</em> в единственном числе и <em>-en</em> во множественном. В письмах и сообщениях это встречается постоянно: <em>Sehr geehrter Herr Müller</em> (именительный падеж, в обращении), но <em>Ich habe Herrn Müller eine Mail geschrieben</em> (дательный падеж) и <em>Kennen Sie Herrn Müller?</em> (винительный падеж). <em>Meine Damen und Herren</em> — множественное число."
       },
       {
-        contrast: "Русское существительное тоже меняет окончание по падежам (<em>клиент, клиента, клиенту</em>), а в немецком падеж обычно показывает артикль, а не само слово: <em>der Tisch, den Tisch, dem Tisch</em>. Слабое склонение — исключение, где окончание меняется и у слова: <em>der Kunde, den Kunden</em>. Привычка к русским окончаниям здесь не помогает: падежи не совпадают. В русском винительный падеж одушевлённого совпадает с родительным («вижу клиента»), а в немецком <em>den Kunden</em> — винительный, и родительный здесь <em>des Kunden</em>. К тому же <em>-n</em> похоже на множественное число: <em>den Kunden</em> может быть одним клиентом (винительный единственного числа) или несколькими клиентами (дательный множественного числа) с одним и тем же артиклем. Различает их падеж, который требует глагол: <em>Ich rufe den Kunden an</em> (одного клиента), <em>Ich helfe den Kunden</em> (клиентам)."
+        contrast: "Русское существительное тоже меняет окончание по падежам (<em>клиент, клиента, клиенту</em>), а в немецком падеж обычно показывает артикль, а не само слово: <em>der Tisch, den Tisch, dem Tisch</em>. Слабое склонение — исключение, где окончание меняется и у слова: <em>der Kunde, den Kunden</em>. Привычка к русским окончаниям здесь не помогает: падежи не совпадают. В русском винительный падеж одушевлённого совпадает с родительным («вижу клиента»), а в немецком <em>den Kunden</em> — винительный, и родительный здесь <em>des Kunden</em>. К тому же <em>-n</em> похоже на множественное число: <em>den Kunden</em> может быть винительным падежом единственного числа (один клиент), винительным множественного (несколько клиентов) или дательным множественного (клиентам). Падеж задаёт глагол, а число нередко видно только из контекста: <em>Ich rufe den Kunden an</em> (одного клиента или нескольких), <em>Ich helfe den Kunden</em> (дательный множественного: клиентам, потому что у единственного числа было бы <em>dem Kunden</em>)."
       },
       {
         trap: "Чаще всего забывают окончание: <em>Ich frage den Student</em> вместо <em>den Studenten</em>, <em>mit dem Kollege</em> вместо <em>mit dem Kollegen</em>. Женский род этому склонению не подчиняется: <em>die Kundin, der Kundin</em>, и не все мужские существительные его используют: <em>der Lehrer, den Lehrer</em>."
@@ -1630,10 +1630,10 @@ LINGUAI.addStrings("ru", {
         p: "В дискуссии <strong>Konjunktiv II</strong> делает мнение менее резким: <em>Ich würde sagen, dass die Vorteile überwiegen. Es wäre besser, wenn die Stadt mehr Radwege bauen würde. Man sollte das Problem anders lösen.</em> Согласие и несогласие: <em>Da stimme ich Ihnen zu. Da muss ich Ihnen widersprechen.</em> Для мнения: <em>Meiner Ansicht nach ..., Ich bin der Meinung, dass ...</em>"
       },
       {
-        contrast: "Русское «с одной стороны ... с другой стороны» не меняет порядок слов, потому что он свободный. В немецком <em>einerseits</em> и <em>andererseits</em> занимают первое место, и глагол следует сразу за ними. Русскому «правда, ..., но ...» или «хотя ..., но ...» соответствует <em>zwar ..., aber ...</em>. Здесь легко ошибиться: русское «хотя» вводит придаточное предложение, а <em>zwar</em> нет, и глагол после него стоит на втором месте. Это не <em>obwohl</em>: <em>Obwohl die Technik teuer ist, spart sie Zeit</em> строится по-другому. Хорошая новость: русское «было бы лучше, если бы ...» с частицей «бы» в обеих частях очень близко к <em>es wäre besser, wenn</em> + Konjunktiv II, потому что наклонение одно и то же в обеих частях."
+        contrast: "Русское «с одной стороны ... с другой стороны» не меняет порядок слов, потому что он свободный. В немецком <em>einerseits</em> и <em>andererseits</em> занимают первое место, и глагол следует сразу за ними. Русскому «правда, ..., но ...» соответствует <em>zwar ..., aber ...</em>. «Хотя ..., но ...» брать за образец не стоит: русское «хотя» вводит придаточное предложение, а <em>zwar</em> нет, и глагол после него стоит на втором месте. Это не <em>obwohl</em>: <em>Obwohl die Technik teuer ist, spart sie Zeit</em> строится по-другому. Хорошая новость: русское «было бы лучше, если бы ...» с частицей «бы» в обеих частях очень близко к <em>es wäre besser, wenn</em> + Konjunktiv II, потому что наклонение одно и то же в обеих частях."
       },
       {
-        trap: "После <em>andererseits</em> глагол идёт сразу: <em>andererseits fehlt der Kontakt</em>, а не «andererseits der Kontakt fehlt», как после «хотя» в русском. Само <em>aber</em> не вызывает инверсии и не занимает первую позицию: <em>aber der Kontakt ist wichtig</em>; порядок остальных слов зависит от того, что стоит на первом месте."
+        trap: "После <em>andererseits</em> глагол идёт сразу: <em>andererseits fehlt der Kontakt</em>, а не «andererseits der Kontakt fehlt». Союз <em>aber</em> стоит перед предложением и порядок слов не меняет, он не считается за первое место: <em>aber der Kontakt ist wichtig</em>; дальше порядок слов определяется первым членом предложения."
       },
       {
         tip: "В дискуссии, прежде чем возразить, признай один довод собеседника: <em>Da haben Sie zwar recht, aber ...</em> Это звучит убедительнее, чем резкое «нет»."
