@@ -23,7 +23,7 @@
   var LINGUAI = global.LINGUAI = global.LINGUAI || {};
 
   /* Language code -> BCP-47 locale. "en" means American English. */
-  var LOCALE = { it: "it-IT", en: "en-US", es: "es-ES", fr: "fr-FR", pl: "pl-PL" };
+  var LOCALE = { it: "it-IT", en: "en-US", es: "es-ES", fr: "fr-FR", pl: "pl-PL", ru: "ru-RU" };
   var FALLBACK = "it";
 
   /**
@@ -31,14 +31,21 @@
    * to (the endonym): the switcher has to be readable by someone who does
    * not understand the current language. A new language = one entry here
    * plus a data/i18n/<code>/ directory.
+   *
+   * `hidden: true` marks a language still being written. It stays out of the
+   * switcher and out of pickLang, so nobody lands in a course with empty
+   * explanations, while the gates (scripts/languages.mjs reads ALL_LANGS) run
+   * on it from the first batch. Releasing it means deleting that property.
    */
-  var LANGS = [
+  var ALL_LANGS = [
     { code: "it", flag: "🇮🇹", name: "Italiano" },
     { code: "en", flag: "🇺🇸", name: "English" },
     { code: "es", flag: "🇪🇸", name: "Español" },
     { code: "fr", flag: "🇫🇷", name: "Français" },
-    { code: "pl", flag: "🇵🇱", name: "Polski" }
+    { code: "pl", flag: "🇵🇱", name: "Polski" },
+    { code: "ru", flag: "🇷🇺", name: "Русский", hidden: true }
   ];
+  var LANGS = ALL_LANGS.filter(function (l) { return !l.hidden; });
 
   /* ═══════════════════════════════════════════════════════════
      INTERFACE STRINGS
@@ -143,6 +150,7 @@
     locale: locale,
     pickLang: pickLang,
     LANGS: LANGS,
+    ALL_LANGS: ALL_LANGS,
     // exposed so that scripts/parity.mjs reads the map from here instead of
     // duplicating it: two copies would drift apart at the first new language
     LOCALE: LOCALE,

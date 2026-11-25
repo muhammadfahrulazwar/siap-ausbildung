@@ -98,6 +98,37 @@ describe("the language of a first visit", () => {
     assert.equal(I18n.pickLang([]), null);
     assert.equal(I18n.pickLang(undefined), null);
   });
+
+  /* A hidden language is still being written: a Russian browser must not open
+     a course whose lessons have empty explanations. */
+  test("a hidden language is never picked from the browser", () => {
+    const { I18n } = swiezy();
+    assert.equal(I18n.pickLang(["ru-RU"]), null);
+    assert.equal(I18n.pickLang(["ru-RU", "pl-PL"]), "pl");
+  });
+});
+
+describe("hidden languages", () => {
+  test("LANGS lists the switcher's languages, ALL_LANGS every declared one", () => {
+    const { I18n } = swiezy();
+    assert.deepEqual(Array.from(I18n.LANGS, l => l.code), ["it", "en", "es", "fr", "pl"]);
+    assert.deepEqual(Array.from(I18n.ALL_LANGS, l => l.code), ["it", "en", "es", "fr", "pl", "ru"]);
+    const ru = Array.from(I18n.ALL_LANGS).find(l => l.code === "ru");
+    assert.equal(ru.name, "Русский");
+    assert.equal(ru.flag, "🇷🇺");
+    assert.equal(ru.hidden, true);
+  });
+
+  /* Development and the tests reach a hidden language through a saved profile:
+     set() does not filter on visibility, and Russian plurals have four forms. */
+  test("a hidden language can still be set, with its locale and plurals", () => {
+    const I18n = zNapisami({ lessons: { one: "{n} урок", few: "{n} урока", many: "{n} уроков", other: "{n} урока" } }, "ru");
+    assert.equal(I18n.locale(), "ru-RU");
+    assert.equal(I18n.t("lessons", { n: 1 }), "1 урок");
+    assert.equal(I18n.t("lessons", { n: 3 }), "3 урока");
+    assert.equal(I18n.t("lessons", { n: 5 }), "5 уроков");
+    assert.equal(I18n.t("lessons", { n: 21 }), "21 урок");
+  });
 });
 
 describe("applying translations to a root", () => {
@@ -133,7 +164,7 @@ describe("applying translations to a root", () => {
   assert.equal(I18n.lang, "it");
   assert.equal(I18n.locale(), "it-IT");
   assert.deepEqual(Array.from(I18n.LANGS, item => item.code), ["it", "en", "es", "fr", "pl"]);
-  assert.deepEqual(Object.assign({}, I18n.LOCALE), { it: "it-IT", en: "en-US", es: "es-ES", fr: "fr-FR", pl: "pl-PL" });
+  assert.deepEqual(Object.assign({}, I18n.LOCALE), { it: "it-IT", en: "en-US", es: "es-ES", fr: "fr-FR", pl: "pl-PL", ru: "ru-RU" });
 });
 
 test("the shell dictionaries render Italian by default and switch without reloading", () => {

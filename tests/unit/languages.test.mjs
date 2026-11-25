@@ -48,4 +48,10 @@ describe("languages.mjs", () => {
     assert.equal(isHidden("pl"), false);
     assert.equal(LOCALES.pl, "pl-PL");
   });
+
+  test("the real engine: Russian is declared and hidden", () => {
+    assert.deepEqual(ALL, ["it", "en", "es", "fr", "pl", "ru"]);
+    assert.equal(isHidden("ru"), true);
+    assert.equal(LOCALES.ru, "ru-RU");
+  });
 });
