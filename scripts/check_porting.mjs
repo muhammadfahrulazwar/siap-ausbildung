@@ -10,23 +10,27 @@ import { buildBundle, buildModuleBundle, hashBundle } from './review-bundle.mjs'
 import { moduleDefinition, moduleCoreErrors, moduleOverlayErrors } from './porting-modules.mjs';
 import { checkAll, formatResult } from './porting-all.mjs';
 import { ALL, RELEASED } from './languages.mjs';
+import { ADVANCED_LEVELS, humanErrors, humanStageLanguage } from './porting-human.mjs';
+import { loadTarget } from './porting-own-target.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 /* Per-unit stages accept every declared language, a hidden one included, so its
    batches can be checked before release; the level gate defaults to released ones. */
 export const LANGUAGES = ALL;
-export const ADVANCED_LEVELS = ['B2', 'C1', 'C2'];
-const STAGES = ['core', ...LANGUAGES, 'audio', 'review', 'human'];
+export { ADVANCED_LEVELS };
+const STAGES = ['core', ...LANGUAGES, 'audio', 'review', 'human', ...LANGUAGES.map(lang => `human-${lang}`)];
 const LEVEL_STAGES = ['core', ...RELEASED, 'review'];
 const EXERCISE_TOLERANCE = 0.15;
 const HELP = `Usage: node scripts/check_porting.mjs [module ...] [--root <dir>] [--unit <id>]
-  [--level <A1..C2>] [--stage core,it,en,es,fr,pl,audio,review,human] [--curriculum] [--all] [--help]
+  [--level <A1..C2>] [--stage core,<lang>,audio,review,human,human-<lang>] [--curriculum] [--all] [--help]
 Default: check core for all target units and course distribution.
---level: every unit of the level on core, it, en, es, fr, pl and review (the phase gate).
---all: curriculum, every unit and every module the target declares on core, it, en, es, fr, pl,
-  audio and human; reviews in all five languages are printed as a report and do not fail.
+--level: every unit of the level on core, the released languages and review (the phase gate).
+--all: curriculum, every unit and every module the target declares on core, the released languages,
+  audio and human; reviews in the released languages are printed as a report and do not fail.
+Languages come from assets/js/i18n.js: <lang> may be a hidden one (per-unit stages only).
 Language stages check overlay file existence. Review requires pass per requested language (default it).
 Human: n/a below B2; B2-C2 need <unit>-human.md with a nonempty ESITO: line after picked IDs.
+human-<lang>: the same on <unit>-human-<lang>.md, which also needs a REVISORE: line.
 Audio: every spoken string of the unit's lessons and test has its hash in data/audio-index.js and a non-empty
   mp3 under audio/. Modules: readings[-a|-b|-c], library[-a1..-c2], writing, conv[-1|-2], chat, phonetics, interference.
 Curriculum: require curriculum.md listing all target unit IDs. Incomplete checks exit 1.`;
@@ -104,16 +108,6 @@ function reviewResult({ root, id, languages, module = false }) {
   };
 }
 
-function humanErrors({ root, id, level, ownLevel }) {
-  if (!ADVANCED_LEVELS.includes(level) && !ownLevel?.human) return [];
-  const path = join(root, 'specs/german-course/reviews', `${id}-human.md`);
-  if (!existsSync(path)) return [`Missing human review: ${id}`];
-  const content = readFileSync(path, 'utf8');
-  const errors = /^ESITO:[ \t]*\S[^\r\n]*$/m.test(content) ? [] : [`Missing ESITO: result for ${id}`];
-  if (ownLevel?.human && !/^REVISORE:[ \t]*\S/m.test(content)) errors.push(`Missing REVISORE: result for ${id}`);
-  return errors;
-}
-
 /* The hash comes from the browser's own assets/js/recordings.js, loaded in a
    sandbox, so the stage checks exactly what the course will look up. */
 function loadRecordings(root) {
@@ -157,7 +151,9 @@ function stageErrors({ stage, context }) {
     const file = course.unitFiles[id];
     return file && existsSync(join(root, 'data/i18n', stage, file)) ? [] : [`Missing ${stage} overlay for ${id}`];
   }
-  if (stage === 'human') return humanErrors({ root, id, level, ownLevel: ownLevels[level] });
+  if (stage === 'human' || humanStageLanguage(stage)) {
+    return humanErrors({ root, id, level, ownLevel: ownLevels[level], lang: humanStageLanguage(stage) });
+  }
   return audioErrors({ root, unit });
 }
 
@@ -235,8 +231,9 @@ function checkModules({ root, course, target, ids, stages }) {
           bundle: module.files.length ? buildModuleBundle({ root, module: id, lang: stage }) : null });
       } else if (stage === 'review') {
         ({ errors, notes } = reviewResult({ root, id, languages: languages.length ? languages : ['it'], module: true }));
-      } else if (stage === 'human') {
-        errors = humanErrors({ root, id, level: module.advanced ? 'C1' : 'A1', ownLevel: module.ownLevel });
+      } else if (stage === 'human' || humanStageLanguage(stage)) {
+        errors = humanErrors({ root, id, level: module.advanced ? 'C1' : 'A1', ownLevel: module.ownLevel,
+          lang: humanStageLanguage(stage) });
         if (!module.advanced && !module.ownLevel?.human) notes = ['n/a (not advanced)'];
       } else {
         const strings = moduleAudio(module);
@@ -271,42 +268,8 @@ function main() {
   const stages = options.stage ? options.stage.split(',') : options.level ? LEVEL_STAGES : ['core'];
   if (stages.some(stage => !STAGES.includes(stage))) throw new Error('Invalid stage');
   const root = resolve(options.root || ROOT);
-  const target = JSON.parse(readFileSync(join(root, 'scripts/porting-target.json'), 'utf8'));
-  const ownPath = join(root, 'scripts/own-target.json');
-  const own = existsSync(ownPath) ? JSON.parse(readFileSync(ownPath, 'utf8')) : { levels: {}, units: {} };
-  const ownLevels = own.levels || {};
   const course = loadCourse(root);
-  for (const [code, level] of Object.entries(ownLevels)) {
-    if (course.levels.some(item => item.code === code) || Object.values(own.units || {}).some(unit => unit.level === code)) {
-      target.levels[code] = level;
-    }
-  }
-  target.units = target.units || {};
-  for (const [id, unit] of Object.entries(own.units || {})) {
-    /* An own unit must never shadow an upstream one in silence. */
-    if (target.units[id]) throw new Error(`own-target.json redefines upstream unit ${id}`);
-    target.units[id] = unit;
-  }
-  /* Own secondary modules (library-pfl) follow the same rule as own units. */
-  target.secondary = target.secondary || {};
-  const upstreamSecondary = new Set(Object.keys(target.secondary));
-  for (const [key, count] of Object.entries(own.secondary || {})) {
-    if (key in target.secondary) throw new Error(`own-target.json redefines upstream secondary ${key}`);
-    target.secondary[key] = count;
-  }
-  /* Own items appended to an upstream module add to its count; a key upstream
-     does not count would be a module of its own, not an addition. */
-  target.extra = {};
-  for (const [key, count] of Object.entries(own.extra || {})) {
-    if (!upstreamSecondary.has(key)) throw new Error(`own-target.json extra ${key} has no upstream count`);
-    target.extra[key] = count;
-  }
-  /* Interference targets of languages the Italian course never had (ru). */
-  const upstreamInterference = target.secondary.interference || {};
-  for (const [lang, count] of Object.entries(own.interference || {})) {
-    if (lang in upstreamInterference) throw new Error(`own-target.json redefines upstream interference ${lang}`);
-    target.secondary.interference = { ...target.secondary.interference, [lang]: count };
-  }
+  const { target, ownLevels } = loadTarget(root, course);
   const checkOwnUnits = args => checkUnits({ ...args, ownLevels });
   const results = options.all ? checkAll({ root, target, course,
     checks: { curriculumErrors, checkUnits: checkOwnUnits, checkModules, reviewResult } })

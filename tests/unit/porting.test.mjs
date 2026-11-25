@@ -121,6 +121,26 @@ test('human stage is n/a below B2 and requires an ESITO line above it', t => {
   assert.equal(check(root, '--stage', 'human').status, 0);
 });
 
+/* specs/009-lingua-russa D4: a language added after the course was reviewed
+   has its own human sample per unit, with a named reviewer (or "in attesa"). */
+test('human-<lang> stage requires a per-language review with ESITO and REVISORE', t => {
+  const root = fixture(t);
+  assert.equal(check(root, '--stage', 'human-ru').status, 0);
+  const advanced = { ...target, levels: { B2: { units: 1, lessons: 1 } }, units: {
+    'b2-u01': { ...target.units['a1-u01'], level: 'B2', lessons: { 'b2-u01-l1': { exercises: 2 } } }
+  } };
+  put(root, 'scripts/porting-target.json', JSON.stringify(advanced));
+  put(root, 'data/core/curriculum-index.js', "LINGUAI.registerLevel({code:'B2',dataFiles:['a1-01.js']});");
+  put(root, 'data/core/a1-01.js', "LINGUAI.addUnits('B2', [{id:'b2-u01',lessons:[{id:'b2-u01-l1',exercises:[]}]}]);");
+  put(root, 'specs/german-course/reviews/b2-u01-human.md', 'ESITO: ok\n');
+  assert.match(check(root, '--stage', 'human-ru').stdout, /Missing human review: b2-u01 \(ru\)/);
+  put(root, 'specs/german-course/reviews/b2-u01-human-ru.md', 'ESITO: ok\n');
+  assert.match(check(root, '--stage', 'human-ru').stdout, /Missing REVISORE/);
+  put(root, 'specs/german-course/reviews/b2-u01-human-ru.md', 'ESITO: ok\nREVISORE: in attesa\n');
+  assert.equal(check(root, '--stage', 'human-ru').status, 0);
+  assert.throws(() => { throw new Error(check(root, '--stage', 'human-xx').stderr); }, /Invalid stage/);
+});
+
 test('curriculum must list target units', t => {
   const root = fixture(t);
   assert.equal(check(root, '--curriculum').status, 1);
