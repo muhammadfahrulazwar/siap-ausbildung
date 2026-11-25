@@ -516,3 +516,29 @@ for (const theme of ["light", "dark"]) {
     }
   });
 }
+
+/* ============================================================
+   The speed slider in Settings. A range input paints its track and thumb
+   with `accent-color`, not `color`: an a11y gate that reads the value of a
+   control as its label once measured `color` here and reported 2.92:1 for a
+   colour that is never drawn. What the learner sees is the accent against
+   the card, and that is what must reach 3:1 (1.4.11) in both themes. The
+   accent is copied into `color` so the same measuring helper reads it, and
+   the card is passed as the background: under `appearance: auto` the
+   input's own computed background (white) is never painted.
+   ============================================================ */
+for (const theme of ["light", "dark"]) {
+  test(`settings: the speed slider's accent has a UI-level contrast in the ${theme} theme`, async ({ page }) => {
+    await page.addInitScript(MIERNIK);
+    await page.goto("/index.html#/impostazioni");
+    await page.waitForSelector(".js-rate");
+    await page.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+    await page.waitForTimeout(600); /* the palette transition */
+    const m = await page.evaluate(() => {
+      const el = document.querySelector(".js-rate");
+      el.style.color = getComputedStyle(el).accentColor;
+      return window.__kontrast(".js-rate", getComputedStyle(el.closest(".card")).backgroundColor);
+    });
+    expect(m.tekst, `.js-rate accent: ${m.tekst.toFixed(2)}:1`).toBeGreaterThanOrEqual(UI);
+  });
+}
