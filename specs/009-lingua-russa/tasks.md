@@ -80,7 +80,7 @@ virgolette «», `ё` scritta.
 - [x] T8.1 `ru/b2-01.js` (b2-u01..u04) | 1,5-2h | verify: parity senza `pending: b2-01.js` (rosso: 1) | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
 - [x] T8.2 `ru/b2-02.js` + `ru/b2-03.js` (b2-u05, b2-u06) | 1h | verify: parity senza `pending:` per i due file (rosso: 2) | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
 - [x] T8.3 D8 b2-u01..u06 | 1-1,5h | verify: `npm run check:porting -- --level B2 --stage ru,review` esce 0 | integrazione (Sera: S3 A, fail non convergente dopo 4+1 giri archiviato con residui scartati in <livello>-rejected-ru.md; D1 default, un commit per livello chiuso) | dip: T8.1, T8.2 | R11 | par: seq | rollback: revert
-- [ ] T8.4 `b2-u0N-human-ru.md` (6) sulle lezioni del seme di `<id>-human.md`, `ESITO:` del lettore modello, `REVISORE: in attesa` | 0,5-1h | verify: `npm run check:porting -- --level B2 --stage human-ru` esce 0 (rosso: 6 file assenti) | integrazione (Sera: D2 default, lettore modello e REVISORE: in attesa) | dip: T1.7, T8.3 | R12 | par: seq | rollback: revert
+- [x] T8.4 `b2-u0N-human-ru.md` (6) sulle lezioni del seme di `<id>-human.md`, `ESITO:` del lettore modello, `REVISORE: in attesa` | 0,5-1h | verify: `npm run check:porting -- --level B2 --stage human-ru` esce 0 (rosso: 6 file assenti) | integrazione (Sera: D2 default, lettore modello e REVISORE: in attesa) | dip: T1.7, T8.3 | R12 | par: seq | rollback: revert
 
 ## F9 - C1-C2
 
