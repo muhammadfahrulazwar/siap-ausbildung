@@ -1,0 +1,28 @@
+{
+  "bundleHash": "67d67d7ef52d07dfc5041262b763ec70baa4ecdd4442d18bc168388808390ee1",
+  "findings": [
+    {
+      "kind": "ambiguità della risposta",
+      "msg": "La frase ammette anche altre preposizioni, per esempio «Trotz des Urlaubs habe ich viel gelesen», ma la chiave accetta solo «Während». Aggiungere un'indicazione che richieda «während» oppure accettare le altre soluzioni appropriate.",
+      "path": "merged.lessons[1].exercises[3]"
+    },
+    {
+      "kind": "ambiguità della risposta",
+      "msg": "«Der Arbeitnehmer wird im Mai eingestellt» è una frase corretta riferita al futuro, ma la chiave accetta solo «wurde». La traduzione russa suggerisce il passato, però occorre indicare esplicitamente il Präteritum nella consegna o accettare anche il presente con una traduzione coerente.",
+      "path": "merged.lessons[3].exercises[4]"
+    },
+    {
+      "kind": "traduzione non fedele",
+      "msg": "Le alternative con «überwiesen» specificano un pagamento tramite bonifico, informazione assente dalla frase russa. Rimuoverle dalla chiave oppure precisare nella consegna che la retribuzione viene versata tramite bonifico.",
+      "path": "merged.lessons[3].exercises[7].a"
+    }
+  ],
+  "lang": "ru",
+  "unit": "b1-u03",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "67d67d7ef52d07dfc5041262b763ec70baa4ecdd4442d18bc168388808390ee1"
+  }
+}

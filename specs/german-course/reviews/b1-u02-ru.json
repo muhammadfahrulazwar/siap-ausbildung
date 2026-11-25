@@ -1,0 +1,13 @@
+{
+  "bundleHash": "d8d1e1815976fe84088fbc10f8f7943d9717d8bf4ef1d4a30ddf18dd3836fe24",
+  "findings": [
+    {
+      "kind": "ambiguità dell'esercizio",
+      "msg": "«Worauf wartest du?» e «Auf wen wartest du?» sono entrambe abbinate alla traduzione russa «Чего ты ждёшь?» / «Кого ты ждёшь?» nel bundle? Le due traduzioni sono distinte, ma la prima può essere resa più esplicita come «Какое событие ты ждёшь?» solo se anche la frase tedesca viene contestualizzata; mantenere invece l'attuale distinzione tra «чего» e «кого».",
+      "path": "merged.lessons[1].exercises[6]"
+    }
+  ],
+  "lang": "ru",
+  "unit": "b1-u02",
+  "verdict": "pass"
+}

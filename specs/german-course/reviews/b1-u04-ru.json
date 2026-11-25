@@ -1,0 +1,23 @@
+{
+  "bundleHash": "9dd7c01bd658394c0ef0366f846898931ac1648d21598cb6df5b4aba3a8898b4",
+  "findings": [
+    {
+      "kind": "risposta ambigua",
+      "msg": "Senza contesto, «sie» può indicare anche più persone: «Mit dem guten Beispiel überzeugen sie alle» è grammaticalmente corretto. Accetta anche «überzeugen» oppure sostituisci «sie» con un soggetto singolare esplicito.",
+      "path": "merged.lessons[3].exercises[4].gaps[1]"
+    },
+    {
+      "kind": "progressione temporale",
+      "msg": "Il testo dice prima che l'articolo è stato pubblicato e poi che il giornalista ne ha scritto il titolo. Per rendere chiara la sequenza, fai controllare la fonte e scrivere il titolo prima della pubblicazione.",
+      "path": "merged.lessons[1].exercises[8].it"
+    }
+  ],
+  "lang": "ru",
+  "unit": "b1-u04",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "9dd7c01bd658394c0ef0366f846898931ac1648d21598cb6df5b4aba3a8898b4"
+  }
+}

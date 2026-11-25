@@ -73,7 +73,7 @@ virgolette «», `ё` scritta.
 ## F7 - B1
 
 - [x] T7.1 `ru/b1-01.js` (b1-u01..u04) | 2-2,5h | verify: parity senza `pending: b1-01.js` (rosso: 1) | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
-- [ ] T7.2 D8 b1-u01..u04 | 0,5-1h | verify: `npm run check:porting -- --level B1 --stage ru,review` esce 0 | integrazione (Sera: S3 A, fail non convergente dopo 4+1 giri archiviato con residui scartati in <livello>-rejected-ru.md; D1 default, un commit per livello chiuso) | dip: T7.1 | R11 | par: seq | rollback: revert
+- [x] T7.2 D8 b1-u01..u04 | 0,5-1h | verify: `npm run check:porting -- --level B1 --stage ru,review` esce 0 | integrazione (Sera: S3 A, fail non convergente dopo 4+1 giri archiviato con residui scartati in <livello>-rejected-ru.md; D1 default, un commit per livello chiuso) | dip: T7.1 | R11 | par: seq | rollback: revert
 
 ## F8 - B2
 

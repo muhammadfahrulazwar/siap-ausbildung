@@ -1,0 +1,23 @@
+{
+  "bundleHash": "7d5c9042fd91e0f9a85038090f39a96f06ddd6cad8822bf8082c6fb98a950258",
+  "findings": [
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La spiegazione presenta das come equivalente generale del relativo russo «что», ma das è il pronome relativo nominativo o accusativo neutro singolare. Nell’esempio «книга, что я читал» serve invece die: «das Buch, das ich gelesen habe», ma «das Buch» è neutro; per «die Ausgabe» si usa «die Ausgabe, die ich gelesen habe». Specifica che il pronome relativo dipende da genere, numero e caso.",
+      "path": "merged.lessons[2].theory[3].contrast"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La regola secondo cui trotzdem all’interno della frase si trova dopo il verbo è troppo generale: con un tempo composto può precedere il participio («Wir haben trotzdem weitergearbeitet») e in una subordinata può precedere il verbo finale («Ich weiß, dass er trotzdem kommt»). Limita la regola all’esempio mostrato oppure spiega queste posizioni.",
+      "path": "merged.lessons[3].theory[4].tip"
+    }
+  ],
+  "lang": "ru",
+  "unit": "b1-u01",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "7d5c9042fd91e0f9a85038090f39a96f06ddd6cad8822bf8082c6fb98a950258"
+  }
+}
