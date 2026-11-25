@@ -48,7 +48,7 @@
 
    A human raises "v35" when they want to name a release; the fingerprint
    is not their job. */
-var SW_VERSION = "v35.0a9d7e3c2077";
+var SW_VERSION = "v35.5ecaa8fa4e33";
 
 var SHELL_CACHE = "impara-tedesco-shell-" + SW_VERSION;
 /* Recordings are content-addressed, so their cache survives a version change.
@@ -151,6 +151,7 @@ var PRECACHE = [
   "./assets/js/pwa.js",
   "./data/audio-index.js",
   "./data/i18n/ui-pl.js",
+  "./data/i18n/ui-ru.js",
   "./data/i18n/ui-en.js",
   "./data/i18n/ui-es.js",
   "./data/i18n/ui-fr.js",

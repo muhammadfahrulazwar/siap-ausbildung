@@ -12,7 +12,7 @@ import { loadEngine, CORE } from "./_harness.mjs";
 
 function engine(lang) {
   const box = loadEngine({
-    files: [...CORE, "assets/js/i18n.js", "data/i18n/ui-it.js", "data/i18n/ui-en.js", "data/i18n/ui-fr.js", "data/i18n/ui-pl.js", "data/i18n/ui-es.js"]
+    files: [...CORE, "assets/js/i18n.js", "data/i18n/ui-it.js", "data/i18n/ui-en.js", "data/i18n/ui-fr.js", "data/i18n/ui-pl.js", "data/i18n/ui-es.js", "data/i18n/ui-ru.js"]
   });
   box.Core.load();
   box.sandbox.I18n.set(lang);
@@ -45,6 +45,25 @@ describe("Polish counted strings", () => {
       assert.doesNotMatch(s, /\{\w+\}/, "every placeholder is filled");
     }
   });
+});
+
+/* Russian has the Polish four categories with different edges: 21 takes the
+   form of 1 (21 урок), 22 the form of 2, 11-14 the form of 5. The test
+   compares forms with each other rather than spelling them out, so it pins
+   the categories without pinning the wording. */
+describe("Russian counted strings", () => {
+  for (const [key] of PL_CASES) {
+    test(`${key} takes the Russian category at 1, 2, 5, 11, 21, 22`, () => {
+      const I18n = engine("ru");
+      const at = n => I18n.t(key, { n }).replace(String(n), "#");
+      assert.match(I18n.t(key, { n: 1 }), /[а-яё]/i, "the string is Russian");
+      assert.notEqual(at(1), at(2));
+      assert.notEqual(at(2), at(5));
+      assert.equal(at(21), at(1));
+      assert.equal(at(22), at(2));
+      assert.equal(at(11), at(5));
+    });
+  }
 });
 
 describe("Spanish counted strings", () => {
