@@ -14,5 +14,11 @@
   ],
   "lang": "ru",
   "unit": "library-pfl",
-  "verdict": "fail"
+  "verdict": "fail",
+  "archived": {
+    "decision": "S2",
+    "date": "2026-11-25",
+    "bundleHash": "e24527620b34fc5f8811a18970eb7af5b45584334bce728bae58c6db7b5bfc9b",
+    "note": "residuals are German core sentences (zum nächsten Zeitpunkt, Ansteckuhren), left to the nurse review of 008-pflege phase 7"
+  }
 }
