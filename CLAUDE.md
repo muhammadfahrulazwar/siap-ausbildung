@@ -5,7 +5,7 @@ bez build stepu, bez ani jednej zależności w czasie działania — kroje pisma
 w repozytorium (`assets/fonts/`), więc strona nie odpytuje żadnej cudzej domeny.
 
 Niemiecki (standardowy, `de-DE`) jest zawsze językiem **uczonym**. Językiem **wyjaśnień** jest
-włoski, angielski, hiszpański, francuski albo polski (`it`, `en`, `es`, `fr`, `pl`;
+włoski, angielski, hiszpański, francuski, polski albo rosyjski (`it`, `en`, `es`, `fr`, `pl`, `ru`;
 `en` = odmiana amerykańska, locale `en-US`) i uczeń go wybiera; `settings.lang` trzyma wybór.
 Domyślny jest `it`, i `it` jest też wzorcem, do którego `parity.mjs` porównuje pozostałe
 nakładki, a `validate.mjs` bez argumentu waliduje właśnie jego. Języka `de` wśród wyjaśnień
@@ -872,15 +872,15 @@ w pliku, i dlatego każdy z nich niesie swoje własne polecenie.
 
 | Co | Ile | Polecenie |
 |---|---|---|
-| Jednostki / lekcje / ćwiczenia | 37 / 170 / 1735 | `node scripts/baseline.mjs` |
-| Pozycje słownika / rozmowy / hasła gramatyczne | 1592 / 14 / 55 | `node scripts/baseline.mjs` |
+| Jednostki / lekcje / ćwiczenia | 46 / 215 / 2248 | `node scripts/baseline.mjs` |
+| Pozycje słownika / rozmowy / hasła gramatyczne | 2024 / 16 / 55 | `node scripts/baseline.mjs` |
 | Czytanki / zadania pisane / zbiory par minimalnych | 24 / 6 / 4 | `node scripts/baseline.mjs` |
-| Biblioteka: teksty / zdania / słowa | 6 / 236 / 3411 | `node scripts/baseline.mjs` |
+| Biblioteka: teksty / zdania / słowa | 9 / 335 / 5032 | `node scripts/baseline.mjs` |
 | Typy ćwiczeń obecnych w danych | 13 | `node scripts/baseline.mjs` |
-| Nagrania | 4248 plików mp3, 58 MiB bajtów; 4248 skrótów w indeksie | `node scripts/baseline.mjs` |
-| Klucze interfejsu na język | 957 × 5 języków | `node scripts/baseline.mjs` |
-| Kroje pisma | 7 plików woff2 w assets/fonts/, 155 KB | `node scripts/baseline.mjs` |
-| Pliki silnika | 84 w assets/js/, 17375 linii | `node scripts/baseline.mjs` |
+| Nagrania | 5895 plików mp3, 86 MiB bajtów; 5895 skrótów w indeksie | `node scripts/baseline.mjs` |
+| Klucze interfejsu na język | 991 × 6 języków | `node scripts/baseline.mjs` |
+| Kroje pisma | 10 plików woff2 w assets/fonts/, 202 KB | `node scripts/baseline.mjs` |
+| Pliki silnika | 84 w assets/js/, 17911 linii | `node scripts/baseline.mjs` |
 
 Trzy rzeczy, których tabela nie mieści, a które trzeba przeczytać razem z nią.
 Wszystkie trzynaście typów ćwiczeń stoi w danych, ale `truefalse` (27 wystąpień) wyłącznie
@@ -946,7 +946,7 @@ uruchamia `i18n.js` w `node:vm`. Wcześniej osiem kopii `["it", "en", "es", "fr"
 po skryptach i testach, a kopia, która nie zna nowego języka, nie pada: liczy go jako nieobecny,
 co wygląda jak zero błędów.
 
-**Wpis z `hidden: true`** (dziś `ru`) to język w trakcie pisania. `I18n.LANGS` zawiera tylko
+**Wpis z `hidden: true`** (dziś żaden; `ru` był nim do wydania, specs/009-lingua-russa) to język w trakcie pisania. `I18n.LANGS` zawiera tylko
 widoczne i to czytają przełączniki (`app.js`, `views-welcome.js`); `I18n.ALL_LANGS` zawiera
 wszystkie. `pickLang` pomija ukryte, więc rosyjska przeglądarka nie otworzy kursu z pustymi
 objaśnieniami, a do pracy wystarczy zapisany profil z `settings.lang = "ru"`. **Udostępnienie
