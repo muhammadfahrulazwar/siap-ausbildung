@@ -333,7 +333,7 @@ LINGUAI.addStrings("it", {
   "conv:pflege-telefon-angehoerige": {
     title: "Al telefono con una familiare",
     setting: "Reparto sette, pomeriggio. Squilla il telefono: è la figlia del signor Wagner, ricoverato ieri. Vuole sapere tutto, subito.",
-    closing: "Al telefono non vedi chi parla: prima di dire qualcosa controlli in cartella se il paziente ha indicato quella persona. È la Schweigepflicht, il segreto professionale. La diagnosi spetta al medico, e «Das bespricht der Arzt mit Ihnen» è la frase con cui l'infermiera lo dice senza chiudere la porta. Al telefono ci si saluta con «Auf Wiederhören», non con «Auf Wiedersehen»: ci si è sentiti, non visti.",
+    closing: "Al telefono non vedi chi parla: prima di dire qualcosa controlli in cartella se il paziente ha indicato quella persona, poi chiedi la parola d'ordine concordata al ricovero: un nome lo può dire chiunque. È la Schweigepflicht, il segreto professionale. La diagnosi spetta al medico, e «Das bespricht der Arzt mit Ihnen» è la frase con cui l'infermiera lo dice senza chiudere la porta. Al telefono ci si saluta con «Auf Wiederhören», non con «Auf Wiedersehen»: ci si è sentiti, non visti.",
     turns: [
       { tr: "Buongiorno, è il reparto sette? Mio padre, Heinrich Wagner, è stato ricoverato da voi ieri." },
       { task: "Conferma il reparto e presentati.", tr: "Sì, qui è il reparto sette, parla con Lena dell'assistenza infermieristica." },
@@ -344,7 +344,9 @@ LINGUAI.addStrings("it", {
       ] },
       { tr: "Sabine Schneider, sono sua figlia." },
       { tr: "Capisco. Sono sua figlia, Sabine Schneider. Mi ha indicata lui al momento del ricovero." },
-      { task: "Conferma che il nome è in cartella e di' com'è andata la notte.", tr: "Grazie, signora Schneider, il suo nome è in cartella. Suo padre ha passato una notte tranquilla." },
+      { task: "Conferma che il nome è in cartella e chiedi la parola d'ordine concordata al ricovero.", tr: "Grazie, signora Schneider, il suo nome è in cartella. Per sicurezza: qual è la parola d'ordine concordata al ricovero?" },
+      { tr: "La parola d'ordine è «Sonnenblume»." },
+      { task: "Conferma la parola d'ordine e di' com'è andata la notte.", tr: "Grazie, è corretta. Suo padre ha passato una notte tranquilla." },
       { tr: "Grazie al cielo. E la diagnosi? È il cuore? Lo devono operare?" },
       { task: "Rimanda la diagnosi al medico.", tr: "Di questo le parlerà il medico. Sulla diagnosi, come infermiera, non posso dirle niente." },
       { tr: "E quando posso parlare con il medico? Lavoro fino alle diciassette." },

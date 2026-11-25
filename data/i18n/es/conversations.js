@@ -333,7 +333,7 @@ LINGUAI.addStrings("es", {
   "conv:pflege-telefon-angehoerige": {
     title: "Al teléfono con una familiar",
     setting: "Planta siete, por la tarde. Suena el teléfono: es la hija del señor Wagner, que ingresó ayer. Quiere saberlo todo, ya.",
-    closing: "Por teléfono no ves quién llama: antes de decir nada compruebas en la historia si el paciente ha autorizado a esa persona. Es la Schweigepflicht, el secreto profesional. El diagnóstico lo da el médico, y «Das bespricht der Arzt mit Ihnen» es la frase para decirlo sin cerrar la puerta. Al teléfono uno se despide con «Auf Wiederhören» («hasta oírnos»), no con «Auf Wiedersehen».",
+    closing: "Por teléfono no ves quién llama: antes de decir nada compruebas en la historia si el paciente ha autorizado a esa persona, y después pides la contraseña acordada en el ingreso: un nombre lo puede decir cualquiera. Es la Schweigepflicht, el secreto profesional. El diagnóstico lo da el médico, y «Das bespricht der Arzt mit Ihnen» es la frase para decirlo sin cerrar la puerta. Al teléfono uno se despide con «Auf Wiederhören» («hasta oírnos»), no con «Auf Wiedersehen».",
     turns: [
       { tr: "Buenas tardes, ¿es la planta siete? Mi padre, Heinrich Wagner, ingresó ayer con ustedes." },
       { task: "Confirma la planta y preséntate.", tr: "Sí, esta es la planta siete, habla con Lena, de enfermería." },
@@ -344,7 +344,9 @@ LINGUAI.addStrings("es", {
       ] },
       { tr: "Sabine Schneider, soy su hija." },
       { tr: "Lo entiendo. Soy su hija, Sabine Schneider. Me indicó él al ingresar." },
-      { task: "Confirma que su nombre está en la historia y di cómo ha pasado la noche.", tr: "Gracias, señora Schneider, su nombre está en la historia. Su padre ha pasado una noche tranquila." },
+      { task: "Confirma que su nombre está en la historia y pide la contraseña acordada en el ingreso.", tr: "Gracias, señora Schneider, su nombre está en la historia. Por seguridad: ¿cuál es la contraseña que se acordó en el ingreso?" },
+      { tr: "La contraseña es «Sonnenblume»." },
+      { task: "Confirma la contraseña y di cómo ha pasado la noche.", tr: "Gracias, es correcta. Su padre ha pasado una noche tranquila." },
       { tr: "Gracias a Dios. ¿Y el diagnóstico? ¿Es el corazón? ¿Hay que operarle?" },
       { task: "Remite el diagnóstico al médico.", tr: "Eso lo hablará el médico con usted. Como enfermera no puedo decirle nada sobre el diagnóstico." },
       { tr: "¿Y cuándo puedo hablar con el médico? Trabajo hasta las cinco." },

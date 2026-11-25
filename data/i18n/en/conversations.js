@@ -333,7 +333,7 @@ LINGUAI.addStrings("en", {
   "conv:pflege-telefon-angehoerige": {
     title: "A phone call with a relative",
     setting: "Ward Seven, afternoon. The phone rings: it's the daughter of Mr. Wagner, admitted yesterday. She wants to know everything, right now.",
-    closing: "On the phone you can't see who's calling, so before saying anything you check the chart for the people the patient named. That's Schweigepflicht, professional confidentiality, and in Germany breaking it is a criminal offense. The diagnosis is the doctor's to give, and \"Das bespricht der Arzt mit Ihnen\" is how a nurse says so without shutting the caller out. On the phone, Germans say goodbye with \"Auf Wiederhören\" (\"till we hear each other again\"), not \"Auf Wiedersehen\".",
+    closing: "On the phone you can't see who's calling, so before saying anything you check the chart for the people the patient named, then ask for the password agreed at admission: anyone can give a name. That's Schweigepflicht, professional confidentiality, and in Germany breaking it is a criminal offense. The diagnosis is the doctor's to give, and \"Das bespricht der Arzt mit Ihnen\" is how a nurse says so without shutting the caller out. On the phone, Germans say goodbye with \"Auf Wiederhören\" (\"till we hear each other again\"), not \"Auf Wiedersehen\".",
     turns: [
       { tr: "Hello, is this Ward Seven? My father, Heinrich Wagner, was admitted to your ward yesterday." },
       { task: "Confirm the ward and introduce yourself.", tr: "Yes, this is Ward Seven, you're speaking with Lena from nursing." },
@@ -344,7 +344,9 @@ LINGUAI.addStrings("en", {
       ] },
       { tr: "Sabine Schneider, I'm his daughter." },
       { tr: "I understand. I'm his daughter, Sabine Schneider. He listed me when he was admitted." },
-      { task: "Confirm her name is in the chart and say how the night went.", tr: "Thank you, Ms. Schneider, your name is in the chart. Your father had a quiet night." },
+      { task: "Confirm her name is in the chart and ask for the password agreed at admission.", tr: "Thank you, Ms. Schneider, your name is in the chart. Just to be safe: what is the password that was agreed at admission?" },
+      { tr: "The password is \"Sonnenblume\"." },
+      { task: "Confirm the password and say how the night went.", tr: "Thank you, that's correct. Your father had a quiet night." },
       { tr: "Thank God. And the diagnosis? Is it his heart? Does he need surgery?" },
       { task: "Refer the diagnosis to the doctor.", tr: "The doctor will discuss that with you. As a nurse, I can't tell you anything about the diagnosis." },
       { tr: "And when can I talk to the doctor? I work until five p.m." },

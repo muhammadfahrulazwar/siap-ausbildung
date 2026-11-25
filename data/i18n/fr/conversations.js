@@ -332,7 +332,7 @@ LINGUAI.addStrings("fr", {
   "conv:pflege-telefon-angehoerige": {
     title: "Au téléphone avec une proche",
     setting: "Service sept, l'après-midi. Le téléphone sonne : c'est la fille de M. Wagner, hospitalisé hier. Elle veut tout savoir, tout de suite.",
-    closing: "Au téléphone, vous ne voyez pas qui appelle : avant de dire quoi que ce soit, vous vérifiez dans le dossier si le patient a désigné cette personne. C'est la Schweigepflicht, le secret professionnel. Le diagnostic revient au médecin, et « Das bespricht der Arzt mit Ihnen » est la formule pour le dire sans fermer la porte. Au téléphone, on se quitte sur « Auf Wiederhören » (« au plaisir de vous entendre »), pas sur « Auf Wiedersehen ».",
+    closing: "Au téléphone, vous ne voyez pas qui appelle : avant de dire quoi que ce soit, vous vérifiez dans le dossier si le patient a désigné cette personne, puis vous demandez le mot de passe convenu à l'admission : n'importe qui peut donner un nom. C'est la Schweigepflicht, le secret professionnel. Le diagnostic revient au médecin, et « Das bespricht der Arzt mit Ihnen » est la formule pour le dire sans fermer la porte. Au téléphone, on se quitte sur « Auf Wiederhören » (« au plaisir de vous entendre »), pas sur « Auf Wiedersehen ».",
     turns: [
       { tr: "Bonjour, je suis bien au service sept ? Mon père, Heinrich Wagner, a été hospitalisé chez vous hier." },
       { task: "Confirmez le service et présentez-vous.", tr: "Oui, ici le service sept, vous parlez avec Lena, de l'équipe infirmière." },
@@ -343,7 +343,9 @@ LINGUAI.addStrings("fr", {
       ] },
       { tr: "Sabine Schneider, je suis sa fille." },
       { tr: "Je comprends. Je suis sa fille, Sabine Schneider. Il m'a désignée lors de son admission." },
-      { task: "Confirmez que son nom est dans le dossier et dites comment s'est passée la nuit.", tr: "Merci, madame Schneider, votre nom figure dans le dossier. Votre père a passé une nuit calme." },
+      { task: "Confirmez que son nom est dans le dossier et demandez le mot de passe convenu à l'admission.", tr: "Merci, madame Schneider, votre nom figure dans le dossier. Par sécurité : quel est le mot de passe convenu à l'admission ?" },
+      { tr: "Le mot de passe est « Sonnenblume »." },
+      { task: "Confirmez le mot de passe et dites comment s'est passée la nuit.", tr: "Merci, c'est exact. Votre père a passé une nuit calme." },
       { tr: "Dieu merci. Et le diagnostic ? C'est le cœur ? Il faut l'opérer ?" },
       { task: "Renvoyez la question du diagnostic au médecin.", tr: "C'est le médecin qui en parlera avec vous. En tant qu'infirmière, je ne peux rien vous dire sur le diagnostic." },
       { tr: "Et quand est-ce que je peux parler au médecin ? Je travaille jusqu'à dix-sept heures." },

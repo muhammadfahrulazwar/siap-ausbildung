@@ -332,7 +332,7 @@ LINGUAI.addStrings("pl", {
   "conv:pflege-telefon-angehoerige": {
     title: "Telefon od krewnej",
     setting: "Oddział siódmy, popołudnie. Dzwoni telefon: to córka pana Wagnera, przyjętego wczoraj. Chce wiedzieć wszystko, i to od razu.",
-    closing: "Przez telefon nie widzisz, kto dzwoni: zanim cokolwiek powiesz, sprawdzasz w dokumentacji, czy pacjent upoważnił tę osobę. To Schweigepflicht, tajemnica zawodowa. Diagnozę przekazuje lekarz, a „Das bespricht der Arzt mit Ihnen” to zdanie, którym pielęgniarka to mówi, nie ucinając rozmowy. Przez telefon żegna się „Auf Wiederhören” („do usłyszenia”), nie „Auf Wiedersehen”. Do rozmówczyni mówi się „Frau Schneider”, z nazwiskiem: polskie „proszę pani” bez nazwiska nie ma w niemieckim odpowiednika.",
+    closing: "Przez telefon nie widzisz, kto dzwoni: zanim cokolwiek powiesz, sprawdzasz w dokumentacji, czy pacjent upoważnił tę osobę, a potem pytasz o hasło ustalone przy przyjęciu: nazwisko może podać każdy. To Schweigepflicht, tajemnica zawodowa. Diagnozę przekazuje lekarz, a „Das bespricht der Arzt mit Ihnen” to zdanie, którym pielęgniarka to mówi, nie ucinając rozmowy. Przez telefon żegna się „Auf Wiederhören” („do usłyszenia”), nie „Auf Wiedersehen”. Do rozmówczyni mówi się „Frau Schneider”, z nazwiskiem: polskie „proszę pani” bez nazwiska nie ma w niemieckim odpowiednika.",
     turns: [
       { tr: "Dzień dobry, czy to oddział siódmy? Mój ojciec, Heinrich Wagner, został wczoraj u państwa przyjęty." },
       { task: "Potwierdź oddział i przedstaw się.", tr: "Tak, tu oddział siódmy, rozmawia pani z Leną z zespołu pielęgniarskiego." },
@@ -343,7 +343,9 @@ LINGUAI.addStrings("pl", {
       ] },
       { tr: "Sabine Schneider, jestem jego córką." },
       { tr: "Rozumiem. Jestem jego córką, Sabine Schneider. Wskazał mnie przy przyjęciu." },
-      { task: "Potwierdź, że nazwisko jest w dokumentacji, i powiedz, jak minęła noc.", tr: "Dziękuję, pani Schneider, pani nazwisko jest w dokumentacji. Ojciec spędził spokojną noc." },
+      { task: "Potwierdź, że nazwisko jest w dokumentacji, i zapytaj o hasło ustalone przy przyjęciu.", tr: "Dziękuję, pani Schneider, pani nazwisko jest w dokumentacji. Dla bezpieczeństwa: jakie hasło ustalono przy przyjęciu?" },
+      { tr: "Hasło brzmi „Sonnenblume”." },
+      { task: "Potwierdź hasło i powiedz, jak minęła noc.", tr: "Dziękuję, zgadza się. Ojciec spędził spokojną noc." },
       { tr: "Dzięki Bogu. A diagnoza? Czy to serce? Czy trzeba go operować?" },
       { task: "Odeślij pytanie o diagnozę do lekarza.", tr: "O tym porozmawia z panią lekarz. Jako pielęgniarka nie mogę nic powiedzieć o diagnozie." },
       { tr: "A kiedy mogę porozmawiać z lekarzem? Pracuję do siedemnastej." },

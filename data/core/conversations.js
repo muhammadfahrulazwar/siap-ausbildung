@@ -709,7 +709,7 @@ window.CONVERSATIONS = [
       {
         sp: "TY",
         hintIt: "Wie ist Ihr vollständiger Name, und wann sind Sie geboren?",
-        accept: ["wie ist ihr vollständiger name und wann sind sie geboren", "wie ist ihr name und wann sind sie geboren", "wie heißen sie und wann sind sie geboren"]
+        accept: ["wie ist ihr vollständiger name und wann sind sie geboren", "wie ist ihr vollständiger name und ihr geburtsdatum", "ihr vollständiger name und ihr geburtsdatum bitte"]
       },
       { sp: "A", it: "Heinrich Wagner, geboren am zwölften März neunzehnhundertvierundvierzig." },
       {
@@ -819,8 +819,14 @@ window.CONVERSATIONS = [
       {
         sp: "TY",
         id: "stand",
-        hintIt: "Danke, Frau Schneider, Ihr Name steht in der Akte. Ihr Vater hat die Nacht ruhig verbracht.",
-        accept: ["danke frau schneider ihr name steht in der akte ihr vater hat die nacht ruhig verbracht", "ihr name steht in der akte ihr vater hat die nacht ruhig verbracht", "ihr vater hat die nacht ruhig verbracht"]
+        hintIt: "Danke, Frau Schneider, Ihr Name steht in der Akte. Zur Sicherheit: Wie lautet das Kennwort, das bei der Aufnahme vereinbart wurde?",
+        accept: ["danke frau schneider ihr name steht in der akte zur sicherheit wie lautet das kennwort das bei der aufnahme vereinbart wurde", "zur sicherheit wie lautet das kennwort das bei der aufnahme vereinbart wurde", "wie lautet das kennwort das bei der aufnahme vereinbart wurde"]
+      },
+      { sp: "A", it: "Das Kennwort ist Sonnenblume." },
+      {
+        sp: "TY",
+        hintIt: "Danke, das stimmt. Ihr Vater hat die Nacht ruhig verbracht.",
+        accept: ["danke das stimmt ihr vater hat die nacht ruhig verbracht", "das stimmt ihr vater hat die nacht ruhig verbracht", "ihr vater hat die nacht ruhig verbracht"]
       },
       { sp: "A", it: "Gott sei Dank. Und die Diagnose? Ist es das Herz? Muss er operiert werden?" },
       {
