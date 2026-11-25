@@ -31,7 +31,7 @@
      checks that it obeyed, and nothing needs to — an unreadable comment
      costs a sentence, while a wrong verdict costs the lesson. */
   var LANGS = {
-    pl: "Polish", en: "English", es: "Spanish", fr: "French", it: "Italian"
+    pl: "Polish", en: "English", es: "Spanish", fr: "French", it: "Italian", ru: "Russian"
   };
 
   /* How much of a composition is sent. Long enough for the six tasks the

@@ -37,6 +37,7 @@ describe("the prompt", () => {
     const R = prompts();
     assert.ok(R.judge("pl", TASK).system.indexOf("Polish") > 0);
     assert.match(R.judge("it", TASK).system, /Write the commento in Italian:/);
+    assert.match(R.judge("ru", TASK).system, /Write the commento in Russian:/);
     assert.match(R.judge("de", TASK).system, /Write the commento in English:/);
     /* An unknown code must still produce a usable instruction. */
     assert.ok(R.judge("xx", TASK).system.indexOf("English") > 0);
