@@ -1,0 +1,53 @@
+{
+  "bundleHash": "139c4650444e2a0e2ab3df75f258a35b3e2b3720c34199c9d021f66244d56004",
+  "findings": [
+    {
+      "kind": "grammatica tedesca",
+      "msg": "L'affermazione che dopo «nachdem» si usi sempre l'indicativo è falsa: il Konjunktiv è possibile, per esempio nel discorso indiretto («Er sagte, nachdem er gegessen habe, gehe er spazieren»). Presentare l'indicativo come forma ordinaria negli esempi, non come obbligo.",
+      "path": "content.ref:g-nebensatz-temporal.body"
+    },
+    {
+      "kind": "grammatica tedesca",
+      "msg": "La spiegazione richiede il Konjunktiv II dopo «als ob», ma la sezione precedente ammette correttamente anche l'indicativo. Sostituire «требует Konjunktiv II» con una formulazione che lo indichi come frequente, non obbligatorio.",
+      "path": "content.ref:g-konjunktiv2.body"
+    },
+    {
+      "kind": "grammatica tedesca",
+      "msg": "«После haben или sein причастие стоит в конце» e la regola secondo cui con «nachdem» il Plusquamperfekt è sempre necessario sono troppo assolute: la successione temporale può essere espressa anche diversamente, soprattutto nel parlato. Presentare le coppie di tempi come schema standard consigliato, non come obbligo universale.",
+      "path": "content.ref:g-plusquamperfekt.body"
+    },
+    {
+      "kind": "spiegazione in russo",
+      "msg": "La risposta russa «Нет, приду» alla domanda «Ты не придёшь?» è contraddittoria e non rappresenta una risposta ordinaria di conferma. Usare «Да, приду» oppure «Приду», spiegando che in tedesco «Doch» respinge la negazione.",
+      "path": "content.ref:g-negation.body"
+    },
+    {
+      "kind": "traduzione e significato",
+      "msg": "«Ich war müde» descrive uno stato, «я был усталым / я устал», e non equivale necessariamente all'evento «я устал» nel senso di «mi sono stancato». Distinguere lo stato da «Ich wurde müde» oppure scegliere due traduzioni russe chiaramente stative.",
+      "path": "content.ref:g-praeteritum.body"
+    },
+    {
+      "kind": "spiegazione in russo",
+      "msg": "Il testo dice che i casi si vedono nelle desinenze di tutti i sostantivi russi, ma molti sono indeclinabili, per esempio «метро» e «кофе». Sostituire «у всех существительных» con «у большинства склоняемых существительных».",
+      "path": "content.ref:g-n-deklination.body"
+    },
+    {
+      "kind": "grammatica tedesca",
+      "msg": "La regola secondo cui con «um ... zu» il soggetto deve sempre coincidere con quello della principale è troppo restrittiva: il soggetto implicito può essere un altro partecipante controllore, come in «Ich schicke dich nach Berlin, um dort zu arbeiten». Spiegare che il soggetto dell'infinito deve essere recuperabile dal contesto, spesso coincide con quello della principale.",
+      "path": "content.ref:g-nebensatz-final.body"
+    },
+    {
+      "kind": "grammatica tedesca",
+      "msg": "La descrizione «после sein ... всегда именительный» generalizza oltre i complementi nominali predicativi: «sein» può reggere anche altri complementi, per esempio «Das ist mir wichtig». Limitare la regola al nome predicativo, come «Er ist Arzt».",
+      "path": "content.ref:g-artikel-akk.body"
+    }
+  ],
+  "lang": "ru",
+  "unit": "i18n-grammar-reference",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "139c4650444e2a0e2ab3df75f258a35b3e2b3720c34199c9d021f66244d56004"
+  }
+}
