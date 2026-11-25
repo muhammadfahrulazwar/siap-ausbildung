@@ -1,0 +1,28 @@
+{
+  "bundleHash": "b54fdb0b5e40e56fbb148e3fc09b6f38c52b2c8025293d8a45076140fb406c16",
+  "findings": [
+    {
+      "kind": "ambiguità della domanda",
+      "msg": "La prima frase esprime un evento futuro, ma può anche formulare una supposizione sul futuro. La domanda oppone impropriamente «azione futura» e «supposizione»: chiedi invece quale frase colloca l'evento nel futuro, distinguendola dalle supposizioni sul presente o sul passato, e adegua la spiegazione.",
+      "path": "merged.lessons[0].exercises[0]"
+    },
+    {
+      "kind": "risposta alternativa valida",
+      "msg": "Anche «Das ist aber ein Ding!» è un'esclamazione naturale di sorpresa. Accetta «aber» oppure specifica nella consegna che va usata la particella «ja».",
+      "path": "merged.lessons[2].exercises[4]"
+    },
+    {
+      "kind": "risposta alternativa valida",
+      "msg": "«Hast du denn schon wieder die Kaffeekasse geleert?» può essere pronunciato con sospetto: «denn» non rende necessariamente neutra la domanda. Accetta anche «denn» oppure chiedi esplicitamente la particella «etwa» e correggi la spiegazione.",
+      "path": "merged.test.exercises[2]"
+    }
+  ],
+  "lang": "ru",
+  "unit": "c1-u04",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "b54fdb0b5e40e56fbb148e3fc09b6f38c52b2c8025293d8a45076140fb406c16"
+  }
+}

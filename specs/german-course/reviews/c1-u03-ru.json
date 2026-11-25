@@ -1,0 +1,23 @@
+{
+  "bundleHash": "67438d48143e9144a5600e0cc94b26a7a494186b6a405b8fb2960d00a507ed81",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "В слове «ausschließlich» ударение падает на «schließ», а не на «aus». Исправить указание об ударении.",
+      "path": "merged.lessons[0].exercises[8].why"
+    },
+    {
+      "kind": "pronuncia",
+      "msg": "В слове «hinweisen» ударение падает на «weis», а не на «hin». Исправить указание об ударении.",
+      "path": "merged.lessons[2].exercises[9].why"
+    }
+  ],
+  "lang": "ru",
+  "unit": "c1-u03",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "67438d48143e9144a5600e0cc94b26a7a494186b6a405b8fb2960d00a507ed81"
+  }
+}
