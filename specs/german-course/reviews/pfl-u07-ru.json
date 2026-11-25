@@ -1,20 +1,15 @@
 {
-  "bundleHash": "2b7af014ba3b44be311e5ef2b793b411c8fd3bdb99873c373b33d8d007816c60",
+  "bundleHash": "fc64014d835be8217fe9a35d93cdcfb868f19d513638b120db5a4f202208fb87",
   "findings": [
     {
-      "kind": "contraddizione didattica",
-      "msg": "La risposta indicata come corretta, «Doch, das können Sie», contraddice direttamente la paziente che dice di non riuscire più a lavarsi e non verifica se abbia bisogno di aiuto. Sostituiscila con una risposta che accolga la difficoltà e offra sostegno, per esempio «Ich helfe Ihnen. Hier ist Ihr Waschlappen», aggiornando anche la traduzione russa.",
-      "path": "merged.lessons[3].exercises[8].lines[5]"
+      "kind": "traduzione",
+      "msg": "«Waschlappen» indica un panno o una salvietta per lavarsi, non necessariamente una manopola. Sostituire «рукавичка для мытья» con «мочалка» o «салфетка для умывания» in tutte le occorrenze della lezione.",
+      "path": "merged.lessons[3].vocab[3].tr"
     },
     {
-      "kind": "spiegazione grammaticale imprecisa",
-      "msg": "La spiegazione afferma che in tedesco «ist» non può essere omesso, ma l'esercizio accetta anche «Heute haben wir Dienstag», dove si usa «haben». Precisa che nella costruzione «Heute ist Dienstag» il verbo «ist» è necessario, mentre «Heute haben wir Dienstag» è un'alternativa corretta.",
-      "path": "merged.lessons[3].exercises[7].why"
-    },
-    {
-      "kind": "traduzione incompleta",
-      "msg": "La definizione russa di «Vorsorgevollmacht» non chiarisce che la procura autorizza una persona designata ad agire per conto del mandante. Usa, per esempio, «доверенность, заранее выданная выбранному человеку на случай, если доверитель не сможет сам принимать решения»; allinea anche le occorrenze negli esercizi e nel test.",
-      "path": "merged.lessons[2].vocab[5].tr"
+      "kind": "traduzione",
+      "msg": "«Waschlappen» è tradotto come una manopola, mentre il termine tedesco indica un panno o una salvietta per lavarsi. Correggere la traduzione in «Вот Ваша салфетка для умывания» e allineare dialoghi ed esercizi della lezione.",
+      "path": "merged.lessons[3].grammar.examples[2].tr"
     }
   ],
   "lang": "ru",
@@ -23,6 +18,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "2b7af014ba3b44be311e5ef2b793b411c8fd3bdb99873c373b33d8d007816c60"
+    "bundleHash": "fc64014d835be8217fe9a35d93cdcfb868f19d513638b120db5a4f202208fb87"
   }
 }

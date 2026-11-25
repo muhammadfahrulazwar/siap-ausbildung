@@ -10,5 +10,14 @@ Lettore: modello (Claude), non madrelingua. Rilievi per il revisore umano:
 - core e seed pfl-08: «an die Bettkante mobilisieren», plurale «die Labore», «Blutbild abnehmen» o «machen» (la nota in l1 ex8 why è presente e chiara), ripetizione e firma delle prescrizioni a voce: da verificare con l'infermiera.
 - residui D8 (u08): erkundigt [ɪçt], ö breve di Röntgen, accento di unauffällig mi risultano coerenti con Duden; la variante «Blut für ein Blutbild» e «ein Blutbild abnehmen» nel core restano al revisore.
 
+Corretto il 2026-11-25 (Q10 A):
+- l4 trap: tolta la frase falsa sul russo senza opposizione di vocali; ora «э» e «а» sono distinti e la difficoltà è ascoltare [ɛ] al telefono.
+- l4: Durchwahl «внутренний номер» -> «добавочный номер» (6 occorrenze).
+- l1 dialogue[0]: «Как Вы сегодня?» -> «Как Вы себя сегодня чувствуете?».
+- Dopo i giri D8: «für» con kümmern, «gern» con würde/hätte, «нужно» tolto dalle due traduzioni di «gewechselt wird».
+Non corretto:
+- Oberärztin «старший врач»: resa accettabile, la gerarchia russa non coincide e la nota la dichiara già.
+- Alfabeto telefonico, cifre, «an die Bettkante mobilisieren», plurale «die Labore»: restano al revisore umano.
+
 ESITO: lettore modello, 7 rilievi da confermare
 REVISORE: in attesa

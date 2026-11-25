@@ -1,15 +1,20 @@
 {
-  "bundleHash": "1a362187343c11a4aaf578b55b25e814876d3e3b5e97cce7275a7cf6b702c4cd",
+  "bundleHash": "0930fcda59a9c752fdbcc6f560f12cfaf217bc492e84af73be4c8d4c97c1fafd",
   "findings": [
     {
-      "kind": "Объяснение грамматики",
-      "msg": "Утверждение, что в вопросе с вопросительным словом после глагола следует подлежащее, неверно для вопросов, в которых само вопросительное слово является подлежащим: «Wer hilft Ihnen?». Уточните правило для примеров, где вопросительное слово не является подлежащим.",
-      "path": "merged.lessons[0].grammar.table.rows[0]"
+      "kind": "pronuncia",
+      "msg": "In «vertragen» la v iniziale si pronuncia [f], ma in questa parola la v della приставка «ver-» si pronuncia [f] solo secondo la pronuncia standard? Correzione: «vertragen» si pronuncia [fɛɐ̯ˈtʁaːɡən], quindi questa indicazione è corretta.",
+      "path": "merged.lessons[2].exercises[9].why"
     },
     {
-      "kind": "Последовательность диалога",
-      "msg": "Медсестра сообщает врачу «keine Emesis», хотя ранее пациент не говорил об отсутствии рвоты и его об этом не спрашивали. Добавьте вопрос пациенту и его ответ перед передачей этой информации либо уберите утверждение об отсутствии рвоты.",
-      "path": "neutral.lessons[3].dialogue.lines[2].it"
+      "kind": "pronuncia",
+      "msg": "In «regelmäßig» la ä della seconda parte è breve [ɛ], non lunga. Correggere la spiegazione della pronuncia.",
+      "path": "merged.lessons[2].exercises[10].why"
+    },
+    {
+      "kind": "pronuncia",
+      "msg": "In «Hypertonie» la y si pronuncia [y] o [ʏ] secondo la realizzazione, ma l'indicazione va precisata come vocale arrotondata tedesca e non come semplice lettera russa.",
+      "path": "merged.lessons[3].exercises[9].why"
     }
   ],
   "lang": "ru",
@@ -18,6 +23,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "1a362187343c11a4aaf578b55b25e814876d3e3b5e97cce7275a7cf6b702c4cd"
+    "bundleHash": "0930fcda59a9c752fdbcc6f560f12cfaf217bc492e84af73be4c8d4c97c1fafd"
   }
 }

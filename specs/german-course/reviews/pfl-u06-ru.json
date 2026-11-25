@@ -1,15 +1,25 @@
 {
-  "bundleHash": "77a2e191668b69e63d5932e2601a3f8e66e7c736871b065a4b210c59005b19af",
+  "bundleHash": "b7e44de5ac05abb9a8fa4841bcea12ec51319b6c24ca5c452589582b9691623a",
   "findings": [
     {
       "kind": "pronuncia",
-      "msg": "L’accento di «Dekubitus» cade su «bi», non su «ku»: la vocale accentata è una i lunga. Correggere la spiegazione russa di conseguenza.",
-      "path": "merged.lessons[2].exercises[10].why"
+      "msg": "L’accento di «unauffällig» cade su «fäl», non su «un». Correggere la spiegazione in russo.",
+      "path": "merged.lessons[3].exercises[9].why"
     },
     {
-      "kind": "pronuncia",
-      "msg": "In «unauffällig» l’accento principale cade su «fäl», non su «un». Correggere l’indicazione dell’accento nella spiegazione russa.",
-      "path": "merged.lessons[3].exercises[9].why"
+      "kind": "risposta incompleta",
+      "msg": "La traduzione ammette anche «Die Ärztin ist informiert» e «Der Arzt ist informiert»: il russo «Врач извещён» può descrivere uno stato attuale. Aggiungere le alternative oppure specificare che si richiede il passivo d’azione al passato.",
+      "path": "merged.lessons[1].exercises[8].a"
+    },
+    {
+      "kind": "risposta incompleta",
+      "msg": "Con il contesto dato è possibile anche «Sie ist unruhig, deshalb habe ich die Ärztin informiert»: lo stato può essere presente mentre la comunicazione è già avvenuta. Specificare che la prima frase va al Präteritum oppure accettare «ist» con una traduzione coerente.",
+      "path": "merged.test.exercises[6]"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "«Hatte» non deriva dal raddoppiamento della t di «haben»: il Präteritum si basa sul tema irregolare «hat-» e riceve la desinenza «-te». Correggere la spiegazione.",
+      "path": "merged.test.exercises[3].why"
     }
   ],
   "lang": "ru",
@@ -18,6 +28,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "77a2e191668b69e63d5932e2601a3f8e66e7c736871b065a4b210c59005b19af"
+    "bundleHash": "b7e44de5ac05abb9a8fa4841bcea12ec51319b6c24ca5c452589582b9691623a"
   }
 }

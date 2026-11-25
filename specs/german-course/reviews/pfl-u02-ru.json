@@ -1,45 +1,40 @@
 {
-  "bundleHash": "4e8dd2dd4a4963551a2c05346fc07aaca8f78f3263340f877dc096cc41ad19c8",
+  "bundleHash": "732947320a0f1679536ce7565fb8e679bd52ecff252a3e799c5b899a34c3fd0f",
   "findings": [
     {
-      "kind": "ambiguità",
-      "msg": "Anche «Nein, machen nur Sie den Oberarm frei» è grammaticalmente corretta: significa che solo l’interlocutrice deve liberare il braccio. Sostituire il distrattore con una frase chiaramente scorretta o precisare il contesto.",
-      "path": "merged.lessons[0].exercises[8].lines[5].choices[2]"
+      "kind": "Significato e risposta errata",
+      "msg": "Tachykardie indica una frequenza cardiaca elevata, mentre Herzrasen è una sensazione soggettiva: possono presentarsi separatamente. Non proporli come equivalenti esatti; distinguere il dato misurato dal sintomo riferito e modificare anche la domanda dell'esercizio.",
+      "path": "merged.lessons[2].exercises[0].pairs[0]"
     },
     {
-      "kind": "spiegazione grammaticale",
-      "msg": "L’affermazione che la particella separabile stia sempre alla fine è troppo ampia: vale qui nelle proposizioni principali con verbo finito, ma non nelle subordinate o con un infinito. Precisare il contesto anche nella spiegazione analoga del test.",
-      "path": "merged.lessons[0].exercises[2].why"
+      "kind": "Significato e risposta errata",
+      "msg": "Il test ripete l'equivalenza impropria tra Tachykardie e Herzrasen. Sostituire la coppia o formulare una domanda che distingua frequenza misurata e sensazione soggettiva.",
+      "path": "merged.test.exercises[4].pairs[0]"
     },
     {
-      "kind": "equivalenza lessicale",
-      "msg": "Tachykardie è una frequenza cardiaca oggettivamente elevata; Herzrasen è una sensazione soggettiva e non ne è un sinonimo esatto. Riformulare l’abbinamento come possibile descrizione di un sintomo, senza presentare i due termini come equivalenti. Correggere anche la stessa coppia nel test e nella tabella grammaticale.",
-      "path": "merged.lessons[2].exercises[0]"
+      "kind": "Spiegazione fuorviante",
+      "msg": "La nota presenta Herzrasen come la stessa cosa di Tachykardie, ma il primo descrive una sensazione e la seconda un dato di frequenza. Precisare la distinzione.",
+      "path": "merged.lessons[2].grammar.examples[1].note"
     },
     {
-      "kind": "traduzione e contenuto clinico",
-      "msg": "La frase comunica alla paziente che avverte Herzrasen sulla sola base della tachicardia misurata. Una tachicardia può essere asintomatica: usare una formulazione oggettiva come «Ihr Herz schlägt schneller als normal» e aggiornare traduzione e spiegazione.",
+      "kind": "Contenuto e traduzione",
+      "msg": "La frase afferma al paziente che sente Herzrasen basandosi soltanto sulla tachicardia rilevata. Chiedere invece «Haben Sie Herzrasen?» e adeguare la traduzione e la spiegazione.",
       "path": "merged.lessons[2].exercises[9].it"
     },
     {
-      "kind": "chiave di risposta",
-      "msg": "«Zu niedrig» e «Hypoglykämie» sono entrambe soluzioni grammaticali e coerenti con l’indicazione; il solo confronto non determina una diagnosi. Precisare nel testo russo che si richiede il termine medico Hypoglykämie e, se utile, fornire il valore misurato.",
-      "path": "merged.lessons[2].exercises[5]"
+      "kind": "Fonetica",
+      "msg": "In Tachykardie, ch si pronuncia normalmente [k], non [x]. Correggere la trascrizione.",
+      "path": "merged.lessons[2].exercises[9].why"
     },
     {
-      "kind": "distrattori",
-      "msg": "La seconda opzione ripete esattamente la risposta corretta, rendendo impossibile distinguere le due scelte. Sostituirla con un distrattore diverso e chiaramente errato.",
-      "path": "merged.lessons[3].exercises[8].lines[5].choices[1]"
-    },
-    {
-      "kind": "formazione delle parole",
-      "msg": "«Unterzuckerung» non si forma semplicemente da unter + Zucker + -ung: è collegato al verbo «unterzuckern». Presentare «unterzuckern → die Unterzuckerung»; il genere femminile deriva da -ung.",
-      "path": "merged.lessons[2].theory[1].p"
-    },
-    {
-      "kind": "spiegazione grammaticale",
-      "msg": "L’imperativo di cortesia coincide con la forma finita «Sie», non sempre con l’infinito senza prefisso: per esempio «Sammeln Sie» deriva da sammeln. Formulare la regola come «forma verbale di Sie + Sie», con «Seien Sie» come eccezione.",
+      "kind": "Spiegazione grammaticale",
+      "msg": "L'imperativo di cortesia non coincide sempre con l'infinito: per esempio haben dà «Haben Sie», ma sein dà «Seien Sie», e beißen dà «Beißen Sie». Formulare la regola come forma di terza persona plurale del presente, indicando l'eccezione sein.",
       "path": "merged.lessons[0].theory[0].p"
+    },
+    {
+      "kind": "Fonetica",
+      "msg": "In gestern, st non è un gruppo [st]: la s appartiene alla prima sillaba e si pronuncia [s], mentre la t avvia la seconda. Spiegare la pronuncia senza attribuirla genericamente a st in posizione interna.",
+      "path": "merged.lessons[1].exercises[10].why"
     }
   ],
   "lang": "ru",
@@ -48,6 +43,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "4e8dd2dd4a4963551a2c05346fc07aaca8f78f3263340f877dc096cc41ad19c8"
+    "bundleHash": "732947320a0f1679536ce7565fb8e679bd52ecff252a3e799c5b899a34c3fd0f"
   }
 }

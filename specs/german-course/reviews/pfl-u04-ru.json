@@ -1,20 +1,30 @@
 {
-  "bundleHash": "6940c6924fd7bb4e900ded8b943f462ca8e152f9e31060fdae3a661b287e45ca",
+  "bundleHash": "a167f8096316613f2a97af314d8e45d739f45d8f5d7dd0f3167a3bceb95a542a",
   "findings": [
     {
-      "kind": "answer_key",
-      "msg": "Il russo dice che la paziente era sdraiata sul pavimento, ma la seconda lacuna accetta anche «war» e «saß», che significano rispettivamente «era» e «era seduta». Conservare soltanto «lag» per rispettare la traduzione e la spiegazione.",
+      "kind": "chiave di risposta",
+      "msg": "La traduzione russa specifica che Frau Keller era sdraiata, ma la chiave accetta anche «war» (era) e «saß» (era seduta). Per verificare la frase richiesta, mantieni soltanto «lag», oppure modifica la consegna e la traduzione per ammettere tutte le posizioni.",
       "path": "merged.test.exercises[6].gaps[1]"
     },
     {
-      "kind": "grammar_explanation",
-      "msg": "La spiegazione presenta l’infinito come forma generale dell’imperativo con Sie. È una semplificazione scorretta per «sein»: si dice «Seien Sie», non «sein Sie». Precisare che normalmente la forma coincide con l’infinito e indicare l’eccezione.",
-      "path": "merged.lessons[2].grammar.note"
+      "kind": "spiegazione grammaticale",
+      "msg": "«Ein» non mostra il genere maschile, ma mostra comunque il genere neutro rispetto al femminile «eine». Sostituisci la spiegazione con «ein non distingue qui il maschile dal neutro».",
+      "path": "merged.test.exercises[0].why"
     },
     {
-      "kind": "grammar_explanation",
-      "msg": "«Wann» non introduce soltanto domande dirette: si usa anche nelle interrogative indirette, come riconosce la nota contrastiva della stessa lezione. Sostituire «wann: вопрос» con una formulazione che includa entrambe.",
-      "path": "merged.lessons[1].grammar.note"
+      "kind": "spiegazione grammaticale",
+      "msg": "L’affermazione che gli aggettivi prendano una desinenza solo davanti a un sostantivo è troppo generale: possono prenderla anche quando sono sostantivati o usati come pronomi, per esempio «der Kranke» e «etwas Gutes». Limita la regola al contrasto tra uso attributivo e predicativo illustrato qui.",
+      "path": "merged.lessons[0].theory[2].contrast"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La scelta di «war» invece di «ist gewesen» non dipende semplicemente dalla maggiore brevità: il Präteritum di «sein» è la forma abituale anche nel parlato. Correggi la motivazione, mantenendo la distinzione dal sistema aspettuale russo.",
+      "path": "merged.lessons[3].theory[2].contrast"
+    },
+    {
+      "kind": "fonetica",
+      "msg": "In «gestürzt» la sequenza finale è [t͡st], non [tst] come sequenza di tre consonanti distinte. Indica la pronuncia completa, per esempio [ɡəˈʃtʏʁt͡st], ammettendo la vocalizzazione regionale della r.",
+      "path": "merged.lessons[3].exercises[9].why"
     }
   ],
   "lang": "ru",
@@ -23,6 +33,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "6940c6924fd7bb4e900ded8b943f462ca8e152f9e31060fdae3a661b287e45ca"
+    "bundleHash": "a167f8096316613f2a97af314d8e45d739f45d8f5d7dd0f3167a3bceb95a542a"
   }
 }

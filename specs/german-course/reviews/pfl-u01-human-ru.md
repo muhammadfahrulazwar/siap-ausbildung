@@ -9,5 +9,13 @@ Lettore: modello (Claude), non madrelingua. Rilievi per il revisore umano:
 - core pfl-01 dialogo l4: Zephalgie, Nausea, Emesis tra infermiera e medico, e Medikationsplan (§ 31a SGB V, culture l3): termini e norma da verificare con l'infermiera (dal seme).
 - residui D8 (pfl-rejected-ru.md, u01): «Wer hilft Ihnen?» contro la regola del soggetto dopo il verbo, «keine Emesis» e la risposta senza «schon» sono voci del core o stilistiche; le pronunce discusse (Allergien, Anamnesebogen, Pflegefachkraft [x]) mi risultano coerenti con Duden, da confermare.
 
+Corretto il 2026-11-25 (Q10 A):
+- «Я не перенёс антибиотик» -> «Я плохо перенёс антибиотик» (4 occorrenze: esempio, dialogo, esercizio, lettura): niente più ambiguità con «non sono sopravvissuto».
+Non corretto:
+- forme al femminile (infermiera): il corso è scritto per la figura dell'infermiera, che il core chiama sempre «👩‍⚕️»; scelta di prodotto, non errore di russo.
+- «специальные квалификации» e cronologia dei titoli: formulazione vaga ma non falsa; da confermare con l'infermiera (resta tra i rilievi del revisore).
+- «Какая у Вас дата рождения?»: naturale nei moduli e in anamnesi, non un errore; mantenuta.
+- Zephalgie/Nausea/Emesis, Medikationsplan: voci e norma del core, non del russo.
+
 ESITO: lettore modello, 6 rilievi da confermare
 REVISORE: in attesa

@@ -11,5 +11,16 @@ Lettore: modello (Claude), non madrelingua. Rilievi per il revisore umano:
 - core e seed pfl-09: plurali di Händedesinfektion, Verantwortung, Haftung, «Überleitungsbogen», «Krankenhauskeim», «MRE», § 39 SGB V, KRINKO/RKI, ICW Wundexperte, isolamento dipendente dalla struttura: da verificare con l'infermiera.
 - residui D8 (u09): s di «sich» [z], ö di Rötung, accento di unsicher, Patient [tsi̯] mi risultano coerenti con Duden; le lacune wird/wurde e il distrattore «Ich erkläre Ihnen ihn gleich» sono voci del core.
 
+Corretto il 2026-11-25 (Q10 A):
+- l1: Stationszimmer «комната персонала» -> «сестринская» (3 occorrenze); sich melden reso con «сообщите о себе».
+- l1 e l2: cognome «Бранд/Бранда» -> «Брандт/Брандта» (coerente con pfl-01).
+- l1 contrast: tolto il contrasto debole su MRSA, sostituito con MRE/MRSA/MRGN.
+- l2 trap: tolta la frase su die Medikation.
+- l2: «покраснел» -> «покрасневший» (stato); dialogo: «Как рана выглядела вчера?» e «сфотографирую рану для документации».
+- Dopo i giri D8: «тёплой на ощупь», «план приёма лекарств», consegna «не можешь решить самостоятельно», contrast sull'aggettivo predicativo, Arztbrief.
+Non corretto:
+- Consenso del paziente alla foto della ferita: assente nel core, da segnalare all'infermiera.
+- Punti core/seed (plurali, MRE, § 39 SGB V, KRINKO, isolamento): restano al revisore umano.
+
 ESITO: lettore modello, 8 rilievi da confermare
 REVISORE: in attesa

@@ -25,7 +25,7 @@ LINGUAI.addStrings("ru", {
       },
       {
         h: "Пути введения",
-        p: "В документации и в разговоре с врачом говорят <em>oral</em>, <em>subkutan</em> (сокращённо <em>s.c.</em>), <em>intravenös</em> (<em>i.v.</em>). Пациенту говорят, куда попадает лекарство: <em>über den Mund</em>, <em>unter die Haut</em>, <em>in die Vene</em>. Предлоги стоят с аккузативом, потому что указывают направление: лекарство идёт <em>unter die Haut</em>, а не находится <em>unter der Haut</em>. Технический термин — <em>die Applikation</em>; в отделении чаще говорят <em>die Gabe</em>: <em>Die nächste Gabe ist um acht Uhr.</em>"
+        p: "В документации и в разговоре с врачом говорят <em>oral</em>, <em>subkutan</em> (сокращённо <em>s.c.</em>), <em>intravenös</em> (<em>i.v.</em>). Пациенту говорят, куда попадает лекарство: <em>über den Mund</em>, <em>unter die Haut</em>, <em>in die Vene</em>. Аккузатив после <em>unter</em> и <em>in</em> показывает направление: лекарство идёт <em>unter die Haut</em>, а не находится <em>unter der Haut</em>; <em>über den Mund</em> называет путь. Технический термин — <em>die Applikation</em>; в отделении чаще говорят <em>die Gabe</em>: <em>Die nächste Gabe ist um acht Uhr.</em>"
       },
       {
         contrast: "По-русски «перорально», «подкожно» и «внутривенно» либо прозрачны (под кожу, внутрь вены), либо легко заменяются привычным «через рот», «в вену», «в/в» и «п/к», а пациент прекрасно понимает и «укол в вену», и «капельницу». По-немецки <em>oral</em>, <em>subkutan</em> и <em>intravenös</em> — слова из карты и из латыни, для многих пациентов они тёмные. Пациенту всегда переводи на формулу с предлогом: <em>über den Mund</em>, <em>unter die Haut</em>, <em>in die Vene</em>. Хорошая новость: различие «куда» и «где» тебе знакомо. По-русски «под кожу» (куда) и «под кожей» (где) тоже различаются падежом, а в немецком это Akkusativ и Dativ: <em>unter die Haut</em> и <em>unter der Haut</em>. То же с <em>die Injektion</em>: это технический термин, слово пациента — <em>die Spritze</em>. С врачом и на передаче смены нормален технический регистр: <em>Die Applikation ist subkutan.</em>"
@@ -47,7 +47,7 @@ LINGUAI.addStrings("ru", {
           ["subkutan (s.c.)", "unter die Haut", "подкожно"],
           ["intravenös (i.v.)", "in die Vene", "внутривенно, в вену"],
           ["die Injektion", "die Spritze", "инъекция, укол"],
-          ["die Applikation", "die Gabe", "введение, назначенная доза"]
+          ["die Applikation", "die Gabe", "введение, очередная доза"]
         ]
       },
       examples: [
@@ -71,7 +71,7 @@ LINGUAI.addStrings("ru", {
       "подкожный (термин)",
       "внутривенный (термин)",
       "введение (термин)",
-      "введение или очередная доза (слово, которое употребляют в отделении)"
+      "введение, очередная доза (слово, которое употребляют в отделении)"
     ],
     dialogue: [
       "Доброе утро, госпожа Кюн. Приношу Вам Ваши лекарства.",
@@ -243,7 +243,7 @@ LINGUAI.addStrings("ru", {
       },
       {
         q: "Соотнеси каждое выражение с его значением.",
-        pairs: ["утром", "вечером", "вечером, перед сном", "по потребности"]
+        pairs: ["утром", "вечером", "перед сном", "по потребности"]
       },
       {
         q: "Какие выражения правильные?",
@@ -293,7 +293,7 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Как устроен листок",
-        p: "Немецкий листок-вкладыш в обиходе называется <em>der Beipackzettel</em>, а на бумаге <em>die Packungsbeilage</em> или <em>Gebrauchsinformation</em>. Разделы всегда одни и те же: <em>Was ist ... und wofür wird es angewendet?</em>, <em>Was sollten Sie vor der Einnahme beachten?</em>, <em>Wie ist ... einzunehmen?</em>, <em>Welche Nebenwirkungen sind möglich?</em>, <em>Wie ist ... aufzubewahren?</em> Текст урока, текст о <em>Dolorex</em>, выдуман от начала до конца: он нужен, чтобы читать на языке, а не чтобы применять лекарство."
+        p: "Немецкий листок-вкладыш в обиходе называется <em>der Beipackzettel</em>, а на бумаге <em>die Packungsbeilage</em> или <em>Gebrauchsinformation</em>. Разделы всегда одни и те же: <em>Was ist ... und wofür wird es angewendet?</em>, <em>Was sollten Sie vor der Einnahme beachten?</em>, <em>Wie ist ... einzunehmen?</em>, <em>Welche Nebenwirkungen sind möglich?</em>, <em>Wie ist ... aufzubewahren?</em> Текст о <em>Dolorex</em> в этом уроке выдуман от начала до конца: он нужен, чтобы читать на языке, а не чтобы применять лекарство."
       },
       {
         h: "Wenn и falls",
@@ -340,7 +340,7 @@ LINGUAI.addStrings("ru", {
       "аптека",
       "фармацевт",
       "беременная",
-      "аллергичный, с аллергией",
+      "с аллергией (о человеке)",
       "хранить",
       "в случае, если; если"
     ],

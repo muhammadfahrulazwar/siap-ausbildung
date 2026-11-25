@@ -1,30 +1,20 @@
 {
-  "bundleHash": "b8ef4c18743d6315222a974cf0057d35c6e4d0595a2c2d819bf0236b730e0c87",
+  "bundleHash": "df2936cf5dcef488b16e2defe27108636434b35f08deeedec6112e25892ec1f8",
   "findings": [
     {
       "kind": "pronuncia",
-      "msg": "La spiegazione indica per «werden» una vocale lunga [eː] e la trascrizione [ˈveːɐ̯dn̩]. Nella pronuncia standard de-DE la vocale è breve e aperta: [ˈvɛʁdn̩] (con realizzazioni variabili della /r/).",
+      "msg": "La spiegazione indica una vocale lunga [eː] in «werden», ma nella pronuncia standard la prima vocale è breve e aperta: [ˈvɛɐ̯dn̩]. Correggere anche la trascrizione fonetica.",
       "path": "merged.lessons[3].exercises[11].why"
     },
     {
-      "kind": "idiomaticità",
-      "msg": "«Das Medikament ist oral» non è una formulazione idiomatica per indicare la via di somministrazione. Usare «Das Medikament wird oral eingenommen, also über den Mund».",
-      "path": "neutral.lessons[0].vocab[7].ex"
+      "kind": "grammatica e spiegazione",
+      "msg": "La spiegazione sostiene che, dopo una subordinata condizionale, la principale inizi sempre con il verbo. È vero negli esempi forniti, ma non se la subordinata segue la principale, come in «Dolorex darf nicht eingenommen werden, wenn ...». Precisare che il verbo della principale viene subito dopo la subordinata quando quest’ultima occupa la prima posizione.",
+      "path": "merged.test.exercises[4].why"
     },
     {
-      "kind": "idiomaticità",
-      "msg": "«Die Spritze ist subkutan, also unter die Haut» mescola una descrizione statica con un complemento di direzione. Usare «Die Spritze wird subkutan gegeben, also unter die Haut».",
-      "path": "neutral.lessons[0].vocab[8].ex"
-    },
-    {
-      "kind": "ambiguità",
-      "msg": "Il testo non specifica quando vadano assunte le gocce: anche «nach dem Frühstück» è grammaticalmente e semanticamente possibile, ma la chiave accetta solo «vor». Aggiungere un'indicazione esplicita oppure accettare entrambe le soluzioni se l'esercizio intende verificare soltanto la grammatica.",
-      "path": "merged.lessons[1].exercises[3]"
-    },
-    {
-      "kind": "accuratezza dell'esempio",
-      "msg": "Il consiglio di andare subito dal medico in caso di difficoltà respiratoria può sottovalutare una possibile emergenza. Distinguere l'eruzione cutanea dalla difficoltà respiratoria e, per quest'ultima, indicare di chiamare immediatamente il 112; aggiornare gli esempi e le traduzioni che ripetono la frase.",
-      "path": "neutral.lessons[2].dialogue.lines[6].it"
+      "kind": "coerenza del dialogo",
+      "msg": "L’ambientazione dice che ci si rivolge alla signora Kühn, ma la paziente chiama l’interlocutrice «Frau Marin». Correggere il nome nell’ambientazione o nel dialogo, distinguendo paziente e infermiera.",
+      "path": "merged.lessons[0].exercises[8].setting"
     }
   ],
   "lang": "ru",
@@ -33,6 +23,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "b8ef4c18743d6315222a974cf0057d35c6e4d0595a2c2d819bf0236b730e0c87"
+    "bundleHash": "df2936cf5dcef488b16e2defe27108636434b35f08deeedec6112e25892ec1f8"
   }
 }

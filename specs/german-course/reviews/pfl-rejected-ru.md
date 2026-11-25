@@ -67,3 +67,53 @@ Giudice: Codex (review_lot.mjs), 3 giri sul russo per u01-u04, 2 per u05. Riliev
 - neutral.lessons[0].vocab[7].ex e vocab[8].ex: «Das Medikament ist oral», «Die Spritze ist subkutan» -> core: frasi di esempio tedesche.
 - data/i18n/ru/pfl-05.js lessons[1].exercises[3]: vor/nach ambiguo -> infondato: la traduzione russa fissa «перед завтраком, после еды».
 - neutral.lessons[2].dialogue.lines[6].it: Atemnot e 112 -> core: battuta del dialogo (contenuto clinico da valutare nel core: segnalato).
+
+### pfl-u06 (T11.6, 2026-11-25)
+- data/i18n/ru/pfl-06.js lessons[2].exercises[10].why, lessons[0].exercises[11].why, lessons[3].exercises[9].why: accento di Dekubitus, Besonderheiten, unauffällig -> infondato: [deˈkuːbitʊs], [bəˈzɔndɐhaɪ̯tn̩], [ˈʊnʔaʊ̯ffɛlɪç]; il giudice si contraddice fra un giro e l'altro.
+- data/i18n/ru/pfl-06.js lessons[3].dialogue.lines[1], lessons[3].exercises[8].lines[3], lessons[3].theory[1].p: AZ reduziert / VZ o.B. / bei Bedarf -> stilistico: parafrasi di Laiensprache già date dal core, il testo distingue prescrizione e valutazione.
+- data/i18n/ru/pfl-06.js test.exercises[3].why: «t удваивается» in hatte -> stilistico: descrizione didattica usuale di hab-+te.
+- lessons[1].exercises[8].a e merged.test.exercises[6]: «ist informiert» / «ist unruhig» come alternative -> core: chiavi `a`/consegne del core.
+
+### pfl-u07 (T11.6, 2026-11-25)
+- data/i18n/ru/pfl-07.js lessons[3] (vocab[3].tr, grammar.examples[2].tr): Waschlappen come «салфетка для умывания» -> infondato: contraddice il rilievo del lettore e l'indicazione dell'utente; in russo la salvietta non è l'oggetto con cui ci si lava, resa «рукавичка для мытья».
+- data/i18n/ru/pfl-07.js lessons[0].exercises[10].why: [ʃt] di verstehe -> infondato: st a inizio radice dopo ver- si pronuncia [ʃt], il testo lo dice già.
+
+### pfl-u08 (T11.6, 2026-11-25)
+- data/i18n/ru/pfl-08.js lessons[0].exercises[10].why e lessons[2].exercises[10].why: accento di unauffällig, [ɪçt] di erkundigt -> infondato: [ˈʊnʔaʊ̯ffɛlɪç], -igt = [ɪçt].
+- merged.lessons[0].exercises[2], lessons[1].exercises[2], lessons[3].exercises[2], merged.test.exercises[1]: alternative «ist» / «dass» / «habe» -> core: chiavi `a`/`accept` e consegne del core.
+
+### pfl-u09 (T11.6, 2026-11-25)
+- data/i18n/ru/pfl-09.js lessons[0].exercises[11].why e lessons[1].exercises[9].why: s di «sich» sorda, ö di größer breve -> infondato: [zɪç] con s sonora; in größer la ö è lunga [ˈɡʁøːsɐ].
+- merged.test.exercises[5], lessons[2].exercises[8].a, test.exercises[9].lines[1]: «wurde er isoliert», varianti femminili con «nächste Woche», «Ich erkläre ihn Ihnen» -> core: chiavi, `accept` e distrattori del core.
+
+## pfl-u01 ... pfl-u05, giro T11.6 dopo le correzioni Q10 A (2026-11-25)
+
+Rilievi scartati dei giri di rigiudizio dopo le correzioni del lettore modello. Il file russo non si tocca più.
+
+### pfl-u01
+- data/i18n/ru/pfl-01.js lessons[2].exercises[9].why: [f] di «vertragen» -> infondato: il rilievo conclude da solo che l'indicazione è corretta.
+- data/i18n/ru/pfl-01.js lessons[2].exercises[10].why: ä di «regelmäßig» breve -> infondato: [ˈʁeːɡl̩mɛːsɪç], la ä di -mäßig è lunga.
+- data/i18n/ru/pfl-01.js lessons[3].exercises[9].why: y di «Hypertonie» da precisare -> stilistico: «читается как ü» è la descrizione didattica usata nel corso.
+
+### pfl-u02
+- merged.lessons[2].exercises[0].pairs[0], merged.test.exercises[4].pairs[0], lessons[2].exercises[9].it, grammar.examples[1].note: coppia Tachykardie/Herzrasen -> core: coppie e frasi del core (il russo distingue già dato misurato e sensazione nella tabella, nella glossa e nel trap).
+- data/i18n/ru/pfl-02.js lessons[2].exercises[9].why: ch di Tachykardie [k] -> infondato: Tachy- ha [x] [taxyˈkaʁdiː].
+- data/i18n/ru/pfl-02.js lessons[0].theory[0].p: imperativo di cortesia e sein/haben -> stilistico: la regola dice già forma di 3a plurale con eccezioni di sein nella tabella.
+- data/i18n/ru/pfl-02.js lessons[1].exercises[10].why: st interno di «gestern» -> stilistico: pedanteria sillabica, la descrizione didattica è corretta.
+- data/i18n/ru/pfl-02.js lessons[3].exercises[6]: aggettivi tachykard/febril non introdotti -> core: coppie dell'esercizio; febril compare nel trap russo.
+
+### pfl-u03
+- merged.lessons[1].exercises[3], lessons[2].exercises[2], lessons[3].exercises[1], test.exercises[6]: alternative grammaticali alle chiavi -> core: chiavi `a`/`gaps`.
+- data/i18n/ru/pfl-03.js lessons[0].grammar.note: riflessivo accusativo in assoluto -> stilistico: la nota limita già la regola alle costruzioni della lezione.
+
+### pfl-u04
+- merged.test.exercises[6].gaps[1]: «war»/«saß» accanto a «lag» -> core: chiave `gaps`.
+- data/i18n/ru/pfl-04.js lessons[3].exercises[8].why: riflessivo di «sich den Kopf anschlagen» -> infondato: con oggetto diretto in Akkusativ il riflessivo è Dativ, la spiegazione è corretta.
+- data/i18n/ru/pfl-04.js test.exercises[0].why e lessons[0].theory[2].contrast (desinenze solo attributive): -> stilistico: sintesi didattica, il contrasto già limita il caso illustrato.
+- data/i18n/ru/pfl-04.js lessons[3].theory[2].contrast: motivazione di «war» -> stilistico: la nota parla del contrasto con l'aspetto russo.
+- data/i18n/ru/pfl-04.js lessons[3].exercises[9].why: [tst] contro [t͡st] -> stilistico: la trascrizione è semplificata, la r vocalizzata è già detta.
+
+### pfl-u05
+- data/i18n/ru/pfl-05.js lessons[3].exercises[11].why: e di «werden» breve -> infondato: [ˈveːɐ̯dn̩], vocale lunga.
+- data/i18n/ru/pfl-05.js test.exercises[4].why: principale sempre con il verbo dopo la condizionale -> stilistico: la spiegazione parla della subordinata in prima posizione, come negli esempi.
+- merged.lessons[0].exercises[8].setting: Frau Kühn contro Frau Marin -> core: il nome della paziente e quello dell'infermiera stanno nelle battute del core.

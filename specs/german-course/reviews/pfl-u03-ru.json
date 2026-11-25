@@ -1,30 +1,25 @@
 {
-  "bundleHash": "2479024a4839ebb5451a1dccca52b6e3ca9e1889d27260ce5198ddbb32dc1983",
+  "bundleHash": "0c9bfcb5d82678050c446350c59283a83aad6b0e166f7e414edefbd52058b29f",
   "findings": [
     {
-      "kind": "spiegazione fonetica",
-      "msg": "La nota afferma che ö in «möglichst» è lunga, ma la pronuncia standard è [ˈmœklɪçst], con vocale breve. Sostituire la spiegazione con «ö краткое».",
-      "path": "merged.lessons[3].exercises[10].why"
-    },
-    {
-      "kind": "risposte ambigue",
-      "msg": "«Ich stelle den Rollator neben dem Bett» è grammaticalmente possibile con valore locativo: l'azione di collocare avviene accanto al letto. Poiché la domanda chiede quali frasi siano corrette senza specificare una destinazione, anche l'opzione 1 può essere corretta. Precisare il significato richiesto o sostituire il distrattore.",
-      "path": "merged.lessons[1].exercises[3]"
-    },
-    {
       "kind": "spiegazione grammaticale",
-      "msg": "La nota sostiene che il pronome riflessivo stia dopo il verbo coniugato nella frase principale, ma con inversione e soggetto pronominale segue normalmente il soggetto: «Heute wasche ich mich». Precisare la regola e aggiungere un esempio con inversione.",
-      "path": "merged.lessons[0].theory[1].p"
+      "msg": "La regola afferma che senza un altro complemento il pronome riflessivo è all'accusativo. Non vale per tutti i verbi riflessivi: per esempio, «ich helfe mir» richiede il dativo. Limita la spiegazione ai verbi e alle costruzioni trattati nella lezione.",
+      "path": "merged.lessons[0].grammar.note"
     },
     {
-      "kind": "traduzione e registro",
-      "msg": "«die Toilette» non indica soltanto il WC: può indicare anche la cura e l'igiene personale, soprattutto in espressioni come «die morgendliche Toilette». Eliminare l'affermazione assoluta e spiegare che «Körperpflege» è più chiaro nel contesto assistenziale.",
-      "path": "merged.lessons[0].theory[3].trap"
+      "kind": "risposta ambigua",
+      "msg": "La domanda chiede soltanto di inserire un verbo modale: oltre a «Können», sono grammaticali anche «Müssen» e «Wollen». Specifica nella domanda che si deve chiedere della capacità di deglutire, oppure accetta altre risposte con significato diverso.",
+      "path": "merged.lessons[2].exercises[2]"
     },
     {
-      "kind": "grammatica tedesca",
-      "msg": "«über aktivierende Pflege» richiede l'accusativo; qui il sintagma nominale va flesso: «über aktivierende Pflege» è possibile senza articolo, ma «об aktivierende Pflege» mescola la preposizione russa con una forma tedesca non integrata nella frase. Riformulare in russo, per esempio «В немецком уходе используют понятие aktivierende Pflege».",
-      "path": "merged.lessons[3].theory[0].p"
+      "kind": "risposta ambigua",
+      "msg": "La frase «Es fällt mir schwer, allein ___» ammette molti infiniti con zu, per esempio «einzuschlafen» o «zu gehen». Il suggerimento indica «aufstehen», ma la domanda dovrebbe richiederlo esplicitamente oppure accettare alternative appropriate.",
+      "path": "merged.lessons[3].exercises[1]"
+    },
+    {
+      "kind": "risposta ambigua",
+      "msg": "Il secondo spazio non vincola abbastanza a «Liegen»: anche «Sitzen Sie bequem?» è una domanda grammaticale e plausibile dopo che il paziente è stato girato su un fianco. Chiedi esplicitamente di usare «liegen» oppure modifica il contesto per rendere necessaria quella risposta.",
+      "path": "merged.test.exercises[6]"
     }
   ],
   "lang": "ru",
@@ -33,6 +28,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "2479024a4839ebb5451a1dccca52b6e3ca9e1889d27260ce5198ddbb32dc1983"
+    "bundleHash": "0c9bfcb5d82678050c446350c59283a83aad6b0e166f7e414edefbd52058b29f"
   }
 }

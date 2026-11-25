@@ -1,20 +1,25 @@
 {
-  "bundleHash": "78fcc465d180050489782aaab586a894d7bbf58f6d8fbbc7744d26e2b3d0d06a",
+  "bundleHash": "006fceca900a63d7cce27826c8bd7fd2afc84d50bbe5a903cf5baa634a19c152",
   "findings": [
     {
-      "kind": "pronuncia",
-      "msg": "La spiegazione indica [ç] per la g di «erkundigt» davanti a t. Nella pronuncia standard la sequenza finale è [ɪkt]: correggere l’indicazione in [k].",
-      "path": "merged.lessons[2].exercises[10].why"
+      "kind": "risposta ambigua",
+      "msg": "Anche «ist» forma una frase corretta: «Der Verband ist heute gewechselt», con passivo di stato e significato risultativo. Il prompt non specifica che si richiede il passivo d'azione. Aggiungi un contesto che distingua l'azione dal risultato oppure accetta anche «ist».",
+      "path": "merged.lessons[0].exercises[2]"
     },
     {
-      "kind": "terminologia medica",
-      "msg": "«Ein Blutbild abnehmen» attribuisce il prelievo all’esame anziché al sangue. Per insegnare una formulazione clinica precisa, usare «Bei Herrn Wolf wird heute Blut für ein Blutbild abgenommen» oppure «Heute wird bei Herrn Wolf ein Blutbild erstellt». La formulazione ricorre anche nel dialogo, negli esercizi e nel test: adeguarli insieme, comprese le traduzioni e le risposte accettate.",
-      "path": "neutral.lessons[0].grammar.examples[0].it"
+      "kind": "risposta ambigua",
+      "msg": "Anche «dass» è grammaticalmente possibile in «Ich bin nicht sicher, dass die Anordnung noch gilt», con una sfumatura diversa. Riformula il prompt chiedendo esplicitamente un'interrogativa indiretta con «ли», oppure accetta e spiega anche «dass».",
+      "path": "merged.lessons[1].exercises[2]"
     },
     {
-      "kind": "risposte accettate",
-      "msg": "La traduzione russa chiede di prelevare sangue per un emocromo, ma la chiave non accetta la formulazione diretta «Morgen früh wird Blut für ein Blutbild abgenommen». Aggiungerla con il relativo ordine alternativo.",
-      "path": "merged.lessons[0].exercises[8].a"
+      "kind": "risposta ambigua",
+      "msg": "Anche «habe» completa correttamente la frase: «Ich habe eine Frage zu einem Medikament». Per richiedere soltanto «hätte», specifica nel prompt che va usato il Konjunktiv II per formulare una richiesta cortese.",
+      "path": "merged.lessons[3].exercises[2]"
+    },
+    {
+      "kind": "risposta ambigua",
+      "msg": "Anche «ist» è grammaticalmente possibile come passivo di stato: «Der Verband ist morgen gewechselt», cioè domani la sostituzione sarà già completata. Specifica che si chiede il passivo d'azione, oppure accetta anche la lettura risultativa.",
+      "path": "merged.test.exercises[1]"
     }
   ],
   "lang": "ru",
@@ -23,6 +28,6 @@
   "archived": {
     "decision": "S3",
     "date": "2026-11-25",
-    "bundleHash": "78fcc465d180050489782aaab586a894d7bbf58f6d8fbbc7744d26e2b3d0d06a"
+    "bundleHash": "006fceca900a63d7cce27826c8bd7fd2afc84d50bbe5a903cf5baa634a19c152"
   }
 }

@@ -11,5 +11,16 @@ Lettore: modello (Claude), non madrelingua. Rilievi per il revisore umano:
 - pfl-02.js lezione l3, trap: la frase su Hypotonie («русскоговорящему стоит всё же помнить, что слово означает давление») è contorta; il termine russo coincide, bastano due righe.
 - seed e culture: «tiefer Blutdruck» come uso svizzero, RR da Riva-Rocci e la conversione 1 mmol/l ≈ 18 mg/dl (60 mg/dl = 3,3 mmol/l, corretta) da confermare con l'infermiera.
 
+Corretto il 2026-11-25 (Q10 A):
+- lezione l2: tolto «вслух — der obere und der untere Wert», in contraddizione con theory[0] (si legge «hundertzwanzig zu achtzig»).
+- vocab Puls: glossa confusa sostituita con «пульс (число ударов в минуту)».
+- Kurve: «лист показателей» -> «лист наблюдения» (e «температурный лист» nel testo di cultura), «в лист» -> «в лист наблюдения».
+- Herzrasen: glossa «сердцебиение, ощущение учащённого пульса (слово для пациента)»; tolto il confronto non equivalente con der Herzschlag (sostituito da una riga sugli articoli); trap Hypotonie ridotto a una frase.
+- Oberarm: «руку» -> «плечо» dove il core dice Oberarm (esempio, ordine, dialogo, esercizi).
+- «ab/an всегда стоит в конце» -> «в простой форме ... стоит в конце».
+Non corretto:
+- «die Überwärmung», «der Sauerstoffwert»: voci del core, da confermare con l'infermiera.
+- «tiefer Blutdruck», RR, conversione mg/dl e mmol/l: affermazioni corrette (60 mg/dl = 3,3 mmol/l), da confermare con l'infermiera.
+
 ESITO: lettore modello, 8 rilievi da confermare
 REVISORE: in attesa
