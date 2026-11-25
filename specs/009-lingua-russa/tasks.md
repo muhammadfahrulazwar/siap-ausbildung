@@ -86,7 +86,7 @@ virgolette «», `ё` scritta.
 
 - [x] T9.1 `ru/c1-01.js` (c1-u01..u03) | 1,5-2h | verify: parity senza `pending: c1-01.js` (rosso: 1) | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
 - [x] T9.2 `ru/c1-02.js` + `ru/c1-03.js` (c1-u04, c1-u05) | 1-1,5h | verify: parity senza `pending:` per i due file | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
-- [ ] T9.3 `ru/c2-01.js` + `ru/c2-02.js` (c2-u01..u04) | 2-2,5h | verify: parity senza `pending:` per i due file | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
+- [x] T9.3 `ru/c2-01.js` + `ru/c2-02.js` (c2-u01..u04) | 2-2,5h | verify: parity senza `pending:` per i due file | integrazione | dip: T5.7 | R8, R9 | par: ok | rollback: revert
 - [ ] T9.4 D8 c1-u01..u05 e c2-u01..u04 | 1-1,5h | verify: `--level C1 --stage ru,review` e `--level C2 --stage ru,review` escono 0 | integrazione | dip: T9.1, T9.2, T9.3 | R11 | par: seq | rollback: revert
 - [ ] T9.5 `human-ru` delle 9 unità C1-C2 | 0,5-1h | verify: `--level C1 --stage human-ru` e `--level C2 --stage human-ru` escono 0 (rosso: 9 file assenti) | integrazione | dip: T1.7, T9.4 | R12 | par: seq | rollback: revert
 
