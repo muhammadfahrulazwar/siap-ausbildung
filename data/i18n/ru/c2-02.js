@@ -28,10 +28,10 @@ LINGUAI.addStrings("ru", {
         p: "Если глагол придаточного требует предлога, этот предлог открывает придаточное и управляет местоимением в нужном падеже: <em>die Kommission, mit der wir zusammenarbeiten</em> (mit + Dativ), <em>das Thema, für das sie sich interessiert</em> (für + Akkusativ). То же верно и с родительным падежом: <em>das Gesetz, auf dessen Grundlage die Behörde entschieden hat</em>; <em>die Kollegen, mit deren Hilfe wir das Projekt abgeschlossen haben</em>. Спрягаемый глагол уходит в конец, как в любом придаточном."
       },
       {
-        contrast: "В русском есть слово <em>который</em>: оно склоняется и согласуется с антецедентом в роде и числе, а падеж берёт из придаточного (<em>автор, роман которого</em>, <em>коллеги, с помощью которых</em>). Для «чей» в таких предложениях у русского есть ещё <em>чей</em>, согласующийся с тем, что принадлежит: <em>писательница, чей роман</em>, <em>автор, чья книга</em>. В немецком же всё наоборот: <em>dessen</em> и <em>deren</em> не меняются по роду и числу следующего слова, они выбираются по владельцу, то есть по антецеденту, а артикля после них нет. <em>Das Unternehmen, dessen Chefin zurückgetreten ist</em>: <em>dessen</em>, потому что <em>das Unternehmen</em> среднего рода, хотя <em>Chefin</em> женского. Русскоговорящий, привыкший к <em>чья</em>, легко пишет <em>deren Chef</em> там, где нужно <em>dessen</em>. Предлог тоже ведёт себя иначе: <em>с которым, на которую, для которого</em> по-русски стоит предлог + <em>который</em> в нужном падеже, а по-немецки склоняется местоимение: <em>mit dem, auf die, für das</em>, по роду антецедента и падежу, который требует предлог."
+        contrast: "В русском есть слово <em>который</em>: оно склоняется и согласуется с антецедентом в роде и числе, а падеж берёт из придаточного (<em>автор, роман которого</em>, <em>коллеги, с помощью которых</em>). Для «чей» в таких предложениях у русского есть ещё <em>чей</em>, согласующийся с тем, что принадлежит: <em>писательница, чей роман</em>, <em>автор, чья книга</em>. В немецком же всё наоборот: <em>dessen</em> и <em>deren</em> не меняются по роду и числу следующего слова, они выбираются по владельцу, то есть по антецеденту, а артикля после них нет. <em>Das Unternehmen, dessen Chefin zurückgetreten ist</em>: <em>dessen</em>, потому что <em>das Unternehmen</em> среднего рода, хотя <em>Chefin</em> женского. Русскоговорящий, привыкший к <em>чья</em>, легко пишет <em>deren Chefin</em> там, где нужно <em>dessen Chefin</em>. Предлог тоже ведёт себя иначе: <em>с которым, на которую, для которого</em> по-русски стоит предлог + <em>который</em> в нужном падеже, а по-немецки то же делает местоимение: <em>mit dem, auf die, für das</em>. Различие в формах: немецкое местоимение выбирает род по антецеденту, а падеж по предлогу, и по-русски соответствия форм нет."
       },
       {
-        trap: "<em>deren</em> и <em>derer</em> не одно и то же: <em>derer</em> это указательное местоимение, которое готовит придаточное (<em>die Zahl derer, die das Angebot nutzen</em>, «число тех, кто ...»), а не притяжательное относительное. И прилагательное после <em>dessen</em> и <em>deren</em> получает сильное склонение, как будто артикля нет: <em>mit dessen neuem Vorschlag</em>, <em>deren letzter Roman</em>; <em>mit dessen neuen Vorschlag</em> встречается в разговорной речи, но в аккуратном письме это ошибка."
+        trap: "<em>deren</em> и <em>derer</em> не одно и то же: <em>derer</em> это указательное местоимение, которое готовит придаточное (<em>die Zahl derer, die das Angebot nutzen</em>, «число тех, кто ...»), а не притяжательное относительное. И прилагательное после <em>dessen</em> и <em>deren</em> получает сильное склонение, как будто артикля нет: <em>mit dessen neuem Vorschlag</em>, <em>deren letzter Roman</em>; <em>mit dessen neuen Vorschlag</em> тоже встречается, но в аккуратном письме предпочитают <em>neuem</em>."
       },
       {
         tip: "Чтобы построить придаточное, начни с самостоятельного предложения: <em>Die Regierung beruft sich auf ihre Ergebnisse.</em> Владелец слова <em>Ergebnisse</em> это <em>die Studie</em>, женского рода: <em>ihre</em> становится <em>deren</em>, и вся группа с предлогом идёт в начало придаточного: <em>die Studie, auf deren Ergebnisse sich die Regierung beruft</em>."
@@ -98,7 +98,7 @@ LINGUAI.addStrings("ru", {
           "neuen",
           "neue"
         ],
-        why: "После <i>dessen</i> и <i>deren</i> прилагательное получает сильное склонение, как без артикля: <i>mit</i> + мужской род в дательном падеже, <b>neuem</b>. <i>neuen</i> часто встречается в разговорной речи, но в аккуратном письме считается ошибкой; <i>neue</i> не дательный падеж."
+        why: "После <i>dessen</i> и <i>deren</i> прилагательное получает сильное склонение, как без артикля: <i>mit</i> + мужской род в дательном падеже, <b>neuem</b>. <i>neuen</i> встречается и в письме, но нормативной в аккуратном стиле считается форма <i>neuem</i>; <i>neue</i> не дательный падеж."
       },
       {
         q: "Дополни: «Das ist die Kollegin, mit ___ Hilfe ich die Studie abgeschlossen habe.»",
@@ -163,7 +163,7 @@ LINGUAI.addStrings("ru", {
         p: "<strong>was</strong> заменяет <em>das</em>, когда антецедент не конкретное существительное: после <em>alles, nichts, etwas, vieles, manches, das</em> и после нейтральной субстантивированной превосходной степени (<em>das Beste, was ...</em>). Его употребляют и без антецедента (<em>Was mich beunruhigt, ist ...</em>), и чтобы подхватить всё предложение: <em>Er hat bestanden, was niemand erwartet hatte</em>, «что никто не ожидал». Если глагол требует предлога, вместо предлога + <em>was</em> ставится <strong>wo(r)- + предлог</strong>: <em>vieles, worüber wir uns nicht einig waren</em>. Буква <em>r</em> появляется перед гласной: <em>woran, worauf, worüber</em>, но <em>wofür, womit, wovon, wovor</em>."
       },
       {
-        contrast: "В русском для этого есть <em>кто</em>, <em>что</em> и <em>который</em>, и разница та же, что в немецком: <em>wer</em> для людей, <em>was</em> для всего остального. Но русский говорит <em>всё, что</em>, <em>то, о чём</em>, склоняя <em>что</em> (<em>о чём, за что, из-за чего</em>), а немецкий соединяет предлог с местоимением и ставит <em>wo(r)-</em> впереди: <em>das, worüber wir sprechen</em>, <em>alles, wofür sie gekämpft hat</em>. Слитная форма годится только после <em>alles, etwas, das</em> и т. п.; при конкретном существительном остаётся предлог + <em>der/die/das</em> (<em>die Frage, über die wir sprechen</em>). Ещё одно отличие: русское <em>кто</em> в начале предложения обычно подхватывается словом <em>тот</em> лишь в нужном падеже (<em>кто опаздывает, тот ...</em>), а немецкий при смене падежа коррелят добавляет почти всегда: <em>Wem die Reform schadet, den hat man nicht gefragt</em>. И последнее: <em>was</em> в значении «что, в свою очередь» относится ко всей предыдущей фразе, как русское <em>что</em> после запятой: <em>Er hat bestanden, was niemand erwartet hatte</em>. Тут русский и немецкий совпадают, и это удобная опора."
+        contrast: "В русском для этого есть <em>кто</em>, <em>что</em> и <em>который</em>, и разница та же, что в немецком: <em>wer</em> для людей, <em>was</em> для всего остального. Но русский говорит <em>всё, что</em>, <em>то, о чём</em>, склоняя <em>что</em> (<em>о чём, за что, из-за чего</em>), а немецкий соединяет предлог с местоимением и ставит <em>wo(r)-</em> впереди: <em>das, worüber wir sprechen</em>, <em>alles, wofür sie gekämpft hat</em>. Слитная форма естественна после <em>alles, etwas, das</em> и т. п., а также когда подхватывает целое предложение; при конкретном существительном в аккуратном письме обычно стоит предлог + <em>der/die/das</em> (<em>die Frage, über die wir sprechen</em>). Ещё одно отличие: русское <em>кто</em> в начале предложения обычно подхватывается словом <em>тот</em> лишь в нужном падеже (<em>кто опаздывает, тот ...</em>), а немецкий при смене падежа коррелят добавляет почти всегда: <em>Wem die Reform schadet, den hat man nicht gefragt</em>. И последнее: <em>was</em> в значении «что, в свою очередь» относится ко всей предыдущей фразе, как русское <em>что</em> после запятой: <em>Er hat bestanden, was niemand erwartet hatte</em>. Тут русский и немецкий совпадают, и это удобная опора."
       },
       {
         trap: "После <em>alles, nichts, etwas, das Einzige, das Beste</em> нужно <em>was</em>, а не <em>das</em>: <em>Alles, was er sagt</em>, а не <em>alles, das er sagt</em>. Русское <em>всё, что</em> этому не мешает, а вот русское <em>который</em> подталкивает поставить <em>das</em>, потому что <em>alles</em> среднего рода. В формальном письме избегай <em>über was, für was</em>: это разговорные формы, аккуратный вариант <em>worüber, wofür</em>. С конкретным существительным в роли антецедента остаются предлог + <em>der/die/das</em>: <em>die Frage, über die wir sprechen</em>."
@@ -174,7 +174,7 @@ LINGUAI.addStrings("ru", {
     ],
     grammar: {
       title: "Относительные придаточные с wer, was и wo(r)-",
-      note: "<b>wer ..., der/den/dem</b>: «тот, кто», коррелят в падеже главного предложения (можно опустить, если падеж совпадает). <b>was</b>: после alles, nichts, etwas, das, das Beste; без антецедента; относится ко всему предложению. <b>wo(r)- + предлог</b> вместо предлог + was: <i>worüber, woran, wofür, wovor</i>.",
+      note: "<b>wer ..., der/den/dem</b>: «тот, кто», коррелят в падеже главного предложения (можно опустить, если падеж совпадает). <b>was</b>: после alles, nichts, etwas, das, das Beste; без антецедента; относится ко всему предложению. <b>wo(r)- + предлог</b> (в разговорной речи встречается и <i>über was</i>, стандартная форма — <i>worüber</i>) вместо предлог + was: <i>worüber, woran, wofür, wovor</i>.",
       table: {
         head: ["антецедент", "относительное местоимение", "пример"],
         rows: [
@@ -187,7 +187,7 @@ LINGUAI.addStrings("ru", {
       },
       examples: [
         { tr: "Кто опаздывает, того наказывает жизнь.", note: "wer + коррелят в аккузативе: bestrafen требует аккузатива" },
-        { tr: "То, что меня тревожит, это равнодушие многих людей.", note: "was без антецедента, в роли подлежащего" },
+        { tr: "То, что меня тревожит, это равнодушие многих людей.", note: "was без антецедента: подлежащее придаточного, а всё придаточное — подлежащее главного (ist)" },
         { tr: "Всё, что он утверждал, удалось опровергнуть.", note: "после alles: was" },
         { tr: "Лучшее, что могло с нами случиться, это этот отказ.", note: "после нейтральной превосходной степени: was" },
         { tr: "Он сдал экзамен, чего никто не ожидал.", note: "was подхватывает всё предыдущее предложение" },
@@ -248,8 +248,8 @@ LINGUAI.addStrings("ru", {
       },
       {
         q: "Дополни склонённым wer и коррелятом.",
-        tr: "Кому реформа навредила больше всего, того спросили меньше всех.",
-        why: "<b>Wem</b>: <i>schaden</i> требует дательного падежа. <b>den</b>: в главном <i>fragen</i> требует аккузатива. Падежи разные, поэтому коррелят делает фразу ясной; строго говоря, его можно опустить, ведь дательный <i>wem</i> стоит в иерархии падежей ниже аккузатива, но аккуратное письмо его сохраняет."
+        tr: "Кому реформа вредит больше всего, того спросили меньше всех.",
+        why: "<b>Wem</b>: <i>schaden</i> требует дательного падежа. <b>den</b>: в главном <i>fragen</i> требует аккузатива. Падежи разные, поэтому коррелят <i>den</i> необходим: дательный падеж придаточного не может заменить аккузатив, которого требует <i>fragen</i>."
       },
       {
         q: "Соедини каждое слово с его значением.",
@@ -291,14 +291,14 @@ LINGUAI.addStrings("ru", {
     theory: [
       {
         h: "Глаголы и прилагательные с родительным падежом",
-        p: "Небольшая группа глаголов требует дополнения в родительном падеже: <em>bedürfen</em> (нуждаться в), <em>gedenken</em> (поминать, чтить память), <em>sich enthalten</em> (воздерживаться от), <em>sich vergewissern</em> (убеждаться в), <em>sich bedienen</em> (пользоваться). У некоторых есть аккузатив и родительный: <em>jemanden einer Sache beschuldigen</em> или <em>anklagen</em>, «обвинять кого-то в чём-то», и <em>jemanden einer Sache verdächtigen</em>, «подозревать кого-то в чём-то». То же с некоторыми прилагательными: <em>sich einer Sache bewusst sein</em>, <em>einer Sache würdig</em>, <em>sich einer Sache schuldig machen</em>. Глаголы <em>bedürfen</em>, <em>gedenken</em>, <em>sich enthalten</em> и <em>beschuldigen</em> относятся к высокому регистру: в повседневной речи вместо <em>bedürfen</em> говорят <em>brauchen</em>. А <em>sich einer Sache bewusst sein</em> употребляется и в обычной речи."
+        p: "Небольшая группа глаголов требует дополнения в родительном падеже: <em>bedürfen</em> (нуждаться в), <em>gedenken</em> (поминать, чтить память), <em>sich enthalten</em> (воздерживаться от), <em>sich vergewissern</em> (убеждаться в), <em>sich bedienen</em> (пользоваться). У некоторых есть аккузатив и родительный: <em>jemanden einer Sache beschuldigen</em> или <em>anklagen</em>, «обвинять кого-то в чём-то», и <em>jemanden einer Sache verdächtigen</em>, «подозревать кого-то в чём-то». То же с некоторыми прилагательными: <em>sich einer Sache bewusst sein</em>, <em>einer Sache würdig</em>, <em>sich einer Sache schuldig machen</em>. Глаголы <em>bedürfen</em>, <em>gedenken</em>, <em>sich enthalten</em> и <em>beschuldigen</em> принадлежат к письменному, более формальному регистру (<em>beschuldigen</em> употребителен и в обычной речи); вместо <em>bedürfen</em> в разговоре говорят <em>brauchen</em>. А <em>sich einer Sache bewusst sein</em> употребляется и в обычной речи."
       },
       {
         h: "Предлог нужно учить вместе с глаголом",
         p: "Многие немецкие глаголы и прилагательные требуют постоянного предлога, и падеж после него входит в управление: <em>zweifeln an</em> + Dativ, <em>stolz auf</em> + Akkusativ, <em>angewiesen auf</em> + Akkusativ, <em>sich erkundigen nach</em> + Dativ. Один и тот же глагол меняет значение вместе с предлогом: <em>bestehen auf</em> (настаивать на), <em>bestehen aus</em> (состоять из), <em>bestehen in</em> (заключаться в)."
       },
       {
-        contrast: "Для русскоговорящего здесь две ловушки. Первая: предлоги и падежи не совпадают с русскими, и перевод слово в слово даёт ошибку. «Сомневаться <em>в</em> чём-то» это <em>zweifeln an</em> + Dativ, «гордиться <em>чем</em>» (творительный падеж!) это <em>stolz sein auf</em> + Akkusativ, «зависеть <em>от</em>» это <em>abhängen von</em>, «привыкать <em>к</em>» это <em>sich gewöhnen an</em> + Akkusativ. Русский творительный падеж без предлога (<em>гордиться успехом</em>, <em>интересоваться музыкой</em>, <em>пользоваться услугами</em>) по-немецки почти всегда требует предлога: <em>stolz auf den Erfolg</em>, <em>sich für Musik interessieren</em>. Вторая ловушка: родительный падеж. В русском «нуждаться <em>в</em>», «обвинять <em>в</em>», «быть уверенным <em>в</em>» требуют предлога, а немецкий формальный язык использует просто родительный: <em>der Hilfe bedürfen</em>, <em>des Betrugs beschuldigen</em>, <em>sich der Risiken bewusst sein</em>. Не бойся родительного: здесь он ещё жив, в отличие от повседневной речи, где его вытесняют предлоги."
+        contrast: "Для русскоговорящего здесь две ловушки. Первая: предлоги и падежи не совпадают с русскими, и перевод слово в слово даёт ошибку. «Сомневаться <em>в</em> чём-то» это <em>zweifeln an</em> + Dativ, «гордиться <em>чем</em>» (творительный падеж!) это <em>stolz sein auf</em> + Akkusativ, «зависеть <em>от</em>» это <em>abhängen von</em>, «привыкать <em>к</em>» это <em>sich gewöhnen an</em> + Akkusativ. Русский творительный падеж без предлога (<em>гордиться успехом</em>, <em>интересоваться музыкой</em>) по-немецки обычно требует предлога: <em>stolz auf den Erfolg</em>, <em>sich für Musik interessieren</em>. Вторая ловушка: родительный падеж. В русском «нуждаться <em>в</em>», «обвинять <em>в</em>», «отдавать себе отчёт <em>в</em>» требуют предлога, а немецкий формальный язык использует просто родительный: <em>der Hilfe bedürfen</em>, <em>des Betrugs beschuldigen</em>, <em>sich der Risiken bewusst sein</em>. Не бойся родительного: здесь он ещё жив, в отличие от повседневной речи, где его вытесняют предлоги."
       },
       {
         trap: "<em>sich interessieren für</em>, но <em>interessiert an</em>: у глагола и прилагательного разные предлоги. А с <em>bedürfen</em> дополнение никогда не стоит в аккузативе: <em>Der Plan bedarf einer Überarbeitung</em>, а не <em>eine Überarbeitung</em>. Русское «нуждаться в чём-то» (предложный падеж) здесь сбивает: тянет написать <em>bedürfen an</em> или <em>bedürfen für</em>, но предлога нет."
@@ -318,13 +318,13 @@ LINGUAI.addStrings("ru", {
           ["sich einer Sache bewusst sein", "осознавать что-то"],
           ["an einer Sache zweifeln", "сомневаться в чём-то"],
           ["auf etwas stolz sein", "гордиться чем-то"],
-          ["auf etwas bestehen / aus etwas bestehen / in etwas bestehen", "настаивать на чём-то / состоять из чего-то / заключаться в чём-то"]
+          ["auf einer Sache bestehen / aus einer Sache bestehen / in einer Sache bestehen", "настаивать на чём-то / состоять из чего-то / заключаться в чём-то"]
         ]
       },
       examples: [
         { tr: "Реформа нуждается в тщательной проверке.", note: "bedürfen + Genitiv: einer gründlichen Prüfung" },
         { tr: "Его обвинили в мошенничестве.", note: "beschuldigen + аккузатив лица + родительный падеж обвинения" },
-        { tr: "Он прекрасно осознаёт риски.", note: "sich bewusst sein + родительный падеж множественного числа: der Risiken" },
+        { tr: "Она прекрасно осознаёт риски.", note: "sich bewusst sein + родительный падеж множественного числа: der Risiken" },
         { tr: "Два депутата воздержались при голосовании.", note: "sich der Stimme enthalten: родительный падеж" },
         { tr: "Никто не сомневается в подлинности документа.", note: "zweifeln an + Dativ, а не «von»" },
         { tr: "Оппозиция настаивает на публичных слушаниях.", note: "bestehen auf + Dativ: настаивать" }
@@ -407,11 +407,11 @@ LINGUAI.addStrings("ru", {
         why: "<i>Wir sind uns der Verantwortung bewusst, die wir übernehmen.</i> <i>sich bewusst sein</i> требует родительного падежа, а возвратное местоимение стоит в дательном падеже: <i>uns</i>. Придаточное может стоять и сразу после <i>Verantwortung</i>: <i>Wir sind uns der Verantwortung, die wir übernehmen, bewusst</i>."
       },
       {
-        tr: "Заявка нуждается в одобрении всех членов. Кто не может участвовать в голосовании, должен заранее узнать у правления о сроках.",
+        tr: "Заявка нуждается в одобрении всех членов. Тем, кто не может участвовать в голосовании, стоит заранее узнать у правления о сроках.",
         why: "В <i>Zustimmung</i> ударение падает на <b>Zu</b>; в <i>Abstimmung</i> ударение падает на <b>Ab</b>; в <i>erkundigen</i> ударение падает на <b>kun</b>."
       },
       {
-        tr: "Он прекрасно осознаёт риски.",
+        tr: "Она прекрасно осознаёт риски.",
         why: "В <i>Risiken</i> ударение падает на <b>Ri</b>; в <i>durchaus</i> ударение может падать на <b>durch</b> или на <b>aus</b>; в <i>bewusst</i> <b>u</b> краткое."
       }
     ]
@@ -444,9 +444,9 @@ LINGUAI.addStrings("ru", {
         why: "<b>einer</b> (или <b>der</b>): <i>bedürfen</i> требует родительного падежа, а родительный падеж женского рода артикля <i>einer</i> или <i>der</i>."
       },
       {
-        q: "Дополни причастным определением: «Die im Bericht ___ Mängel wurden inzwischen behoben.» (оспаривать: beanstanden)",
+        q: "Дополни причастным определением: «Die im Bericht ___ Mängel wurden inzwischen behoben.» (beanstanden: отмечать как недостаток, критически указывать на дефект)",
         hint: "Partizip II от beanstanden, множественное число после die",
-        why: "<b>beanstandeten</b>: Partizip II с пассивным значением («недостатки, оспоренные в докладе»), окончание <i>-en</i> после артикля множественного числа <i>die</i>. <i>beanstanden</i> с неотделяемой приставкой: <i>ge-</i> нет."
+        why: "<b>beanstandeten</b>: Partizip II с пассивным значением («недостатки, отмеченные в отчёте как дефекты»), окончание <i>-en</i> после артикля множественного числа <i>die</i>. <i>beanstanden</i> с неотделяемой приставкой: <i>ge-</i> нет."
       },
       {
         q: "В официальном письме какая фраза уместна?",

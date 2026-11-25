@@ -1,0 +1,38 @@
+{
+  "bundleHash": "69ef4221808b5e5792b54aa2197d6243e30bf73a693737f60f22e93babfa4eec",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "In «Verantwortung» l’accento principale cade su «wor», non su «ant». Correggere l’indicazione per evitare una pronuncia errata.",
+      "path": "merged.lessons[2].exercises[9].why"
+    },
+    {
+      "kind": "pronuncia",
+      "msg": "In «Expertenkommission» l’accento principale del composto cade su «si̱on» di «Kommission»; «per» in «Experten» porta un accento secondario. Correggere l’indicazione.",
+      "path": "merged.test.exercises[8].why"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "La regola «tutto ciò che sta tra articolo e nome si riferisce al participio» è troppo ampia: un aggettivo coordinato può riferirsi direttamente al nome, come «überwiegend jungen» nell’esempio della lezione. Precisare che il gruppo può contenere anche altre determinazioni del sostantivo.",
+      "path": "merged.lessons[0].theory[0].p"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "L’affermazione secondo cui il Partizip II dei verbi intransitivi indica un’azione conclusa è troppo generale: non tutti i verbi intransitivi formano un participio attributivo con questo valore. Limitare la regola a verbi appropriati, come quelli di cambiamento di stato che formano il Perfekt con «sein».",
+      "path": "merged.lessons[0].theory[0].p"
+    },
+    {
+      "kind": "traduzione e collocazione",
+      "msg": "«in Betracht ziehen» significa «prendere in considerazione», non necessariamente «tenere conto di» nel senso di «учитывать»: la lezione stessa distingue questo significato da «Rechnung tragen». Sostituire «принимать во внимание» con «рассматривать» o «брать в рассмотрение».",
+      "path": "merged.lessons[2].theory[2].contrast"
+    }
+  ],
+  "lang": "ru",
+  "unit": "c2-u01",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "69ef4221808b5e5792b54aa2197d6243e30bf73a693737f60f22e93babfa4eec"
+  }
+}

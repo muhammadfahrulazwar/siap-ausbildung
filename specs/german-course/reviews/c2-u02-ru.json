@@ -1,0 +1,38 @@
+{
+  "bundleHash": "ef0090eeb5625a913a0aa6883c2425f912b734b2e49afaebba2631808e7b4a4f",
+  "findings": [
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "«Banke» è una forma tedesca valida, anche se rara, per esempio il congiuntivo I di «banken». Precisare che non è il plurale richiesto di «Bank», anziché affermare che non esiste.",
+      "path": "merged.lessons[0].exercises[0].why"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "«Rat» nel senso di consiglio può avere il plurale «Räte», benché sia raro; «Ratschläge» è la scelta usuale. Correggere le affermazioni categoriche secondo cui il plurale non esiste, anche nelle altre spiegazioni della lezione.",
+      "path": "merged.lessons[0].theory[1].p"
+    },
+    {
+      "kind": "chiave di risposta",
+      "msg": "La consegna richiede un derivato di «wirksam», ma la chiave accetta anche «Effektivität», che non deriva da quell’aggettivo. Eliminare l’alternativa oppure modificare la consegna per consentire un sinonimo.",
+      "path": "merged.lessons[2].exercises[4].gaps[1]"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "L’affermazione che il suffisso cambia la parte del discorso è troppo assoluta: per esempio, «-schaft» può derivare un sostantivo da un altro sostantivo. Precisare che alcuni suffissi cambiano la parte del discorso, mentre altri no.",
+      "path": "merged.lessons[2].theory[0].p"
+    },
+    {
+      "kind": "spiegazione grammaticale",
+      "msg": "«Studieren» ammette anche il sostantivo «Studierung», sebbene raro e con un uso diverso da «Studium». Sostituire l’esempio o qualificare la spiegazione, che lo presenta come prova dell’assenza di un derivato in «-ierung».",
+      "path": "merged.lessons[2].theory[3].p"
+    }
+  ],
+  "lang": "ru",
+  "unit": "c2-u02",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "ef0090eeb5625a913a0aa6883c2425f912b734b2e49afaebba2631808e7b4a4f"
+  }
+}

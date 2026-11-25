@@ -1,0 +1,23 @@
+{
+  "bundleHash": "fb0e26e272ba2ffcb0013bd8379f4558a58908febdde2a77040c104c7f23f52b",
+  "findings": [
+    {
+      "kind": "pronuncia",
+      "msg": "L’accento di «zurückgezogen» cade su «zo», non su «rück». Correggere l’indicazione di pronuncia.",
+      "path": "merged.lessons[0].exercises[10].why"
+    },
+    {
+      "kind": "pronuncia",
+      "msg": "In «beunruhigt» l’accento cade su «ru», non su «un». Correggere l’indicazione di pronuncia.",
+      "path": "merged.lessons[1].exercises[9].why"
+    }
+  ],
+  "lang": "ru",
+  "unit": "c2-u04",
+  "verdict": "fail",
+  "archived": {
+    "decision": "S3",
+    "date": "2026-11-25",
+    "bundleHash": "fb0e26e272ba2ffcb0013bd8379f4558a58908febdde2a77040c104c7f23f52b"
+  }
+}
