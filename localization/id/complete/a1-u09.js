@@ -35,7 +35,7 @@ LINGUAI.addStrings("id", {
           "Was machst du im Wochenende?",
           "Was machst du an Wochenende?"
         ],
-        "why": "Was machst du am Wochenende?"
+        "why": "Was menanyakan kegiatan; machst adalah bentuk du dan am Wochenende menunjukkan waktu akhir pekan."
       },
       {
         "q": "Bagaimana mengatakan setiap Sabtu?",
@@ -44,17 +44,17 @@ LINGUAI.addStrings("id", {
           "Der Samstag",
           "Samstags"
         ],
-        "why": "Samstags."
+        "why": "samstags adalah adverbia kebiasaan setiap Sabtu, ditulis kecil kecuali pada awal kalimat; am Samstag menunjuk hari tertentu."
       },
       {
         "q": "Lengkapi: Ich ___ gern Fußball. (bermain, saya)",
         "hint": "spielen, ich",
-        "why": "Spiele."
+        "why": "spielen mengikuti konjugasi reguler untuk ich: spiele. Gern menyatakan kesukaan melakukan aktivitas."
       },
       {
         "q": "Lengkapi: Ich besuche ___ Sonntag meine Großmutter. (hari Minggu)",
         "hint": "Preposisi hari",
-        "why": "Am."
+        "why": "am = an dem, digunakan untuk hari tertentu: am Sonntag."
       },
       {
         "q": "Cocokkan verba dengan arti.",
@@ -67,12 +67,12 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Sabtu saya bermain sepak bola dan Minggu saya mendaki. (hari tertentu, gunakan wandern)",
-        "why": "Am Samstag spiele ich Fußball und am Sonntag wandere ich."
+        "why": "Am Samstag dan am Sonntag masing-masing mengisi posisi pertama; spiele dan wandere mengikuti sebelum ich."
       },
       {
         "q": "Lengkapi dialog dengan treffen.",
         "tr": "Apa rencanamu akhir pekan? Saya bertemu teman-teman dan kami pergi ke bioskop.",
-        "why": "Treffe untuk ich."
+        "why": "machst cocok dengan du, treffe dengan ich, gehen dengan wir. Ins = in das, menunjukkan arah ke bioskop."
       },
       {
         "q": "Teman menanyakan rencanamu.",
@@ -96,11 +96,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Sabtu saya bermain sepak bola dan Minggu saya memasak untuk keluarga.",
-        "why": "Verba kedua setelah am Samstag/am Sonntag."
+        "why": "Kedua frasa hari di depan diikuti verba finit; für meine Familie memakai Akkusativ setelah für."
       },
       {
         "tr": "Sabtu saya menari dan Minggu saya mendaki.",
-        "why": "Tanze, wandere."
+        "why": "tanze dan wandere berakhiran -e untuk ich; setelah frasa hari di depan, verba langsung mendahului ich."
       }
     ],
     "grammar": {
@@ -212,7 +212,7 @@ LINGUAI.addStrings("id", {
           "Regnet.",
           "Sie regnet."
         ],
-        "why": "Es regnet."
+        "why": "regnen memakai subjek formal es untuk menyatakan cuaca; es regnet berarti sedang hujan."
       },
       {
         "q": "Kalimat mana benar?",
@@ -221,17 +221,17 @@ LINGUAI.addStrings("id", {
           "Heute regnet es.",
           "Heute regnet."
         ],
-        "why": "Heute regnet es."
+        "why": "Heute mengisi posisi pertama; regnet langsung mengikuti, lalu subjek formal es."
       },
       {
         "q": "Lengkapi: Im Winter ___ es oft. (turun salju)",
         "hint": "schneien, es",
-        "why": "Schneit."
+        "why": "schneien memakai bentuk schneit untuk es; Im Winter menempati posisi pertama."
       },
       {
         "q": "Lengkapi: Heute ist ___ sehr kalt. (Hari ini sangat dingin.)",
         "hint": "Subjek kosong",
-        "why": "Es."
+        "why": "Kalimat cuaca membutuhkan es sebagai subjek formal. Heute ist es sehr kalt mengikuti verba kedua."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -244,24 +244,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Hari ini sangat dingin.",
-        "why": "Heute ist es sehr kalt."
+        "why": "Heute mengisi posisi pertama; ist mengikuti sebelum es. Sehr kalt berarti sangat dingin."
       },
       {
         "q": "Terjemahkan: Hari ini hujan dan dingin.",
-        "why": "Heute regnet es und es ist kalt."
+        "why": "regnet es memakai subjek formal setelah verba; es ist kalt mengulang subjek pada klausa kedua."
       },
       {
         "q": "Lengkapi dialog.",
         "tr": "Bagaimana cuaca hari ini? Hujan dan dingin.",
-        "why": "Es regnet, es ist kalt."
+        "why": "Wie ist das Wetter? menanyakan cuaca; Es regnet dan es ist kalt memakai subjek formal es."
       },
       {
         "tr": "Hari ini cerah, tetapi tidak hangat.",
-        "why": "Sonnig; nicht warm."
+        "why": "die Sonne scheint berarti matahari bersinar; nicht warm menegasikan sifat hangat."
       },
       {
         "tr": "Musim dingin sering turun salju dan sangat dingin.",
-        "why": "Im Winter schneit es oft und es ist sehr kalt."
+        "why": "Im Winter mengisi posisi pertama, schneit langsung mengikuti; es ist sehr kalt menggambarkan keadaan cuaca."
       }
     ],
     "grammar": {
@@ -377,7 +377,7 @@ LINGUAI.addStrings("id", {
           "Ich bin gerade lesend.",
           "Ich lesen gerade."
         ],
-        "why": "Ich lese gerade."
+        "why": "gerade menunjukkan tindakan sedang berlangsung; Präsens lese cukup tanpa bentuk progresif khusus."
       },
       {
         "q": "Apa arti Was machst du gerade?",
@@ -386,43 +386,43 @@ LINGUAI.addStrings("id", {
           "Apa yang sedang kamu lakukan?",
           "Apa yang kamu lakukan kemarin?"
         ],
-        "why": "Menanyakan kegiatan saat ini."
+        "why": "Was machst du gerade? menanyakan kegiatan yang sedang dilakukan saat ini, bukan kebiasaan."
       },
       {
         "q": "Lengkapi: Du ___ gerade ein Buch. (membaca)",
         "hint": "lesen, du",
-        "why": "Liest."
+        "why": "lesen berubah e menjadi ie pada du: liest. Gerade menunjukkan kegiatan sekarang."
       },
       {
         "q": "Lengkapi: Er ___ gerade fern. (menonton TV)",
         "hint": "fernsehen, er",
-        "why": "Sieht; fern di akhir."
+        "why": "fernsehen terpisah; er menggunakan sieht dengan perubahan vokal, fern berada di akhir."
       },
       {
         "q": "Lengkapi: Wir ___ gerade ein Lied. (mendengarkan)",
         "hint": "hören, wir",
-        "why": "Hören."
+        "why": "hören untuk wir menggunakan bentuk hören. Ein Lied netral menjadi objek Akkusativ."
       },
       {
         "tr": "Saya sedang menulis pesan.",
-        "why": "Ich schreibe gerade eine Nachricht."
+        "why": "schreibe dikonjugasikan untuk ich; gerade menunjukkan waktu sekarang; eine Nachricht adalah objek feminin."
       },
       {
         "q": "Terjemahkan: Saudara laki-laki saya sedang membaca koran. (gunakan gerade)",
-        "why": "Mein Bruder liest gerade die Zeitung."
+        "why": "Bruder tunggal memakai liest dengan perubahan vokal lesen. Gerade berarti sedang."
       },
       {
         "q": "Lengkapi dialog.",
         "tr": "Kamu sedang apa? Saya sedang membaca buku dan saudara laki-laki saya menonton TV.",
-        "why": "Lese dan sieht ... fern."
+        "why": "machst untuk du, lese untuk ich, sieht untuk Bruder. Fernsehen terpisah menjadi sieht ... fern."
       },
       {
         "tr": "Saya sedang membaca, dan saudara laki-laki saya sedang menonton TV.",
-        "why": "Gerade atau im Moment."
+        "why": "gerade dan im Moment menandai tindakan saat ini; sieht ... fern adalah verba terpisah."
       },
       {
         "tr": "Saya sedang menulis pesan dan mendengarkan lagu.",
-        "why": "Schreibe, höre."
+        "why": "schreibe dan höre memakai akhiran -e untuk ich; subjek yang sama tidak perlu diulang setelah und."
       }
     ],
     "grammar": {
@@ -546,7 +546,7 @@ LINGUAI.addStrings("id", {
           "Wir ins Kino gehen?",
           "Gehen wir an Kino?"
         ],
-        "why": "Gehen wir ins Kino?"
+        "why": "Gehen wir ...? adalah ajakan dengan verba di awal dan wir sesudahnya. Ins Kino menunjukkan arah tujuan."
       },
       {
         "q": "Bagaimana menolak dan memberi alasan?",
@@ -555,17 +555,17 @@ LINGUAI.addStrings("id", {
           "Leider nicht, denn ich arbeiten muss.",
           "Leider nicht, denn ich muss arbeiten."
         ],
-        "why": "Leider nicht, denn ich muss arbeiten."
+        "why": "leider nicht menolak secara sopan; denn memberi alasan tanpa mengubah posisi verba kedua: ich muss arbeiten."
       },
       {
         "q": "Lengkapi: Die Karte ist ___ dich. (untuk)",
         "hint": "Preposisi Akkusativ",
-        "why": "Für."
+        "why": "für mengambil Akkusativ; du berubah menjadi dich. Die Karte ist für dich berarti kartu itu untukmu."
       },
       {
         "q": "Lengkapi: Ich trinke Kaffee ___ Zucker. (tanpa)",
         "hint": "Preposisi Akkusativ",
-        "why": "Ohne."
+        "why": "ohne mengambil Akkusativ; Zucker adalah nomina massa yang lazim digunakan tanpa artikel."
       },
       {
         "q": "Cocokkan preposisi dengan arti.",
@@ -578,24 +578,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Kami berjalan melalui taman.",
-        "why": "Durch den Park."
+        "why": "durch mengambil Akkusativ, Park maskulin berubah dari der menjadi den."
       },
       {
         "q": "Terjemahkan: Saya tidak datang karena harus bekerja. (gunakan denn)",
-        "why": "Ich komme nicht, denn ich muss arbeiten."
+        "why": "denn menghubungkan sebab sebagai klausa utama, jadi ich muss arbeiten tetap berurutan subjek dan verba finit."
       },
       {
         "q": "Lengkapi dialog.",
         "tr": "Mau ke bioskop? Sayangnya saya tidak bisa karena harus bekerja. Tetapi besok saya punya waktu.",
-        "why": "Denn + verba kedua."
+        "why": "ins = in das untuk arah ke Kino; denn mempertahankan verba kedua; morgen di awal klausa diikuti habe."
       },
       {
         "tr": "Mau ke bioskop? Sayangnya saya tidak bisa karena harus bekerja.",
-        "why": "Leider kann ich nicht, denn ich muss arbeiten."
+        "why": "Gehen wir ...? mengajak, leider kann ich nicht menolak sopan; denn memberi alasan dengan urutan verba kedua."
       },
       {
         "tr": "Ide bagus! Mau pergi ke bioskop pukul delapan?",
-        "why": "Um acht Uhr."
+        "why": "Gute Idee menyatakan persetujuan; um acht Uhr menyebut jam tertentu, ins Kino arah tujuan."
       }
     ],
     "grammar": {
@@ -692,22 +692,22 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Im Winter schneit ___ oft. (Musim dingin sering turun salju.)",
         "hint": "Subjek kosong",
-        "why": "Es."
+        "why": "schneien membutuhkan es sebagai subjek formal; Im Winter di awal membuat schneit mendahului es."
       },
       {
         "q": "Lengkapi: Die Karte ist ___ meinen Bruder. (untuk)",
         "hint": "Preposisi Akkusativ",
-        "why": "Für."
+        "why": "für mengambil Akkusativ; Bruder maskulin memakai meinen."
       },
       {
         "q": "Lengkapi: Ich komme nicht, ___ ich muss arbeiten. (karena)",
         "hint": "Kata hubung dengan verba kedua",
-        "why": "Denn."
+        "why": "denn memperkenalkan alasan dengan urutan klausa utama: ich muss arbeiten, bukan ich arbeiten muss."
       },
       {
         "q": "Lengkapi: Wir gehen ___ den Park. (melalui)",
         "hint": "Preposisi Akkusativ",
-        "why": "Durch."
+        "why": "durch mengambil Akkusativ; Park maskulin menjadi den Park."
       },
       {
         "q": "Kalimat mana berarti saya sedang membaca?",
@@ -716,7 +716,7 @@ LINGUAI.addStrings("id", {
           "Ich lesen gerade.",
           "Ich lese gerade."
         ],
-        "why": "Ich lese gerade."
+        "why": "gerade menunjukkan aktivitas saat ini, lese adalah Präsens untuk ich."
       },
       {
         "q": "Kalimat mana benar?",
@@ -725,7 +725,7 @@ LINGUAI.addStrings("id", {
           "Er geht ohne mich ins Kino.",
           "Er geht ohne mir ins Kino."
         ],
-        "why": "Ohne mich, Akkusativ dari ich."
+        "why": "ohne membutuhkan Akkusativ; pronomina ich berubah menjadi mich. Ins Kino menunjukkan tujuan."
       },
       {
         "q": "Kalimat mana benar?",
@@ -734,19 +734,19 @@ LINGUAI.addStrings("id", {
           "Ich bleibe zu Hause, denn ich müde bin.",
           "Ich bleibe zu Hause, denn bin ich müde."
         ],
-        "why": "Denn ich bin müde."
+        "why": "denn mempertahankan verba kedua pada klausa sebab, sehingga ich bin müde tepat."
       },
       {
         "tr": "Sabtu kami pergi ke bioskop.",
-        "why": "Am Samstag gehen wir ins Kino."
+        "why": "Am Samstag mengisi posisi pertama, gehen langsung mengikuti sebelum wir; ins Kino menunjukkan arah."
       },
       {
         "tr": "Hujan dan dingin, tetapi saya pergi ke bioskop.",
-        "why": "Es regnet und es ist kalt, aber ich gehe ins Kino."
+        "why": "es regnet dan es ist kalt menyatakan cuaca; aber mengontraskan cuaca dengan keputusan pergi."
       },
       {
         "tr": "Sayangnya saya tidak bisa karena harus bekerja pukul delapan.",
-        "why": "Denn ich muss um acht Uhr arbeiten."
+        "why": "leider kann ich nicht adalah penolakan sopan; denn memberi sebab dengan muss sebagai verba kedua dan arbeiten di akhir."
       }
     ]
   }

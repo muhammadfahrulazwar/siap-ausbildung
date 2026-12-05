@@ -35,27 +35,27 @@ LINGUAI.addStrings("id", {
           "Ich habe essen.",
           "Ich bin gegessen."
         ],
-        "why": "Ich habe gegessen."
+        "why": "essen membentuk Perfekt dengan haben + gegessen; habe dikonjugasikan untuk ich, Partizip II di akhir."
       },
       {
         "q": "Lengkapi: Gestern habe ich einen Film ___. (menonton)",
         "hint": "Partizip II sehen",
-        "why": "Gesehen."
+        "why": "sehen merupakan verba kuat dengan Partizip II gesehen. Einen Film adalah objek Akkusativ maskulin."
       },
       {
         "q": "Lengkapi: Wir ___ am Samstag Pizza gegessen. (Sabtu kami makan piza.)",
         "hint": "haben, wir",
-        "why": "Haben."
+        "why": "wir memakai haben sebagai verba bantu Perfekt; gegessen tetap sama untuk semua persona."
       },
       {
         "q": "Lengkapi: Er hat ein Buch ___. (membeli)",
         "hint": "Partizip II kaufen",
-        "why": "Gekauft."
+        "why": "kaufen verba lemah membentuk Partizip II ge- + kauf + -t: gekauft."
       },
       {
         "q": "Lengkapi: Hast du gestern Kaffee ___? (minum)",
         "hint": "Partizip II trinken",
-        "why": "Getrunken."
+        "why": "trinken verba kuat membentuk getrunken; pertanyaan Perfekt diawali Hast sebelum du."
       },
       {
         "q": "Cocokkan Partizip II dengan arti.",
@@ -68,20 +68,20 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Kemarin saya menonton film.",
-        "why": "Gestern habe ich einen Film gesehen."
+        "why": "Gestern mengisi posisi pertama, habe mengikuti sebelum ich; gesehen berada di akhir sebagai Partizip II."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Kemarin saya makan piza dan minum anggur.",
-        "why": "Gegessen, getrunken."
+        "why": "habe adalah verba bantu untuk ich; gegessen dan getrunken adalah Partizip II yang dapat berbagi verba bantu."
       },
       {
         "tr": "Kemarin saya menonton film dan makan piza.",
-        "why": "Gesehen und Pizza gegessen."
+        "why": "habe ... gesehen dan gegessen memakai haben yang sama, karena kedua verba membentuk Perfekt dengan haben."
       },
       {
         "tr": "Sabtu saya minum kopi dan membaca buku.",
-        "why": "Getrunken, gelesen."
+        "why": "trinken → getrunken, lesen → gelesen; keduanya menggunakan haben. Am Samstag menempati posisi pertama."
       }
     ],
     "grammar": {
@@ -192,7 +192,7 @@ LINGUAI.addStrings("id", {
           "Ich habe mit dem Zug nach Berlin gefahren.",
           "Ich bin mit dem Zug nach Berlin fahren."
         ],
-        "why": "Ich bin mit dem Zug nach Berlin gefahren."
+        "why": "fahren dalam arti perjalanan menuju Berlin memakai sein; bin + gefahren membentuk Perfekt. Mit dem Zug memakai Dativ."
       },
       {
         "q": "Bagaimana mengatakan saya tetap di rumah?",
@@ -201,7 +201,7 @@ LINGUAI.addStrings("id", {
           "Ich bin zu Hause geblieben.",
           "Ich bin zu Hause gebleibt."
         ],
-        "why": "Ich bin zu Hause geblieben."
+        "why": "bleiben memakai sein dalam Perfekt meskipun bukan perpindahan; geblieben adalah Partizip II."
       },
       {
         "q": "Bagaimana mengatakan kemarin saya berbelanja?",
@@ -210,7 +210,7 @@ LINGUAI.addStrings("id", {
           "Ich habe gestern geeinkauft.",
           "Ich bin gestern eingekauft."
         ],
-        "why": "Ich habe gestern eingekauft."
+        "why": "einkaufen memakai haben; ge disisipkan setelah prefiks ein: eingekauft."
       },
       {
         "q": "Kalimat mana benar? Pilih semua.",
@@ -221,34 +221,34 @@ LINGUAI.addStrings("id", {
           "Er ist zu Hause geblieben.",
           "Ich habe um sieben aufgestehen."
         ],
-        "why": "Ist aufgestanden, habe angerufen, ist geblieben; fliegen ke tempat lain memakai sein."
+        "why": "aufstehen dan bleiben memakai sein, anrufen memakai haben. Fliegen untuk perjalanan menuju tempat lain memakai sein."
       },
       {
         "q": "Lengkapi: Ich ___ gestern früh aufgestanden. (Kemarin saya bangun pagi.)",
         "hint": "sein, ich",
-        "why": "Bin."
+        "why": "aufstehen menyatakan perubahan keadaan dan memakai sein; ich → bin, Partizip II aufgestanden."
       },
       {
         "q": "Lengkapi: Wir sind um acht Uhr ___. (tiba, ankommen)",
         "hint": "Partizip II ankommen",
-        "why": "Angekommen."
+        "why": "ankommen memakai sein; Partizip II angekommen menyisipkan ge setelah an."
       },
       {
         "tr": "Kami pergi ke Berlin.",
-        "why": "Wir sind nach Berlin gefahren."
+        "why": "fahren menuju Berlin memakai sein; wir → sind, gefahren tetap di akhir."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Sabtu kami naik kereta ke Wina dan Minggu tetap di rumah.",
-        "why": "Sind gefahren, sind geblieben."
+        "why": "fahren dan bleiben memakai sein, sehingga wir memakai sind untuk keduanya. Am Samstag dan am Sonntag menandai waktu."
       },
       {
         "tr": "Saya bangun pukul tujuh dan minum kopi.",
-        "why": "Bin aufgestanden, habe getrunken."
+        "why": "aufstehen memakai sein (bin), trinken memakai haben (habe); keduanya membutuhkan verba bantu berbeda."
       },
       {
         "tr": "Kami tiba di Wina pada malam hari.",
-        "why": "Sind am Abend in Wien angekommen."
+        "why": "ankommen memakai sein; wir menggunakan sind, angekommen berada di akhir. In Wien menunjukkan lokasi."
       }
     ],
     "grammar": {
@@ -361,7 +361,7 @@ LINGUAI.addStrings("id", {
           "Wie hat dein Wochenende?",
           "Wie bist dein Wochenende?"
         ],
-        "why": "Wie war dein Wochenende?"
+        "why": "war adalah Präteritum sein dan lazim untuk menanyakan keadaan lampau. Dein Wochenende netral tunggal."
       },
       {
         "q": "Kalimat mana benar?",
@@ -370,30 +370,30 @@ LINGUAI.addStrings("id", {
           "Dann habe ich einen Film gesehen.",
           "Dann habe einen Film gesehen ich."
         ],
-        "why": "Dann habe ich einen Film gesehen."
+        "why": "Dann mengisi posisi pertama, habe langsung mengikuti sebelum ich, gesehen berada di akhir."
       },
       {
         "q": "Lengkapi: Zuerst habe ich geschlafen, ___ habe ich gekocht. (lalu, gunakan dann)",
         "hint": "Penghubung urutan",
-        "why": "Dann."
+        "why": "dann mengurutkan kegiatan berikutnya dan mengisi posisi pertama sebelum habe."
       },
       {
         "q": "Lengkapi: Wie ___ dein Wochenende? (Bagaimana akhir pekanmu?)",
         "hint": "Bentuk lampau sein",
-        "why": "War."
+        "why": "Wochenende netral tunggal; sein dalam Präteritum untuk orang ketiga tunggal berbentuk war."
       },
       {
         "tr": "Setelah itu saya membaca buku.",
-        "why": "Danach habe ich ein Buch gelesen."
+        "why": "Danach menunjukkan urutan kegiatan dan diikuti habe sebelum ich; gelesen adalah Partizip II lesen."
       },
       {
         "q": "Terjemahkan: Lalu saya memasak untuk teman-teman. (pakai dann)",
-        "why": "Dann habe ich für meine Freunde gekocht."
+        "why": "Dann menempatkan habe sebelum ich; kochen memakai haben + gekocht. Für mengambil Akkusativ."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Sabtu saya tidur lama. Lalu saya berjalan-jalan.",
-        "why": "Geschlafen; spazieren gegangen."
+        "why": "schlafen dan machen memakai haben; geschlafen dan gemacht adalah Partizip II. Einen Spaziergang machen berarti berjalan-jalan."
       },
       {
         "q": "Lengkapi dialog.",
@@ -417,11 +417,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Sabtu saya bertemu teman-teman, lalu kami pergi ke bioskop.",
-        "why": "Habe Freunde getroffen; sind ins Kino gegangen."
+        "why": "treffen memakai haben + getroffen, gehen menuju bioskop memakai sein + gegangen. Dann mengawali klausa kedua."
       },
       {
         "tr": "Sangat menyenangkan! Saya menari dan bertemu teman-teman.",
-        "why": "Es war fantastisch; habe getanzt und Freunde getroffen."
+        "why": "Es war toll menyatakan penilaian masa lalu; tanzen dan treffen memakai haben dengan getanzt dan getroffen."
       }
     ],
     "grammar": {
@@ -529,40 +529,40 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan Präsens sein semua persona.",
-        "why": "Bin, bist, ist, sind, seid, sind."
+        "why": "sein tidak beraturan dalam Präsens: bin, bist, ist, sind, seid, sind; hafalkan setiap persona."
       },
       {
         "tr": "Konjugasikan Präsens essen semua persona.",
-        "why": "Esse, isst, isst, essen, esst, essen."
+        "why": "essen berubah e menjadi i pada du dan er/sie/es: isst; ihr memakai esst tanpa perubahan vokal."
       },
       {
         "tr": "Konjugasikan Präsens fahren semua persona.",
-        "why": "Fahre, fährst, fährt, fahren, fahrt, fahren."
+        "why": "fahren berubah a menjadi ä untuk du dan er/sie/es: fährst, fährt; bentuk lainnya mempertahankan a."
       },
       {
         "q": "Lengkapi: Wir fahren ___ dem Zug nach Wien. (naik)",
         "hint": "Sarana transportasi",
-        "why": "Mit."
+        "why": "mit mengambil Dativ; dem Zug adalah bentuk Dativ maskulin yang menunjukkan kendaraan."
       },
       {
         "q": "Lengkapi: Ich nehme ___ Koffer. (artikel tertentu Akkusativ)",
         "hint": "Koffer maskulin",
-        "why": "Den."
+        "why": "Koffer maskulin adalah objek Akkusativ nehmen; artikel der berubah menjadi den."
       },
       {
         "q": "Lengkapi: Ich gehe ___ Bahnhof. (ke, dengan artikel gabungan)",
         "hint": "zu + dem",
-        "why": "Zum."
+        "why": "zum = zu dem; Bahnhof maskulin dan zu mengambil Dativ untuk tujuan."
       },
       {
         "q": "Lengkapi: Er kommt ___ Italien. (dari)",
         "hint": "Asal negara",
-        "why": "Aus."
+        "why": "aus menyatakan asal dan mengambil Dativ; Italien tidak memakai artikel."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Kemarin saya bangun pagi dan minum kopi.",
-        "why": "Bin aufgestanden, habe getrunken."
+        "why": "aufstehen memakai sein + aufgestanden; trinken memakai haben + getrunken. Ich membutuhkan bin dan habe."
       },
       {
         "q": "Pilih artikel tertentu yang tepat.",
@@ -577,15 +577,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Kami naik kereta ke pantai.",
-        "why": "Mit dem Zug zum Strand."
+        "why": "mit dem Zug menyatakan kendaraan; zum Strand = zu dem Strand menyatakan arah tujuan dengan Dativ."
       },
       {
         "tr": "Saya naik kereta ke pantai dan membawa koper saya.",
-        "why": "Mit dem Zug; meinen Koffer."
+        "why": "mit dem Zug memakai Dativ, meinen Koffer memakai Akkusativ maskulin setelah nehmen."
       },
       {
         "tr": "Kami punya kamar di hotel dan besok pergi ke laut.",
-        "why": "Ein Zimmer im Hotel; ans Meer."
+        "why": "im Hotel = in dem Hotel untuk lokasi; zum Meer = zu dem Meer untuk tujuan. Ans Meer juga lazim; ans berasal dari an das dan memakai Akkusativ untuk arah."
       }
     ],
     "grammar": {
@@ -678,32 +678,32 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Ich ___ gestern Fußball gespielt. (Kemarin saya bermain sepak bola.)",
         "hint": "haben, ich",
-        "why": "Habe."
+        "why": "spielen memakai haben dalam Perfekt; ich → habe, gespielt adalah Partizip II."
       },
       {
         "q": "Lengkapi: Am Samstag ___ wir nach Wien gefahren. (Sabtu kami pergi ke Wina.)",
         "hint": "sein, wir",
-        "why": "Sind."
+        "why": "fahren menuju Wien memakai sein; wir → sind, gefahren di akhir."
       },
       {
         "q": "Lengkapi: Wir haben einen Film ___. (menonton)",
         "hint": "Partizip II sehen",
-        "why": "Gesehen."
+        "why": "sehen memiliki Partizip II tak beraturan gesehen; memakai haben."
       },
       {
         "q": "Lengkapi: Ich nehme ___ Kaffee. (artikel tertentu Akkusativ)",
         "hint": "Kaffee maskulin",
-        "why": "Den."
+        "why": "Kaffee maskulin menjadi den dalam Akkusativ setelah nehmen."
       },
       {
         "q": "Lengkapi: Ich fahre ___ dem Bus. (naik)",
         "hint": "Sarana transportasi",
-        "why": "Mit."
+        "why": "mit mengambil Dativ; dem Bus menunjukkan kendaraan yang digunakan."
       },
       {
         "q": "Lengkapi: Sie ist früh ___. (bangun, aufstehen)",
         "hint": "Partizip II aufstehen",
-        "why": "Aufgestanden."
+        "why": "aufstehen adalah verba terpisah; Partizip II aufgestanden memasukkan ge setelah auf dan memakai sein."
       },
       {
         "q": "Kalimat mana benar?",
@@ -712,7 +712,7 @@ LINGUAI.addStrings("id", {
           "Ich bin nach Berlin gefahren.",
           "Ich bin nach Berlin gefahrt."
         ],
-        "why": "Ich bin nach Berlin gefahren."
+        "why": "fahren menuju Berlin memakai sein; ich → bin, gefahren di akhir. Nach untuk kota tanpa artikel."
       },
       {
         "q": "Apa Partizip II dari besuchen?",
@@ -721,7 +721,7 @@ LINGUAI.addStrings("id", {
           "besucht",
           "besuchen"
         ],
-        "why": "Besucht, tanpa ge-."
+        "why": "besuchen memiliki prefiks be- yang tidak terpisah, sehingga Partizip II besucht tidak menerima ge-."
       },
       {
         "q": "Pilih artikel tertentu yang tepat.",
@@ -736,16 +736,16 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Konjugasikan Perfekt gehen: kata bantu dan partisipel.",
-        "why": "Ich bin gegangen, du bist gegangen, er ist gegangen, wir sind gegangen."
+        "why": "gehen memakai sein + gegangen: ich bin, du bist, er ist, wir sind, ihr seid, sie sind gegangen."
       },
       {
         "q": "Lengkapi kalimat (gunakan zuerst pada bagian pertama).",
         "tr": "Pertama saya bertemu teman-teman. Lalu kami pergi ke bioskop.",
-        "why": "Zuerst habe ich Freunde getroffen. Dann sind wir ins Kino gegangen."
+        "why": "Zuerst mengisi posisi pertama sebelum habe; treffen memakai haben + getroffen; gehen memakai sein + gegangen, maka wir sind."
       },
       {
         "tr": "Akhir pekan saya pergi ke Wina dan mengunjungi museum.",
-        "why": "Bin gefahren, habe ein Museum besucht."
+        "why": "fahren menuju Wien memakai sein + gefahren, besuchen memakai haben + besucht tanpa ge- karena prefiks be-."
       }
     ]
   }

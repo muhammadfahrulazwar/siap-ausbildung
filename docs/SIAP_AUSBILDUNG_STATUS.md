@@ -106,3 +106,6 @@ Status: preview; all 106 main lessons and 28 unit assessments now have Indonesia
 
 ## Phase 2 — A1 units 4–6 rationale review (V20, batch 6)
 - Reviewed 150 additional A1 source prompts, reference forms and Indonesian rationale fields. Replaced 140 existing explanations with question-specific notes about predicative adjectives, clothing, word order, time, modal verbs, transport and location. 10 tasks lack a rationale field in the source and retain their shape. Clarified one clothing translation to match the source verb. No German answer keys or choice indices changed. Cumulative rationale review 1,155/1,358. Cache v20. CI and independent review pending.
+
+## Phase 2 — A1 units 7–10 rationale review (V21, batch 7)
+- Reviewed 203 additional A1 exercise references and prompts, revised 185 rationale fields; 18 tasks retain source shape without a rationale field. All 1,358 exercises across A1–B2 have now received a first-pass rationale review. German core answers and choice order unchanged. Cache v21. Full CI and independent bilingual review remain release gates; first-pass review does not constitute independent certification.

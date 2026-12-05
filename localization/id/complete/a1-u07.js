@@ -39,7 +39,7 @@ LINGUAI.addStrings("id", {
           "Haben Sie einen Tisch frei?",
           "Haben Sie eine Tisch frei?"
         ],
-        "why": "Haben Sie einen Tisch frei?"
+        "why": "Haben Sie ...? memakai verba di awal pertanyaan formal. Tisch maskulin menjadi einen Tisch dalam Akkusativ."
       },
       {
         "q": "Kalimat mana benar?",
@@ -48,12 +48,12 @@ LINGUAI.addStrings("id", {
           "Wir brauchen einen Speisekarte.",
           "Wir brauchen ein Speisekarte."
         ],
-        "why": "Eine Speisekarte feminin."
+        "why": "brauchen mengambil Akkusativ; Speisekarte feminin memakai eine."
       },
       {
         "q": "Lengkapi artikel tak tentu: Ich brauche ___ Tisch für zwei. (Saya membutuhkan meja untuk dua.)",
         "hint": "Tisch maskulin Akkusativ",
-        "why": "Einen."
+        "why": "Tisch maskulin adalah objek brauchen, sehingga ein berubah menjadi einen."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -66,7 +66,7 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Kami membutuhkan meja untuk empat orang.",
-        "why": "Wir brauchen einen Tisch für vier."
+        "why": "Wir brauchen memakai bentuk jamak; einen Tisch adalah objek maskulin, für vier berarti untuk empat orang."
       },
       {
         "q": "Kamu berada di restoran dan pelayan menyapa.",
@@ -90,15 +90,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Apakah Anda punya meja untuk dua orang?",
-        "why": "Haben Sie einen Tisch für zwei?"
+        "why": "Haben mendahului Sie dalam pertanyaan; einen Tisch für zwei berarti meja untuk dua orang."
       },
       {
         "tr": "Apakah Anda punya meja kosong di dalam untuk tiga orang?",
-        "why": "Drinnen, für drei Personen."
+        "why": "drinnen menunjukkan lokasi di dalam; für drei Personen menjelaskan kapasitas meja."
       },
       {
         "tr": "Apakah Anda punya meja kosong di luar?",
-        "why": "Draußen berarti di luar."
+        "why": "draußen menunjukkan lokasi di luar; einen Tisch frei menanyakan ketersediaan meja."
       }
     ],
     "grammar": {
@@ -217,7 +217,7 @@ LINGUAI.addStrings("id", {
           "Ich möchten den Fisch.",
           "Ich möchte der Fisch."
         ],
-        "why": "Ich möchte den Fisch; Akkusativ maskulin."
+        "why": "möchte memperhalus pesanan; Fisch maskulin menjadi den Fisch dalam Akkusativ."
       },
       {
         "q": "Kalimat mana benar?",
@@ -226,12 +226,12 @@ LINGUAI.addStrings("id", {
           "Er möchte eine Suppe.",
           "Er möchten eine Suppe."
         ],
-        "why": "Er möchte eine Suppe."
+        "why": "er memakai möchte, sama seperti ich; Suppe feminin memakai eine."
       },
       {
         "q": "Lengkapi: Ich möchte ___ Salat. (Saya ingin salad itu.)",
         "hint": "Salat maskulin, artikel tertentu",
-        "why": "Den."
+        "why": "Salat maskulin menjadi den setelah möchte karena objek Akkusativ."
       },
       {
         "q": "Cocokkan hidangan dengan arti.",
@@ -245,11 +245,11 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi dengan möchten.",
         "tr": "Saya ingin ikan dan kamu ingin sup.",
-        "why": "Ich möchte, du möchtest."
+        "why": "ich möchte dan du möchtest adalah bentuk berbeda menurut persona; den Fisch maskulin, die Suppe feminin."
       },
       {
         "tr": "Saya ingin Schnitzel.",
-        "why": "Ich hätte gern das Schnitzel."
+        "why": "hätte gern adalah ungkapan sopan untuk memesan; Schnitzel netral sehingga das tetap dalam Akkusativ."
       },
       {
         "q": "Kamu memesan di restoran.",
@@ -273,15 +273,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Saya ingin sup itu.",
-        "why": "Die Suppe tetap feminin."
+        "why": "Suppe feminin memakai die dalam Akkusativ, sedangkan möchte memperhalus permintaan."
       },
       {
         "tr": "Saya ingin sup dan Schnitzel.",
-        "why": "Die Suppe, das Schnitzel."
+        "why": "die Suppe feminin dan das Schnitzel netral tidak berubah artikel pada Akkusativ."
       },
       {
         "tr": "Saya ingin ikan dan salad.",
-        "why": "Den Fisch, den Salat."
+        "why": "Fisch dan Salat maskulin, sehingga keduanya memakai den setelah hätte gern."
       }
     ],
     "grammar": {
@@ -403,7 +403,7 @@ LINGUAI.addStrings("id", {
           "Ja, wir haben welches.",
           "Ja, wir haben einen."
         ],
-        "why": "Ja, wir haben welche; jamak."
+        "why": "welche menggantikan nomina jamak Brötchen yang tidak disebut jumlahnya; tidak perlu mengulang nomina."
       },
       {
         "q": "Möchten Sie ein Brötchen? Jawab: Ya, saya ambil satu.",
@@ -412,17 +412,17 @@ LINGUAI.addStrings("id", {
           "Ja, ich nehme eins.",
           "Ja, ich nehme einen."
         ],
-        "why": "Eins untuk netral tanpa nomina."
+        "why": "Brötchen netral; eins adalah pronomina tak tentu yang menggantikan ein Brötchen."
       },
       {
         "q": "Lengkapi: Haben Sie Wasser? Ja, wir haben ___. (Apakah ada air? Ya, kami punya.)",
         "hint": "Wasser netral, nomina massa",
-        "why": "Welches."
+        "why": "Wasser netral sebagai nomina massa; welches menggantikannya tanpa menyebut jumlah."
       },
       {
         "q": "Lengkapi: Möchten Sie eine Tomate? Ja, ich nehme ___. (Ya, saya ambil satu.)",
         "hint": "Tomate feminin",
-        "why": "Eine."
+        "why": "Tomate feminin; eine dapat berdiri sendiri menggantikan eine Tomate dalam Akkusativ."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -436,23 +436,23 @@ LINGUAI.addStrings("id", {
       {
         "q": "Isi dua kata yang hilang: Apakah ada apel? Ya, kami punya satu.",
         "tr": "Apakah ada apel? Ya, kami punya satu.",
-        "why": "Einen Apfel; einen tanpa nomina."
+        "why": "Apfel maskulin; einen Apfel adalah objek Akkusativ, einen kedua menggantikan nomina itu."
       },
       {
         "tr": "Sayangnya kami tidak punya.",
-        "why": "Negasi pronomina sesuai nomina yang dimaksud."
+        "why": "keine dapat menggantikan nomina jamak atau feminin yang sudah diketahui; leider berarti sayangnya."
       },
       {
         "tr": "Apakah kamu punya roti kecil? Ya, saya punya beberapa.",
-        "why": "Hast du ...? Ja, ich habe welche."
+        "why": "Hast du adalah pertanyaan informal; welche menggantikan Brötchen jamak yang tidak dihitung."
       },
       {
         "tr": "Kami punya roti kecil dan apel, tetapi tidak punya tomat.",
-        "why": "Keine Tomaten, jamak."
+        "why": "keine menegasikan Tomaten jamak; Brötchen memiliki bentuk tunggal dan jamak yang sama, Äpfel memakai umlaut."
       },
       {
         "tr": "Saya ambil dua roti kecil dan satu apel.",
-        "why": "Zwei Brötchen und einen Apfel."
+        "why": "zwei Brötchen memakai jamak tanpa artikel, einen Apfel memakai Akkusativ maskulin."
       }
     ],
     "grammar": {
@@ -564,7 +564,7 @@ LINGUAI.addStrings("id", {
           "Die Rechnung, bitte.",
           "Gib mir die Rechnung."
         ],
-        "why": "Die Rechnung, bitte."
+        "why": "Die Rechnung, bitte adalah permintaan eliptis yang lazim dan sopan untuk meminta tagihan."
       },
       {
         "q": "Pelayan bertanya Zusammen oder getrennt? Kamu ingin tagihan masing-masing. Apa jawabanmu?",
@@ -573,12 +573,12 @@ LINGUAI.addStrings("id", {
           "Getrennt, bitte.",
           "Bar, bitte."
         ],
-        "why": "Getrennt, bitte."
+        "why": "getrennt berarti masing-masing membayar sendiri; zusammen berarti tagihan dibayar bersama."
       },
       {
         "q": "Lengkapi dengan machen: Das ___ zwölf Euro. (Totalnya dua belas euro.)",
         "hint": "machen, orang ketiga tunggal",
-        "why": "Macht."
+        "why": "Das adalah subjek tunggal, maka macht. Das macht ... merupakan ungkapan menyebut total harga."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -592,11 +592,11 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi bentuk zahlen.",
         "tr": "Saya membayar tunai dan dia membayar dengan kartu.",
-        "why": "Ich zahle, er zahlt."
+        "why": "zahlen memakai zahle untuk ich dan zahlt untuk er. Mit Karte memakai mit + Dativ tanpa artikel dalam ungkapan ini."
       },
       {
         "tr": "Boleh kami membayar?",
-        "why": "Können wir bitte zahlen?"
+        "why": "Können membuka pertanyaan sopan, wir adalah subjek, zahlen tetap infinitif di akhir."
       },
       {
         "q": "Kamu sudah selesai makan.",
@@ -627,15 +627,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Tagihannya, tolong. Kami membayar bersama.",
-        "why": "Zusammen."
+        "why": "Die Rechnung, bitte meminta tagihan; zusammen menerangkan cara membayar bersama."
       },
       {
         "tr": "Permisi, boleh kami membayar?",
-        "why": "Entschuldigung, können wir bitte zahlen?"
+        "why": "Entschuldigung menarik perhatian, können wir bitte zahlen? meminta izin atau kesempatan membayar secara sopan."
       },
       {
         "tr": "Kami membayar terpisah, tolong.",
-        "why": "Getrennt, bitte."
+        "why": "getrennt menerangkan cara pembayaran, bukan sifat nomina; zahlen dikonjugasikan untuk wir."
       }
     ],
     "grammar": {
@@ -718,17 +718,17 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Haben Sie ___ Tisch für zwei? (Apakah ada meja untuk dua orang?)",
         "hint": "Tisch maskulin Akkusativ",
-        "why": "Einen."
+        "why": "Tisch maskulin dan menjadi objek haben, sehingga ein berubah menjadi einen."
       },
       {
         "q": "Lengkapi: Ich ___ gern das Schnitzel. (Saya ingin Schnitzel.)",
         "hint": "Bentuk sopan haben",
-        "why": "Hätte."
+        "why": "hätte gern adalah bentuk Konjunktiv II haben untuk menyatakan keinginan secara sopan; Schnitzel netral memakai das."
       },
       {
         "q": "Lengkapi: Haben Sie Brötchen? Ja, wir haben ___. (Ya, ada beberapa.)",
         "hint": "Jamak tanpa nomina",
-        "why": "Welche."
+        "why": "welche menggantikan Brötchen jamak yang tersedia dalam jumlah tidak ditentukan."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -737,7 +737,7 @@ LINGUAI.addStrings("id", {
           "Ich möchte den Fisch.",
           "Ich möchte die Fisch."
         ],
-        "why": "Ich möchte den Fisch."
+        "why": "Fisch maskulin menjadi den dalam Akkusativ; möchte tidak mengubah aturan kasus objek."
       },
       {
         "q": "Möchten Sie ein Brötchen? Jawab: Ya, saya ambil satu.",
@@ -746,7 +746,7 @@ LINGUAI.addStrings("id", {
           "Ja, ich nehme ein.",
           "Ja, ich nehme einen."
         ],
-        "why": "Ja, ich nehme eins."
+        "why": "eins menggantikan ein Brötchen yang netral; nehme dikonjugasikan untuk ich."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -759,19 +759,19 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Saya ingin ikannya.",
-        "why": "Den Fisch."
+        "why": "hätte gern menyatakan permintaan sopan; den Fisch adalah objek Akkusativ maskulin."
       },
       {
         "tr": "Saya ingin meja untuk dua orang.",
-        "why": "Einen Tisch für zwei."
+        "why": "Tisch maskulin menjadi einen setelah möchte; für zwei menjelaskan jumlah orang."
       },
       {
         "tr": "Kami ingin dua sup dan salad.",
-        "why": "Zwei Suppen und einen Salat."
+        "why": "hätten cocok dengan wir; zwei Suppen memakai jamak, einen Salat memakai Akkusativ maskulin."
       },
       {
         "tr": "Boleh kami membayar?",
-        "why": "Können wir bitte zahlen?"
+        "why": "Können wir ...? adalah pertanyaan modal; zahlen tetap infinitif dan bitte memperhalus permintaan."
       }
     ]
   }

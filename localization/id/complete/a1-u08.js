@@ -39,17 +39,17 @@ LINGUAI.addStrings("id", {
           "meine Mutter",
           "meinen Mutter"
         ],
-        "why": "Meine Mutter."
+        "why": "Mutter feminin dalam Nominativ; mein mendapat akhiran -e menjadi meine."
       },
       {
         "q": "Lengkapi: Das ist ___ Schwester. (Ini saudara perempuan saya.)",
         "hint": "Kepunyaan saya, feminin",
-        "why": "Meine."
+        "why": "Schwester feminin setelah sein dalam Nominativ; meine menyatakan kepunyaan pembicara."
       },
       {
         "q": "Lengkapi: Ich mag ___ Chef. (Saya menyukai atasan saya.)",
         "hint": "Chef maskulin Akkusativ",
-        "why": "Meinen."
+        "why": "Chef maskulin adalah objek mögen; mein menjadi meinen dalam Akkusativ."
       },
       {
         "q": "Bagaimana mengatakan ibunya (pemilik laki-laki)?",
@@ -58,7 +58,7 @@ LINGUAI.addStrings("id", {
           "ihre Mutter",
           "sein Mutter"
         ],
-        "why": "Seine Mutter."
+        "why": "sein merujuk pemilik laki-laki, sedangkan akhiran -e mengikuti Mutter feminin. Gender pemilik dan benda berbeda fungsi."
       },
       {
         "q": "Kalimat mana benar?",
@@ -67,11 +67,11 @@ LINGUAI.addStrings("id", {
           "Ich mag meinen Vater.",
           "Ich mag meine Vater."
         ],
-        "why": "Ich mag meinen Vater."
+        "why": "Vater maskulin menjadi meinen Vater dalam Akkusativ setelah mag."
       },
       {
         "q": "Pilih ein atau eine: kata kepunyaan mengikuti pola sama.",
-        "why": "Gender menentukan ein/eine dan mein/meine.",
+        "why": "Bruder, Onkel, Chef maskulin memakai ein/mein; Schwester, Tante, Freundin feminin memakai eine/meine.",
         "items": [
           "saudara laki-laki",
           "saudara perempuan",
@@ -83,20 +83,20 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Saudara perempuan saya bernama Lena dan saudara laki-laki saya bernama Paul.",
-        "why": "Meine Schwester, mein Bruder."
+        "why": "Schwester feminin memakai meine, Bruder maskulin memakai mein. Heißt cocok dengan masing-masing subjek tunggal."
       },
       {
         "q": "Lengkapi: Ini orang tua saya. Ayah saya bernama Jan.",
         "tr": "Ini orang tua saya. Ayah saya bernama Jan.",
-        "why": "Meine Eltern, mein Vater."
+        "why": "Eltern jamak membutuhkan meine dan sind; Vater maskulin tunggal memakai mein dan heißt."
       },
       {
         "tr": "Ibu saya bernama Eva dan ayah saya bernama Jan.",
-        "why": "Meine Mutter, mein Vater."
+        "why": "Meine Mutter feminin dan mein Vater maskulin; keduanya subjek tunggal dengan heißt."
       },
       {
         "tr": "Ini keluarga saya: ayah, ibu dan saudara laki-laki saya.",
-        "why": "Meine Familie, mein Vater, meine Mutter, mein Bruder."
+        "why": "Familie dan Mutter feminin memakai meine; Vater dan Bruder maskulin memakai mein."
       }
     ],
     "grammar": {
@@ -210,7 +210,7 @@ LINGUAI.addStrings("id", {
           "Wie sieht er aus?",
           "Was sieht er aus?"
         ],
-        "why": "Wie sieht er aus?"
+        "why": "aussehen adalah verba terpisah; sieht mengikuti wie dan er, sedangkan aus berada di akhir."
       },
       {
         "q": "Kalimat mana benar?",
@@ -219,17 +219,17 @@ LINGUAI.addStrings("id", {
           "Meine Schwester ist kleine.",
           "Meine Schwester ist klein."
         ],
-        "why": "Meine Schwester ist klein."
+        "why": "Schwester feminin Nominativ memakai meine; klein tidak mengalami deklinasi setelah ist."
       },
       {
         "q": "Lengkapi: Seine Augen ___ braun. (Matanya cokelat.)",
         "hint": "sein, jamak",
-        "why": "Sind."
+        "why": "Augen adalah jamak sehingga sein menjadi sind; seine mengikuti nomina jamak."
       },
       {
         "q": "Lengkapi: Sie ___ eine Brille. (Dia memakai kacamata.)",
         "hint": "haben, orang ketiga tunggal",
-        "why": "Hat."
+        "why": "haben untuk sie tunggal adalah hat. Eine Brille berarti kacamata dan merupakan objek feminin."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -242,24 +242,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Saudara perempuan saya pendek dan berambut pirang.",
-        "why": "Klein und blond."
+        "why": "klein dan blond adalah predikat sifat sehingga tidak mendapat akhiran. Meine Schwester adalah subjek feminin."
       },
       {
         "q": "Terjemahkan: Saudara laki-laki saya tinggi dan berjanggut.",
-        "why": "Mein Bruder ist groß und hat einen Bart."
+        "why": "Bruder maskulin memakai mein; einen Bart adalah objek Akkusativ maskulin dari hat."
       },
       {
         "q": "Lengkapi teks.",
         "tr": "Anna pendek dan langsing. Dia berkacamata dan rambutnya panjang.",
-        "why": "Hat eine Brille; Haare sind lang."
+        "why": "Anna tunggal memakai ist dan hat, Haare jamak memakai sind. Ihre Haare merujuk rambut Anna."
       },
       {
         "tr": "Saudara perempuan saya tinggi dan langsing, dan rambutnya pirang.",
-        "why": "Haare sind blond."
+        "why": "Schwester tunggal memakai ist; Haare jamak memakai sind. Ihre menunjukkan kepunyaan perempuan."
       },
       {
         "tr": "Ayah saya tinggi, berjanggut dan berkacamata.",
-        "why": "Einen Bart und eine Brille."
+        "why": "hat mengambil Akkusativ: einen Bart maskulin, eine Brille feminin. Ist groß menggambarkan tinggi badan."
       }
     ],
     "grammar": {
@@ -375,7 +375,7 @@ LINGUAI.addStrings("id", {
           "Wie ist er?",
           "Wie hat er?"
         ],
-        "why": "Wie ist er?"
+        "why": "Wie ist er? menanyakan sifat atau karakter, berbeda dari Wie sieht er aus? yang menanyakan penampilan."
       },
       {
         "q": "Apa lawan freundlich?",
@@ -384,7 +384,7 @@ LINGUAI.addStrings("id", {
           "fleißig",
           "ruhig"
         ],
-        "why": "Unfreundlich, tidak ramah."
+        "why": "un- membentuk lawan dari freundlich: unfreundlich, tidak ramah."
       },
       {
         "q": "Paul banyak bekerja. Bagaimana sifatnya?",
@@ -393,12 +393,12 @@ LINGUAI.addStrings("id", {
           "Er ist schüchtern.",
           "Er ist fleißig."
         ],
-        "why": "Fleißig, rajin."
+        "why": "fleißig berarti rajin atau tekun, sesuai deskripsi orang yang banyak bekerja."
       },
       {
         "q": "Lengkapi: Anna ist ___ unfreundlich, sie ist sehr nett.",
         "hint": "Negasi sifat",
-        "why": "Nicht."
+        "why": "nicht menegasikan adjektiva unfreundlich. Nett memperjelas bahwa Anna bersikap baik."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -411,24 +411,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Atasan saya sangat baik dan tenang.",
-        "why": "Sehr nett und ruhig."
+        "why": "sehr menerangkan intensitas nett; ruhig menggambarkan sifat tenang. Keduanya tidak berakhiran setelah ist."
       },
       {
         "q": "Terjemahkan: Saudara perempuan saya tidak pemalu, dia sangat menyenangkan.",
-        "why": "Nicht schüchtern, sehr sympathisch."
+        "why": "nicht menegasikan schüchtern; sehr sympathisch berarti sangat menyenangkan atau mudah disukai."
       },
       {
         "q": "Lengkapi: Seperti apa karakter atasanmu? Dia baik, tetapi terlalu serius.",
         "tr": "Seperti apa karakter atasanmu? Dia baik, tetapi terlalu serius.",
-        "why": "Nett, aber zu ernst."
+        "why": "Wie ist ...? menanyakan sifat; er ist menjawab; zu ernst berarti terlalu serius, bukan sekadar sangat serius."
       },
       {
         "tr": "Teman saya sangat lucu, tetapi saudara perempuannya serius dan tenang.",
-        "why": "Lustig, ernst, ruhig."
+        "why": "mein Freund maskulin, seine Schwester feminin dengan pemilik laki-laki; aber mengontraskan sifat."
       },
       {
         "tr": "Teman perempuan saya tidak malas, dia sangat rajin dan baik.",
-        "why": "Nicht faul, sehr fleißig und nett."
+        "why": "nicht faul menolak sifat malas; sehr fleißig und nett menggambarkan sifat positif tanpa deklinasi predikatif."
       }
     ],
     "grammar": {
@@ -537,7 +537,7 @@ LINGUAI.addStrings("id", {
           "größer als du",
           "groß als du"
         ],
-        "why": "Größer als du."
+        "why": "groß membentuk komparatif größer dengan umlaut dan -er; als menghubungkan perbandingan tidak setara."
       },
       {
         "q": "Bagaimana mengatakan setinggi dirimu?",
@@ -546,7 +546,7 @@ LINGUAI.addStrings("id", {
           "so groß als du",
           "größer wie du"
         ],
-        "why": "So groß wie du."
+        "why": "so groß wie menyatakan kesetaraan; wie digunakan setelah so + bentuk dasar, bukan als."
       },
       {
         "q": "Apa komparatif alt?",
@@ -555,38 +555,38 @@ LINGUAI.addStrings("id", {
           "älter",
           "alterer"
         ],
-        "why": "Älter dengan umlaut."
+        "why": "alt membentuk älter dengan perubahan a menjadi ä dan akhiran -er."
       },
       {
         "q": "Lengkapi: Paul ist ___ als ich. (Paul lebih tinggi daripada saya.)",
         "hint": "Komparatif groß",
-        "why": "Größer."
+        "why": "groß menjadi größer dalam komparatif; als ich membandingkan tinggi Paul dengan pembicara."
       },
       {
         "q": "Lengkapi: Anna ist so alt ___ ich. (Anna seusia saya.)",
         "hint": "Kesetaraan",
-        "why": "Wie."
+        "why": "so alt wie menyatakan usia yang sama, sehingga gunakan wie, bukan als."
       },
       {
         "tr": "Saudara laki-laki saya lebih tua dari saudara perempuan saya.",
-        "why": "Älter als."
+        "why": "älter als menunjukkan usia yang lebih tinggi; meine Schwester adalah unsur pembanding."
       },
       {
         "q": "Terjemahkan: Kamu berbicara bahasa Jerman lebih baik daripada saya.",
-        "why": "Du sprichst besser Deutsch als ich."
+        "why": "gut memiliki komparatif tak beraturan besser; als ich membandingkan kemampuan bahasa."
       },
       {
         "q": "Lengkapi dengan jung pada bagian pertama dan alt pada bagian kedua.",
         "tr": "Saya lebih muda darimu, tetapi kamu lebih tua daripada saya.",
-        "why": "Jünger dan älter."
+        "why": "jung menjadi jünger, alt menjadi älter; keduanya menerima umlaut dan akhiran komparatif -er."
       },
       {
         "tr": "Saudara laki-laki saya lebih tua dari saya, tetapi saya lebih tinggi darinya.",
-        "why": "Älter als ich, größer als er."
+        "why": "älter als ich membandingkan usia, größer als er membandingkan tinggi. Er dipakai karena merujuk subjek pembanding."
       },
       {
         "tr": "Saudara perempuan saya setinggi saya, tetapi lebih muda.",
-        "why": "So groß wie ich, aber jünger."
+        "why": "so groß wie ich menyatakan kesetaraan tinggi; jünger adalah komparatif jung yang menyatakan usia lebih muda."
       }
     ],
     "grammar": {
@@ -687,22 +687,22 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Das ist ___ Tante. (Ini bibi saya.)",
         "hint": "Tante feminin, mein",
-        "why": "Meine."
+        "why": "Tante feminin Nominativ setelah sein memakai meine."
       },
       {
         "q": "Lengkapi: Ich mag ___ Onkel. (Saya menyukai paman saya.)",
         "hint": "Onkel maskulin Akkusativ",
-        "why": "Meinen."
+        "why": "Onkel maskulin menjadi meinen Onkel dalam Akkusativ setelah mögen."
       },
       {
         "q": "Lengkapi: Du bist älter ___ ich. (Kamu lebih tua daripada saya.)",
         "hint": "Perbandingan berbeda",
-        "why": "Als."
+        "why": "älter adalah komparatif, sehingga penghubungnya als, bukan wie."
       },
       {
         "q": "Lengkapi: Sie ist so groß ___ ich. (Dia setinggi saya.)",
         "hint": "Kesetaraan",
-        "why": "Wie."
+        "why": "so groß adalah kesetaraan dengan bentuk dasar adjektiva; gunakan wie."
       },
       {
         "q": "Bagaimana mengatakan saudara perempuannya (pemilik perempuan)?",
@@ -711,7 +711,7 @@ LINGUAI.addStrings("id", {
           "ihre Schwester",
           "ihr Schwester"
         ],
-        "why": "Ihre Schwester."
+        "why": "ihr menunjukkan pemilik perempuan; Schwester feminin memerlukan akhiran -e, sehingga ihre."
       },
       {
         "q": "Kalimat mana benar?",
@@ -720,7 +720,7 @@ LINGUAI.addStrings("id", {
           "Meine Schwester ist klein.",
           "Meine Schwester sind klein."
         ],
-        "why": "Meine Schwester ist klein."
+        "why": "Schwester feminin memakai meine, sein tunggal memakai ist, klein tidak berakhiran sebagai predikat."
       },
       {
         "q": "Apa lawan fleißig?",
@@ -729,7 +729,7 @@ LINGUAI.addStrings("id", {
           "ernst",
           "freundlich"
         ],
-        "why": "Faul, malas."
+        "why": "faul berarti malas dan merupakan lawan fleißig yang berarti rajin."
       },
       {
         "q": "Bagaimana mengatakan lebih baik daripada?",
@@ -738,15 +738,15 @@ LINGUAI.addStrings("id", {
           "besser als",
           "guter als"
         ],
-        "why": "Besser als."
+        "why": "besser adalah komparatif tak beraturan gut; perbandingan tidak setara memakai als."
       },
       {
         "tr": "Paman saya lebih tua daripada ayah saya, tetapi tidak seserius ayah saya.",
-        "why": "Älter als, nicht so ernst."
+        "why": "älter als menyatakan usia lebih tua; nicht so ernst menegasikan kesetaraan tingkat keseriusan."
       },
       {
         "tr": "Saudara perempuan saya lebih tinggi daripada saya dan sangat menyenangkan.",
-        "why": "Größer als ich, sehr sympathisch."
+        "why": "größer als membandingkan tinggi; sehr sympathisch menggambarkan sifat tanpa deklinasi setelah ist."
       }
     ]
   }
