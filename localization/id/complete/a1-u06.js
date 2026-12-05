@@ -39,26 +39,26 @@ LINGUAI.addStrings("id", {
           "Ich fahre mit dem Bus.",
           "Ich fahre mit den Bus."
         ],
-        "why": "Mit dem Bus; mit mengambil Dativ."
+        "why": "mit selalu mengambil Dativ. Bus maskulin memakai dem Bus, sehingga mit dem Bus."
       },
       {
         "q": "Lengkapi: Wir fahren mit ___ Auto.",
         "hint": "Auto netral, Dativ",
-        "why": "Dem."
+        "why": "Auto netral; artikel tertentu Dativ untuk das menjadi dem. Mit mengambil Dativ."
       },
       {
         "q": "Lengkapi: Ich fahre mit ___ U-Bahn.",
         "hint": "U-Bahn feminin, Dativ",
-        "why": "Der."
+        "why": "U-Bahn feminin; die menjadi der dalam Dativ setelah mit."
       },
       {
         "q": "Lengkapi: Ich gehe ___ Bahnhof.",
         "hint": "zu + dem",
-        "why": "Zum."
+        "why": "zum adalah gabungan zu + dem; Bahnhof maskulin dan zu mengambil Dativ."
       },
       {
         "q": "Pilih artikel yang tepat untuk setiap nomina.",
-        "why": "Perhatikan gender asli sebelum mengubah bentuk ke Dativ.",
+        "why": "Bahnhof/Zug maskulin, Haltestelle/Schule feminin, Auto/Fahrrad netral; kenali gender sebelum membentuk Dativ.",
         "items": [
           "stasiun",
           "halte",
@@ -70,24 +70,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Kami naik kereta.",
-        "why": "Mit dem Zug."
+        "why": "Zug maskulin; mit menuntut Dativ sehingga dem Zug. Fahren menunjukkan perjalanan dengan kendaraan."
       },
       {
         "q": "Isi dua kata yang hilang.",
         "tr": "Dia pergi ke sekolah naik bus.",
-        "why": "Mit dem Bus, zur Schule."
+        "why": "mit + Dativ menerangkan kendaraan (dem Bus); zur = zu der, menunjukkan tujuan ke Schule feminin."
       },
       {
         "tr": "Saya naik bus ke stasiun.",
-        "why": "Mit dem Bus zum Bahnhof."
+        "why": "mit dem Bus menyebut kendaraan; zum Bahnhof = zu dem Bahnhof menunjukkan tujuan. Kedua preposisi mengambil Dativ."
       },
       {
         "tr": "Saya naik bus ke sekolah.",
-        "why": "Mit dem Bus zur Schule."
+        "why": "mit dem Bus menerangkan kendaraan, zur Schule tujuan; zu + der digabung zur."
       },
       {
         "tr": "Kami naik trem ke stasiun.",
-        "why": "Mit der Straßenbahn zum Bahnhof."
+        "why": "Straßenbahn feminin → mit der Straßenbahn; Bahnhof maskulin → zum Bahnhof. Keduanya Dativ."
       }
     ],
     "grammar": {
@@ -195,26 +195,26 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan gehen: ich, er/sie/es, wir.",
-        "why": "Gehe, geht, gehen."
+        "why": "gehen mengikuti akhiran Präsens reguler: ich gehe, er geht, wir gehen."
       },
       {
         "tr": "Konjugasikan fahren: ich, du, er/sie/es, wir.",
-        "why": "Fahre, fährst, fährt, fahren."
+        "why": "fahren berubah a menjadi ä pada du dan er: fährst, fährt. Ich fahre dan wir fahren mempertahankan a."
       },
       {
         "q": "Lengkapi: Ich ___ aus Italien.",
         "hint": "kommen, ich",
-        "why": "Komme."
+        "why": "kommen untuk ich berakhiran -e. Aus Italien menunjukkan asal dari negara tanpa artikel."
       },
       {
         "q": "Lengkapi: Er ___ mit dem Zug.",
         "hint": "fahren, er",
-        "why": "Fährt; umlaut."
+        "why": "fahren untuk er berubah vokal a menjadi ä: fährt. Mit dem Zug menyatakan kendaraan."
       },
       {
         "q": "Lengkapi: Wir kommen ___ der Stadt.",
         "hint": "Asal dari kota",
-        "why": "Aus + Dativ."
+        "why": "aus menyatakan asal atau keluar dari tempat dan mengambil Dativ; Stadt feminin → der Stadt."
       },
       {
         "q": "Bagaimana mengatakan: Saya datang dari tempat dokter?",
@@ -223,7 +223,7 @@ LINGUAI.addStrings("id", {
           "Ich komme vom Arzt.",
           "Ich komme zum Arzt."
         ],
-        "why": "Ich komme vom Arzt; vom = von dem."
+        "why": "vom = von dem, menyatakan datang dari tempat dokter. Arzt maskulin dan von mengambil Dativ."
       },
       {
         "q": "Kalimat mana yang benar? Pilih semua.",
@@ -234,19 +234,19 @@ LINGUAI.addStrings("id", {
           "Du kommst aus Italien.",
           "Er fahrt zum Bahnhof."
         ],
-        "why": "Fahre mit dem Zug, gehen zu Fuß, kommst aus Italien benar; er fährt memakai umlaut."
+        "why": "mit dem Zug memakai Dativ; zu Fuß adalah ungkapan berjalan kaki; aus Italien menyatakan asal. Du kommst memakai -st."
       },
       {
         "tr": "Dia datang dari stasiun.",
-        "why": "Er kommt vom Bahnhof."
+        "why": "vom = von dem; Bahnhof maskulin Dativ setelah von. Er kommt adalah bentuk orang ketiga tunggal."
       },
       {
         "tr": "Saya berasal dari Italia dan naik kereta ke Berlin.",
-        "why": "Aus Italien; mit dem Zug nach Berlin."
+        "why": "aus Italien menyatakan asal, mit dem Zug kendaraan, nach Berlin kota tujuan tanpa artikel."
       },
       {
         "tr": "Kami berjalan kaki ke taman.",
-        "why": "Zu Fuß zum Park."
+        "why": "zu Fuß berarti berjalan kaki; zum Park = zu dem Park menunjukkan tujuan dengan Dativ."
       }
     ],
     "grammar": {
@@ -358,7 +358,7 @@ LINGUAI.addStrings("id", {
           "Biegen Sie links ab.",
           "Biegen links Sie ab."
         ],
-        "why": "Biegen Sie links ab: verba pertama, ab terakhir."
+        "why": "abbiegen adalah verba terpisah. Dalam imperatif formal, Biegen Sie mengawali kalimat, ab berada di akhir."
       },
       {
         "q": "Bagaimana menanyakan letak stasiun?",
@@ -367,12 +367,12 @@ LINGUAI.addStrings("id", {
           "Wo der Bahnhof ist?",
           "Wo ist den Bahnhof?"
         ],
-        "why": "Wo ist der Bahnhof?"
+        "why": "Wo menanyakan lokasi. Ist cocok dengan Bahnhof tunggal dan berada langsung sesudah Wo."
       },
       {
         "q": "Lengkapi: ___ Sie geradeaus. (Jalanlah lurus.)",
         "hint": "gehen, imperatif Sie",
-        "why": "Gehen Sie."
+        "why": "Imperatif formal: infinitif/bentuk Sie diikuti Sie. Gehen Sie geradeaus berarti berjalan lurus."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -386,11 +386,11 @@ LINGUAI.addStrings("id", {
       {
         "q": "Isi dua kata yang hilang.",
         "tr": "Apotek di belakang balai kota dan stasiun di samping apotek.",
-        "why": "Hinter dem Rathaus, neben der Apotheke."
+        "why": "hinter dan neben memakai Dativ untuk lokasi: dem Rathaus netral, der Apotheke feminin."
       },
       {
         "tr": "Jalan lurus dan belok kiri.",
-        "why": "Gehen Sie geradeaus und biegen Sie links ab."
+        "why": "Gehen Sie dan biegen Sie adalah imperatif formal; ab adalah prefiks terpisah pada instruksi kedua."
       },
       {
         "q": "Seseorang meminta petunjuk arah. Jawab pertanyaannya.",
@@ -414,15 +414,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Permisi, di mana apotek?",
-        "why": "Entschuldigung, wo ist die Apotheke?"
+        "why": "Entschuldigung menarik perhatian secara sopan; wo ist ...? menanyakan lokasi dan Apotheke feminin memakai die."
       },
       {
         "tr": "Jalan lurus dan belok kanan.",
-        "why": "Rechts abbiegen; ab di akhir."
+        "why": "Gehen Sie adalah perintah formal; biegen Sie rechts ab berarti belok kanan dengan prefiks ab di akhir."
       },
       {
         "tr": "Permisi, di mana apotek?",
-        "why": "Apotheke feminin: die."
+        "why": "Entschuldigung adalah ungkapan sopan; wo menempati posisi pertama pertanyaan, ist kedua, die Apotheke subjek."
       }
     ],
     "grammar": {
@@ -533,22 +533,22 @@ LINGUAI.addStrings("id", {
           "Es gibt einen Park hier.",
           "Es gibt eine Park hier."
         ],
-        "why": "Park maskulin, es gibt einen Park."
+        "why": "es gibt adalah konstruksi tetap yang membutuhkan Akkusativ. Park maskulin memakai einen."
       },
       {
         "q": "Lengkapi: Es gibt ___ Supermarkt in der Nähe.",
         "hint": "Supermarkt maskulin Akkusativ",
-        "why": "Einen."
+        "why": "Supermarkt maskulin menjadi einen Supermarkt setelah es gibt, bukan ein Supermarkt."
       },
       {
         "q": "Lengkapi: Es gibt ___ Bank hier. (tidak ada)",
         "hint": "Bank feminin",
-        "why": "Keine."
+        "why": "Bank feminin memakai keine untuk negasi Akkusativ setelah es gibt."
       },
       {
         "q": "Lengkapi: ___ es hier ein Café?",
         "hint": "Verba geben dalam pertanyaan",
-        "why": "Gibt."
+        "why": "Pertanyaan ya/tidak membalik verba dan subjek: Gibt es ...? Hotel/Café netral memakai ein."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -561,24 +561,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Tidak ada supermarket di sini.",
-        "why": "Es gibt keinen Supermarkt hier."
+        "why": "es gibt membutuhkan Akkusativ; Supermarkt maskulin memakai keinen dalam negasi. Hier dapat ditempatkan sebelum objek."
       },
       {
         "q": "Isi dua kata yang hilang.",
         "tr": "Ada toko roti dan taman di sini.",
-        "why": "Eine Bäckerei, einen Park."
+        "why": "Bäckerei feminin → eine, Park maskulin → einen. Keduanya objek Akkusativ setelah es gibt."
       },
       {
         "q": "Terjemahkan: Ada bioskop di kota, tetapi tidak ada museum.",
-        "why": "Ein Kino, kein Museum; keduanya netral."
+        "why": "In der Stadt menunjukkan lokasi dengan Dativ dan mengisi posisi pertama; gibt mengikuti. Kino dan Museum netral: ein/kein."
       },
       {
         "tr": "Ada toko roti dan taman di dekat sini.",
-        "why": "Eine Bäckerei und einen Park."
+        "why": "Bäckerei feminin memakai eine, Park maskulin memakai einen. In der Nähe berarti di dekat sini."
       },
       {
         "tr": "Apakah ada hotel di sini?",
-        "why": "Gibt es hier ein Hotel?"
+        "why": "Gibt es ...? adalah pertanyaan ya/tidak tentang keberadaan. Hotel netral dalam Akkusativ memakai ein."
       }
     ],
     "grammar": {
@@ -664,36 +664,36 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan fahren: ich, du, er/sie/es, wir.",
-        "why": "Fahre, fährst, fährt, fahren."
+        "why": "fahren memakai perubahan a menjadi ä pada du dan er: fährst, fährt. Ich fahre, wir fahren tidak berubah."
       },
       {
         "q": "Lengkapi: Ich fahre mit ___ Bus.",
         "hint": "Bus maskulin, Dativ",
-        "why": "Dem."
+        "why": "mit mengambil Dativ; Bus maskulin memakai dem."
       },
       {
         "q": "Lengkapi: Wir gehen ___ Schule.",
         "hint": "zu + der",
-        "why": "Zur."
+        "why": "zur = zu der; Schule feminin dan zu mengambil Dativ untuk tujuan."
       },
       {
         "q": "Lengkapi: Ich komme ___ Italien.",
         "hint": "Asal negara",
-        "why": "Aus."
+        "why": "aus menyatakan asal; Italien tidak memakai artikel. Aus tetap merupakan preposisi Dativ."
       },
       {
         "q": "Lengkapi: Die Apotheke ist ___ dem Rathaus. (di samping)",
         "hint": "Preposisi lokasi",
-        "why": "Neben."
+        "why": "neben menyatakan lokasi di samping; Rathaus netral menjadi dem setelah preposisi lokasi."
       },
       {
         "q": "Lengkapi: ___ Sie die erste Straße links. (Ambillah)",
         "hint": "nehmen, imperatif Sie",
-        "why": "Nehmen."
+        "why": "Imperatif formal nehmen berbentuk Nehmen Sie. Die erste Straße links berarti jalan pertama di sebelah kiri."
       },
       {
         "q": "Pilih artikel yang tepat.",
-        "why": "Hafalkan gender tiap kata.",
+        "why": "Rathaus netral, Kreuzung feminin, Bahnhof maskulin, Apotheke feminin; artikel tertentu masing-masing das, die, der, die.",
         "items": [
           "balai kota",
           "persimpangan",
@@ -708,15 +708,15 @@ LINGUAI.addStrings("id", {
           "Es gibt keinen Supermarkt.",
           "Es gibt nicht Supermarkt."
         ],
-        "why": "Es gibt keinen Supermarkt."
+        "why": "es gibt membutuhkan Akkusativ; Supermarkt maskulin dinegasikan dengan keinen."
       },
       {
         "tr": "Permisi, di mana stasiun?",
-        "why": "Wo ist der Bahnhof?"
+        "why": "Entschuldigung adalah sapaan sopan; wo ist ...? menanyakan lokasi. Bahnhof maskulin memakai der."
       },
       {
         "tr": "Jalan lurus lalu ke kiri.",
-        "why": "Gehen Sie geradeaus und dann links."
+        "why": "Gehen Sie adalah imperatif formal; geradeaus berarti lurus ke depan, dann links berarti kemudian ke kiri."
       }
     ]
   }

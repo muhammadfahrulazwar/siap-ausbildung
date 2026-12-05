@@ -103,3 +103,6 @@ Status: preview; all 106 main lessons and 28 unit assessments now have Indonesia
 
 ## Phase 2 — A1 units 1–3 rationale review (V19, batch 5)
 - Reviewed 145 A1 source prompts, reference forms and existing rationales; refined 59 rationale fields, retained adequate existing individual notes and original no-rationale fields. Clarified Torte translation, greeting/grammar nuance, and A2 Wohnungstür rationale. No source answer keys or option ordering changed. Cumulative rationale review: 1,005/1,358. Cache v19; CI and independent linguistic review pending. A1 units 4–10 remain.
+
+## Phase 2 — A1 units 4–6 rationale review (V20, batch 6)
+- Reviewed 150 additional A1 source prompts, reference forms and Indonesian rationale fields. Replaced 140 existing explanations with question-specific notes about predicative adjectives, clothing, word order, time, modal verbs, transport and location. 10 tasks lack a rationale field in the source and retain their shape. Clarified one clothing translation to match the source verb. No German answer keys or choice indices changed. Cumulative rationale review 1,155/1,358. Cache v20. CI and independent review pending.

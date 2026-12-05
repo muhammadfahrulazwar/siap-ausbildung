@@ -39,7 +39,7 @@ LINGUAI.addStrings("id", {
           "Die Jacke ist blau.",
           "Die Jacke blau ist."
         ],
-        "why": "Setelah ist, blau tidak berubah."
+        "why": "Jacke feminin memakai die; blau adalah adjektiva predikatif setelah ist, jadi tidak berakhiran."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -48,7 +48,7 @@ LINGUAI.addStrings("id", {
           "Die Schuhe sind schwarze.",
           "Die Schuhe sind schwarz."
         ],
-        "why": "Jamak sind, schwarz tetap."
+        "why": "Schuhe adalah bentuk jamak, sehingga sein menjadi sind; schwarz tidak berubah karena predikatif."
       },
       {
         "q": "Warna apakah weiß?",
@@ -57,21 +57,21 @@ LINGUAI.addStrings("id", {
           "hitam",
           "kuning"
         ],
-        "why": "Putih, ß berbunyi s, /vaɪs/."
+        "why": "weiß berarti putih, bukan hitam (schwarz) atau kuning (gelb). ß berbunyi s tak bersuara."
       },
       {
         "q": "Lengkapi: Das Hemd ___ weiß.",
         "hint": "sein, orang ketiga tunggal",
-        "why": "Hemd tunggal: ist."
+        "why": "Hemd netral tunggal; verba sein untuk subjek orang ketiga tunggal adalah ist."
       },
       {
         "q": "Lengkapi: Die Schuhe ___ schwarz.",
         "hint": "sein, orang ketiga jamak",
-        "why": "Schuhe jamak: sind."
+        "why": "Schuhe jamak, maka sein menggunakan sind. Adjektiva schwarz tetap tanpa akhiran."
       },
       {
         "tr": "Sweternya biru dan celananya hitam.",
-        "why": "Setiap klausa punya verba; Hose tunggal, ist."
+        "why": "Pullover dan Hose masing-masing tunggal, sehingga setiap klausa memakai ist. Und menghubungkan kedua klausa."
       },
       {
         "q": "Cocokkan warna dengan arti.",
@@ -85,15 +85,15 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi dua kalimat.",
         "tr": "Gaunnya kuning dan sepatunya hitam.",
-        "why": "Ist tunggal, sind jamak."
+        "why": "Kleid tunggal memakai ist, Schuhe jamak memakai sind; gelb dan schwarz tidak mengalami deklinasi setelah sein."
       },
       {
         "tr": "Jaketnya merah dan celananya biru.",
-        "why": "J pada Jacke seperti y; rot bervokal panjang."
+        "why": "Jacke dan Hose masing-masing tunggal, sehingga memakai ist; rot dan blau berfungsi sebagai predikat sifat."
       },
       {
         "tr": "Sweternya hijau dan kemejanya putih.",
-        "why": "Ü: lidah seperti i, bibir bulat; ei seperti ai."
+        "why": "Pullover dan Hemd tunggal memakai ist. Untuk grün, ü dilafalkan dengan posisi lidah seperti i dan bibir bulat."
       }
     ],
     "grammar": {
@@ -200,7 +200,7 @@ LINGUAI.addStrings("id", {
           "Diese Jacke ist teuer.",
           "Dieses Jacke ist teuer."
         ],
-        "why": "Jacke feminin: diese."
+        "why": "Jacke feminin Nominativ; dieser berubah menjadi diese. Teuer tidak berakhiran setelah ist."
       },
       {
         "q": "Kamu ingin bertanya kemeja mana yang bagus. Mana yang benar?",
@@ -209,21 +209,21 @@ LINGUAI.addStrings("id", {
           "Welcher Hemd ist schön?",
           "Welche Hemd ist schön?"
         ],
-        "why": "Hemd netral: welches."
+        "why": "Hemd netral Nominativ; gunakan welches. Welches Hemd adalah unsur tanya sebelum ist."
       },
       {
         "q": "Lengkapi: Der Rock ist schön, aber ___ Hose ist teuer. (ini)",
         "hint": "Hose feminin",
-        "why": "Diese."
+        "why": "Hose feminin sebagai subjek klausa kedua, sehingga diese Hose, bukan dieser atau dieses."
       },
       {
         "q": "Lengkapi: ___ Schal ist billig? (syal mana)",
         "hint": "Schal maskulin",
-        "why": "Welcher."
+        "why": "Schal maskulin Nominativ; welch- mendapat -er: welcher Schal."
       },
       {
         "q": "Pilih artikel yang tepat untuk menentukan dieser, diese, dieses.",
-        "why": "Mantel dan Schal maskulin; Jacke dan Tasche feminin; Kleid dan Hemd netral.",
+        "why": "Mantel/Schal maskulin der, Jacke/Tasche feminin die, Kleid/Hemd netral das. Gender menentukan dieser/diese/dieses.",
         "items": [
           "mantel",
           "jaket",
@@ -235,11 +235,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Mantel ini bagus, tetapi mahal.",
-        "why": "Koma sebelum aber; ö pada schön panjang dengan bibir bulat."
+        "why": "Mantel maskulin Nominativ memakai dieser; schön dan teuer adalah predikat sifat. Aber menghubungkan dua sifat yang bertentangan."
       },
       {
         "q": "Terjemahkan: Jaket ini bagus, tetapi yang di sana mahal.",
-        "why": "Die da atau diese da menggantikan jaket."
+        "why": "Diese Jacke berarti jaket ini. Die da menggantikan Jacke feminin tanpa mengulang nomina; teuer tetap tanpa akhiran."
       },
       {
         "q": "Kamu berada di toko.",
@@ -263,11 +263,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Mantel ini bagus, tetapi yang di sana mahal.",
-        "why": "Eu pada teuer seperti oi."
+        "why": "Dieser Mantel maskulin; der da menggantikan Mantel. Teuer memiliki bunyi eu mendekati oi."
       },
       {
         "tr": "Jaket mana yang murah? Yang di sana.",
-        "why": "W seperti v; J seperti y."
+        "why": "Welche Jacke memakai feminin; Die da menunjuk jaket di sana. Billig berarti murah."
       }
     ],
     "grammar": {
@@ -389,7 +389,7 @@ LINGUAI.addStrings("id", {
           "ihn",
           "es"
         ],
-        "why": "Pullover maskulin objek: ihn."
+        "why": "nehmen mengambil objek Akkusativ. Pullover maskulin dirujuk dengan ihn, bukan er atau ihm."
       },
       {
         "q": "Die Jacke ist teuer. Ich kaufe ___ nicht. Pronomina mana?",
@@ -398,7 +398,7 @@ LINGUAI.addStrings("id", {
           "ihn",
           "es"
         ],
-        "why": "Jacke feminin: sie."
+        "why": "kaufen mengambil Akkusativ; Jacke feminin dirujuk sie. Nicht menegasikan tindakan membeli."
       },
       {
         "q": "Das Kleid ist schön. Ich nehme ___. Pronomina mana?",
@@ -407,17 +407,17 @@ LINGUAI.addStrings("id", {
           "sie",
           "es"
         ],
-        "why": "Kleid netral: es."
+        "why": "Kleid netral; pronomina Akkusativ netral ialah es. Nehmen membutuhkan objek langsung."
       },
       {
         "q": "Lengkapi: Der Rock ist billig. Ich kaufe ___. (Saya membelinya.)",
         "hint": "Rock maskulin Akkusativ",
-        "why": "Ihn."
+        "why": "Rock maskulin; kaufen memerlukan Akkusativ ihn untuk benda yang dirujuk."
       },
       {
         "q": "Lengkapi: Was ___ die Schuhe? (Berapa harga sepatu?)",
         "hint": "kosten, jamak",
-        "why": "Kosten untuk subjek jamak."
+        "why": "Schuhe adalah subjek jamak; kosten memakai bentuk jamak. Was kosten ...? menanyakan harga."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -431,19 +431,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi dua kalimat.",
         "tr": "Celananya tiga puluh euro. Saya ambil. Sabuknya lima belas euro. Saya ambil.",
-        "why": "Hose: sie; Gürtel: ihn."
+        "why": "Hose feminin menjadi sie; Gürtel maskulin menjadi ihn. Keduanya objek Akkusativ setelah nehmen."
       },
       {
         "q": "Terjemahkan: Jaketnya enam puluh euro, saya ambil.",
-        "why": "Jacke feminin sie; sechzig atau 60."
+        "why": "Jacke tunggal memakai kostet; sie merujuk jaket dalam Akkusativ. Sechzig berarti enam puluh."
       },
       {
         "tr": "Berapa harga mantel? Harganya sembilan puluh euro.",
-        "why": "Eu seperti oi; z seperti ts; -ig lazim /ɪç/."
+        "why": "Mantel maskulin sebagai subjek dirujuk oleh er. Wie viel kostet ...? menanyakan harga; neunzig berarti sembilan puluh."
       },
       {
         "tr": "Kemejanya hanya dua puluh euro. Saya ambil.",
-        "why": "Nur u panjang; zw seperti tsv."
+        "why": "Hemd netral dirujuk es setelah nehmen. Nur membatasi harga; zwanzig berarti dua puluh."
       }
     ],
     "grammar": {
@@ -559,7 +559,7 @@ LINGUAI.addStrings("id", {
           "Die Hose ist sehr klein.",
           "Die Hose ist viel klein."
         ],
-        "why": "Zu berarti terlalu, sehr berarti sangat."
+        "why": "zu + adjektiva berarti terlalu, menunjukkan ukuran melampaui batas yang diinginkan. Sehr hanya memperkuat sifat."
       },
       {
         "q": "Bagaimana mengatakan: Mantelnya sangat bagus?",
@@ -568,7 +568,7 @@ LINGUAI.addStrings("id", {
           "Der Mantel ist sehr schön.",
           "Der Mantel ist wenig schön."
         ],
-        "why": "Sehr schön; zu schön menyatakan berlebihan."
+        "why": "sehr schön berarti sangat bagus. Zu schön berarti terlalu bagus dalam konteks tertentu, bukan penguatan netral."
       },
       {
         "q": "Kalimat mana yang benar? Pilih semua.",
@@ -579,17 +579,17 @@ LINGUAI.addStrings("id", {
           "Der Mantel ist sehr groß.",
           "Die Jacke kostet sehr."
         ],
-        "why": "Viel schön dan kostet sehr saja tidak tepat; sehr schön, kostet viel."
+        "why": "zu eng menyatakan terlalu sempit, kostet wenig menyatakan harga rendah, sehr groß menyatakan sangat besar. Viel lazim menerangkan jumlah, bukan intensitas adjektiva."
       },
       {
         "q": "Lengkapi: Der Mantel ist ___ teuer. Ich nehme ihn nicht. (terlalu)",
         "hint": "sebelum sifat",
-        "why": "Zu."
+        "why": "zu teuer berarti terlalu mahal; deshalb tidak perlu ditambahkan karena keputusan tidak mengambil mengikuti kalimat berikutnya."
       },
       {
         "q": "Lengkapi: Das Kleid ist ___ schön. (sangat)",
         "hint": "sebelum sifat",
-        "why": "Sehr."
+        "why": "sehr menerangkan intensitas adjektiva schön, sedangkan viel dipakai untuk jumlah seperti kostet viel."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -603,19 +603,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Sweternya sangat bagus, tetapi mahal.",
         "tr": "Sweternya sangat bagus, tetapi mahal.",
-        "why": "Sehr sebelum sifat, viel setelah kosten."
+        "why": "sehr menerangkan sifat schön, viel menerangkan jumlah biaya setelah kostet. Er merujuk Pullover maskulin."
       },
       {
         "q": "Terjemahkan: Mantelnya sangat bagus, tetapi terlalu mahal.",
-        "why": "Sehr schön, kostet zu viel."
+        "why": "sehr schön menyatakan penilaian positif; kostet zu viel menyatakan biaya terlalu tinggi. Bentuk ini setara secara makna dengan ist zu teuer."
       },
       {
         "tr": "Celananya terlalu kecil, tetapi jaketnya sangat bagus.",
-        "why": "Ei seperti ai; sch seperti sy."
+        "why": "zu klein menyatakan ukuran tidak sesuai, sehr schön memperkuat penilaian terhadap jaket. Aber menyatakan kontras."
       },
       {
         "tr": "Gaunnya sangat bagus, tetapi terlalu mahal.",
-        "why": "Ei pada Kleid seperti ai, d akhir seperti t."
+        "why": "sehr schön dan zu teuer membedakan intensitas positif dan batas berlebihan. Kleid netral memakai das."
       }
     ],
     "grammar": {
@@ -709,17 +709,17 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Die Schuhe ___ schwarz. (Sepatunya hitam.)",
         "hint": "sein, orang ketiga jamak",
-        "why": "Sind untuk jamak."
+        "why": "Schuhe adalah subjek jamak, sehingga sind. Schwarz sebagai predikat tidak menerima akhiran."
       },
       {
         "q": "Lengkapi: Der Pullover kostet fünfzig Euro. Ich nehme ___. (Saya ambil.)",
         "hint": "Pullover maskulin Akkusativ",
-        "why": "Ihn."
+        "why": "Pullover maskulin dirujuk ihn dalam Akkusativ setelah nehmen. Lima puluh euro adalah harga."
       },
       {
         "q": "Lengkapi: Die Hose ist ___ eng, ich nehme sie nicht. (terlalu)",
         "hint": "sebelum sifat",
-        "why": "Zu."
+        "why": "zu eng berarti terlalu sempit. Sie merujuk Hose feminin, dan nicht menegasikan tindakan mengambil."
       },
       {
         "q": "Pilih artikel tertentu yang benar.",
@@ -737,7 +737,7 @@ LINGUAI.addStrings("id", {
           "Welche Pullover ist billig?",
           "Welches Pullover ist billig?"
         ],
-        "why": "Pullover maskulin: welcher."
+        "why": "Welcher untuk nomina maskulin Nominativ Pullover; verba ist mengikuti unsur tanya."
       },
       {
         "q": "Das Kleid ist schön. Ich nehme ___. Pronomina mana?",
@@ -746,23 +746,23 @@ LINGUAI.addStrings("id", {
           "sie",
           "es"
         ],
-        "why": "Kleid netral: es."
+        "why": "Kleid netral dan menjadi objek Akkusativ nehmen, sehingga es."
       },
       {
         "tr": "Kemejanya sangat bagus, tetapi terlalu mahal.",
-        "why": "Sehr schön, aber zu teuer."
+        "why": "Sehr schön memperkuat sifat; zu teuer berarti melampaui batas harga. Kedua sifat memakai sein yang sama."
       },
       {
-        "q": "Terjemahkan: Jaketnya bagus, tetapi terlalu mahal. Saya tidak jadi membelinya.",
-        "why": "Zu sebelum teuer, sie menggantikan Jacke, nicht di akhir."
+        "q": "Terjemahkan: Jaketnya bagus, tetapi terlalu mahal. Saya tidak jadi mengambilnya.",
+        "why": "Jacke feminin dirujuk sie dalam Ich nehme sie nicht; zu teuer menunjukkan alasan penolakan."
       },
       {
         "tr": "Sweter mana yang merah dan mana yang biru?",
-        "why": "Welcher Pullover maskulin, verba kedua."
+        "why": "Welcher menandai Pullover maskulin; pengulangan welcher menggantikan nomina kedua. Ist digunakan untuk subjek tunggal."
       },
       {
         "tr": "Mantelnya sangat bagus. Saya ambil.",
-        "why": "Mantel maskulin: ihn."
+        "why": "Mantel maskulin; pronomina Akkusativnya ihn. Sehr schön menyatakan penilaian positif."
       }
     ]
   }

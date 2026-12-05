@@ -39,7 +39,7 @@ LINGUAI.addStrings("id", {
           "Ich stehe um sieben Uhr auf.",
           "Ich stehe um auf sieben Uhr."
         ],
-        "why": "Ich stehe um sieben Uhr auf: prefiks di akhir."
+        "why": "aufstehen adalah verba terpisah. Stehe menempati posisi kedua dan prefiks auf menutup klausa."
       },
       {
         "q": "Pertanyaan mana yang benar?",
@@ -48,42 +48,42 @@ LINGUAI.addStrings("id", {
           "Mitkommst du?",
           "Kommst mit du?"
         ],
-        "why": "Kommst du mit? Verba pertama, prefiks di akhir."
+        "why": "Pertanyaan ya/tidak diawali verba finit Kommst, disusul du; prefiks mit tetap di akhir."
       },
       {
         "tr": "Konjugasikan seluruh persona dari aufstehen beserta prefiksnya.",
-        "why": "Ich stehe auf, du stehst auf, er steht auf, wir stehen auf, ihr steht auf, sie stehen auf."
+        "why": "Konjugasikan stehen menurut persona (stehe, stehst, steht, stehen, steht, stehen); prefiks auf tetap di akhir setiap bentuk."
       },
       {
         "q": "Lengkapi: Kami bangun pukul tujuh. Wir ___ um sieben auf.",
         "hint": "stehen, wir",
-        "why": "Wir stehen."
+        "why": "wir memakai akhiran -en pada stehen; auf berada di akhir klausa."
       },
       {
         "q": "Lengkapi: Saya bangun pukul tujuh. Ich stehe um sieben ___.",
         "hint": "Prefiks aufstehen",
-        "why": "Auf di akhir."
+        "why": "auf adalah prefiks aufstehen yang terpisah dalam klausa utama; stehe sudah dikonjugasikan untuk ich."
       },
       {
         "tr": "Saya bangun pukul tujuh.",
-        "why": "Stehe di posisi kedua, auf di akhir."
+        "why": "stehe berada di posisi kedua; um sieben Uhr menyatakan waktu; auf berada di akhir."
       },
       {
         "q": "Isi dua kata yang hilang.",
         "tr": "Sabtu kami berbelanja.",
-        "why": "Am Samstag kaufen wir ein: verba kedua dan prefiks akhir."
+        "why": "Am Samstag mengisi posisi pertama; kaufen mengikuti sebelum wir dan prefiks ein berada di akhir."
       },
       {
         "tr": "Pukul tujuh saya bangun.",
-        "why": "Um sieben stehe ich auf; subjek mengikuti verba."
+        "why": "Ich stehe um sieben auf adalah klausa utama. Jika waktu diletakkan di depan, bentuknya Um sieben stehe ich auf."
       },
       {
         "tr": "Saya bangun pukul tujuh dan sarapan pukul delapan.",
-        "why": "Aufstehen dipisah, frühstücken tidak."
+        "why": "aufstehen dipisah menjadi stehe ... auf; frühstücken tidak terpisah. Subjek ich yang sama dapat dihilangkan setelah und."
       },
       {
         "tr": "Sabtu kami berbelanja.",
-        "why": "Am Samstag kaufen wir ein."
+        "why": "einkaufen dipisah menjadi kaufen ... ein. Am Samstag menandai hari kegiatan."
       }
     ],
     "grammar": {
@@ -199,7 +199,7 @@ LINGUAI.addStrings("id", {
           "08.30",
           "08.00"
         ],
-        "why": "07.30; halb menghitung menuju jam delapan."
+        "why": "halb acht berarti setengah menuju jam delapan, yaitu 07.30; pola ini berbeda dari cara bahasa Inggris menyebut half past seven."
       },
       {
         "q": "Bagaimana mengatakan dari Senin sampai Jumat?",
@@ -208,21 +208,21 @@ LINGUAI.addStrings("id", {
           "ab Montag zu Freitag",
           "von Montag bis Freitag"
         ],
-        "why": "Von Montag bis Freitag."
+        "why": "von Montag bis Freitag mencakup rentang hari dari Senin sampai Jumat. Von dan bis mengapit rentang waktu."
       },
       {
         "q": "Lengkapi: Der Film beginnt ___ acht Uhr. (pukul delapan)",
         "hint": "Preposisi sebelum jam",
-        "why": "Um."
+        "why": "um digunakan sebelum jam tertentu: um acht Uhr. Am digunakan untuk hari, im untuk bulan atau musim."
       },
       {
         "q": "Lengkapi: Das Konzert ist ___ Samstag. (hari Sabtu)",
         "hint": "Preposisi sebelum hari",
-        "why": "Am."
+        "why": "am = an dem; gunakan am Samstag untuk menyebut hari. Ist menyatakan jadwal konser."
       },
       {
         "tr": "Pukul tujuh lewat seperempat.",
-        "why": "Viertel nach sieben = 07.15."
+        "why": "Viertel nach sieben berarti seperempat jam setelah pukul tujuh, yakni 07.15."
       },
       {
         "q": "Cocokkan nama hari dengan arti.",
@@ -236,19 +236,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi dua kalimat.",
         "tr": "07.10: tujuh lewat sepuluh. 07.50: delapan kurang sepuluh.",
-        "why": "Nach untuk lewat, vor untuk kurang."
+        "why": "nach berarti lewat dari jam yang disebut (7.10), vor berarti kurang menuju jam berikutnya (7.50)."
       },
       {
         "tr": "Pukul berapa sekarang? Setengah sembilan.",
-        "why": "Halb neun = 08.30."
+        "why": "Wie spät ist es? menanyakan waktu; halb neun berarti 08.30, setengah menuju pukul sembilan."
       },
       {
         "tr": "Pukul berapa sekarang? Delapan kurang seperempat.",
-        "why": "Viertel vor acht = 07.45."
+        "why": "Viertel vor acht berarti 15 menit sebelum pukul delapan, yakni 07.45."
       },
       {
         "tr": "Film mulai pukul setengah sembilan.",
-        "why": "Um halb neun = 08.30."
+        "why": "beginnt adalah bentuk orang ketiga tunggal beginnen; um halb neun menyatakan waktu mulai 08.30."
       }
     ],
     "grammar": {
@@ -361,7 +361,7 @@ LINGUAI.addStrings("id", {
           "Ich kann heute gehen.",
           "Ich gehen kann heute."
         ],
-        "why": "Ich kann heute gehen: modal kedua, infinitif akhir."
+        "why": "kann adalah modal finit di posisi kedua; gehen tetap infinitif tanpa zu di akhir klausa."
       },
       {
         "q": "Lengkapi: Er ___ heute lernen. (Hari ini dia harus belajar.)",
@@ -370,41 +370,41 @@ LINGUAI.addStrings("id", {
           "muss",
           "müssen"
         ],
-        "why": "Er muss; orang ketiga tunggal."
+        "why": "müssen untuk er menjadi muss tanpa umlaut; lernen tetap infinitif."
       },
       {
         "tr": "Konjugasikan können untuk semua persona.",
-        "why": "Kann, kannst, kann, können, könnt, können."
+        "why": "können memiliki pola tidak beraturan: kann, kannst, kann, können, könnt, können. Bentuk tunggal memakai a."
       },
       {
         "tr": "Konjugasikan wollen untuk semua persona.",
-        "why": "Will, willst, will, wollen, wollt, wollen."
+        "why": "wollen: will, willst, will, wollen, wollt, wollen. Bentuk tunggal memakai i; infinitif berikutnya tanpa zu."
       },
       {
         "tr": "Konjugasikan müssen untuk semua persona.",
-        "why": "Muss, musst, muss, müssen, müsst, müssen."
+        "why": "müssen: muss, musst, muss, müssen, müsst, müssen. Bentuk tunggal memakai u tanpa umlaut."
       },
       {
         "q": "Lengkapi: Wir ___ morgen schwimmen. (Besok kami ingin berenang.)",
         "hint": "wollen untuk wir",
-        "why": "Wir wollen."
+        "why": "wir menggunakan wollen; schwimmen tetap infinitif tanpa zu setelah modal."
       },
       {
         "q": "Lengkapi dua kalimat.",
         "tr": "Saya tidak bisa tidur. Saya harus bekerja.",
-        "why": "Ich kann nicht schlafen; Ich muss arbeiten."
+        "why": "kann menyatakan kemampuan; muss menyatakan kewajiban. Kedua modal dikonjugasikan untuk ich, dan infinitif berada di akhir."
       },
       {
         "tr": "Saya harus bekerja, tetapi ingin tidur.",
-        "why": "Modal kedua dan infinitif akhir tiap klausa."
+        "why": "muss ... arbeiten menyatakan kewajiban, will ... schlafen keinginan. Aber tidak mengubah urutan verba kedua pada klausa berikutnya."
       },
       {
         "tr": "Saya tidak bisa datang hari ini, saya harus bekerja.",
-        "why": "Kann ... kommen; muss ... arbeiten."
+        "why": "kann ... kommen menunjukkan kemampuan, muss ... arbeiten kewajiban. Nicht menegasikan kemampuan datang pada hari ini."
       },
       {
         "tr": "Hari ini saya harus belajar, tetapi ingin berenang.",
-        "why": "Heute muss ich lernen; ich will schwimmen."
+        "why": "muss ... lernen menunjukkan kewajiban; will ... schwimmen menunjukkan keinginan. Infinitif tetap di akhir masing-masing klausa."
       }
     ],
     "grammar": {
@@ -532,7 +532,7 @@ LINGUAI.addStrings("id", {
           "Morgens trinke ich Kaffee.",
           "Ich morgens trinke Kaffee."
         ],
-        "why": "Morgens trinke ich Kaffee: verba di posisi kedua."
+        "why": "Morgens mengisi posisi pertama; verba finit trinke langsung mengikuti sebelum subjek ich."
       },
       {
         "q": "Apa arti Ich trinke nie Kaffee?",
@@ -541,7 +541,7 @@ LINGUAI.addStrings("id", {
           "Saya selalu minum kopi.",
           "Hari ini saya tidak minum kopi."
         ],
-        "why": "Nie berarti tidak pernah."
+        "why": "nie berarti tidak pernah dan sudah mengandung negasi; tidak perlu menambah nicht."
       },
       {
         "q": "Kalimat mana yang benar? Pilih semua.",
@@ -552,12 +552,12 @@ LINGUAI.addStrings("id", {
           "Ich nie trinke Kaffee.",
           "Jeden Tag frühstücke ich um acht."
         ],
-        "why": "Morgens trinke ich, Ich lese oft, Jeden Tag frühstücke ich mengikuti posisi kedua."
+        "why": "morgens dan jeden Tag dapat menduduki posisi pertama diikuti verba. Oft berada di dalam klausa tanpa mengubah bentuk verba."
       },
       {
         "q": "Lengkapi: Abends ___ ich oft fern. (Malam hari saya sering menonton TV.)",
         "hint": "sehen, ich",
-        "why": "Sehe; fern di akhir."
+        "why": "fernsehen adalah verba terpisah. Ich menggunakan sehe dan prefiks fern menutup klausa."
       },
       {
         "q": "Cocokkan adverbia dengan arti.",
@@ -570,24 +570,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Malam hari saya kadang menonton TV.",
-        "why": "Abends sehe ich manchmal fern."
+        "why": "Abends mengisi posisi pertama sehingga sehe menyusul sebelum ich; manchmal menyatakan frekuensi dan fern berada di akhir."
       },
       {
         "q": "Isi dua kata yang hilang.",
         "tr": "Setiap pagi saya selalu minum kopi.",
-        "why": "Morgens trinke ich immer Kaffee."
+        "why": "Morgens menempati posisi pertama; trinke mengikuti, lalu ich. Immer menerangkan frekuensi minum kopi."
       },
       {
         "tr": "Malam hari saya sering menonton TV.",
-        "why": "Abends sehe ich oft fern."
+        "why": "Abends berarti pada malam hari secara umum; sehe ... fern adalah bentuk terpisah fernsehen; oft berarti sering."
       },
       {
         "tr": "Setiap pagi saya selalu minum kopi, malam hari kadang teh.",
-        "why": "Immer dan manchmal menunjukkan frekuensi."
+        "why": "morgens/abends menandai bagian hari yang berulang, immer/manchmal menyatakan frekuensi. Klausa kedua dapat menghilangkan verba yang sudah disebut."
       },
       {
         "tr": "Setiap pagi saya selalu minum kopi dan membaca koran.",
-        "why": "Morgens di awal, verba kedua."
+        "why": "morgens mengisi posisi pertama; trinke langsung menyusul. Ich yang sama dapat dihilangkan sebelum lese setelah und."
       }
     ],
     "grammar": {
@@ -680,26 +680,26 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan Präsens aufstehen: ich, er/sie/es, wir.",
-        "why": "Stehe auf, steht auf, stehen auf."
+        "why": "aufstehen terpisah: ich stehe auf, er steht auf, wir stehen auf. Hanya batang verba yang berubah menurut persona."
       },
       {
         "tr": "Konjugasikan Präsens müssen: ich, du, er/sie/es, wir.",
-        "why": "Muss, musst, muss, müssen."
+        "why": "müssen untuk ich/er adalah muss, du musst, wir müssen. Infinitif berikutnya tetap tanpa zu."
       },
       {
         "q": "Lengkapi: Der Film beginnt ___ acht Uhr. (pukul delapan)",
         "hint": "jam",
-        "why": "Um."
+        "why": "um digunakan untuk menyebut jam mulai: um acht Uhr. Jangan tertukar dengan am untuk hari."
       },
       {
         "q": "Lengkapi: Ich kann nicht kommen, ich ___ arbeiten. (saya harus)",
         "hint": "müssen, ich",
-        "why": "Muss."
+        "why": "ich menggunakan muss karena müssen adalah modal tidak beraturan; arbeiten tetap infinitif di akhir."
       },
       {
         "q": "Lengkapi: Morgens ___ ich immer Kaffee. (saya minum)",
         "hint": "trinken, ich",
-        "why": "Trinke."
+        "why": "Morgens mengisi posisi pertama, sehingga trinke mengikuti sebelum ich; immer menyatakan kebiasaan."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -708,7 +708,7 @@ LINGUAI.addStrings("id", {
           "Ich stehe um sieben auf.",
           "Ich auf stehe um sieben."
         ],
-        "why": "Ich stehe um sieben auf; prefiks akhir."
+        "why": "stehe dikonjugasikan untuk ich di posisi kedua, auf adalah prefiks terpisah di akhir klausa."
       },
       {
         "q": "Es ist halb zehn. Pukul berapa?",
@@ -717,19 +717,19 @@ LINGUAI.addStrings("id", {
           "10.30",
           "10.00"
         ],
-        "why": "09.30."
+        "why": "halb zehn adalah setengah menuju pukul sepuluh, yakni 09.30."
       },
       {
         "tr": "Hari ini saya tidak bisa datang.",
-        "why": "Ich kann heute nicht kommen."
+        "why": "kann berada di posisi kedua; kommen tetap infinitif di akhir, sedangkan nicht menegasikan kemampuan datang."
       },
       {
         "tr": "Saya harus bangun pukul setengah delapan.",
-        "why": "Um halb acht aufstehen; infinitif utuh setelah modal."
+        "why": "muss adalah modal finit; aufstehen tetap utuh sebagai infinitif di akhir, tidak dipisahkan. Halb acht adalah 07.30."
       },
       {
         "tr": "Malam hari saya kadang menonton TV.",
-        "why": "Abends sehe ich manchmal fern."
+        "why": "Abends menempati posisi pertama; sehe ... fern adalah bentuk terpisah dari fernsehen; manchmal menunjukkan frekuensi."
       }
     ]
   }
