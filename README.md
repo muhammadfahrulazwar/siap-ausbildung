@@ -2,7 +2,7 @@
 
 # Deutsch lernen
 
-> **Siap Ausbildung (Indonesia):** [Belajar A1–B2](./belajar/) · [Panduan pengguna](./belajar/README.md) · [Checklist kandidat rilis](./docs/SIAP_RELEASE_CHECKLIST.md). Cabang pengembangan, belum rilis final.
+> **Siap Ausbildung (Indonesia)** menyediakan kurikulum A1–B2 di [Belajar](./belajar/). Kandidat beta masih menunggu penerimaan perangkat dan peninjauan bilingual. [Panduan pengguna](./belajar/README.md) · [Checklist dan rencana beta](./docs/SIAP_RELEASE_CHECKLIST.md).
 
 
 A German course from A1 to C2 that runs entirely in the browser, with explanations in Italian, English, Spanish, French or Polish.

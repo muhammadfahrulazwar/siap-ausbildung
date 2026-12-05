@@ -1,6 +1,6 @@
-# Siap Ausbildung — development report: vocabulary and review
+# Siap Ausbildung — development and release status
 
-Status: preview; all 106 main lessons and 28 unit assessments now have Indonesian overlays (V13). Linguistic review and release QA remain pending.
+Status: V29 beta candidate. All 106 main lessons and 28 unit assessments have Indonesian overlays. See the [release checklist](./SIAP_RELEASE_CHECKLIST.md) for acceptance and deployment gates. Earlier development notes are retained below.
 
 ## Completed in this batch
 - The full 28-unit, 106-lesson index and 1,268 vocabulary entries are linked to Indonesian UI; original German terms and source order are retained.
@@ -143,7 +143,7 @@ Status: preview; all 106 main lessons and 28 unit assessments now have Indonesia
 
 ## Final QA2 — V27 validation and independent acceptance preparation
 - V26 focused run [#3](https://github.com/muhammadfahrulazwar/siap-ausbildung/actions/runs/47576680634) passed 24/24 unit tests and 26/26 browser tests. All 172 page-render checks and original exercise totals passed, including multi-tab PWA update. Shell 1,925,690 uncompressed bytes, excluding recordings. Full CI #32 had passed through unit tests at inspection; later gates were not yet complete.
-- Second-pass corrections: baseline B2 writing model extended from 1 to 1 words to meet its own practice target, including the untimed original; A2 final review rationales now explain all accepted weil/da/denn alternatives without changing source answers.
+- Second-pass corrections: expanded the B2 writing model to meet its own practice target, including the untimed original. A2 final review rationales now explain all accepted weil/da/denn alternatives while preserving source answers.
 - Added light/dark axe checks for lesson, CV, timed exam, result and settings, keyboard/landscape checks, screenshot artifacts and a constrained Pixel 5 Chromium lab test (150 ms latency, 200 kB/s download, 4× CPU throttling, cold load, cache readiness, offline reload, level switch and lesson navigation). The lab is not physical Android. New QA2 tests require execution.
 - Added independent reviewer inventory generator and human acceptance protocol. Every inventory record starts UNREVIEWED. No false claim of independent review, physical device test, deployment or release approval. Cache v27.
 
@@ -152,3 +152,11 @@ Status: preview; all 106 main lessons and 28 unit assessments now have Indonesia
 - V27 Pixel 5 Chromium emulation, 4x CPU slowdown, 150 ms latency and 200,000 bytes/s download: cold 21,043 ms, post-cold cache wait 94 ms, offline reload 660 ms, level switch 92 ms, lesson open 158 ms. Real Android remains untested.
 - V28 keeps natural initial focus order, explicitly focuses main when skip link is activated, and retains focus movement after user navigation. Changed eager classic scripts to ordered defer in head. Moved 14 supplementary reading/writing/phonetics assets behind an on-demand loader (56 eager scripts including the new loader, down from 69). Core curriculum, answer keys, practice, recorded audio index and backup behavior remain unchanged. All lazy assets remain precached. Loader deduplicates concurrent requests, preserves successful files on partial failure, offers retry, and ignores completed navigation from another page.
 - Added loader unit tests, browser regressions for on-demand requests/retry/navigation, and offline access to all supplementary tabs. Shell inventory now verifies lazy resources and reports their raw bytes. Cache v28. V28 timing and browser results not yet confirmed; no measured speedup claimed until CI runs.
+
+## Final QA4 — V29 beta candidate
+
+- V28 full CI passed its pre-browser gates and 492 of 493 browser tests. Focused CI passed 25 unit and 32 of 33 browser tests. Both workflows hit the same stale assertion for the reading page. V29 checks the exact Indonesian heading, “Membaca & mendengarkan”, and retains the content and request-count assertions. [Full V28 CI](https://github.com/muhammadfahrulazwar/siap-ausbildung/actions/runs/47577584732) · [Focused V28 CI](https://github.com/muhammadfahrulazwar/siap-ausbildung/actions/runs/47577584762).
+- The first playback loads the recording index and helper in dependency order. Both remain in the text shell for offline access. The loader retries a failed request on the next playback, and phonetics continues to require a recording. The browser regressions cover first playback, reuse, offline playback and fallback with a simulated German voice.
+- Under the same local Chromium 156 profile, median cold startup improved from 10,154 ms to 9,611 ms across three fresh contexts per revision. Each used Pixel 5 emulation, 150 ms latency, 200,000 bytes/s download, 75,000 bytes/s upload and 4× CPU throttling. Offline reload medians were 692 and 587 ms, level switching 157 and 181 ms, and lesson opening 294 and 298 ms. The first audio action now loads two scripts totaling 97,911 raw bytes. The full text shell holds 76 unique files and 1,929,675 raw bytes.
+- Local V29 checks passed all 35 Indonesian browser cases, 25 Indonesian unit tests and the 172-page curriculum, vocational and exam audit. The independent inventory contains the same release scope and still awaits human review.
+- GitHub Pages serves V28 from `localization/id-v1`. Review and test V29 from a separate PR head. Public promotion, physical Android and TalkBack acceptance, and independent bilingual sign-off are open.

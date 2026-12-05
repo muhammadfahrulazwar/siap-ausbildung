@@ -1,6 +1,6 @@
 # Independent review and device acceptance — V1.0 RC
 
-This is an **open release gate**, not an approval. Automated grading, page rendering and axe scans do not establish linguistic correctness or accessibility for every user.
+V29 is awaiting independent bilingual review and physical-device acceptance. Use automated grading, page rendering and axe results as supporting evidence for those reviews.
 
 ## Bilingual reviewer
 - Download `siap-release-evidence` from the latest successful focused CI run; `siap-linguistic-review.json` contains stable IDs, source objects, Indonesian overlay, and reference forms. Generate locally with `node scripts/siap-review-packet.mjs`.
@@ -13,4 +13,4 @@ Record device model, OS/browser version, network, commit, and observed evidence.
 The CI Pixel 5 profile, 4× CPU throttle and restricted network are lab simulations, not a substitute for this checklist. CI axe scans and screenshots are supporting artifacts only.
 
 ## Merge/deploy
-Keep the PR in draft until CI (both workflows), independent review and device acceptance are signed off. Deploy to a separately identified HTTPS preview if available before production. Verify public URL, manifest, service worker, each level, and offline update on the deployed version. Do not expose user drafts or change GitHub Pages production configuration just to simulate a release. Document previous commit and rollback plan. Final tag only after maintainer approval.
+Keep the PR in draft until both workflows pass and independent review and device acceptance are signed off. Use a separate HTTPS origin for candidate testing with fictitious drafts. On the approved public deployment, verify the URL, manifest, service worker, each level and the offline update. Follow the [beta plan and rollback procedure](./SIAP_RELEASE_CHECKLIST.md). The V1.0 tag requires separate maintainer approval.
