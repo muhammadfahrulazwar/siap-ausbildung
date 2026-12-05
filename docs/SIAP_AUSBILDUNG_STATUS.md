@@ -49,3 +49,8 @@ Status: preview; not a fully localized B2 course.
 ## A1 units 5–7 (V7)
 - Added 12 main lessons and 3 original unit assessments: routines, time, modal verbs, frequency, transit, dative, directions, existence, restaurant orders and payments. Concise Indonesian adaptations preserve the source overlay shape and German answer keys; English-language answer choices are localized where needed.
 - Combined coverage: 7/10 A1 units, 28/40 A1 lessons, 344 exercises and 512 gradeable parts. Source schema, key acceptance, blank rejection and precache consistency verified in isolated JavaScript. Browser CI and independent language review pending.
+
+## A1 content completion (V8)
+- Added units 8–10: family and character, comparatives, free time, weather, ongoing actions, invitations, Perfekt with haben/sein, chronological narratives and final A1 review. Twelve main lessons plus three assessments use Indonesian contrastive adaptations. Original German exercise answer keys retained.
+- New batch: 154 exercises (15 speaking items unscored), 216 gradeable parts tested in isolated JavaScript. Exact source overlay structure, reference answer acceptance, blank rejection, choice index bounds, coverage and cache inclusion passed. Previous units 1–7 were tested in V7 (344 exercises, 512 parts). Combined expected coverage: 10/10 units, 40/40 main lessons, 10 assessments, 498 exercises, 728 gradeable parts. Full combined test updated for CI but not rerun in this execution.
+- V7 Pages deployment succeeded; CI still running when checked. V8 deployment and CI not yet verified. Independent language review, full A2–B2 localization, complete B2 exam preparation and final UX/device QA remain.
