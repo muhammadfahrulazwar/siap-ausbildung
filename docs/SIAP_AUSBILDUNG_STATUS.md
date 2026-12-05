@@ -58,3 +58,8 @@ Status: preview; not a fully localized B2 course.
 ## A2 units 1–4 (V9)
 - Integrated 16 main lessons and four assessments. Source-shaped concise Indonesian adaptations of objectives, theory, prompts, examples, dialogues and vocabulary; German keys retained. Feedback uses concise lesson-level rules and reference answers, not a verbatim translation of each source rationale/hint. Independent linguistic review and detailed per-item feedback refinement remain.
 - 200 new exercises (20 unscored speaking), 309 answer parts checked against reference keys in isolated JavaScript, source shape and cache manifest passed. Combined CI assertions updated for 698 exercises, 70 main/assessment IDs; browser/CI results pending. V8 Pages succeeded; CI still running at start.
+
+## A2 units 5–6 (V10)
+- A1 V8 CI and Pages passed. A2 V9 Pages passed; CI failed at lint on unused isTest in scripts/id-a2-builder.mjs. Removed that unused binding without changing any lint rules or gates.
+- Added 8 main lessons and 2 assessments: adjective endings, two-way prepositions, compounds, polite repair requests, indirect questions, formal email, man and meeting connectors. Indonesian concise adaptation preserves source structure and German keys. Feedback uses lesson-level rules and reference answers rather than full source rationales.
+- 100 new exercises (10 unscored speaking), 139 answer parts tested in isolated JS, overlay structure and precache consistency passed. A2 now 24/32 main lessons; combined regression target 798 exercises. CI/browser and independent language review pending.
