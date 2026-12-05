@@ -1,5 +1,5 @@
 /* Scope: /belajar/ only; no interference with the upstream course. */
-const CACHE = "siap-ausbildung-preview-v1";
+const CACHE = "siap-ausbildung-preview-v2";
 const AUDIO = "siap-ausbildung-audio-v1";
 const PRECACHE = [
   "./",
@@ -8,6 +8,12 @@ const PRECACHE = [
   "./bridge.js",
   "./lessons.js",
   "./app.js",
+  "../assets/js/fsrs.js",
+  "./course-a1.js",
+  "./course-a2.js",
+  "./course-b1.js",
+  "./course-b2.js",
+  "./study.js",
   "./manifest.webmanifest",
   "../assets/icons/icon-192.png",
   "../data/core/a1-01.js",
@@ -38,7 +44,7 @@ self.addEventListener("fetch",event=>{
  const r=event.request, u=new URL(r.url);
  if(r.method!=="GET"||u.origin!==self.location.origin||r.headers.has("range"))return;
  if(r.mode==="navigate"&&u.pathname.startsWith(new URL("./",self.location.href).pathname)){
-  event.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match("./index.html"))));return;
+  event.respondWith(caches.open(CACHE).then(async c=>(await c.match("./index.html"))||fetch(r)));return;
  }
  const isAudio=/\/audio\/[0-9a-f]{2}\/[0-9a-f]{16}\.mp3$/.test(u.pathname);
  const cacheName=isAudio?AUDIO:CACHE;

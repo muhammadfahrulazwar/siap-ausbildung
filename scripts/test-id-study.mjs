@@ -1,0 +1,10 @@
+import fs from "node:fs";
+import vm from "node:vm";
+import test from "node:test";
+import assert from "node:assert/strict";
+const ctx={};ctx.window=ctx;vm.createContext(ctx);
+for(const p of ["assets/js/fsrs.js","belajar/course-a1.js","belajar/course-a2.js","belajar/course-b1.js","belajar/course-b2.js","belajar/study.js"])vm.runInContext(fs.readFileSync(new URL("../"+p,import.meta.url),"utf8"),ctx,{filename:p});
+const S=ctx.SiapStudy;
+test("course coverage",()=>{assert.equal(S.cards.size,1268);assert.equal(S.courseLessons.size,106);});
+test("FSRS progression and backup",()=>{const s=S.empty(),k=S.cards.keys().next().value,t=Date.UTC(2026,11,5,12);assert(S.add(s,k));assert(!S.add(s,k));assert.equal(S.due(s,t).length,1);assert(S.rate(s,k,3,t));assert.equal(s.deck[k].schedule.due,t+600000);assert(!S.rate(s,k,4,t));assert(S.rate(s,k,3,t+600000));assert.equal(s.deck[k].schedule.st,"review");assert.equal(S.restore(JSON.parse(JSON.stringify(s))).deck[k].schedule.st,"review");});
+test("mistakes and daily counts",()=>{const s=S.empty(),t=Date.UTC(2026,11,5,12),q={q:"Artikel Buch?",opts:["das","der","die"],a:0,why:"Buch netral."};S.recordAnswer(s,"lesson:a1",0,q,false,t);assert.equal(S.stats(s,t).today,1);assert.equal(S.revisit(s,"lesson:a1:0",0,t),null);assert.equal(S.revisit(s,"lesson:a1:0",0,t+600000),true);assert.equal(S.revisit(s,"lesson:a1:0",0,t+600000+86400000),true);assert.equal(S.stats(s,t).mistakes,0);});
