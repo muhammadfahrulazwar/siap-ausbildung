@@ -40,7 +40,7 @@ LINGUAI.addStrings("id", {
           "Wenn es morgen regnen würde, blieben wir zu Hause.",
           "Wenn es morgen regnet, wir bleiben zu Hause."
         ],
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama. Bentuk rujukan: Wenn es morgen regnet, bleiben wir zu Hause.."
+        "why": "Hujan besok masih mungkin terjadi, sehingga regnet dan bleiben memakai Präsens. Klausa wenn memiliki regnet di akhir."
       },
       {
         "q": "Apa jenis kondisi pada Wenn ich mehr Geld hätte, würde ich weniger arbeiten?",
@@ -49,7 +49,7 @@ LINGUAI.addStrings("id", {
           "terbuka",
           "hipotetis lampau"
         ],
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama. Bentuk rujukan: hipotetis kini."
+        "why": "hätte dan würde arbeiten menunjukkan kondisi dan hasil hipotetis pada masa kini, bukan fakta atau masa lampau."
       },
       {
         "q": "Bagaimana mengatakan seandainya kamu bertanya, saya akan membantumu?",
@@ -58,7 +58,7 @@ LINGUAI.addStrings("id", {
           "Wenn du mich fragen würdest, würde ich dir helfen.",
           "Wenn du mich gefragt hast, habe ich dir geholfen."
         ],
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama. Bentuk rujukan: Wenn du mich gefragt hättest, hätte ich dir geholfen.."
+        "why": "gefragt hättest dan hätte ... geholfen membentuk kondisi lampau yang tidak terjadi dan hasil lampau yang dibayangkan."
       },
       {
         "q": "Bagaimana mengatakan seandainya dia menerima pekerjaan itu, sekarang dia akan tinggal di München?",
@@ -67,34 +67,34 @@ LINGUAI.addStrings("id", {
           "Wenn er den Job angenommen hätte, hätte er jetzt in München gewohnt.",
           "Wenn er den Job annehmen würde, hätte er jetzt in München gewohnt."
         ],
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama. Bentuk rujukan: Wenn er den Job angenommen hätte, würde er jetzt in München wohnen.."
+        "why": "angenommen hätte adalah kondisi lampau, tetapi jetzt ... würde wohnen adalah hasil kini; inilah kondisi campuran."
       },
       {
         "q": "Lengkapi: Wenn ich du ___, würde ich das Angebot annehmen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama. Bentuk rujukan: wäre."
+        "why": "Wenn ich du wäre adalah pola untuk memberikan saran; sein memakai bentuk wäre dalam Konjunktiv II."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Jika cuacanya bagus, kami pergi mendaki.",
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama. Bentuk rujukan: ist · gehen."
+        "why": "ist dan gehen adalah Präsens, cocok untuk kondisi terbuka. Setelah klausa wenn, gehen langsung mengikuti koma."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Seandainya kamu bertanya, saya akan membantumu.",
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama. Bentuk rujukan: hättest · hätte."
+        "why": "fragen dan helfen memakai haben; du → hättest, ich → hätte. geholfen adalah Partizip II helfen."
       },
       {
         "q": "Terjemahkan: Seandainya punya lebih banyak uang, saya akan bekerja lebih sedikit.",
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama. Bentuk rujukan: Wenn ich mehr Geld hätte, würde ich weniger arbeiten."
+        "why": "hätte menunjukkan uang yang diandaikan ada sekarang; würde ... arbeiten menunjukkan dampak hipotetisnya."
       },
       {
         "tr": "Seandainya menerima tawaran itu, sekarang saya akan bekerja di Hamburg. Tetapi tidak semuanya bergantung pada uang.",
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama."
+        "why": "angenommen hätte menyatakan keputusan masa lalu; jetzt ... würde arbeiten menunjukkan konsekuensi sekarang. Vom Geld abhängen berarti bergantung pada uang."
       },
       {
         "tr": "Jika besok hujan, kami akan tinggal di rumah dan bermain kartu.",
-        "why": "Kondisi terbuka: Präsens; hipotetis kini: Konjunktiv II kini; hipotetis lampau: hätte/wäre + Partizip II; campuran: kondisi lampau dan hasil kini. Klausa wenn di depan diikuti verba utama."
+        "why": "regnet dan bleiben/spielen memakai Präsens walaupun morgen menunjukkan masa depan."
       }
     ],
     "grammar": {
@@ -207,7 +207,7 @@ LINGUAI.addStrings("id", {
           "Wir gehen spazieren, es sei denn, es regnet nicht.",
           "Wir gehen spazieren, es sei denn, regnet es."
         ],
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit. Bentuk rujukan: Wir gehen spazieren, es sei denn, es regnet.."
+        "why": "es sei denn memperkenalkan pengecualian; es regnet adalah klausa utama dengan verba di posisi kedua."
       },
       {
         "q": "Kalimat mana yang paling sesuai untuk email formal?",
@@ -216,22 +216,22 @@ LINGUAI.addStrings("id", {
           "Wenn du Fragen hast, frag einfach.",
           "Falls du was wissen willst, sag Bescheid."
         ],
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit. Bentuk rujukan: Sollten Sie Fragen haben, wenden Sie sich bitte an uns.."
+        "why": "Sollten Sie Fragen haben adalah kondisi formal tanpa wenn. Verba finit sollten berada di awal, haben di akhir."
       },
       {
         "q": "Lengkapi: ___ du Hilfe brauchst, ruf mich an. (jika terjadi, bukan wenn)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit. Bentuk rujukan: Falls."
+        "why": "Falls memperkenalkan kondisi yang mungkin terjadi dan mengirim brauchst ke akhir klausa."
       },
       {
         "q": "Lengkapi tanpa wenn: ___ ich das gewusst, wäre ich gekommen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit. Bentuk rujukan: Hätte."
+        "why": "Tanpa wenn, bentuk hätte berada di awal klausa: Hätte ich das gewusst. Klausa utama langsung dimulai dengan wäre."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Kami berangkat besok kecuali jika turun salju.",
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit. Bentuk rujukan: sei · denn."
+        "why": "es sei denn adalah ungkapan tetap untuk kecuali jika; sei ialah bentuk Konjunktiv I sein dalam ungkapan tersebut."
       },
       {
         "q": "Pasangkan ungkapan dengan artinya.",
@@ -245,19 +245,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Jika Anda punya pertanyaan, hubungi kami.",
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit. Bentuk rujukan: Sollten Sie Fragen haben, wenden Sie sich bitte an uns."
+        "why": "Sollten mengawali klausa syarat formal; wenden Sie sich mengawali klausa utama. An uns adalah pelengkap wenden an."
       },
       {
         "q": "Terjemahkan tanpa wenn: Seandainya saya tahu, saya akan datang.",
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit. Bentuk rujukan: Hätte ich das gewusst, wäre ich gekommen."
+        "why": "wissen memakai haben; tanpa wenn, hätte di awal klausa. kommen memakai sein, maka wäre ... gekommen."
       },
       {
         "tr": "Jika besok turun salju, kami menunda perjalanan. Jika punya pertanyaan, hubungi resepsionis.",
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit."
+        "why": "Sollte es schneien adalah kondisi formal; falls memakai verba akhir. Wenden Sie sich an die Rezeption berarti silakan hubungi resepsionis."
       },
       {
         "tr": "Jika tidak ada halangan, kami sampai pukul delapan.",
-        "why": "falls = jika; sofern/vorausgesetzt = dengan syarat; es sei denn = kecuali jika. Klausa falls/sofern berverba akhir. Kondisi tanpa wenn diawali verba finit."
+        "why": "sofern berarti asalkan; dazwischenkommt adalah verba terpisah yang ditulis menyatu di akhir klausa."
       }
     ],
     "grammar": {
@@ -370,7 +370,7 @@ LINGUAI.addStrings("id", {
           "Wenn ich bloß mehr Zeit habe!",
           "Wenn ich bloß hätte mehr Zeit!"
         ],
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan. Bentuk rujukan: Wenn ich bloß mehr Zeit hätte!."
+        "why": "Wenn ich bloß ... hätte! adalah ungkapan keinginan, tidak memerlukan klausa hasil. Hätte menandai kondisi tidak nyata."
       },
       {
         "q": "Apa arti Mach das bloß nicht!?",
@@ -379,22 +379,22 @@ LINGUAI.addStrings("id", {
           "Lakukan itu hanya sekali.",
           "Hanya jangan lakukan satu hal itu."
         ],
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan. Bentuk rujukan: Jangan sekali-kali melakukan itu!."
+        "why": "bloß dalam larangan Mach das bloß nicht! mempertegas peringatan, bukan berarti hanya satu kali."
       },
       {
         "q": "Isi partikel: Hätte ich ___ nicht so viel gegessen!",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan. Bentuk rujukan: nur."
+        "why": "nur di sini adalah partikel penyesalan; bersama Hätte ich ... gegessen! maknanya seandainya saja."
       },
       {
         "q": "Lengkapi: ___ ich doch zu Hause geblieben!",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan. Bentuk rujukan: Wäre."
+        "why": "bleiben memakai sein dalam Perfekt, sehingga Wäre ich ... geblieben! adalah penyesalan yang tepat."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Andai akhirnya turun hujan!",
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan. Bentuk rujukan: regnen · würde."
+        "why": "regnen + würde membentuk pengandaian; pada klausa wenn, würde berada di akhir. Doch endlich memperkuat harapan."
       },
       {
         "q": "Pasangkan ungkapan dengan artinya.",
@@ -408,19 +408,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Seandainya saja saya tidak makan sebanyak itu!",
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan. Bentuk rujukan: Hätte ich nur nicht so viel gegessen."
+        "why": "Hätte berada di awal untuk penyesalan tanpa wenn; nur memperkuat nada penyesalan dan gegessen berada di akhir."
       },
       {
         "q": "Terjemahkan: Seandainya saja kamu memberi tahu saya lebih awal!",
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan. Bentuk rujukan: Wenn du es mir bloß früher gesagt hättest."
+        "why": "sagen memakai haben; du → hättest. Es mir menunjukkan sesuatu yang diberitahukan kepada saya; früher menunjukkan lebih awal."
       },
       {
         "tr": "Seandainya saja saya tidak menunggu begitu lama! Sekarang apartemennya sudah tidak tersedia. Sial sekali.",
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan."
+        "why": "Gewartet hätte adalah pengandaian lampau; die Wohnung ist weg menyatakan akibat sekarang: apartemennya sudah tidak tersedia. So ein Pech ialah ungkapan kesialan."
       },
       {
-        "tr": "Seandainya saja saya sedikit lebih sabar!",
-        "why": "Keinginan: Wenn ich bloß mehr Zeit hätte! atau Hätte ich nur mehr Zeit! Untuk masa lalu: Wäre ich doch früher gekommen! bloß juga mempertegas larangan."
+        "tr": "Seandainya saja dahulu saya sedikit lebih sabar!",
+        "why": "Hätte ... gehabt menyatakan penyesalan karena dahulu kurang sabar. Nur memperkuat keinginan yang tidak terpenuhi."
       }
     ],
     "grammar": {
@@ -507,17 +507,17 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Wenn er früher losgefahren ___, hätte er den Zug erreicht.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn. Bentuk rujukan: wäre."
+        "why": "losfahren dalam makna berangkat memakai sein; er → wäre. Akibatnya hätte ... erreicht memakai haben."
       },
       {
         "q": "Lengkapi: Wir kommen, es sei denn, es ___ etwas dazwischen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn. Bentuk rujukan: kommt."
+        "why": "dazwischenkommen terpisah dalam klausa utama: es kommt etwas dazwischen. Es sei denn memperkenalkan pengecualian."
       },
       {
         "q": "Lengkapi ungkapan formal: ___ Sie Fragen haben, wenden Sie sich an uns.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn. Bentuk rujukan: Sollten."
+        "why": "Sollten Sie ... haben adalah kondisi formal tanpa wenn; verba finit di awal, bukan di akhir."
       },
       {
         "q": "Kalimat mana yang merupakan kondisi hipotetis lampau?",
@@ -526,7 +526,7 @@ LINGUAI.addStrings("id", {
           "Wenn sie anruft, komme ich.",
           "Wenn sie anrufen würde, käme ich."
         ],
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn. Bentuk rujukan: Wenn sie angerufen hätte, wäre ich gekommen.."
+        "why": "angerufen hätte dan wäre gekommen sama-sama menunjukkan pengandaian lampau, bukan kondisi kini."
       },
       {
         "q": "Kalimat mana berarti saya datang besok kecuali jika sakit?",
@@ -535,7 +535,7 @@ LINGUAI.addStrings("id", {
           "Ich komme morgen, es sei denn, ich bin nicht krank.",
           "Ich komme morgen, es sei denn, ich krank bin."
         ],
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn. Bentuk rujukan: Ich komme morgen, es sei denn, ich bin krank.."
+        "why": "es sei denn berarti kecuali jika. Ich bin krank menyatakan kondisi pengecualian dalam Präsens."
       },
       {
         "q": "Lengkapi dengan hasil tentang masa kini (kondisi campuran): Hätte ich gestern nicht so viel gearbeitet, ...",
@@ -544,25 +544,25 @@ LINGUAI.addStrings("id", {
           "wäre ich jetzt nicht so müde gewesen.",
           "bin ich jetzt nicht so müde."
         ],
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn. Bentuk rujukan: wäre ich jetzt nicht so müde.."
+        "why": "gestern adalah kondisi lampau, sedangkan jetzt adalah hasil sekarang: wäre ... müde. Bentuk campuran tidak memerlukan Partizip II di bagian hasil."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Seandainya punya lebih banyak waktu, saya akan lebih sering berolahraga.",
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn. Bentuk rujukan: hätte · würde."
+        "why": "hätte menyatakan waktu yang diandaikan tersedia; würde ... machen menyatakan hasil hipotetis kini."
       },
       {
         "q": "Lengkapi tanpa wenn.",
         "tr": "Seandainya tahu, saya akan membantumu.",
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn. Bentuk rujukan: Hätte · hätte."
+        "why": "Hätte mengawali kondisi tanpa wenn; geholfen memakai haben sehingga hasil memakai hätte ich ... geholfen."
       },
       {
         "tr": "Jika besok punya waktu, mampirlah. Seandainya tahu kamu ada di kota, saya akan meneleponmu kemarin.",
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn."
+        "why": "Falls du ... hast adalah kondisi terbuka; gewusst hätte dan hätte ... angerufen mengandaikan peristiwa kemarin yang tidak terjadi."
       },
       {
         "tr": "Jika Anda tidak bisa datang, mohon batalkan tepat waktu.",
-        "why": "Tentukan jenis kondisi, waktu kondisi/hasil dan posisi verba. Bedakan falls dan es sei denn."
+        "why": "Sollten Sie verhindert sein adalah kondisi formal; sagen Sie ... ab adalah permintaan sopan dengan verba terpisah absagen."
       }
     ]
   }

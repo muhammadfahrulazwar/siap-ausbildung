@@ -35,15 +35,15 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan machen dalam Konjunktiv II lampau untuk semua persona.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir."
+        "why": "machen memakai haben dalam Perfekt; untuk pengandaian lampau, ubah haben menjadi hätte, hättest, hätten, hättet dan pertahankan gemacht."
       },
       {
         "tr": "Konjugasikan gehen dalam Konjunktiv II lampau untuk semua persona.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir."
+        "why": "gehen memakai sein dalam Perfekt; gunakan bentuk wäre sesuai persona, diikuti gegangen."
       },
       {
         "tr": "Konjugasikan sein dalam Konjunktiv II lampau untuk semua persona.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir."
+        "why": "sein membentuk Perfekt dengan sein; gunakan wäre sesuai persona + gewesen."
       },
       {
         "q": "Bagaimana mengatakan seandainya saya tahu, saya akan datang?",
@@ -52,7 +52,7 @@ LINGUAI.addStrings("id", {
           "Wenn ich das gewusst habe, bin ich gekommen.",
           "Wenn ich das wüsste, würde ich kommen."
         ],
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir. Bentuk rujukan: Wenn ich das gewusst hätte, wäre ich gekommen.."
+        "why": "gewusst membutuhkan hätte, sedangkan gekommen membutuhkan wäre. Karena klausa wenn di depan, verba utama wäre langsung menyusul koma."
       },
       {
         "q": "Lengkapi: Wir ___ gern länger geblieben. (kami sebenarnya ingin tinggal lebih lama)",
@@ -61,34 +61,34 @@ LINGUAI.addStrings("id", {
           "hätten",
           "würden"
         ],
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir. Bentuk rujukan: wären."
+        "why": "bleiben memakai sein; untuk wir bentuk Konjunktiv II-nya wären, diikuti geblieben."
       },
       {
         "q": "Lengkapi: Ich ___ das nicht gemacht. (saya tidak akan melakukan itu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir. Bentuk rujukan: hätte."
+        "why": "machen memakai haben; ich hätte ... gemacht menyatakan tindakan yang tidak akan dilakukan dalam kondisi lampau lain."
       },
       {
         "q": "Lengkapi: Sie ___ fast zu spät gekommen. (dia hampir terlambat)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir. Bentuk rujukan: wäre."
+        "why": "kommen memakai sein. sie tunggal → wäre; fast menunjukkan hampir terjadi."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Seandainya punya lebih banyak waktu, kami akan tinggal lebih lama.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir. Bentuk rujukan: gehabt · hätten."
+        "why": "Dalam klausa wenn, gehabt diikuti hätte yang disesuaikan dengan wir (hätten). Hasilnya memakai wären ... geblieben."
       },
       {
         "q": "Terjemahkan: Seandainya kamu datang lebih awal, kamu akan melihatnya.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir. Bentuk rujukan: Wenn du früher gekommen wärst, hättest du ihn gesehen."
+        "why": "kommen memakai sein (wärst untuk du); sehen memakai haben (hättest untuk du). Objek ihn merujuk laki-laki atau nomina maskulin."
       },
       {
         "tr": "Seandainya mengambil kesempatan itu, sekarang saya akan berada di Berlin. Tetapi saya mengambil keputusan lain.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir."
+        "why": "Hätte ich ... genutzt menyatakan kondisi lampau yang tidak terjadi; wäre ich jetzt menyatakan akibat hipotetis sekarang. Anders entschieden menunjukkan keputusan yang sebenarnya."
       },
       {
         "tr": "Seandainya tahu, saya akan tinggal di rumah.",
-        "why": "Konjunktiv II lampau: hätte/wäre + Partizip II. Pilih verba bantu seperti dalam Perfekt. Dalam klausa wenn, verba bantu berada di akhir."
+        "why": "gewusst hätte dan wäre ... geblieben sama-sama mengandaikan masa lalu. Ucapkan dengan jeda di koma."
       }
     ],
     "grammar": {
@@ -201,7 +201,7 @@ LINGUAI.addStrings("id", {
           "Ich hätte dich angerufen gesollt.",
           "Ich wäre dich anrufen sollen."
         ],
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif. Bentuk rujukan: Ich hätte dich anrufen sollen.."
+        "why": "sollen menunjukkan kewajiban yang tidak dilakukan; gunakan hätte + anrufen + sollen, bukan gesollt."
       },
       {
         "q": "Bagaimana mengatakan saya tidak bisa datang?",
@@ -210,7 +210,7 @@ LINGUAI.addStrings("id", {
           "Ich bin nicht kommen können.",
           "Ich habe nicht kommen gekonnt."
         ],
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif. Bentuk rujukan: Ich habe nicht kommen können.."
+        "why": "Perfekt modal dengan verba lain memakai haben dan dua infinitif: nicht kommen können. Eratkan makna lampau dengan hat/habe."
       },
       {
         "q": "Klausa subordinat mana yang benar?",
@@ -219,39 +219,39 @@ LINGUAI.addStrings("id", {
           "Ich weiß, dass ich fragen sollen hätte.",
           "Ich weiß, dass ich hätte gefragt sollen."
         ],
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif. Bentuk rujukan: Ich weiß, dass ich hätte fragen sollen.."
+        "why": "Dalam klausa dass dengan dua infinitif, hätte berada sebelum fragen sollen. Pola ini berbeda dari klausa dengan satu Partizip II."
       },
       {
         "q": "Lengkapi: Du ___ mir Bescheid sagen sollen. (kamu seharusnya memberi tahu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif. Bentuk rujukan: hättest."
+        "why": "Untuk du, bentuk Konjunktiv II haben adalah hättest; Bescheid sagen sollen adalah kelompok dua infinitif."
       },
       {
         "q": "Isi verba modal: Wir hätten früher losfahren ___. (kami sebenarnya bisa berangkat)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif. Bentuk rujukan: können."
+        "why": "können menyatakan kesempatan atau kemampuan yang tidak digunakan; setelah hätten + losfahren, pertahankan infinitif können."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya seharusnya meneleponmu kemarin.",
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif. Bentuk rujukan: hätte · sollen."
+        "why": "Ich memakai hätte; anrufen diikuti sollen, bukan gesollt. Gestern menandai waktu lampau."
       },
       {
         "q": "Lengkapi dalam Perfekt.",
         "tr": "Dia tidak bisa datang kemarin.",
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif. Bentuk rujukan: hat · können."
+        "why": "Er memakai hat dalam Perfekt modal; kommen können tetap dua infinitif, bukan gekommen atau gekonnt."
       },
       {
         "q": "Terjemahkan: Kamu seharusnya memberi tahu saya.",
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif. Bentuk rujukan: Du hättest es mir sagen sollen."
+        "why": "Bentuk hättest cocok dengan du. es mir sagen memakai objek es dan mir; sollen menyatakan kewajiban yang semestinya dipenuhi."
       },
       {
         "tr": "Maaf, saya seharusnya memberi tahu kamu. Sayangnya saya lupa janji temu itu.",
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif."
+        "why": "Es tut mir leid adalah permintaan maaf; hätte ... sagen sollen menunjukkan kelalaian. Ich habe ... vergessen menyatakan fakta lampau."
       },
       {
         "tr": "Sebenarnya saya seharusnya berangkat lebih awal.",
-        "why": "Modal + verba lain dalam Perfekt atau Konjunktiv II lampau: haben/hätte + dua infinitif. Dalam klausa subordinat verba bantu mendahului dua infinitif."
+        "why": "Eigentlich memperjelas bahwa rencana atau kewajiban sebelumnya tidak terpenuhi. Hätte ... losfahren müssen memakai dua infinitif."
       }
     ],
     "grammar": {
@@ -359,7 +359,7 @@ LINGUAI.addStrings("id", {
           "Er tut so, als ob er wüsste nichts.",
           "Er tut so, als ob er nichts wissen."
         ],
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya. Bentuk rujukan: Er tut so, als ob er nichts wüsste.."
+        "why": "als ob memperkenalkan perbandingan hipotetis; er nichts wüsste menempatkan verba finit wüsste di akhir."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -368,22 +368,22 @@ LINGUAI.addStrings("id", {
           "Sie sieht aus, als ob hätte sie nicht geschlafen.",
           "Sie sieht aus, als sie nicht geschlafen hätte."
         ],
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya. Bentuk rujukan: Sie sieht aus, als ob sie nicht geschlafen hätte.."
+        "why": "nicht geschlafen hätte mengandaikan tidur yang tidak terjadi sebelumnya. Setelah als ob, hätte berada di akhir."
       },
       {
         "q": "Lengkapi: Du redest, als ___ du der Chef. (seolah kamu atasan)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya. Bentuk rujukan: wärst."
+        "why": "Pada als tanpa ob, verba finit langsung sesudah als; du → wärst."
       },
       {
         "q": "Lengkapi: Er benimmt sich, als ob nichts passiert ___. (seolah tidak terjadi apa-apa)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya. Bentuk rujukan: wäre."
+        "why": "passieren dalam makna terjadi memakai sein; als ob nichts passiert wäre membentuk pengandaian lampau."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya merasa seolah pernah melihatnya sebelumnya.",
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya. Bentuk rujukan: hätte · gesehen."
+        "why": "Mir ist, als ... memakai als tanpa ob sehingga hätte muncul sebelum ich; gesehen menutup kelompok verba."
       },
       {
         "q": "Kalimat mana saja yang benar?",
@@ -394,24 +394,24 @@ LINGUAI.addStrings("id", {
           "Er tut so, als ob wäre er krank.",
           "Er tut so, als er krank wäre."
         ],
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya. Bentuk rujukan: Er tut so, als ob er krank wäre.; Er tut so, als wäre er krank.; Er tut so, als wenn er krank wäre.."
+        "why": "als ob dan als wenn menempatkan wäre di akhir; als tanpa ob menempatkan wäre sebelum er. Ketiganya dapat membentuk perbandingan hipotetis."
       },
       {
         "q": "Susun kata-kata.",
         "tr": "Dia bertingkah seolah tidak mengenal saya.",
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya. Bentuk rujukan: Sie tut so, als ob sie mich nicht kennen würde."
+        "why": "als ob menaruh würde di akhir; kennen tetap infinitif. Pada klausa utama, tut berada di posisi kedua."
       },
       {
         "q": "Terjemahkan: Dia bertingkah seolah tidak terjadi apa-apa.",
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya. Bentuk rujukan: Er benimmt sich, als ob nichts passiert wäre."
+        "why": "passiert wäre menandai kejadian yang dibayangkan tidak terjadi; dalam als ob, wäre berada paling akhir."
       },
       {
         "tr": "Dia bertingkah seolah tidak melihat saya. Tetapi saya mendapat kesan bahwa dia mengenali saya dengan baik.",
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya."
+        "why": "gesehen hätte adalah kesan tentang masa lalu; hatte den Eindruck menyatakan kesan yang sebenarnya. Dass menaruh hat di akhir klausa."
       },
       {
         "tr": "Kamu tampak seolah tidak tidur semalaman.",
-        "why": "als ob/als wenn: verba finit di akhir; als tanpa ob/wenn: verba finit langsung mengikuti als. Konjunktiv II kini untuk kesan serentak, lampau untuk kejadian sebelumnya."
+        "why": "geschlafen hättest mengandaikan tindakan sebelumnya; untuk du bentuk verba bantu adalah hättest."
       }
     ],
     "grammar": {
@@ -497,26 +497,26 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan fahren dalam Konjunktiv II lampau untuk semua persona.",
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als."
+        "why": "fahren dalam makna bepergian tanpa objek langsung memakai sein; gunakan wäre sesuai persona + gefahren."
       },
       {
         "tr": "Konjugasikan lernen dalam Konjunktiv II lampau untuk semua persona.",
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als."
+        "why": "lernen memakai haben; bentuk pengandaian lampau ialah hätte sesuai persona + gelernt."
       },
       {
         "q": "Lengkapi: Wenn ich das gewusst ___, wäre ich gekommen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als. Bentuk rujukan: hätte."
+        "why": "gewusst adalah Partizip II dari wissen; pasangan verba bantunya hätte, bukan wäre."
       },
       {
         "q": "Isi modal: Du hättest mich anrufen ___. (kamu sebenarnya bisa menelepon)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als. Bentuk rujukan: können."
+        "why": "können menunjukkan kemungkinan lampau yang tidak digunakan; anrufen dan können tetap infinitif."
       },
       {
         "q": "Lengkapi: Er tut so, als ob er nichts ___. (seolah tidak tahu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als. Bentuk rujukan: wüsste."
+        "why": "wüsste adalah Konjunktiv II wissen; setelah als ob verba itu berada di akhir."
       },
       {
         "q": "Lengkapi: Ich ___ nie weggefahren. (saya tidak akan pergi)",
@@ -525,7 +525,7 @@ LINGUAI.addStrings("id", {
           "hätte",
           "würde"
         ],
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als. Bentuk rujukan: wäre."
+        "why": "wegfahren memakai sein; ich → wäre, lalu weggefahren."
       },
       {
         "q": "Kalimat mana yang menyatakan penyesalan?",
@@ -534,7 +534,7 @@ LINGUAI.addStrings("id", {
           "Ich habe bloß mehr gelernt.",
           "Ich lerne bloß mehr."
         ],
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als. Bentuk rujukan: Hätte ich bloß mehr gelernt!."
+        "why": "Hätte ich bloß ...! adalah kalimat penyesalan tanpa wenn, dengan verba finit di awal."
       },
       {
         "q": "Kalimat mana saja yang benar?",
@@ -545,15 +545,15 @@ LINGUAI.addStrings("id", {
           "Ich hätte früher aufgestanden sollen.",
           "Wir hätten gern länger geblieben."
         ],
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als. Bentuk rujukan: Wir wären gern länger geblieben.; Ich hätte früher aufstehen sollen.; Sie sieht aus, als wäre sie krank.."
+        "why": "wären ... geblieben memakai sein; hätte ... aufstehen sollen memakai infinitif ganda; als wäre memakai inversi setelah als."
       },
       {
         "tr": "Seandainya berangkat tepat waktu, kami tidak akan ketinggalan kereta. Saya seharusnya mendengarkanmu.",
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als."
+        "why": "losgefahren memakai sein (wären), verpasst memakai haben (hätten). Auf jemanden hören sollen berarti seharusnya mengikuti nasihat seseorang."
       },
       {
         "tr": "Seandainya saja tahu lebih awal, saya akan mengambil keputusan berbeda.",
-        "why": "Periksa pilihan hätte/wäre, urutan dua infinitif, dan posisi verba setelah als ob atau als."
+        "why": "Hätte ich ... gewusst membuka pengandaian tanpa wenn; dann hätte ich mich anders entschieden menyatakan akibat lampau yang dibayangkan."
       }
     ]
   }

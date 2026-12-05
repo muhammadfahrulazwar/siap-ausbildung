@@ -40,7 +40,7 @@ LINGUAI.addStrings("id", {
           "Die Brücke ist renoviert geworden.",
           "Die Brücke hat renoviert worden."
         ],
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II. Bentuk rujukan: Die Brücke ist renoviert worden.."
+        "why": "Pasif Perfekt dibentuk dengan ist + renoviert + worden. Ist renoviert saja menekankan keadaan hasil."
       },
       {
         "q": "Kalimat mana yang menggambarkan keadaan, yaitu toko tutup?",
@@ -49,7 +49,7 @@ LINGUAI.addStrings("id", {
           "Das Geschäft wird geschlossen.",
           "Das Geschäft ist geschlossen worden."
         ],
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II. Bentuk rujukan: Das Geschäft ist geschlossen.."
+        "why": "Das Geschäft ist geschlossen memakai sein + Partizip II untuk menyatakan keadaan, bukan proses penutupan."
       },
       {
         "q": "Bagaimana mengatakan formulir harus diisi?",
@@ -58,39 +58,39 @@ LINGUAI.addStrings("id", {
           "Das Formular muss ausfüllen werden.",
           "Das Formular wird ausgefüllt müssen."
         ],
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II. Bentuk rujukan: Das Formular muss ausgefüllt werden.."
+        "why": "Dengan modal, muss dikonjugasikan; ausgefüllt adalah Partizip II dan werden tetap infinitif di akhir."
       },
       {
         "q": "Lengkapi pasif Perfekt: Die Kirche ist 1890 gebaut ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II. Bentuk rujukan: worden."
+        "why": "Pasif Perfekt membutuhkan worden, bukan geworden. Ist gebaut worden menyatakan proses yang telah terjadi."
       },
       {
         "q": "Lengkapi Plusquamperfekt: Der Fehler ___ schon vorher entdeckt worden.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II. Bentuk rujukan: war."
+        "why": "Plusquamperfekt pasif memakai war + entdeckt + worden. Schon vorher memperjelas bahwa kejadian mendahului waktu lampau lain."
       },
       {
         "q": "Lengkapi: Die Daten konnten nicht gespeichert ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II. Bentuk rujukan: werden."
+        "why": "Dengan modal konnten dalam Präteritum, gespeichert diikuti infinitif werden untuk pasif."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Mobil diproduksi di sini sejak 1950.",
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II. Bentuk rujukan: werden · hergestellt."
+        "why": "Autos adalah subjek jamak, jadi werden. Seit 1950 menunjukkan proses yang berlanjut; hergestellt adalah Partizip II herstellen."
       },
       {
         "q": "Terjemahkan: Kota itu dihancurkan selama perang.",
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II. Bentuk rujukan: Die Stadt ist im Krieg zerstört worden."
+        "why": "zerstört worden memakai sein untuk pasif Perfekt; alternatif Präteritum dengan wurde menyatakan tindakan yang sama."
       },
       {
         "tr": "Balai kota lama dibangun pada abad keenam belas. Dalam perang bangunan itu hampir sepenuhnya hancur, tetapi kemudian dibangun kembali sesuai bentuk aslinya.",
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II."
+        "why": "wurde gebaut dan ist ... zerstört worden adalah pasif proses. Wiederaufgebaut berarti dibangun kembali; originalgetreu berarti sesuai bentuk asli."
       },
       {
         "tr": "Jembatan direnovasi tahun lalu dan sekarang dibuka kembali.",
-        "why": "Pasif proses: werden + Partizip II. Perfekt: sein + Partizip II + worden; Plusquamperfekt: war + Partizip II + worden. Dengan modal: modal + Partizip II + werden. Pasif keadaan: sein + Partizip II."
+        "why": "renoviert worden menekankan proses tahun lalu; ist jetzt wieder geöffnet menyatakan keadaan sekarang."
       }
     ],
     "grammar": {
@@ -203,15 +203,15 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan laufen dalam Präteritum untuk semua persona.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau."
+        "why": "laufen adalah verba kuat: akar Präteritum lief-, bukan lauf-. Tambahkan akhiran persona sesuai pola verba kuat."
       },
       {
         "tr": "Konjugasikan ziehen dalam Präteritum untuk semua persona.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau."
+        "why": "ziehen adalah verba kuat: bentuk lampau memakai akar zog-; ich/er zog, du zogst, wir/sie zogen, ihr zogt."
       },
       {
         "tr": "Konjugasikan treffen dalam Präteritum untuk semua persona.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau."
+        "why": "treffen berubah menjadi traf- dalam Präteritum. Perhatikan perubahan vokal e menjadi a dan akhiran persona."
       },
       {
         "q": "Kalimat mana memakai kala khas narasi tertulis?",
@@ -220,7 +220,7 @@ LINGUAI.addStrings("id", {
           "Sie ist aufgestanden und zum Fenster gegangen.",
           "Sie steht auf und geht zum Fenster."
         ],
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau. Bentuk rujukan: Sie stand auf und ging zum Fenster.."
+        "why": "stand ... auf dan ging adalah Präteritum; bentuk ini lazim dalam urutan cerita tertulis."
       },
       {
         "q": "Apa bentuk Präteritum dari laufen (er)?",
@@ -229,34 +229,34 @@ LINGUAI.addStrings("id", {
           "laufte",
           "lauf"
         ],
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau. Bentuk rujukan: lief."
+        "why": "laufen memiliki Präteritum lief untuk ich dan er/sie/es; bentuk Perfekt-nya ist gelaufen."
       },
       {
         "q": "Lengkapi Präteritum: Plötzlich ___ das Telefon. (klingeln)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau. Bentuk rujukan: klingelte."
+        "why": "klingeln adalah verba lemah; akhiran -te menghasilkan klingelte untuk das Telefon."
       },
       {
         "q": "Lengkapi: Als sie ankam, ___ der Zug schon abgefahren. (sudah berangkat)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau. Bentuk rujukan: war."
+        "why": "abfahren memakai sein dalam Perfekt. War abgefahren adalah Plusquamperfekt dan menyatakan kereta berangkat sebelum kedatangan."
       },
       {
         "q": "Lengkapi kalimat dengan laufen dalam Präteritum.",
         "tr": "Dia berlari secepat yang dia bisa.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau. Bentuk rujukan: lief · konnte."
+        "why": "laufen → lief; können → konnte. Pada klausa perbandingan so schnell er konnte, konnte berada di akhir."
       },
       {
         "q": "Terjemahkan: Tiba-tiba lampu padam.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau. Bentuk rujukan: Plötzlich ging das Licht aus."
+        "why": "ausgehen adalah verba terpisah; Präteritum dari gehen ialah ging, sehingga ging das Licht aus."
       },
       {
         "tr": "Sudah gelap saat dia pulang. Pintu terbuka dan tidak ada yang menjawab. Dia terkejut dan menelepon polisi.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau."
+        "why": "war, kam, stand, antwortete, erschrak dan rief membangun narasi lampau. Als menghubungkan satu peristiwa lampau."
       },
       {
         "tr": "Dulu belum ada internet, dan kami saling menulis surat panjang.",
-        "why": "Präteritum lazim dalam narasi tertulis; verba kuat sering berubah vokal. Plusquamperfekt menandai kejadian sebelum titik cerita lampau."
+        "why": "gab dan schrieben adalah Präteritum; uns menandai bahwa kami saling menulis surat."
       }
     ],
     "grammar": {
@@ -374,7 +374,7 @@ LINGUAI.addStrings("id", {
           "Er ging, ohne zu verabschieden sich.",
           "Er ging, ohne sich verabschieden."
         ],
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah. Bentuk rujukan: Er ging, ohne sich zu verabschieden.."
+        "why": "Subjek yang pergi juga tidak berpamitan; gunakan ohne ... zu. Sich verabschieden mempertahankan pronomina refleksif."
       },
       {
         "q": "Bagaimana mengatakan dia pergi tanpa saya menyadarinya?",
@@ -383,44 +383,44 @@ LINGUAI.addStrings("id", {
           "Er ging, ohne mich es zu merken.",
           "Er ging, ohne dass ich es merken."
         ],
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah. Bentuk rujukan: Er ging, ohne dass ich es merkte.."
+        "why": "Karena orang yang pergi dan yang tidak menyadari berbeda, gunakan ohne dass ich es merkte, dengan verba di akhir."
       },
       {
         "q": "Lengkapi: Sie hat unterschrieben, ohne den Vertrag ___ lesen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah. Bentuk rujukan: zu."
+        "why": "Subjek penandatangan dan pembaca sama. Ohne den Vertrag zu lesen menggunakan zu tepat sebelum infinitif lesen."
       },
       {
         "q": "Lengkapi dengan nachdenken: Sie antwortete, ohne ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah. Bentuk rujukan: nachzudenken."
+        "why": "nachdenken terpisah; zu masuk antara nach dan denken, menjadi nachzudenken."
       },
       {
         "q": "Lengkapi: ___ du hilfst, schaust du nur zu. (alih-alih)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah. Bentuk rujukan: Anstatt dass."
+        "why": "Anstatt dass memperkenalkan klausa dengan subjek du dan verba hilfst di akhir. Bentuk ini juga mungkin bila subjek kedua sama."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Alih-alih menunggu, dia langsung menelepon.",
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah. Bentuk rujukan: Statt · an."
+        "why": "Statt zu warten menyatakan alternatif yang tidak dilakukan; anrufen dipisahkan menjadi rief ... an pada klausa utama."
       },
       {
         "q": "Susun kata-kata.",
         "tr": "Alih-alih belajar, dia menonton televisi sepanjang hari.",
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah. Bentuk rujukan: Anstatt zu lernen, sieht er den ganzen Tag fern."
+        "why": "Anstatt zu lernen menempati posisi awal; sieht langsung menyusul koma. Fernsehen adalah verba terpisah: sieht ... fern."
       },
       {
         "q": "Terjemahkan: Dia menandatangani kontrak tanpa membacanya.",
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah. Bentuk rujukan: Er hat den Vertrag unterschrieben, ohne ihn zu lesen."
+        "why": "Kontrak adalah objek maskulin, sehingga pronominanya ihn. Subjek sama memungkinkan ohne ihn zu lesen."
       },
       {
         "tr": "Dia langsung mengundurkan diri tanpa membicarakannya dengan siapa pun. Alih-alih bertanya, dia langsung memutuskan.",
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah."
+        "why": "ohne mit jemandem ... zu sprechen menyatakan tindakan yang tidak dilakukan; statt zu fragen menggantikan bertanya dengan langsung memutuskan."
       },
       {
         "tr": "Alih-alih menunggu, sebaiknya kita langsung menelepon.",
-        "why": "ohne/statt ... zu + infinitif untuk subjek sama. ohne dass/anstatt dass + klausa berverba akhir jika subjek berbeda; bentuk dass juga dapat dipakai bila subjek sama. zu disisipkan pada verba terpisah."
+        "why": "Anstatt zu warten berada di depan, kemudian sollten wir ... anrufen. Modal sollten tidak memerlukan zu sebelum anrufen."
       }
     ],
     "grammar": {
@@ -506,27 +506,27 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan finden dalam Präteritum untuk semua persona.",
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu."
+        "why": "finden adalah verba kuat: Präteritum memakai fand-, misalnya ich fand, du fandest, wir fanden."
       },
       {
         "q": "Lengkapi: Das Museum ist 1910 eröffnet ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu. Bentuk rujukan: worden."
+        "why": "Ist eröffnet worden adalah pasif Perfekt. Worden khusus untuk konstruksi pasif, bukan geworden."
       },
       {
         "q": "Lengkapi: Der Antrag muss bis Montag abgegeben ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu. Bentuk rujukan: werden."
+        "why": "muss + abgegeben + werden membentuk pasif dengan modal. Werden adalah infinitif di akhir."
       },
       {
         "q": "Lengkapi Präteritum: Plötzlich ___ sie ein Geräusch. (hören)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu. Bentuk rujukan: hörte."
+        "why": "hören adalah verba lemah; bentuk Präteritum orang ketiga tunggal ialah hörte."
       },
       {
         "q": "Lengkapi: Er ging, ohne ein Wort ___ sagen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu. Bentuk rujukan: zu."
+        "why": "ohne ... zu menyatakan pergi tanpa berbicara; karena subjek sama, gunakan zu sagen."
       },
       {
         "q": "Bagaimana mengatakan jembatan sudah ditutup sebelumnya?",
@@ -535,7 +535,7 @@ LINGUAI.addStrings("id", {
           "Die Brücke ist schon gesperrt geworden.",
           "Die Brücke hatte schon gesperrt worden."
         ],
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu. Bentuk rujukan: Die Brücke war schon gesperrt worden.."
+        "why": "war ... gesperrt worden adalah pasif Plusquamperfekt. Schon menandai bahwa penutupan terjadi sebelum waktu lampau lain."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -544,19 +544,19 @@ LINGUAI.addStrings("id", {
           "Statt zu du hilfst, schaust du zu.",
           "Statt dass du helfen, schaust du zu."
         ],
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu. Bentuk rujukan: Statt dass du hilfst, schaust du zu.."
+        "why": "Statt dass du hilfst adalah klausa lengkap; hilfst di akhir. Schau(st) ... zu pada klausa utama adalah zuschauen."
       },
       {
         "q": "Terjemahkan: Surat itu ditulis kemarin.",
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu. Bentuk rujukan: Der Brief ist gestern geschrieben worden."
+        "why": "geschrieben adalah Partizip II schreiben; ist ... worden atau wurde ... geschrieben membentuk pasif lampau."
       },
       {
         "tr": "Kastel dibangun pada abad kedelapan belas. Kemudian dibangun ulang beberapa kali tanpa mengubah karakter aslinya.",
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu."
+        "why": "wurde gebaut dan ist ... umgebaut worden menekankan proses; ohne dass sich sein Charakter verändert hat memiliki subjek tersendiri."
       },
       {
         "tr": "Alih-alih berdiskusi lama, kami langsung menyelesaikan masalah itu.",
-        "why": "Periksa worden/werden, verba bantu, bentuk Präteritum dan posisi zu."
+        "why": "Statt lange zu diskutieren menyatakan pilihan lain. Haben ... gelöst adalah Perfekt dari lösen."
       }
     ]
   }

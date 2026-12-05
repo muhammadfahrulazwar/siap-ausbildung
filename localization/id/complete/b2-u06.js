@@ -40,7 +40,7 @@ LINGUAI.addStrings("id", {
           "Obwohl es regnet, wir gehen spazieren.",
           "Obwohl regnet es, gehen wir spazieren."
         ],
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua. Bentuk rujukan: Obwohl es regnet, gehen wir spazieren.."
+        "why": "Obwohl memperkenalkan konsesi dengan regnet di akhir; gehen langsung menyusul koma ketika klausa subordinat berada di depan."
       },
       {
         "q": "Bentuk mana yang benar dalam bahasa Jerman tertulis?",
@@ -49,7 +49,7 @@ LINGUAI.addStrings("id", {
           "trotz der Regen",
           "trotz des Regen"
         ],
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua. Bentuk rujukan: trotz des Regens."
+        "why": "Trotz memakai Genitiv dalam ragam tulis: Regen maskulin sehingga des Regens dengan akhiran -s."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -58,22 +58,22 @@ LINGUAI.addStrings("id", {
           "Es regnet. Trotzdem wir gehen spazieren.",
           "Es regnet. Trotzdem wir spazieren gehen."
         ],
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua. Bentuk rujukan: Es regnet. Trotzdem gehen wir spazieren.."
+        "why": "Trotzdem adalah adverbia klausa utama; ketika di posisi pertama, gehen langsung menyusul, bukan wir."
       },
       {
         "q": "Lengkapi: ___ sie krank war, ging sie zur Arbeit.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua. Bentuk rujukan: Obwohl."
+        "why": "obwohl, obgleich atau obschon dapat memperkenalkan konsesi; war di akhir klausa subordinat."
       },
       {
         "q": "Lengkapi: Trotz ___ schlechten Wetters fand das Konzert statt.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua. Bentuk rujukan: des."
+        "why": "Wetter netral; trotz + Genitiv menjadi des schlechten Wetters, termasuk -s pada nomina."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Cuacanya buruk. Meskipun demikian, konser tetap berlangsung.",
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua. Bentuk rujukan: Trotzdem · statt."
+        "why": "Trotzdem mendahului verba fand. Stattfinden terpisah dalam klausa utama, menjadi fand ... statt."
       },
       {
         "q": "Pasangkan kata dengan artinya.",
@@ -87,19 +87,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Meskipun biayanya tinggi, kota melanjutkan proyek itu.",
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua. Bentuk rujukan: Trotz der hohen Kosten hat die Stadt das Projekt fortgesetzt."
+        "why": "trotz der hohen Kosten memakai Genitiv jamak. Seluruh frasa di depan mengisi posisi pertama, diikuti hat."
       },
       {
         "q": "Terjemahkan: Meskipun lelah, dia terus bekerja. (weiterarbeiten)",
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua. Bentuk rujukan: Obwohl er müde war, hat er weitergearbeitet."
+        "why": "obwohl mengirim war ke akhir klausa; weiterarbeiten membentuk Partizip II weitergearbeitet. Jika klausa konsesi di depan, hat/arbeitete langsung mengikuti koma."
       },
       {
         "tr": "Meskipun uang sewa di kota itu meningkat tajam, banyak anak muda ingin tinggal di sana. Meskipun harga tinggi, permintaan tetap tinggi.",
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua."
+        "why": "gestiegen sind berada di akhir klausa obwohl; trotz der hohen Preise memakai Genitiv jamak untuk menyatakan konsesi yang sama jenisnya."
       },
       {
         "tr": "Meskipun hujan, banyak orang datang ke demonstrasi.",
-        "why": "obwohl/obgleich + klausa subordinat dengan verba akhir. trotz + frasa nomina (Genitiv dalam ragam formal). trotzdem/dennoch + klausa utama dengan verba di posisi kedua."
+        "why": "trotz des Regens menggunakan Genitiv maskulin; sind ... gekommen membentuk Perfekt dari kommen."
       }
     ],
     "grammar": {
@@ -211,7 +211,7 @@ LINGUAI.addStrings("id", {
           "Auch wenn es regnet, wir gehen spazieren.",
           "Auch wenn regnet es, gehen wir spazieren."
         ],
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: Auch wenn es regnet, gehen wir spazieren.."
+        "why": "Auch wenn memperkenalkan kondisi yang tidak mengubah keputusan. Regnet berada di akhir klausa, gehen langsung setelah koma."
       },
       {
         "q": "Kalimat mana yang menyatakan hipotesis tak nyata dengan tepat?",
@@ -220,7 +220,7 @@ LINGUAI.addStrings("id", {
           "Selbst wenn ich Zeit habe, würde ich nicht mitkommen.",
           "Selbst wenn hätte ich Zeit, würde ich nicht mitkommen."
         ],
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen.."
+        "why": "Selbst wenn ich Zeit hätte membayangkan kondisi yang tidak nyata; würde ... mitkommen menunjukkan hasil hipotetis yang tetap negatif."
       },
       {
         "q": "Kamu belum tahu apakah besok hujan. Kalimat mana yang sesuai?",
@@ -229,22 +229,22 @@ LINGUAI.addStrings("id", {
           "Obwohl es morgen regnet, fahren wir los.",
           "Trotz es morgen regnet, fahren wir los."
         ],
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: Auch wenn es morgen regnet, fahren wir los.."
+        "why": "Auch wenn cocok untuk kemungkinan hujan besok yang belum pasti; regnet dan fahren memakai Präsens."
       },
       {
         "q": "Lengkapi: ___ wenn du recht hast, solltest du höflich bleiben.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: Auch."
+        "why": "Auch atau selbst sebelum wenn menyatakan bahwa sikap sopan tetap diperlukan, sekalipun lawan bicara benar."
       },
       {
         "q": "Lengkapi: Selbst wenn ich das Geld hätte, ___ ich das Auto nicht kaufen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: würde."
+        "why": "hätte mengandaikan uang tersedia, würde ... kaufen menyatakan akibat hipotetis; nicht menegasikan pembelian."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Kami berangkat besok, sekalipun cuacanya buruk.",
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: auch · ist."
+        "why": "auch wenn menghubungkan kemungkinan cuaca buruk, ist berada di akhir klausa tersebut. Fahren ... los adalah verba terpisah pada klausa utama."
       },
       {
         "q": "Kalimat mana saja yang benar?",
@@ -254,24 +254,24 @@ LINGUAI.addStrings("id", {
           "Auch wenn es spät ist, ich rufe dich an.",
           "Selbst wenn fragt er, sage ich nichts."
         ],
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: Auch wenn es spät ist, rufe ich dich an.; Selbst wenn er fragt, sage ich nichts.."
+        "why": "Kedua kalimat memakai verba akhir dalam klausa wenn; rufe dan sage langsung mengikuti koma. Selbst menegaskan konsesi."
       },
       {
         "q": "Susun kata-kata.",
         "tr": "Seandainya pun saya punya waktu, saya tidak akan ikut.",
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen."
+        "why": "Selbst wenn ich Zeit hätte berada di depan, sehingga würde langsung menyusul koma sebelum ich. Mitkommen adalah infinitif."
       },
       {
         "q": "Terjemahkan: Sekalipun dia benar, dia sebaiknya tidak berteriak. (schreien)",
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi. Bentuk rujukan: Auch wenn er recht hat, sollte er nicht schreien."
+        "why": "auch wenn atau selbst wenn dapat digunakan; recht hat berada di akhir klausa, sollte mengungkapkan saran."
       },
       {
         "tr": "Meskipun mayoritas menentangnya, wali kota mempertahankan rencananya. Sekalipun ada protes, ia tidak ingin menyerah.",
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi."
+        "why": "Auch wenn ... war mengakui fakta masa lalu; selbst wenn ... gibt menyatakan kemungkinan protes. An einem Plan festhalten berarti mempertahankan rencana."
       },
       {
         "tr": "Sekalipun punya lebih banyak uang, saya akan tetap tinggal di sini.",
-        "why": "obwohl biasanya mengakui fakta; auch wenn dapat menyatakan kemungkinan atau fakta; selbst wenn mempertegas konsesi, termasuk kondisi hipotetis. Klausa berverba akhir; bentuk Konjunktiv II sesuai kondisi."
+        "why": "hätte menyatakan uang tambahan yang hipotetis; würde ... wohnen bleiben menunjukkan pilihan yang tidak berubah."
       }
     ],
     "grammar": {
@@ -379,7 +379,7 @@ LINGUAI.addStrings("id", {
           "denn",
           "obwohl"
         ],
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi. Bentuk rujukan: sondern."
+        "why": "sondern menggantikan waktu yang dinegasikan oleh nicht: bukan hari ini, melainkan besok."
       },
       {
         "q": "Lengkapi: Das Essen war gut, ___ etwas teuer.",
@@ -388,7 +388,7 @@ LINGUAI.addStrings("id", {
           "sondern",
           "vielmehr"
         ],
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi. Bentuk rujukan: allerdings."
+        "why": "allerdings menambahkan pembatasan pada penilaian positif: makanannya enak, tetapi agak mahal."
       },
       {
         "q": "Lengkapi: Sie spricht nicht nur Deutsch, ___ auch Japanisch.",
@@ -397,22 +397,22 @@ LINGUAI.addStrings("id", {
           "denn",
           "vielmehr"
         ],
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi. Bentuk rujukan: sondern."
+        "why": "nicht nur ... sondern auch adalah pasangan tetap yang menambahkan informasi kedua."
       },
       {
         "q": "Lengkapi: Er ist nicht krank, ___ nur müde.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi. Bentuk rujukan: sondern."
+        "why": "sondern mengoreksi keadaan yang ditolak: bukan sakit, melainkan hanya lelah."
       },
       {
         "q": "Lengkapi: Das Auto ist ___ alt, aber es fährt gut.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi. Bentuk rujukan: zwar."
+        "why": "zwar mengakui fakta mobil tua; aber memperkenalkan fakta yang berlawanan bahwa mobil berjalan baik."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Itu bukan kebetulan. Sebaliknya, dia telah merencanakan semuanya.",
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi. Bentuk rujukan: Vielmehr · geplant."
+        "why": "Vielmehr mempertegas koreksi terhadap kein Zufall. Hatte + geplant, yaitu Plusquamperfekt untuk rencana sebelumnya."
       },
       {
         "q": "Pasangkan penghubung dengan artinya.",
@@ -426,19 +426,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Saya minum kopi, sedangkan istri saya minum teh.",
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi. Bentuk rujukan: Ich trinke Kaffee, meine Frau hingegen trinkt Tee."
+        "why": "hingegen membandingkan pilihan minuman; dapat muncul setelah subjek atau verba. Pada masing-masing klausa, verba tetap posisi kedua."
       },
       {
         "q": "Terjemahkan: Masalahnya bukan uang, melainkan waktu.",
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi. Bentuk rujukan: Das Problem ist nicht das Geld, sondern die Zeit."
+        "why": "sondern menggantikan Geld yang dinegasikan dengan Zeit. Tidak perlu verba kedua karena unsur yang dibandingkan sejajar."
       },
       {
         "tr": "Penelitian itu memang menunjukkan kemajuan, tetapi hasilnya belum pasti. Masalahnya bukan teknologi, melainkan kekurangan dana.",
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi."
+        "why": "zwar ... allerdings menyampaikan kemajuan dengan catatan; nicht die Technik, sondern das fehlende Geld mengoreksi penyebab yang dimaksud."
       },
       {
         "tr": "Ini bukan soal uang, melainkan soal rasa hormat.",
-        "why": "jedoch/hingegen/allerdings adalah penghubung yang dapat muncul dalam klausa utama; jika di awal, verba mengikuti. sondern mengoreksi unsur yang dinegasikan, termasuk nicht nur ... sondern auch. vielmehr mempertegas koreksi."
+        "why": "nicht um Geld menolak satu fokus; vielmehr mempertegas fokus yang benar, yaitu Respekt."
       }
     ],
     "grammar": {
@@ -540,22 +540,22 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: ___ des Regens fand das Fest statt.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: Trotz."
+        "why": "trotz mengawali frasa Genitiv des Regens; fand ... statt menyatakan acara tetap berlangsung."
       },
       {
         "q": "Lengkapi: Wenn ich mehr Zeit gehabt ___, wäre ich gekommen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: hätte."
+        "why": "gehabt ialah Partizip II haben; hätte di akhir klausa wenn membentuk kondisi lampau yang tidak terjadi."
       },
       {
         "q": "Lengkapi dalam gaya berita: Sie erklärte, sie ___ das Problem nicht gekannt.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: habe."
+        "why": "habe ... gekannt merupakan Konjunktiv I Perfekt untuk sie tunggal, sesuai gaya berita."
       },
       {
         "q": "Lengkapi dengan pasif Präteritum: Die Brücke ___ im Jahr 1900 gebaut.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: wurde."
+        "why": "Die Brücke tunggal; pasif Präteritum memakai wurde + gebaut."
       },
       {
         "q": "Lengkapi: Obwohl er krank war, ...",
@@ -564,7 +564,7 @@ LINGUAI.addStrings("id", {
           "er ging zur Arbeit.",
           "ging zur Arbeit er."
         ],
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: ging er zur Arbeit.."
+        "why": "Obwohl mengawali klausa subordinat, sehingga verba utama ging langsung menyusul koma sebelum er."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -573,7 +573,7 @@ LINGUAI.addStrings("id", {
           "Das Formular muss heute ausgefüllt worden.",
           "Das Formular muss heute ausfüllen werden."
         ],
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: Das Formular muss heute ausgefüllt werden.."
+        "why": "muss + ausgefüllt + werden menyatakan kewajiban dalam pasif; werden berada di akhir."
       },
       {
         "q": "Lengkapi: Er tut so, als ob er nichts ___.",
@@ -582,7 +582,7 @@ LINGUAI.addStrings("id", {
           "gewusst",
           "wissen"
         ],
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: wüsste."
+        "why": "wüsste ialah Konjunktiv II wissen; setelah als ob, verba finit di akhir."
       },
       {
         "q": "Kalimat mana saja yang benar?",
@@ -592,24 +592,24 @@ LINGUAI.addStrings("id", {
           "Obwohl es regnet, wir gehen spazieren.",
           "Trotz es regnet, gehen wir spazieren."
         ],
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: Auch wenn es regnet, gehen wir spazieren.; Trotz des Regens gehen wir spazieren.."
+        "why": "Auch wenn + klausa berverba akhir dan trotz + frasa Genitiv keduanya dapat menyatakan konsesi. Setelah unsur awal, verba utama mengikuti."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Seandainya pun punya waktu, saya tidak akan ikut.",
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: hätte · würde."
+        "why": "hätte menyatakan kondisi hipotetis kini; würde ... mitkommen menyatakan hasil yang tetap negatif."
       },
       {
         "q": "Terjemahkan: Meskipun lalu lintas padat, kami tiba tepat waktu. (der Verkehr)",
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif. Bentuk rujukan: Trotz des Verkehrs sind wir pünktlich angekommen."
+        "why": "Verkehr maskulin; trotz + Genitiv menjadi trotz des Verkehrs. Ankommen memakai sein dalam Perfekt atau kam ... an dalam Präteritum."
       },
       {
         "tr": "Meskipun pemerintah telah menjanjikan undang-undang baru, lama tidak ada perubahan. Para pengkritik mengatakan bahwa warga tidak dianggap serius.",
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif."
+        "why": "versprochen hatte adalah Plusquamperfekt dalam klausa obwohl; wurde ... geändert ialah pasif; man habe ... genommen adalah laporan Konjunktiv I."
       },
       {
         "tr": "Sekalipun biayanya tinggi, proyek itu sebaiknya dilanjutkan.",
-        "why": "Periksa bentuk konsesi, posisi verba, Genitiv, modus pengandaian dan pelaporan, serta verba bantu pasif."
+        "why": "auch wenn mengakui biaya tinggi; sollte + fortgesetzt + werden menyampaikan usulan melanjutkan proyek dalam bentuk pasif."
       }
     ]
   }

@@ -40,7 +40,7 @@ LINGUAI.addStrings("id", {
           "Ich habe den Kunde angerufen.",
           "Ich habe dem Kunden angerufen."
         ],
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren. Bentuk rujukan: Ich habe den Kunden angerufen.."
+        "why": "anrufen mengambil Akkusativ. Der Kunde mengikuti deklinasi-n, sehingga den Kunden, bukan den Kunde."
       },
       {
         "q": "Nomina mana mengikuti deklinasi lemah (den ...-en)?",
@@ -49,22 +49,22 @@ LINGUAI.addStrings("id", {
           "der Lehrer",
           "die Studentin"
         ],
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren. Bentuk rujukan: der Student."
+        "why": "der Student menjadi den Studenten dalam Akkusativ; Lehrer adalah nomina maskulin biasa, Studentin feminin."
       },
       {
         "q": "Lengkapi: Ich spreche morgen mit dem ___. (der Kollege)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren. Bentuk rujukan: Kollegen."
+        "why": "mit mengambil Dativ: dem Kollegen. Akhiran -n wajib untuk der Kollege dalam kasus ini."
       },
       {
         "q": "Lengkapi: Das ist das Büro des ___. (der Präsident)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren. Bentuk rujukan: Präsidenten."
+        "why": "des menandai Genitiv maskulin; Präsident memakai -en, jadi des Präsidenten."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Peserta magang membantu jurnalis.",
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren. Bentuk rujukan: dem · Journalisten."
+        "why": "helfen mengambil Dativ. Journalist adalah nomina maskulin lemah, sehingga dem Journalisten."
       },
       {
         "q": "Pasangkan nomina dengan artinya.",
@@ -78,19 +78,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Kami meminta saran kepada seorang pakar.",
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren. Bentuk rujukan: Wir haben einen Experten um Rat gefragt."
+        "why": "fragen mengambil Akkusativ untuk orang yang ditanya: einen Experten. Um Rat adalah ungkapan meminta saran."
       },
       {
         "q": "Terjemahkan: Saya menulis email kepada Pak Müller.",
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren. Bentuk rujukan: Ich habe Herrn Müller eine Mail geschrieben."
+        "why": "schreiben memakai Dativ untuk penerima; Herr menjadi Herrn, bahkan sebelum nama keluarga."
       },
       {
         "tr": "Kemarin seorang pelanggan mengeluhkan pemasok. Rekan kami langsung menelepon balik pelanggan itu dan memberi saran.",
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren."
+        "why": "Über den Lieferanten memakai Akkusativ; den Kunden pada zurückrufen juga Akkusativ. Kedua nomina mengikuti deklinasi-n."
       },
       {
         "tr": "Perusahaan merekrut peserta magang baru.",
-        "why": "Nomina maskulin lemah memakai -(e)n pada Akkusativ, Dativ dan Genitiv tunggal, serta bentuk jamak. Herr → Herrn pada kasus selain Nominativ tunggal; jamak Herren."
+        "why": "einstellen adalah verba terpisah; objek Akkusativ einen neuen Praktikanten memakai akhiran -en."
       }
     ],
     "grammar": {
@@ -214,7 +214,7 @@ LINGUAI.addStrings("id", {
           "Je mehr ich lese, desto ich verstehe besser.",
           "Je mehr lese ich, desto besser verstehe ich."
         ],
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut. Bentuk rujukan: Je mehr ich lese, desto besser verstehe ich.."
+        "why": "Pada je lebih banyak (mehr), lese berada di akhir klausa. Desto besser mengisi posisi pertama klausa utama, disusul verstehe."
       },
       {
         "q": "Bagaimana mengatakan semakin cepat, semakin baik?",
@@ -223,22 +223,22 @@ LINGUAI.addStrings("id", {
           "Je früher, so besser.",
           "Desto früher, je besser."
         ],
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut. Bentuk rujukan: Je früher, desto besser.."
+        "why": "Je früher, desto besser adalah bentuk elipsis yang tetap menunjukkan hubungan proporsional tanpa verba eksplisit."
       },
       {
         "q": "Lengkapi: Je länger man wartet, ___ teurer wird es.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut. Bentuk rujukan: desto."
+        "why": "desto atau umso mengawali klausa hasil sesudah je. Teurer adalah komparatif dari teuer."
       },
       {
         "q": "Lengkapi: Je mehr Autos fahren, desto schlechter ___ die Luft. (menjadi)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut. Bentuk rujukan: wird."
+        "why": "die Luft tunggal dan werden dalam arti menjadi: wird. Desto schlechter mendahului verba finit."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Semakin sedikit energi yang kita gunakan, semakin baik bagi iklim.",
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut. Bentuk rujukan: verbrauchen · ist."
+        "why": "verbrauchen di akhir klausa je; ist segera mengikuti desto besser. Weniger adalah komparatif dari wenig."
       },
       {
         "q": "Pasangkan verba dengan artinya.",
@@ -252,19 +252,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Semakin banyak kita mendaur ulang, semakin sedikit sampah.",
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut. Bentuk rujukan: Je mehr wir recyceln, desto weniger Müll gibt es."
+        "why": "je mehr wir recyceln adalah klausa dengan verba akhir; desto weniger Müll mengisi posisi pertama sehingga gibt menyusul."
       },
       {
         "q": "Terjemahkan dengan man: Semakin lama menunggu, semakin mahal jadinya.",
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut. Bentuk rujukan: Je länger man wartet, desto teurer wird es."
+        "why": "man memakai orang ketiga tunggal: wartet. Desto teurer wird es menyatakan bahwa biaya bertambah bersama waktu tunggu."
       },
       {
         "tr": "Semakin banyak orang bersepeda, semakin bersih udara kota. Mereka juga menghemat uang.",
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut."
+        "why": "Je mehr Menschen ... fahren, desto sauberer wird die Luft. Sauberer adalah komparatif dari sauber; außerdem menambahkan alasan lain."
       },
       {
         "tr": "Semakin cepat kita menghemat energi, semakin baik bagi lingkungan.",
-        "why": "je + komparatif ... verba akhir, desto/umso + komparatif ... verba finit langsung setelah unsur pembanding. immer + komparatif menyatakan tren berlanjut."
+        "why": "Je früher ... sparen, desto besser ist es ...; ist mengikuti unsur komparatif desto besser."
       }
     ],
     "grammar": {
@@ -372,22 +372,22 @@ LINGUAI.addStrings("id", {
           "Einerseits es ist praktisch, andererseits es ist teuer.",
           "Einerseits ist es praktisch, andererseits es ist teuer."
         ],
-        "why": "einerseits/andererseits mengisi posisi pertama jika di depan; verba finit mengikuti. zwar ... aber mengakui fakta lalu menyanggah. Gunakan würde, wäre, sollte untuk memperhalus sikap. Bentuk rujukan: Einerseits ist es praktisch, andererseits ist es teuer.."
+        "why": "Einerseits dan andererseits masing-masing menempati posisi pertama, sehingga ist muncul sebelum es di kedua klausa."
       },
       {
         "q": "Lengkapi: Es ___ besser, wenn wir mehr Radwege hätten. (akan lebih baik)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "einerseits/andererseits mengisi posisi pertama jika di depan; verba finit mengikuti. zwar ... aber mengakui fakta lalu menyanggah. Gunakan würde, wäre, sollte untuk memperhalus sikap. Bentuk rujukan: wäre."
+        "why": "wäre adalah Konjunktiv II sein. Wenn wir mehr Radwege hätten mengandaikan keadaan yang belum ada."
       },
       {
         "q": "Lengkapi: Da stimme ich Ihnen ___. (saya setuju dengan Anda)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "einerseits/andererseits mengisi posisi pertama jika di depan; verba finit mengikuti. zwar ... aber mengakui fakta lalu menyanggah. Gunakan würde, wäre, sollte untuk memperhalus sikap. Bentuk rujukan: zu."
+        "why": "zustimmen terpisah dalam klausa utama: ich stimme Ihnen zu. Ihnen adalah Dativ formal."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Teknologinya memang mahal, tetapi menghemat waktu.",
-        "why": "einerseits/andererseits mengisi posisi pertama jika di depan; verba finit mengikuti. zwar ... aber mengakui fakta lalu menyanggah. Gunakan würde, wäre, sollte untuk memperhalus sikap. Bentuk rujukan: Zwar · aber."
+        "why": "Zwar mengakui teknologi mahal; aber memperkenalkan keuntungan. Ist langsung mengikuti zwar, sedangkan sie spart mempertahankan subjek sebelum verba setelah aber."
       },
       {
         "q": "Pasangkan ungkapan dengan artinya.",
@@ -401,7 +401,7 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Menurut saya kelebihannya lebih besar daripada kekurangannya.",
-        "why": "einerseits/andererseits mengisi posisi pertama jika di depan; verba finit mengikuti. zwar ... aber mengakui fakta lalu menyanggah. Gunakan würde, wäre, sollte untuk memperhalus sikap. Bentuk rujukan: Ich würde sagen, dass die Vorteile überwiegen."
+        "why": "würde sagen memperhalus pendapat; pada klausa dass, überwiegen berada di akhir."
       },
       {
         "q": "Rekan kerja menanyakan pendapatmu tentang bekerja dari rumah.",
@@ -432,15 +432,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Menurut saya kota sebaiknya berinvestasi lebih banyak.",
-        "why": "einerseits/andererseits mengisi posisi pertama jika di depan; verba finit mengikuti. zwar ... aber mengakui fakta lalu menyanggah. Gunakan würde, wäre, sollte untuk memperhalus sikap. Bentuk rujukan: Meiner Meinung nach sollte die Stadt mehr investieren."
+        "why": "Meiner Meinung nach mengisi posisi pertama; sollte mengikuti langsung sebelum subjek die Stadt. Investieren tetap infinitif."
       },
       {
         "tr": "Di satu sisi saya memahami argumen pihak yang menentang, di sisi lain saya yakin kita harus bertindak. Menunggu lebih lama adalah kesalahan.",
-        "why": "einerseits/andererseits mengisi posisi pertama jika di depan; verba finit mengikuti. zwar ... aber mengakui fakta lalu menyanggah. Gunakan würde, wäre, sollte untuk memperhalus sikap."
+        "why": "einerseits/andererseits membandingkan pandangan. Dass wir handeln müssen memakai verba modal di akhir. Es wäre ein Fehler memperhalus peringatan."
       },
       {
         "tr": "Menurut saya kelebihannya lebih besar daripada kekurangannya, meskipun ada beberapa kelemahan.",
-        "why": "einerseits/andererseits mengisi posisi pertama jika di depan; verba finit mengikuti. zwar ... aber mengakui fakta lalu menyanggah. Gunakan würde, wäre, sollte untuk memperhalus sikap."
+        "why": "überwiegen berarti lebih dominan; auch wenn memperkenalkan keberatan yang tidak membatalkan pendapat."
       }
     ],
     "grammar": {
@@ -530,37 +530,37 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan kommen dalam Konjunktiv II lampau untuk semua persona.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding."
+        "why": "kommen memakai sein, sehingga Konjunktiv II lampau dibentuk dengan wäre sesuai persona + gekommen."
       },
       {
         "q": "Lengkapi: Wir ___ gern länger geblieben. (kami ingin tinggal lebih lama)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: wären."
+        "why": "bleiben memakai sein; wir → wären. Geblieben adalah Partizip II yang tetap."
       },
       {
         "q": "Isi modal: Du hättest mich anrufen ___. (kamu seharusnya menelepon)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: sollen."
+        "why": "sollen menunjukkan kewajiban yang tidak dipenuhi; anrufen sollen adalah dua infinitif setelah hättest."
       },
       {
         "q": "Lengkapi: Wir gehen spazieren, es sei denn, es ___. (regnen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: regnet."
+        "why": "es sei denn memperkenalkan pengecualian. Es adalah subjek tunggal sehingga regnet."
       },
       {
         "q": "Lengkapi: Die Brücke ist 1990 gebaut ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: worden."
+        "why": "ist gebaut worden membentuk pasif Perfekt, bukan gebaut geworden."
       },
       {
         "q": "Lengkapi: Ich habe gestern mit dem ___ gesprochen. (der Kunde)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: Kunden."
+        "why": "mit mengambil Dativ, dan Kunde mengikuti deklinasi-n: dem Kunden."
       },
       {
         "q": "Lengkapi: Je mehr ich lerne, ___ besser verstehe ich.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: desto."
+        "why": "desto mengawali klausa hasil; besser diikuti verba verstehe karena unsur komparatif menempati posisi pertama."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -569,7 +569,7 @@ LINGUAI.addStrings("id", {
           "Er tut so, als ob er wüsste nichts.",
           "Er tut so, als er nichts wüsste."
         ],
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: Er tut so, als ob er nichts wüsste.."
+        "why": "als ob mengirim wüsste ke akhir; wüsste adalah Konjunktiv II dari wissen."
       },
       {
         "q": "Bagaimana mengatakan masalah itu harus diselesaikan?",
@@ -578,20 +578,20 @@ LINGUAI.addStrings("id", {
           "Das Problem muss lösen werden.",
           "Das Problem muss gelöst worden."
         ],
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: Das Problem muss gelöst werden.."
+        "why": "muss + gelöst + werden membentuk pasif dengan modal, infinitif werden di akhir."
       },
       {
         "q": "Lengkapi tanpa wenn.",
         "tr": "Seandainya punya lebih banyak waktu, saya akan ikut.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: gehabt · wäre."
+        "why": "Hätte mengawali kondisi tanpa wenn; gehabt merupakan Partizip II haben. Mitkommen memakai sein, jadi wäre ich mitgekommen."
       },
       {
         "q": "Terjemahkan: Kami sebenarnya bisa berangkat lebih awal.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding. Bentuk rujukan: Wir hätten früher losfahren können."
+        "why": "hätten + losfahren + können menyatakan kesempatan berangkat lebih awal yang tidak dimanfaatkan."
       },
       {
         "tr": "Di satu sisi kota itu mahal, di sisi lain ada banyak pekerjaan di sana.",
-        "why": "Periksa verba bantu, bentuk pengandaian, pasif worden/werden, akhiran nomina lemah dan urutan klausa pembanding."
+        "why": "einerseits/andererseits menyeimbangkan dua penilaian; setelah andererseits, gibt langsung mengikuti lalu es."
       }
     ]
   }

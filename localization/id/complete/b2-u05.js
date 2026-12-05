@@ -40,7 +40,7 @@ LINGUAI.addStrings("id", {
           "Sie sagte, sie wäre krank gewesen.",
           "Sie sagte, sie seien krank."
         ],
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden. Bentuk rujukan: Sie sagte, sie sei krank.."
+        "why": "Sie sei krank memakai Konjunktiv I sein untuk laporan gaya berita, tanpa mengubah waktu keadaan yang dilaporkan."
       },
       {
         "q": "Apa Konjunktiv I haben pada orang ketiga tunggal?",
@@ -49,7 +49,7 @@ LINGUAI.addStrings("id", {
           "er hat",
           "er hatte"
         ],
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden. Bentuk rujukan: er habe."
+        "why": "Konjunktiv I haben untuk er adalah habe. Hat adalah Indikativ, hatte adalah Präteritum."
       },
       {
         "q": "Lengkapi gaya berita dengan bentuk pengganti Konjunktiv I: Sie sagten, sie ___ keine Zeit.",
@@ -58,22 +58,22 @@ LINGUAI.addStrings("id", {
           "haben",
           "hatten"
         ],
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden. Bentuk rujukan: hätten."
+        "why": "sie haben dalam Konjunktiv I sama bentuknya dengan Indikativ; gunakan bentuk pengganti hätten untuk menandai laporan."
       },
       {
         "q": "Lengkapi: Der Minister sagte, er ___ zufrieden.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden. Bentuk rujukan: sei."
+        "why": "sei ialah Konjunktiv I sein untuk er. Ia melaporkan keadaan zufrieden tanpa menegaskan klaim sebagai fakta sendiri."
       },
       {
         "q": "Lengkapi: Die Zeugin erklärte, sie ___ nichts gesehen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden. Bentuk rujukan: habe."
+        "why": "habe + gesehen menyatakan kejadian sebelumnya dalam Konjunktiv I. Sie merujuk saksi perempuan tunggal."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Dia mengklaim tidak tahu apa pun tentang hal itu.",
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden. Bentuk rujukan: wisse · nichts."
+        "why": "wisse ialah Konjunktiv I wissen. Von nichts wissen berarti tidak mengetahui apa pun tentang sesuatu."
       },
       {
         "q": "Pasangkan verba dengan artinya.",
@@ -87,19 +87,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Menurut polisi, pengemudi itu dilaporkan melaju terlalu cepat.",
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden. Bentuk rujukan: Laut Polizei sei der Fahrer zu schnell gefahren."
+        "why": "Laut Polizei menempati posisi pertama; sei adalah verba finit dalam Konjunktiv I, gefahren menutup kelompok verba."
       },
       {
         "q": "Terjemahkan untuk artikel berita: Juru bicara mengatakan perusahaan tidak akan memangkas pekerjaan. (Stellen streichen)",
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden. Bentuk rujukan: Der Sprecher sagte, die Firma werde keine Stellen streichen."
+        "why": "werde + streichen membentuk laporan masa depan. Keine Stellen streichen berarti tidak memangkas posisi pekerjaan."
       },
       {
         "tr": "Polisi mengatakan kecelakaan itu terjadi sekitar pukul delapan. Seorang saksi melaporkan pengemudi tidak mengerem.",
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden."
+        "why": "sei ... passiert dan habe ... gebremst memakai Konjunktiv I dengan verba bantu sesuai Perfekt. Gegen acht Uhr berarti sekitar pukul delapan."
       },
       {
-        "tr": "Juru bicara perempuan menyatakan bahwa masalah itu sejak saat itu telah diselesaikan.",
-        "why": "Konjunktiv I lazim pada laporan formal: er sei, er habe, er werde, er könne. Jika bentuk sama dengan Indikativ, Konjunktiv II dapat menjadi pengganti: sie hätten, sie würden."
+        "tr": "Juru bicara perempuan menyatakan bahwa masalah itu sekarang sudah terselesaikan.",
+        "why": "sei inzwischen gelöst melaporkan keadaan hasil: masalah itu sekarang sudah terselesaikan."
       }
     ],
     "grammar": {
@@ -229,7 +229,7 @@ LINGUAI.addStrings("id", {
           "Er sagte, ich komme am nächsten Tag.",
           "Er sagte, er kam am nächsten Tag."
         ],
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: Er sagte, er komme am nächsten Tag.."
+        "why": "Ich berubah menjadi er, morgen menjadi am nächsten Tag jika perspektif waktu bergeser; komme adalah Konjunktiv I kommen."
       },
       {
         "q": "Beberapa hari kemudian, di kota lain, kamu melaporkan ucapan seorang perempuan: Ich war gestern hier. Kalimat mana yang tepat?",
@@ -238,7 +238,7 @@ LINGUAI.addStrings("id", {
           "Sie sagte, sie war gestern hier.",
           "Sie sagte, sie sei am Tag davor hier."
         ],
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: Sie sagte, sie sei am Tag davor dort gewesen.."
+        "why": "Ich menjadi sie; gestern menjadi am Tag davor, hier menjadi dort. Sei ... gewesen melaporkan keadaan sebelumnya."
       },
       {
         "q": "Bagaimana melaporkan ucapan seorang laki-laki: Das ist mein Auto?",
@@ -247,22 +247,22 @@ LINGUAI.addStrings("id", {
           "Er sagte, das sei mein Auto.",
           "Er sagte, das ist sein Auto sei."
         ],
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: Er sagte, das sei sein Auto.."
+        "why": "mein menjadi sein karena pemiliknya laki-laki yang dilaporkan; sei adalah Konjunktiv I sein."
       },
       {
         "q": "Ich kenne ihn nicht. → Sie sagte, sie ___ ihn nicht.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: kenne."
+        "why": "kenne adalah Konjunktiv I kennen untuk sie tunggal. Ihn tetap objek Akkusativ maskulin."
       },
       {
         "q": "Dilaporkan beberapa hari kemudian: Wir haben heute keine Zeit. → Sie sagten, sie ___ an diesem Tag keine Zeit.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: hätten."
+        "why": "heute menjadi an diesem Tag jika waktu pelaporan berubah; hätten menggantikan bentuk jamak haben yang sama dengan Indikativ."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Ich werde nächste Woche anrufen. → Dia mengatakan akan menelepon pada minggu berikutnya.",
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: werde · anrufen."
+        "why": "werde adalah Konjunktiv I werden; anrufen tetap infinitif. Nächste Woche berubah menjadi in der folgenden Woche."
       },
       {
         "q": "Kalimat mana saja yang melaporkan Ich bin müde dari seorang perempuan dengan benar dalam gaya berita?",
@@ -272,24 +272,24 @@ LINGUAI.addStrings("id", {
           "Sie sagte, ich sei müde.",
           "Sie sagte, dass sie sei müde."
         ],
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: Sie sagte, sie sei müde.; Sie sagte, dass sie müde sei.."
+        "why": "Tanpa dass, sei berada di posisi kedua pada klausa laporan. Dengan dass, sei di akhir. Keduanya menggunakan Konjunktiv I."
       },
       {
         "q": "Susun kata-kata.",
         "tr": "Dia mengatakan bahwa dia berada di sana sehari sebelumnya.",
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: Sie sagte, sie sei am Tag davor dort gewesen."
+        "why": "sei ... gewesen menunjukkan keadaan sebelumnya. Am Tag davor dan dort menyesuaikan penunjuk waktu serta tempat."
       },
       {
         "q": "Terjemahkan dalam gaya berita: Dia mengatakan bahwa dia telah menonton film itu sehari sebelumnya.",
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen. Bentuk rujukan: Er sagte, er habe den Film am Tag davor gesehen."
+        "why": "habe ... gesehen melaporkan kejadian sebelum ucapan. Am Vortag atau am Tag davor berarti sehari sebelumnya."
       },
       {
-        "tr": "Dalam konferensi pers, wali kota mengumumkan bahwa jembatan akan dibuka kembali pada Senin berikutnya. Dia meyakinkan semua orang bahwa semua pekerjaan sejak saat itu telah selesai.",
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen."
+        "tr": "Dalam konferensi pers, wali kota mengumumkan bahwa jembatan akan dibuka kembali pada Senin berikutnya. Ia meyakinkan bahwa semua pekerjaan kini sudah selesai.",
+        "why": "werde ... geöffnet melaporkan pasif yang akan terjadi. Alle Arbeiten seien ... abgeschlossen menggambarkan keadaan pekerjaan yang kini selesai."
       },
       {
         "tr": "Menteri meyakinkan kami bahwa ia tidak mengetahui apa pun tentang masalah itu.",
-        "why": "Sesuaikan pronomina dan penunjuk waktu/tempat dengan perspektif pelapor. Konjunktiv I kini: er komme; kejadian sebelumnya: er sei gekommen/er habe gesehen; masa depan: er werde kommen."
+        "why": "habe ... gewusst melaporkan keadaan pengetahuan sebelumnya; nichts von dem Problem wissen berarti sama sekali tidak mengetahui masalah itu."
       }
     ],
     "grammar": {
@@ -401,7 +401,7 @@ LINGUAI.addStrings("id", {
           "Er fragte, dass ich Zeit hätte.",
           "Er fragte, ob hätte ich Zeit."
         ],
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif. Bentuk rujukan: Er fragte, ob ich Zeit hätte.."
+        "why": "Hast du Zeit? adalah pertanyaan ya/tidak sehingga memakai ob. Du menjadi ich; hätte berada di akhir."
       },
       {
         "q": "Bagaimana melaporkan Warte hier! yang dikatakan seorang perempuan kepada saya?",
@@ -410,7 +410,7 @@ LINGUAI.addStrings("id", {
           "Sie sagte, ich warte hier.",
           "Sie sagte, warte ich hier."
         ],
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif. Bentuk rujukan: Sie sagte, ich solle hier warten.."
+        "why": "Perintah Warte hier! dilaporkan dengan ich solle ... warten. Sollen menyampaikan permintaan/perintah narasumber."
       },
       {
         "q": "Bagaimana melaporkan Wann fährt der Zug? yang ditanyakan seorang perempuan?",
@@ -419,22 +419,22 @@ LINGUAI.addStrings("id", {
           "Sie fragte, wann fährt der Zug.",
           "Sie fragte, ob wann der Zug fahre."
         ],
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif. Bentuk rujukan: Sie fragte, wann der Zug fahre.."
+        "why": "Pertanyaan terbuka mempertahankan wann; fahre adalah Konjunktiv I fahren dan berada di akhir klausa."
       },
       {
         "q": "Lengkapi: Er fragte, ___ ich mitkommen wolle.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif. Bentuk rujukan: ob."
+        "why": "ob memperkenalkan pertanyaan ya/tidak tidak langsung; wolle adalah Konjunktiv I wollen."
       },
       {
         "q": "Lengkapi: Der Arzt sagte, ich ___ mehr schlafen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif. Bentuk rujukan: solle."
+        "why": "solle ialah Konjunktiv I sollen untuk ich; bentuk ini melaporkan instruksi dokter, bukan pendapat pelapor sendiri."
       },
       {
         "q": "Lengkapi kalimat.",
-        "tr": "Please call me! (Tolong telepon saya!) → Dia meminta saya meneleponnya.",
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif. Bentuk rujukan: bat · anzurufen."
+        "tr": "“Tolong telepon saya!” → Dia meminta saya meneleponnya.",
+        "why": "bitten berubah menjadi bat dalam Präteritum. Objek mich dan ihn anzurufen: zu berada di dalam verba terpisah anrufen."
       },
       {
         "q": "Pasangkan verba dengan artinya.",
@@ -448,19 +448,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Dia ingin tahu apakah saya punya waktu besok.",
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif. Bentuk rujukan: Sie wollte wissen, ob ich morgen Zeit hätte."
+        "why": "wissen wollen diikuti ob pada pertanyaan ya/tidak. Hätte diletakkan di akhir klausa ob."
       },
       {
         "q": "Terjemahkan: Dia bertanya kepada saya di mana saya tinggal.",
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif. Bentuk rujukan: Sie fragte mich, wo ich wohne."
+        "why": "wo mempertahankan kata tanya tempat; wohne berada di akhir klausa. Sie fragte mich menyatakan bahwa saya orang yang ditanya."
       },
       {
         "tr": "Polisi bertanya apakah saya melihat kecelakaan itu. Kemudian dia meminta saya menunjukkan kartu identitas.",
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif."
+        "why": "ob ... gesehen hätte melaporkan pertanyaan tertutup. Auffordern memakai objek mich dan zu zeigen untuk instruksi menunjukkan identitas."
       },
       {
         "tr": "Dia meminta saya segera meneleponnya kembali.",
-        "why": "Pertanyaan ya/tidak → ob; pertanyaan terbuka → kata tanya + verba akhir. Perintah dapat dilaporkan dengan solle/sollte; permintaan: jemanden bitten, ... zu + infinitif."
+        "why": "bat mich adalah Präteritum bitten dengan objek Akkusativ; zurückzurufen memasukkan zu di antara zurück dan rufen."
       }
     ],
     "grammar": {
@@ -547,17 +547,17 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Sie sagte, sie ___ keine Zeit.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung. Bentuk rujukan: habe."
+        "why": "habe adalah Konjunktiv I haben untuk sie tunggal dan menandai laporan gaya berita."
       },
       {
         "q": "Lengkapi: Er erklärte, er ___ am Vortag in Berlin gewesen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung. Bentuk rujukan: sei."
+        "why": "sei ... gewesen melaporkan keadaan lampau; am Vortag menyesuaikan waktu relatif ke hari sebelum ucapan."
       },
       {
         "q": "Lengkapi: Sie fragte, ___ ich Hunger hätte.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung. Bentuk rujukan: ob."
+        "why": "ob membuka pertanyaan ya/tidak tidak langsung; hätte ditempatkan di akhir."
       },
       {
         "q": "Apa Konjunktiv I können pada orang ketiga tunggal?",
@@ -566,7 +566,7 @@ LINGUAI.addStrings("id", {
           "er kann",
           "er könnte"
         ],
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung. Bentuk rujukan: er könne."
+        "why": "er könne adalah Konjunktiv I können, berbeda dari kann (Indikativ) dan könnte (Konjunktiv II)."
       },
       {
         "q": "Bagaimana melaporkan Bring mir das Buch! yang dikatakan seorang laki-laki kepada saya?",
@@ -575,7 +575,7 @@ LINGUAI.addStrings("id", {
           "Er sagte, ich bringe ihm das Buch.",
           "Er sagte, bring ihm das Buch."
         ],
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung. Bentuk rujukan: Er sagte, ich solle ihm das Buch bringen.."
+        "why": "mir dari ucapan langsung merujuk laki-laki yang memerintah, sehingga berubah menjadi ihm. Ich solle menyampaikan perintah."
       },
       {
         "q": "Lengkapi gaya berita dengan bentuk pengganti Konjunktiv I: Die Kinder sagten, sie ___ Hunger.",
@@ -584,7 +584,7 @@ LINGUAI.addStrings("id", {
           "haben",
           "habe"
         ],
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung. Bentuk rujukan: hätten."
+        "why": "sie haben sama bentuknya pada Indikativ dan Konjunktiv I jamak, sehingga hätten menandai laporan dengan jelas."
       },
       {
         "q": "Kalimat mana saja yang melaporkan Ich kann nicht kommen dari seorang laki-laki dengan benar dalam gaya berita?",
@@ -594,20 +594,20 @@ LINGUAI.addStrings("id", {
           "Er sagte, er kann nicht kommen könne.",
           "Er sagte, ich könne nicht kommen."
         ],
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung. Bentuk rujukan: Er sagte, er könne nicht kommen.; Er sagte, dass er nicht kommen könne.."
+        "why": "er könne berada di posisi kedua dalam laporan tanpa dass; pada klausa dass, könne di akhir. Keduanya gaya berita."
       },
       {
         "q": "Lengkapi kalimat.",
-        "tr": "I sent the letter yesterday. (Saya mengirim surat kemarin.) → Dia mengatakan telah mengirim surat itu sehari sebelumnya.",
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung. Bentuk rujukan: habe · geschickt."
+        "tr": "“Saya mengirim surat itu kemarin.” → Dia mengatakan bahwa ia telah mengirim surat itu sehari sebelumnya.",
+        "why": "habe + geschickt melaporkan pengiriman yang telah terjadi; am Tag davor menggantikan gestern."
       },
       {
         "tr": "Juru bicara perusahaan menyatakan bahwa para pelanggan segera diberi tahu. Ketika ditanya apakah ada masalah lain, dia menjawab belum bisa mengatakannya.",
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung."
+        "why": "man habe ... informiert melaporkan tindakan sebelumnya, ob ... gebe melaporkan pertanyaan, dan könne melaporkan jawaban narasumber."
       },
       {
         "tr": "Saksi mengatakan belum pernah melihat laki-laki itu sebelumnya.",
-        "why": "Periksa bentuk Konjunktiv I atau penggantinya, perubahan waktu/tempat/persona, dan posisi verba pada pertanyaan atau perintah tidak langsung."
+        "why": "habe ... gesehen adalah Konjunktiv I Perfekt; nie zuvor berarti tidak pernah sebelumnya."
       }
     ]
   }
