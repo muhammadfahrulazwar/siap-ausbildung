@@ -19,3 +19,9 @@ Status: preview; not a fully localized B2 course.
 - Linguistic accuracy review; translation of full theory/dialogs/exercises and full original interface. Only title/vocabulary coverage is complete.
 - Full placement test, original B2 four-module simulation, professional language expansion and final UX.
 - Existing course and data licenses retained. No server, no account or external API.
+
+## Practice update (V3)
+- Added a 24-item conservative placement diagnostic (6 per level), six vocational roleplay/email tasks, and a short original B2 four-skill practice pack: 2 reading texts, 2 listening scripts, 12 comprehension questions, 2 writing prompts, and 2 speaking prompts with self-assessment. Listening uses available German recordings or device TTS; not official exam audio. No automatic writing/speech assessment.
+- Added validated local placement results and rubrics to existing backup schema; added speaking practice timer and offline shell resources.
+- Executed JavaScript syntax, dataset shape, placement recommendation, backup validation, cache inclusion checks in isolated JavaScript. Added unit and Chromium mobile-viewport tests for CI; execution results pending at commit time.
+- Full translation of the original lesson theories, dialogues, exercises and complete B2 exam simulation remain unfinished. Prior CI lint fix passed lint and upstream unit/coverage gates; browser gates were still running when this batch began.

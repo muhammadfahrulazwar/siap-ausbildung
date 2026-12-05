@@ -7,12 +7,13 @@ const STORAGE="siap-ausbildung.preview.v1";
 const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x]);
 const plain=v=>String(v??"").replace(/<[^>]*>/g,"");
 const validId=s=>typeof s==="string"&&/^[a-z0-9:-]{1,100}$/.test(s);
-const initial=()=>({scores:{},drafts:{},level:"A1",study:SiapStudy.empty()});
+const initial=()=>({scores:{},drafts:{},level:"A1",study:SiapStudy.empty(),practice:window.SiapPractice.empty()});
 function validateState(raw){
  const result=initial();
  if(!raw||typeof raw!=="object")return result;
  if(levels.includes(raw.level))result.level=raw.level;
  result.study=SiapStudy.restore(raw.study);
+ result.practice=window.SiapPractice.restore(raw.practice);
  for(const [key,val] of Object.entries(raw.scores||{}))if(validId(key)&&val&&Number.isInteger(val.hit)&&Number.isInteger(val.total)&&val.total>0&&val.total<100&&val.hit>=0&&val.hit<=val.total)result.scores[key]={hit:val.hit,total:val.total};
  for(const [key,val] of Object.entries(raw.drafts||{}))if(validId(key)&&typeof val==="string"&&val.length<=12000)result.drafts[key]=val;
  return result;
@@ -31,16 +32,17 @@ const listen=(t,recordOnly=false,label="Dengar")=>`<button type="button" class="
 const scoreText=id=>state.scores[id]?`${state.scores[id].hit}/${state.scores[id].total} benar`:"Belum dilatih";
 const tabs=()=>`<div class="levels" role="group" aria-label="Pilih level">${levels.map(l=>`<button class="level" data-level="${l}" aria-pressed="${l===state.level}">${l}</button>`).join("")}</div>`;
 const study=SiapStudy.create({root,esc,listen,back,title,notice,tabs,save,go:setPage,rerender:()=>render(false),getState:()=>state});
-function setPage(next,id="",focus=true){page=next;currentId=id;stopAudio();render(focus);}
+const practice=window.SiapPractice.create({root,esc,listen,back,title,notice,save,go:setPage,rerender:()=>render(false),mountQuiz,getState:()=>state});
+function setPage(next,id="",focus=true){practice.stopTimer();page=next;currentId=id;stopAudio();render(focus);}
 function render(focus=true){
- document.querySelectorAll("nav [data-page]").forEach(b=>{const selected=b.dataset.page===(page==="lesson"||page==="detail"||study.supports(page)?"home":page==="read"?"reading":page==="write"?"writing":page==="sound"?"sounds":page);if(selected)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
- if(page==="home")home();else if(page==="lesson")lesson(currentId);else if(page==="detail")detail();else if(page==="reading")readingList();else if(page==="read")reading(currentId);else if(page==="writing")writingList();else if(page==="write")write(currentId);else if(page==="sounds")soundList();else if(page==="sound")sound(currentId);else if(study.supports(page))study.render(page,currentId);else progress();
+ document.querySelectorAll("nav [data-page]").forEach(b=>{const selected=b.dataset.page===(page==="lesson"||page==="detail"||study.supports(page)||practice.supports(page)?"home":page==="read"?"reading":page==="write"?"writing":page==="sound"?"sounds":page);if(selected)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+ if(page==="home")home();else if(page==="lesson")lesson(currentId);else if(page==="detail")detail();else if(page==="reading")readingList();else if(page==="read")reading(currentId);else if(page==="writing")writingList();else if(page==="write")write(currentId);else if(page==="sounds")soundList();else if(page==="sound")sound(currentId);else if(study.supports(page))study.render(page,currentId);else if(practice.supports(page))practice.render(page,currentId);else progress();
  if(focus){root.focus({preventScroll:true});window.scrollTo(0,0);}
 }
 function home(){
  const ls=lessons.filter(l=>l.level===state.level);const done=ls.filter(l=>state.scores["lesson:"+l.id]?.hit>=Math.ceil(l.questions.length*.7)).length;
  const lv=strings["level:"+state.level];
- root.innerHTML=title("Belajar bahasa Jerman","A1–B2 · Siap Ausbildung")+study.summary()+tabs()+`<section class="hero"><h2>${esc(lv?.name||state.level)}</h2><p>${esc(lv?.desc||"")}</p><p>${done}/${ls.length} latihan pengantar tuntas (minimal 70%).</p><progress value="${done}" max="${ls.length||1}"></progress></section><h2>Materi pengantar ${state.level}</h2><p class="muted small">Pratinjau: teori dan latihan lengkap belum seluruhnya diterjemahkan.</p>${ls.map(l=>`<article class="card item"><div><strong>${esc(l.title)}</strong><br><small>${esc(scoreText("lesson:"+l.id))}</small></div><button class="primary" data-open="lesson" data-id="${l.id}">Mulai</button></article>`).join("")}${state.level==="A1"?'<article class="card"><h2>Pelajaran asli: sapaan dan kopi</h2><p>Terjemahan rinci dari pelajaran pertama Deutsch lernen, dengan contoh dan dialog asli.</p><button class="primary" data-open="detail">Buka pelajaran</button></article>':""}<section class="card"><h2>Kursus asli lengkap</h2><p>Seluruh pelajaran dan fitur asli (bahasa pengantar Inggris dan bahasa lain) tetap tersedia secara terpisah. Progres tidak tersinkron ke pratinjau.</p><a class="button secondary" href="../index.html">Buka kursus asli</a></section>`;
+ root.innerHTML=title("Belajar bahasa Jerman","A1–B2 · Siap Ausbildung")+study.summary()+practice.summary()+tabs()+`<section class="hero"><h2>${esc(lv?.name||state.level)}</h2><p>${esc(lv?.desc||"")}</p><p>${done}/${ls.length} latihan pengantar tuntas (minimal 70%).</p><progress value="${done}" max="${ls.length||1}"></progress></section><h2>Materi pengantar ${state.level}</h2><p class="muted small">Pratinjau: teori dan latihan lengkap belum seluruhnya diterjemahkan.</p>${ls.map(l=>`<article class="card item"><div><strong>${esc(l.title)}</strong><br><small>${esc(scoreText("lesson:"+l.id))}</small></div><button class="primary" data-open="lesson" data-id="${l.id}">Mulai</button></article>`).join("")}${state.level==="A1"?'<article class="card"><h2>Pelajaran asli: sapaan dan kopi</h2><p>Terjemahan rinci dari pelajaran pertama Deutsch lernen, dengan contoh dan dialog asli.</p><button class="primary" data-open="detail">Buka pelajaran</button></article>':""}<section class="card"><h2>Kursus asli lengkap</h2><p>Seluruh pelajaran dan fitur asli (bahasa pengantar Inggris dan bahasa lain) tetap tersedia secara terpisah. Progres tidak tersinkron ke pratinjau.</p><a class="button secondary" href="../index.html">Buka kursus asli</a></section>`;
 }
 function normalize(s){return String(s??"").normalize("NFC").trim().toLocaleLowerCase("de-DE").replace(/[.!?]+$/u,"").replace(/\s+/g," ").trim();}
 function shuffledOptions(opts){
@@ -126,7 +128,7 @@ document.querySelector("nav").addEventListener("click",e=>{const b=e.target.clos
 root.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.audio!==undefined){play(b.dataset.audio,b.dataset.recordOnly==="1");return;}
- if(study.handle(b))return;
+ if(practice.handle(b)||study.handle(b))return;
  if(b.dataset.level){state.level=b.dataset.level;save();render(false);return;}
  if(b.dataset.go){setPage(b.dataset.go);return;}
  if(b.dataset.open){setPage(b.dataset.open,b.dataset.id||"");return;}

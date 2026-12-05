@@ -1,0 +1,10 @@
+import fs from "node:fs";
+import vm from "node:vm";
+import test from "node:test";
+import assert from "node:assert/strict";
+const ctx={};ctx.window=ctx;vm.createContext(ctx);
+for(const name of ["practice-data.js","practice.js"])vm.runInContext(fs.readFileSync(new URL("../../belajar/"+name,import.meta.url),"utf8"),ctx,{filename:name});
+const P=ctx.SiapPractice,D=ctx.SIAP_PRACTICE_DATA;
+test("placement coverage and conservative recommendation",()=>{assert.equal(Object.values(D.placement).flat().length,24);assert.equal(P.evaluate({}).level,"A1");assert.equal(P.recommend({A1:5,A2:4,B1:6,B2:6}),"A2");const a={};for(const l of Object.keys(D.placement))for(let i=0;i<6;i++)a[l+":"+i]=0;assert.equal(P.evaluate(a).level,"B2");});
+test("practice backup validates score ranges and rubric keys",()=>{assert.equal(P.restore({placement:{scores:{A1:9}}}).placement,null);const s=P.restore({checks:{"job:interview":[true,1,false,true,true],fake:[true]}});assert.equal(s.checks["job:interview"].filter(Boolean).length,2);assert(!s.checks.fake);});
+test("exam and scenarios contain substantive tasks",()=>{assert.equal(D.scenarios.length,6);for(const k of ["reading","listening"]){assert.equal(D.exam[k].texts.length,2);assert.equal(D.exam[k].questions.length,6);}for(const k of ["writing","speaking"])assert.equal(D.exam[k].tasks.length,2);for(const q of [...Object.values(D.placement).flat(),...D.exam.reading.questions,...D.exam.listening.questions]){assert.equal(new Set(q.opts).size,3);assert(q.opts[q.a]&&q.why);}});
