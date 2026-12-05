@@ -42,3 +42,23 @@ test("placement completes and saves recommendation; B2 and job modules accessibl
  await expect(page.getByRole("button",{name:"Putar audio"})).toHaveCount(2);
  await expect(page.locator("details[open]")).toHaveCount(0);
 });
+
+test("Ausbildung CV practice saves quiz, rubric and draft across reload",async({page})=>{
+ await page.goto("/belajar/");
+ await page.getByRole("button",{name:"Latihan Ausbildung"}).click();
+ await expect(page.locator("[data-job-summary]")).toHaveCount(18);
+ await page.locator('[data-open="job"][data-id="cv"]').click();
+ await expect(page.locator("#quiz [data-question]")).toHaveCount(4);
+ await page.locator("#practiceAnswer").fill("Schulbildung: Beispielschule");
+ for(const b of await page.locator('[data-practice-check="job:cv"]').all())await b.click();
+ for(let i=0;i<4;i++)await page.locator('[data-question="'+i+'"] [data-choice="0"]').click();
+ await expect(page.locator("#quizResult")).toContainText("4/4 benar");
+ await page.getByRole("button",{name:"Kembali",exact:false}).click();
+ await expect(page.locator('[data-job-summary="cv"]')).toContainText("Target tercapai");
+ await page.reload();
+ await page.getByRole("button",{name:"Latihan Ausbildung"}).click();
+ await expect(page.locator('[data-job-summary="cv"]')).toContainText("4/4 benar");
+ await page.locator('[data-open="job"][data-id="cv"]').click();
+ await expect(page.locator("#practiceAnswer")).toHaveValue("Schulbildung: Beispielschule");
+ await expect(page.locator('[data-practice-check="job:cv"][aria-pressed="true"]')).toHaveCount(4);
+});

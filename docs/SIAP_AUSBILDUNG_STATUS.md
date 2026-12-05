@@ -109,3 +109,9 @@ Status: preview; all 106 main lessons and 28 unit assessments now have Indonesia
 
 ## Phase 2 — A1 units 7–10 rationale review (V21, batch 7)
 - Reviewed 203 additional A1 exercise references and prompts, revised 185 rationale fields; 18 tasks retain source shape without a rationale field. All 1,358 exercises across A1–B2 have now received a first-pass rationale review. German core answers and choice order unchanged. Cache v21. Full CI and independent bilingual review remain release gates; first-pass review does not constitute independent certification.
+
+## Phase 3 — Ausbildung Preparation Center (V22)
+- Expanded the original six vocational scenarios to 18 modules across four tracks: applications/documents (5), interviews/telephone (3), workplace communication (6), vocational school/administration (4). Added CV and cover-letter practice, vacancy reading, document follow-up, strengths/examples, clarification, handover, absence communication, feedback, schedules, contract terminology and office appointments.
+- Each module includes four bilingual phrases, task, German model or reading example, Indonesian explanation, practical tips, four self-assessment criteria and four objective questions with individual feedback. Totals: 72 objective questions, 72 bilingual expressions, 72 self-check criteria. Existing scenarios and draft keys preserved. All examples are fictional and do not constitute legal, visa or employment advice.
+- Reused the quiz engine and local backup-compatible state. Track and module progress separates best quiz result from self-checks; target requires at least 3/4 correct and all four criteria marked. Free text/speech remains self-assessed; no automatic language certification. No new server or external dependencies. Cache v22.
+- Added content, progress, render, and browser persistence regression tests. V21 CI passed unit tests when checked; full V21/V22 CI and independent bilingual/device review pending.

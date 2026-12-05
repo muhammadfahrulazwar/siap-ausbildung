@@ -252,35 +252,243 @@ window.SIAP_PRACTICE_DATA = {
   },
   "scenarios": [
     {
-      "id": "interview",
-      "title": "Wawancara Ausbildung",
-      "level": "B1–B2",
-      "brief": "Jelaskan motivasi, pengalaman nyata, dan alasan memilih perusahaan. Gunakan Sie, berikan contoh spesifik, dan jangan mengarang pengalaman.",
+      "id": "vacancy",
+      "track": "application",
+      "title": "Membaca iklan lowongan",
+      "level": "A2–B1",
+      "brief": "Baca contoh iklan fiktif. Bedakan kegiatan, syarat, dan instruksi melamar; jangan menganggap persyaratan contoh berlaku untuk semua perusahaan.",
       "lines": [
         [
-          "Warum möchten Sie diese Ausbildung machen?",
-          "Mengapa Anda ingin mengikuti Ausbildung ini?"
+          "Die Ausbildung beginnt im August.",
+          "Pelatihan dimulai pada bulan Agustus."
         ],
         [
-          "Welche Erfahrungen bringen Sie mit?",
-          "Pengalaman apa yang Anda miliki?"
+          "Wir suchen motivierte Bewerberinnen und Bewerber.",
+          "Kami mencari pelamar yang termotivasi."
         ],
         [
-          "Wie gehen Sie mit Fehlern um?",
-          "Bagaimana Anda menangani kesalahan?"
+          "Zu Ihren Aufgaben gehören ...",
+          "Tugas Anda mencakup ..."
         ],
         [
-          "Was möchten Sie bei uns lernen?",
-          "Apa yang ingin Anda pelajari di tempat kami?"
+          "Bitte reichen Sie die Unterlagen bis zum ... ein.",
+          "Silakan serahkan berkas paling lambat ..."
         ]
       ],
-      "model": "Ich interessiere mich für diese Ausbildung, weil ich gern praktisch arbeite. Während eines Projekts habe ich gelernt, Aufgaben sorgfältig zu planen. Wenn mir ein Fehler passiert, frage ich nach und versuche, ihn zu korrigieren. Bei Ihnen möchte ich meine fachlichen Kenntnisse vertiefen.",
-      "task": "Jawab empat pertanyaan dengan pengalamanmu sendiri, lalu latih jawaban 60–90 detik tanpa membaca.",
+      "model": "Beispielanzeige: Ausbildung im Bereich Büromanagement. Beginn: August. Aufgaben: Termine organisieren, Anfragen beantworten und Dokumente bearbeiten. Wir wünschen uns Zuverlässigkeit und Interesse an der Arbeit im Team. Bitte senden Sie uns Ihre Bewerbung bis zum 15. Mai per E-Mail.",
+      "meaning": "Contoh: Ausbildung bidang manajemen kantor, mulai Agustus; tugas mengatur jadwal, menjawab pertanyaan, dan mengolah dokumen; perusahaan mengharapkan sikap andal dan minat kerja tim. Lamaran via email paling lambat 15 Mei (tanggal fiktif).",
+      "task": "Catat bidang, waktu mulai, tiga tugas, dua sifat yang diharapkan, tenggat dan metode pengiriman dari contoh. Tulis dua kalimat Jerman tentang kesesuaianmu.",
       "checks": [
-        "Menjawab pertanyaan secara spesifik.",
-        "Memakai contoh nyata dan register formal.",
-        "Menjelaskan motivasi serta keterampilan.",
-        "Memakai susunan kalimat yang dapat dipahami."
+        "Menemukan tugas utama.",
+        "Membedakan kriteria dan tugas.",
+        "Menemukan tenggat dan cara melamar.",
+        "Menjelaskan kesesuaian dengan jujur."
+      ],
+      "tips": [
+        "zu ... gehören berarti termasuk dalam suatu kelompok tugas.",
+        "Tanggal dan syarat pada contoh bukan lowongan aktual."
+      ],
+      "questions": [
+        {
+          "q": "Kapan Ausbildung dalam contoh dimulai?",
+          "opts": [
+            "Im August",
+            "Am 15. Mai",
+            "Im Dezember"
+          ],
+          "a": 0,
+          "why": "Beginn menunjuk waktu mulai; 15 Mei adalah tenggat lamaran fiktif."
+        },
+        {
+          "q": "Tugas yang disebut dalam iklan?",
+          "opts": [
+            "Termine organisieren",
+            "Maschinen reparieren",
+            "Patienten behandeln"
+          ],
+          "a": 0,
+          "why": "Teks menyebut pengaturan jadwal, menjawab pertanyaan, dan dokumen."
+        },
+        {
+          "q": "Zuverlässigkeit berarti ...",
+          "opts": [
+            "Keandalan",
+            "Kecepatan internet",
+            "Pengalaman wajib"
+          ],
+          "a": 0,
+          "why": "zuverlässig berarti dapat diandalkan."
+        },
+        {
+          "q": "bis zum 15. Mai berarti ...",
+          "opts": [
+            "Paling lambat 15 Mei",
+            "Mulai 15 Mei",
+            "Setiap 15 Mei"
+          ],
+          "a": 0,
+          "why": "bis zum menunjukkan batas waktu."
+        }
+      ]
+    },
+    {
+      "id": "cv",
+      "track": "application",
+      "title": "Lebenslauf — CV bahasa Jerman",
+      "level": "A2–B1",
+      "brief": "Susun CV latihan yang ringkas dan jujur. Gunakan penanda fiktif; tidak perlu memasukkan nomor identitas, alamat lengkap atau dokumen sensitif.",
+      "lines": [
+        [
+          "Schulbildung",
+          "Pendidikan sekolah"
+        ],
+        [
+          "Praktische Erfahrungen",
+          "Pengalaman praktik"
+        ],
+        [
+          "Kenntnisse und Fähigkeiten",
+          "Pengetahuan dan keterampilan"
+        ],
+        [
+          "Sprachkenntnisse",
+          "Kemampuan bahasa"
+        ]
+      ],
+      "model": "Lebenslauf\n[Name] · [E-Mail für die Bewerbung]\nSchulbildung\n[MM/JJJJ] – [MM/JJJJ]: [Schule], [Abschluss/Fachrichtung]\nPraktische Erfahrungen\n[Zeitraum]: Schulprojekt – Gestaltung eines Plakats; Planung und Überarbeitung im Team.\nKenntnisse und Fähigkeiten\n[Bildbearbeitung/Programme, nur tatsächliche Kenntnisse]\nSprachen\nIndonesisch: Muttersprache; Deutsch: [tatsächliches Niveau].",
+      "meaning": "CV contoh: identitas kontak profesional, pendidikan dan bidang, proyek sekolah dengan tindakan nyata, keterampilan perangkat lunak yang benar-benar dikuasai, serta kemampuan bahasa sesuai keadaan. Semua penanda perlu diganti dengan data nyata hanya saat menyiapkan dokumen sendiri.",
+      "task": "Buat CV latihan satu halaman dengan minimal empat bagian: kontak fiktif, pendidikan, proyek/pengalaman, keterampilan dan bahasa. Gunakan bulan/tahun yang sesuai dengan latihan.",
+      "checks": [
+        "Riwayat pendidikan dan periode konsisten.",
+        "Pengalaman menggambarkan kegiatan nyata, bukan klaim fiktif.",
+        "Keterampilan dan level bahasa akurat.",
+        "Bahasa ringkas dan format mudah dibaca."
+      ],
+      "tips": [
+        "Tulis periode terbaru lebih dahulu dalam setiap kategori jika sesuai.",
+        "Gunakan kata benda atau frasa ringkas untuk kegiatan; hindari memasukkan data sensitif ke catatan latihan."
+      ],
+      "questions": [
+        {
+          "q": "Schulbildung adalah bagian ...",
+          "opts": [
+            "Pendidikan sekolah",
+            "Riwayat kesehatan",
+            "Gaji yang diminta"
+          ],
+          "a": 0,
+          "why": "Schulbildung menjelaskan riwayat pendidikan."
+        },
+        {
+          "q": "Cara menyatakan pengalaman proyek yang konkret?",
+          "opts": [
+            "Gestaltung eines Plakats im Team",
+            "Ich kann wirklich alles",
+            "Ich war bestimmt der Beste"
+          ],
+          "a": 0,
+          "why": "Frasa pertama menyatakan tugas nyata tanpa klaim berlebihan."
+        },
+        {
+          "q": "Apa arti Sprachkenntnisse?",
+          "opts": [
+            "Kemampuan bahasa",
+            "Alamat rumah",
+            "Daftar referensi"
+          ],
+          "a": 0,
+          "why": "Sprachkenntnisse menyatakan penguasaan bahasa."
+        },
+        {
+          "q": "Level bahasa yang sebaiknya ditulis?",
+          "opts": [
+            "Level yang benar-benar dapat dipertanggungjawabkan",
+            "B2 meskipun belum menguasainya",
+            "Selalu C2"
+          ],
+          "a": 0,
+          "why": "CV harus sesuai kemampuan nyata."
+        }
+      ]
+    },
+    {
+      "id": "cover-letter",
+      "track": "application",
+      "title": "Anschreiben — surat lamaran",
+      "level": "B1–B2",
+      "brief": "Buat surat yang menjelaskan alasan memilih posisi, bukti kemampuan dan minat belajar. Jangan menyalin pengalaman contoh sebagai pengalaman pribadi.",
+      "lines": [
+        [
+          "Mit großem Interesse habe ich Ihre Ausschreibung gelesen.",
+          "Saya membaca iklan Anda dengan penuh minat."
+        ],
+        [
+          "Ich bewerbe mich um einen Ausbildungsplatz als ...",
+          "Saya melamar posisi Ausbildung sebagai ..."
+        ],
+        [
+          "Dabei habe ich gelernt, ...",
+          "Dalam proses tersebut saya belajar ..."
+        ],
+        [
+          "Über eine Einladung zum Gespräch würde ich mich freuen.",
+          "Saya akan senang menerima undangan wawancara."
+        ]
+      ],
+      "model": "Sehr geehrte Damen und Herren,\n\nmit großem Interesse habe ich Ihre Ausschreibung gelesen. Ich bewerbe mich um einen Ausbildungsplatz in Ihrem Unternehmen, weil mich die Verbindung von praktischer Arbeit und fachlichem Lernen interessiert.\n\nIn einem Schulprojekt habe ich Aufgaben geplant, Entwürfe überarbeitet und mit anderen zusammengearbeitet. Dabei habe ich gelernt, Rückmeldungen sorgfältig umzusetzen. Diese Erfahrung möchte ich bei Ihnen weiterentwickeln.\n\nÜber eine Einladung zum Vorstellungsgespräch würde ich mich sehr freuen.\n\nMit freundlichen Grüßen\n[Name]",
+      "meaning": "Surat menyatakan posisi dan alasan melamar, memberi contoh proyek sekolah, menjelaskan pembelajaran dari pengalaman tersebut dan menutup dengan harapan wawancara secara sopan.",
+      "task": "Tulis 120–160 kata Jerman untuk posisi yang kamu pilih. Sebut alasan spesifik terkait iklan fiktif, satu contoh pengalaman, keterampilan yang ingin dikembangkan, dan penutup.",
+      "checks": [
+        "Posisi dan motivasi spesifik.",
+        "Contoh pengalaman relevan dan jujur.",
+        "Kalimat dengan weil/dabei dapat dipahami.",
+        "Pembuka dan penutup formal."
+      ],
+      "tips": [
+        "um + Akkusativ mengikuti sich bewerben um.",
+        "Setelah weil, verba finit berada di akhir; setelah Dabei, verba finit langsung mengikuti."
+      ],
+      "questions": [
+        {
+          "q": "Lengkapi: Ich bewerbe mich ___ einen Ausbildungsplatz.",
+          "opts": [
+            "um",
+            "mit",
+            "aus"
+          ],
+          "a": 0,
+          "why": "sich bewerben um mengambil Akkusativ."
+        },
+        {
+          "q": "Kalimat dengan weil yang benar?",
+          "opts": [
+            "Ich bewerbe mich, weil ich gern im Team arbeite.",
+            "Ich bewerbe mich, weil ich arbeite gern im Team.",
+            "Ich bewerbe mich, weil arbeite ich gern im Team."
+          ],
+          "a": 0,
+          "why": "weil memindahkan verba finit ke akhir."
+        },
+        {
+          "q": "Kalimat yang menunjukkan bukti pengalaman?",
+          "opts": [
+            "In einem Schulprojekt habe ich Entwürfe überarbeitet.",
+            "Ich bin einfach perfekt.",
+            "Alle Unternehmen müssen mich nehmen."
+          ],
+          "a": 0,
+          "why": "Contoh tugas spesifik lebih informatif daripada klaim umum."
+        },
+        {
+          "q": "Penutup yang sesuai?",
+          "opts": [
+            "Über eine Einladung zum Gespräch würde ich mich freuen.",
+            "Ich verlange sofort eine Stelle.",
+            "Du musst mir schreiben."
+          ],
+          "a": 0,
+          "why": "würde mich freuen menyampaikan harapan sopan."
+        }
       ]
     },
     {
@@ -313,38 +521,294 @@ window.SIAP_PRACTICE_DATA = {
         "Motivasi terkait posisi yang dilamar.",
         "Lampiran disebutkan sesuai konteks.",
         "Penutup dan ejaan sopan."
+      ],
+      "track": "application",
+      "meaning": "Email tersebut menyatakan minat pada lowongan, menjelaskan alasan memilih perpaduan teori dan praktik, menyebut CV terlampir, serta meminta kesempatan berbicara dengan sopan.",
+      "tips": [
+        "Betreff harus menyebut posisi dan, jika ada, kode lowongan.",
+        "Setelah sapaan yang diakhiri koma, awal kalimat berikutnya biasanya huruf kecil kecuali kata yang wajib kapital."
+      ],
+      "questions": [
+        {
+          "q": "Subjek email yang paling spesifik?",
+          "opts": [
+            "Bewerbung um einen Ausbildungsplatz als Mediengestalter/in",
+            "Hallo, ich brauche Arbeit",
+            "Meine Dokumente"
+          ],
+          "a": 0,
+          "why": "Subjek menyebut tujuan lamaran dan posisi; sesuaikan nama jabatan dengan lowongan."
+        },
+        {
+          "q": "Lengkapi: Anbei sende ich ___ meinen Lebenslauf.",
+          "opts": [
+            "Ihnen",
+            "Sie",
+            "Ihr"
+          ],
+          "a": 0,
+          "why": "senden memakai Dativ untuk penerima; Ihnen adalah Dativ formal."
+        },
+        {
+          "q": "Salam formal yang sesuai kepada Frau Müller?",
+          "opts": [
+            "Sehr geehrte Frau Müller,",
+            "Liebe Herr Müller,",
+            "Hallo du,"
+          ],
+          "a": 0,
+          "why": "Geehrte sesuai feminin; Frau Müller adalah sapaan formal."
+        },
+        {
+          "q": "Lampiran mana yang layak disebut?",
+          "opts": [
+            "Berkas yang benar-benar dilampirkan",
+            "Semua berkas yang pernah dibuat",
+            "Sertifikat yang belum dimiliki"
+          ],
+          "a": 0,
+          "why": "Keterangan lampiran harus akurat."
+        }
       ]
     },
     {
-      "id": "first-day",
-      "title": "Hari pertama di tempat kerja",
-      "level": "A1–A2",
-      "brief": "Perkenalkan diri kepada rekan kerja, tanyakan tugas, dan minta penjelasan ulang jika belum memahami instruksi.",
+      "id": "documents",
+      "track": "application",
+      "title": "Berkas dan tindak lanjut lamaran",
+      "level": "A2–B1",
+      "brief": "Berlatih menanyakan berkas yang dibutuhkan, memastikan penerimaan, dan melengkapi lampiran. Persyaratan aktual mengikuti permintaan perusahaan.",
       "lines": [
         [
-          "Guten Morgen, ich bin neu hier.",
-          "Selamat pagi, saya baru di sini."
+          "Welche Unterlagen benötigen Sie?",
+          "Berkas apa yang Anda perlukan?"
         ],
         [
-          "Was soll ich zuerst machen?",
-          "Apa yang harus saya lakukan terlebih dahulu?"
+          "Fehlt noch ein Dokument?",
+          "Apakah masih ada dokumen yang kurang?"
         ],
         [
-          "Könnten Sie mir das bitte zeigen?",
-          "Bisakah Anda menunjukkannya kepada saya?"
+          "Könnten Sie den Eingang bestätigen?",
+          "Bisakah Anda mengonfirmasi penerimaan?"
         ],
         [
-          "Habe ich das richtig verstanden?",
-          "Apakah saya memahaminya dengan benar?"
+          "Ich reiche die Unterlagen nach.",
+          "Saya akan menyusulkan berkas."
         ]
       ],
-      "model": "Guten Morgen, ich bin heute zum ersten Mal hier. Wo kann ich meine Sachen ablegen? Könnten Sie mir bitte zeigen, wie das funktioniert? Vielen Dank für Ihre Hilfe.",
-      "task": "Lakukan roleplay sebagai peserta Ausbildung yang baru datang. Perkenalkan diri dan tanyakan tiga hal tentang pekerjaan.",
+      "model": "Guten Tag, ich habe Ihnen meine Bewerbungsunterlagen geschickt. Könnten Sie bitte bestätigen, dass Sie die E-Mail erhalten haben? Falls noch ein Dokument fehlt, teilen Sie mir bitte mit, welche Unterlage benötigt wird. Vielen Dank.",
+      "meaning": "Saya telah mengirim berkas lamaran dan meminta konfirmasi penerimaan. Jika ada dokumen kurang, saya meminta informasi tentang berkas yang diperlukan.",
+      "task": "Tulis email tindak lanjut yang sopan setelah lamaran fiktif dikirim. Tanyakan konfirmasi penerimaan dan dokumen tambahan tanpa mendesak.",
       "checks": [
-        "Sapaan jelas dan sesuai situasi.",
-        "Mampu menanyakan tugas.",
-        "Meminta penjelasan ketika tidak paham.",
-        "Mengulang instruksi untuk memastikan pemahaman."
+        "Menjelaskan alasan menghubungi.",
+        "Meminta konfirmasi dengan sopan.",
+        "Menanyakan dokumen tambahan secara spesifik.",
+        "Tidak mengklaim lampiran yang belum dikirim."
+      ],
+      "tips": [
+        "Unterlagen sering berbentuk jamak; welche Unterlagen ...? menanyakan berkas apa.",
+        "Simpan salinan dan cek instruksi perusahaan, tetapi jangan unggah berkas sensitif dalam latihan."
+      ],
+      "questions": [
+        {
+          "q": "Unterlagen berarti ...",
+          "opts": [
+            "Berkas atau dokumen",
+            "Ruang rapat",
+            "Jadwal bus"
+          ],
+          "a": 0,
+          "why": "Dalam lamaran, Bewerbungsunterlagen berarti berkas lamaran."
+        },
+        {
+          "q": "Kalimat permintaan konfirmasi?",
+          "opts": [
+            "Könnten Sie den Eingang bestätigen?",
+            "Sie kommen morgen.",
+            "Ich bestätige Ihren Namen."
+          ],
+          "a": 0,
+          "why": "Eingang berarti penerimaan dalam konteks berkas."
+        },
+        {
+          "q": "Lengkapi: Falls ein Dokument ___, teilen Sie mir das bitte mit.",
+          "opts": [
+            "fehlt",
+            "fehlen",
+            "fehlst"
+          ],
+          "a": 0,
+          "why": "Dokument tunggal memakai fehlt; setelah falls verba di akhir."
+        },
+        {
+          "q": "nachreichen berarti ...",
+          "opts": [
+            "Menyusulkan berkas yang belum diserahkan",
+            "Membatalkan seluruh lamaran",
+            "Menerbitkan sertifikat"
+          ],
+          "a": 0,
+          "why": "nachreichen adalah menyerahkan sesuatu kemudian."
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "title": "Wawancara Ausbildung",
+      "level": "B1–B2",
+      "brief": "Jelaskan motivasi, pengalaman nyata, dan alasan memilih perusahaan. Gunakan Sie, berikan contoh spesifik, dan jangan mengarang pengalaman.",
+      "lines": [
+        [
+          "Warum möchten Sie diese Ausbildung machen?",
+          "Mengapa Anda ingin mengikuti Ausbildung ini?"
+        ],
+        [
+          "Welche Erfahrungen bringen Sie mit?",
+          "Pengalaman apa yang Anda miliki?"
+        ],
+        [
+          "Wie gehen Sie mit Fehlern um?",
+          "Bagaimana Anda menangani kesalahan?"
+        ],
+        [
+          "Was möchten Sie bei uns lernen?",
+          "Apa yang ingin Anda pelajari di tempat kami?"
+        ]
+      ],
+      "model": "Ich interessiere mich für diese Ausbildung, weil ich gern praktisch arbeite. Während eines Projekts habe ich gelernt, Aufgaben sorgfältig zu planen. Wenn mir ein Fehler passiert, frage ich nach und versuche, ihn zu korrigieren. Bei Ihnen möchte ich meine fachlichen Kenntnisse vertiefen.",
+      "task": "Jawab empat pertanyaan dengan pengalamanmu sendiri, lalu latih jawaban 60–90 detik tanpa membaca.",
+      "checks": [
+        "Menjawab pertanyaan secara spesifik.",
+        "Memakai contoh nyata dan register formal.",
+        "Menjelaskan motivasi serta keterampilan.",
+        "Memakai susunan kalimat yang dapat dipahami."
+      ],
+      "track": "interview",
+      "meaning": "Saya tertarik pada Ausbildung ini karena suka bekerja secara praktis. Saat proyek, saya belajar merencanakan tugas dengan cermat. Jika melakukan kesalahan, saya bertanya dan mencoba memperbaikinya. Di perusahaan Anda, saya ingin memperdalam kemampuan bidang saya.",
+      "tips": [
+        "Gunakan pengalaman yang benar-benar kamu miliki, termasuk proyek sekolah.",
+        "Jawaban singkat yang memiliki contoh konkret lebih jelas daripada daftar sifat tanpa bukti."
+      ],
+      "questions": [
+        {
+          "q": "Welche Erfahrungen bringen Sie mit? menanyakan apa?",
+          "opts": [
+            "Pengalaman yang kamu miliki",
+            "Alamat tempat tinggal",
+            "Tanggal mulai sekolah"
+          ],
+          "a": 0,
+          "why": "Erfahrungen mitbringen berarti memiliki pengalaman yang relevan."
+        },
+        {
+          "q": "Kalimat dengan alasan yang benar?",
+          "opts": [
+            "Ich bewerbe mich, weil ich gern praktisch arbeite.",
+            "Ich bewerbe mich, weil ich arbeite gern praktisch.",
+            "Ich bewerbe mich, weil gern ich praktisch arbeite."
+          ],
+          "a": 0,
+          "why": "weil menempatkan verba finit di akhir klausa."
+        },
+        {
+          "q": "Apa respons profesional saat membuat kesalahan?",
+          "opts": [
+            "Ich frage nach und versuche, den Fehler zu korrigieren.",
+            "Ich sage nichts.",
+            "Ich gebe immer anderen die Schuld."
+          ],
+          "a": 0,
+          "why": "Respons menjelaskan tindakan korektif, bukan menyembunyikan kesalahan."
+        },
+        {
+          "q": "Jika belum pernah bekerja di bidang itu, apa yang sebaiknya disampaikan?",
+          "opts": [
+            "Pengalaman proyek/sekolah yang relevan dan keinginan belajar",
+            "Pengalaman profesional fiktif",
+            "Klaim bahwa semua tugas sudah dikuasai"
+          ],
+          "a": 0,
+          "why": "Jawaban harus sesuai pengalaman nyata."
+        }
+      ]
+    },
+    {
+      "id": "strengths",
+      "track": "interview",
+      "title": "Kekuatan dan contoh pengalaman",
+      "level": "B1–B2",
+      "brief": "Jawab pertanyaan perilaku dengan situasi, tindakan, dan hasil/pembelajaran. Gunakan proyek sekolah atau pengalaman nyata, bukan cerita yang dibuat-buat.",
+      "lines": [
+        [
+          "Eine meiner Stärken ist ...",
+          "Salah satu kekuatan saya adalah ..."
+        ],
+        [
+          "Ein Beispiel dafür ist ...",
+          "Contohnya adalah ..."
+        ],
+        [
+          "Ich habe zunächst ...",
+          "Pertama-tama saya ..."
+        ],
+        [
+          "Daraus habe ich gelernt, ...",
+          "Dari hal itu saya belajar ..."
+        ]
+      ],
+      "model": "Eine meiner Stärken ist, dass ich Rückmeldungen ernst nehme. Bei einem Schulprojekt mussten wir einen Entwurf überarbeiten. Ich habe zunächst die Hinweise gesammelt und anschließend die wichtigsten Änderungen umgesetzt. Daraus habe ich gelernt, meine Arbeit besser zu strukturieren.",
+      "meaning": "Salah satu kekuatan saya adalah menanggapi masukan dengan serius. Dalam proyek sekolah, saya mengumpulkan masukan lalu melakukan perubahan penting. Saya belajar menyusun pekerjaan dengan lebih baik.",
+      "task": "Siapkan dua jawaban wawancara berdurasi sekitar satu menit: satu kekuatan dengan contoh, dan satu kemampuan yang masih ingin ditingkatkan beserta langkah belajarnya.",
+      "checks": [
+        "Kekuatan disertai contoh nyata.",
+        "Tindakan dan pembelajaran dijelaskan.",
+        "Area perbaikan disampaikan tanpa merendahkan diri.",
+        "Susunan kalimat dan waktu jelas."
+      ],
+      "tips": [
+        "zunächst dan anschließend menandai urutan tindakan.",
+        "Gunakan Perfekt untuk menceritakan pengalaman lisan masa lampau."
+      ],
+      "questions": [
+        {
+          "q": "Eine meiner Stärken berarti ...",
+          "opts": [
+            "Salah satu kekuatan saya",
+            "Satu kelemahan perusahaan",
+            "Semua pengalaman kerja"
+          ],
+          "a": 0,
+          "why": "meiner Stärken adalah bentuk Genitiv jamak dalam pola eine meiner ..."
+        },
+        {
+          "q": "Penghubung yang berarti kemudian?",
+          "opts": [
+            "anschließend",
+            "obwohl",
+            "trotz"
+          ],
+          "a": 0,
+          "why": "anschließend menyatakan tindakan selanjutnya."
+        },
+        {
+          "q": "Lengkapi: Daraus habe ich ___.",
+          "opts": [
+            "gelernt",
+            "lernen",
+            "lerne"
+          ],
+          "a": 0,
+          "why": "Perfekt lernen memakai haben + gelernt."
+        },
+        {
+          "q": "Jawaban paling meyakinkan saat ditanya kekuatan?",
+          "opts": [
+            "Sifat disertai tindakan dan hasil nyata",
+            "Daftar panjang sifat tanpa contoh",
+            "Klaim tidak pernah salah"
+          ],
+          "a": 0,
+          "why": "Contoh konkret membuat jawaban dapat dipahami dan dipercaya."
+        }
       ]
     },
     {
@@ -377,38 +841,294 @@ window.SIAP_PRACTICE_DATA = {
         "Mengusulkan waktu alternatif.",
         "Menggunakan bahasa sopan.",
         "Mengonfirmasi hari dan jam."
+      ],
+      "track": "interview",
+      "meaning": "Rina menelepon mengenai wawancara, menyatakan tidak bisa datang Selasa, mengusulkan Rabu pukul sepuluh dan mengonfirmasi waktu baru.",
+      "tips": [
+        "Siapkan nama, tujuan, dan dua alternatif waktu sebelum menelepon.",
+        "Jika ejaan atau waktu kurang jelas, minta pengulangan dan catat konfirmasinya."
+      ],
+      "questions": [
+        {
+          "q": "Pembuka telepon profesional?",
+          "opts": [
+            "Guten Tag, hier spricht Rina.",
+            "Was willst du?",
+            "Ich bin irgendwo."
+          ],
+          "a": 0,
+          "why": "Hier spricht ... memperkenalkan pembicara melalui telepon."
+        },
+        {
+          "q": "Wäre Mittwoch um zehn Uhr möglich? berarti ...",
+          "opts": [
+            "Apakah Rabu pukul sepuluh memungkinkan?",
+            "Apakah hari ini jam sepuluh?",
+            "Apakah Rabu dilarang?"
+          ],
+          "a": 0,
+          "why": "Wäre memperhalus usulan, um menandai jam."
+        },
+        {
+          "q": "Lengkapi: Ich rufe wegen des Termins ___.",
+          "opts": [
+            "an",
+            "auf",
+            "mit"
+          ],
+          "a": 0,
+          "why": "anrufen adalah verba terpisah; an di akhir klausa utama."
+        },
+        {
+          "q": "Konfirmasi akhir yang jelas?",
+          "opts": [
+            "Dann sehen wir uns am Mittwoch um zehn.",
+            "Vielleicht irgendwann.",
+            "Ich habe keine Uhr."
+          ],
+          "a": 0,
+          "why": "Ulangi hari dan jam untuk menghindari salah paham."
+        }
       ]
     },
     {
-      "id": "school",
-      "title": "Di Berufsschule",
-      "level": "A2–B1",
-      "brief": "Berufsschule adalah sekolah kejuruan. Latih komunikasi dengan guru, memahami tugas, dan meminta bantuan belajar.",
+      "id": "first-day",
+      "title": "Hari pertama di tempat kerja",
+      "level": "A1–A2",
+      "brief": "Perkenalkan diri kepada rekan kerja, tanyakan tugas, dan minta penjelasan ulang jika belum memahami instruksi.",
       "lines": [
         [
-          "Bis wann müssen wir die Aufgabe abgeben?",
-          "Kapan batas pengumpulan tugas?"
+          "Guten Morgen, ich bin neu hier.",
+          "Selamat pagi, saya baru di sini."
         ],
         [
-          "Ich habe die Erklärung nicht ganz verstanden.",
-          "Saya belum sepenuhnya memahami penjelasan."
+          "Was soll ich zuerst machen?",
+          "Apa yang harus saya lakukan terlebih dahulu?"
         ],
         [
-          "Könnten Sie ein Beispiel geben?",
-          "Bisakah Anda memberikan contoh?"
+          "Könnten Sie mir das bitte zeigen?",
+          "Bisakah Anda menunjukkannya kepada saya?"
         ],
         [
-          "Ich würde gern mit Ihnen darüber sprechen.",
-          "Saya ingin membicarakan hal itu dengan Anda."
+          "Habe ich das richtig verstanden?",
+          "Apakah saya memahaminya dengan benar?"
         ]
       ],
-      "model": "Entschuldigung, ich habe eine Frage zur Aufgabe. Bis wann müssen wir sie abgeben? Ich habe den letzten Teil noch nicht verstanden. Könnten Sie mir ein Beispiel geben?",
-      "task": "Buat percakapan dengan guru untuk meminta contoh dan memastikan tenggat tugas.",
+      "model": "Guten Morgen, ich bin heute zum ersten Mal hier. Wo kann ich meine Sachen ablegen? Könnten Sie mir bitte zeigen, wie das funktioniert? Vielen Dank für Ihre Hilfe.",
+      "task": "Lakukan roleplay sebagai peserta Ausbildung yang baru datang. Perkenalkan diri dan tanyakan tiga hal tentang pekerjaan.",
       "checks": [
-        "Menjelaskan bagian yang belum dipahami.",
-        "Mengajukan pertanyaan spesifik.",
-        "Memastikan tenggat.",
-        "Menggunakan register yang tepat."
+        "Sapaan jelas dan sesuai situasi.",
+        "Mampu menanyakan tugas.",
+        "Meminta penjelasan ketika tidak paham.",
+        "Mengulang instruksi untuk memastikan pemahaman."
+      ],
+      "track": "work",
+      "meaning": "Selamat pagi, ini pertama kali saya di sini. Di mana saya bisa meletakkan barang-barang saya? Bisakah Anda menunjukkan cara kerjanya? Terima kasih atas bantuan Anda.",
+      "tips": [
+        "Ikuti sapaan du/Sie yang digunakan tempat kerja; gunakan Sie bila belum jelas.",
+        "Ulangi instruksi dengan kata-katamu sendiri sebelum mulai."
+      ],
+      "questions": [
+        {
+          "q": "Kalimat untuk menanyakan tugas pertama?",
+          "opts": [
+            "Was soll ich zuerst machen?",
+            "Was ich zuerst soll machen?",
+            "Wo ich mache zuerst?"
+          ],
+          "a": 0,
+          "why": "Kata tanya di awal, modal soll di posisi kedua, machen di akhir."
+        },
+        {
+          "q": "Könnten Sie mir das bitte zeigen? berarti ...",
+          "opts": [
+            "Bisakah Anda menunjukkan itu kepada saya?",
+            "Bisakah saya memperlihatkan Anda?",
+            "Tolong selesaikan pekerjaan saya."
+          ],
+          "a": 0,
+          "why": "mir adalah penerima Dativ, das objek yang ditunjukkan."
+        },
+        {
+          "q": "Cara memastikan pemahaman?",
+          "opts": [
+            "Habe ich das richtig verstanden?",
+            "Ich habe alles vergessen.",
+            "Ich möchte gehen."
+          ],
+          "a": 0,
+          "why": "Pertanyaan Perfekt diawali habe dan menempatkan verstanden di akhir."
+        },
+        {
+          "q": "Jika belum yakin dengan instruksi, respons terbaik?",
+          "opts": [
+            "Nachfragen und die Anweisung bestätigen.",
+            "Einfach anfangen, ohne zu fragen.",
+            "So tun, als hätte man alles verstanden."
+          ],
+          "a": 0,
+          "why": "Nachfragen berarti meminta penjelasan; konfirmasi sebelum bertindak."
+        }
+      ]
+    },
+    {
+      "id": "clarify",
+      "track": "work",
+      "title": "Memahami dan mengulang instruksi",
+      "level": "A2–B1",
+      "brief": "Latih pertanyaan klarifikasi ketika instruksi belum jelas, terutama urutan, batas waktu dan siapa yang perlu dihubungi.",
+      "lines": [
+        [
+          "Was genau meinen Sie damit?",
+          "Apa tepatnya yang Anda maksud?"
+        ],
+        [
+          "Soll ich zuerst ... oder ...?",
+          "Apakah saya harus terlebih dahulu ... atau ...?"
+        ],
+        [
+          "Bis wann soll ich fertig sein?",
+          "Kapan saya harus selesai?"
+        ],
+        [
+          "Wenn ich Sie richtig verstanden habe, ...",
+          "Jika saya memahami Anda dengan benar, ..."
+        ]
+      ],
+      "model": "Wenn ich Sie richtig verstanden habe, soll ich zuerst die Liste prüfen und dann die Änderungen eintragen. Bis wann soll ich damit fertig sein? Falls mir etwas unklar ist, darf ich mich an Sie wenden?",
+      "meaning": "Saya memastikan bahwa langkahnya memeriksa daftar, kemudian mencatat perubahan. Saya menanyakan tenggat dan apakah boleh menghubungi pembimbing jika ada hal yang belum jelas.",
+      "task": "Buat percakapan klarifikasi tugas fiktif. Ulangi dua langkah, tanyakan batas waktu dan konfirmasi siapa yang dapat membantu.",
+      "checks": [
+        "Mengulang instruksi secara akurat.",
+        "Membedakan langkah pertama dan berikutnya.",
+        "Menanyakan tenggat.",
+        "Meminta bantuan secara sopan."
+      ],
+      "tips": [
+        "zuerst/dann membantu mengurutkan langkah.",
+        "Jika instruksi belum dipahami, klarifikasi sebelum memulai."
+      ],
+      "questions": [
+        {
+          "q": "Was genau meinen Sie damit? berarti ...",
+          "opts": [
+            "Apa tepatnya yang Anda maksud?",
+            "Kapan Anda datang?",
+            "Apakah Anda sudah makan?"
+          ],
+          "a": 0,
+          "why": "meinen damit menanyakan makna atau maksud."
+        },
+        {
+          "q": "Lengkapi: Soll ich zuerst die Liste ___?",
+          "opts": [
+            "prüfen",
+            "prüft",
+            "geprüft"
+          ],
+          "a": 0,
+          "why": "Setelah modal soll, verba kedua berupa infinitif."
+        },
+        {
+          "q": "Bis wann menanyakan ...",
+          "opts": [
+            "Batas waktu",
+            "Lokasi kantor",
+            "Harga"
+          ],
+          "a": 0,
+          "why": "bis wann menanyakan tenggat."
+        },
+        {
+          "q": "Klausa yang tepat?",
+          "opts": [
+            "Wenn ich Sie richtig verstanden habe, prüfe ich zuerst die Liste.",
+            "Wenn ich habe Sie verstanden, ich prüfe die Liste.",
+            "Wenn ich Sie habe richtig, verstanden prüfe."
+          ],
+          "a": 0,
+          "why": "Verba bantu habe di akhir klausa wenn, prüfe langsung mengikuti koma."
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "track": "work",
+      "title": "Serah terima tugas",
+      "level": "A2–B1",
+      "brief": "Sampaikan pekerjaan yang sudah selesai, pekerjaan yang masih terbuka dan langkah berikutnya kepada rekan kerja.",
+      "lines": [
+        [
+          "Die Aufgabe ist erledigt.",
+          "Tugas telah selesai."
+        ],
+        [
+          "Das ist noch offen.",
+          "Hal itu masih belum selesai."
+        ],
+        [
+          "Ich habe die Datei gespeichert.",
+          "Saya sudah menyimpan berkas."
+        ],
+        [
+          "Als Nächstes müssen wir ...",
+          "Selanjutnya kami harus ..."
+        ]
+      ],
+      "model": "Ich habe die Liste überprüft und die Datei gespeichert. Zwei Einträge sind noch offen. Als Nächstes müssen wir die Angaben kontrollieren. Die Notizen dazu stehen im gemeinsamen Ordner.",
+      "meaning": "Saya sudah memeriksa daftar dan menyimpan berkas. Dua entri masih terbuka. Selanjutnya kami perlu memeriksa informasi. Catatannya ada dalam folder bersama.",
+      "task": "Sampaikan serah terima pekerjaan fiktif dalam 4–6 kalimat: dua hal selesai, satu hal terbuka, langkah selanjutnya, dan lokasi catatan.",
+      "checks": [
+        "Status selesai dan belum selesai dibedakan.",
+        "Langkah berikutnya jelas.",
+        "Lokasi catatan disebutkan.",
+        "Perfekt dan Präsens sesuai konteks."
+      ],
+      "tips": [
+        "erledigt menggambarkan status hasil, offen status belum selesai.",
+        "Jangan memasukkan data perusahaan sungguhan ke latihan."
+      ],
+      "questions": [
+        {
+          "q": "Das ist noch offen berarti ...",
+          "opts": [
+            "Hal itu belum selesai",
+            "Pintu itu pasti terbuka secara fisik",
+            "Pekerjaan itu tidak pernah dimulai"
+          ],
+          "a": 0,
+          "why": "offen dalam konteks tugas berarti belum diselesaikan."
+        },
+        {
+          "q": "Lengkapi: Ich habe die Datei ___.",
+          "opts": [
+            "gespeichert",
+            "speichern",
+            "speichert"
+          ],
+          "a": 0,
+          "why": "speichern adalah verba lemah; Partizip II gespeichert."
+        },
+        {
+          "q": "Als Nächstes mengawali klausa, bentuk benar?",
+          "opts": [
+            "Als Nächstes prüfen wir die Angaben.",
+            "Als Nächstes wir prüfen die Angaben.",
+            "Als Nächstes die Angaben wir prüfen."
+          ],
+          "a": 0,
+          "why": "Frasa awal diikuti verba finit."
+        },
+        {
+          "q": "Informasi yang harus ada dalam serah terima?",
+          "opts": [
+            "Status, tugas terbuka dan langkah berikutnya",
+            "Hanya sapaan",
+            "Hanya keluhan"
+          ],
+          "a": 0,
+          "why": "Informasi tersebut memungkinkan rekan melanjutkan pekerjaan."
+        }
       ]
     },
     {
@@ -441,6 +1161,534 @@ window.SIAP_PRACTICE_DATA = {
         "Menjelaskan tindakan tanpa menutupi kesalahan.",
         "Meminta arahan secara jelas.",
         "Menggunakan bahasa profesional."
+      ],
+      "track": "work",
+      "meaning": "Saya menemukan kesalahan saat pemeriksaan, menghentikan proses agar masalah tidak bertambah, mencatat langkah-langkah yang sudah dilakukan dan meminta pembimbing memeriksa cara melanjutkan.",
+      "tips": [
+        "Pisahkan apa yang benar-benar diamati dari penyebab yang belum diketahui.",
+        "Untuk pekerjaan berisiko, jangan mencoba perbaikan tanpa kompetensi dan arahan yang sesuai."
+      ],
+      "questions": [
+        {
+          "q": "Mir ist ein Fehler aufgefallen berarti ...",
+          "opts": [
+            "Saya menemukan atau menyadari suatu kesalahan",
+            "Saya sengaja membuat kesalahan",
+            "Saya sudah memperbaiki semuanya"
+          ],
+          "a": 0,
+          "why": "auffallen memakai Dativ untuk orang yang menyadari; ein Fehler adalah subjek."
+        },
+        {
+          "q": "Lengkapi: Ich habe den Vorgang ___.",
+          "opts": [
+            "unterbrochen",
+            "unterbrechen",
+            "unterbricht"
+          ],
+          "a": 0,
+          "why": "Perfekt unterbrechen memakai haben + unterbrochen."
+        },
+        {
+          "q": "damit pada kalimat tujuan berfungsi ...",
+          "opts": [
+            "Menyatakan agar suatu hasil tercapai atau dicegah",
+            "Menunjukkan harga barang",
+            "Mengurutkan hari kerja"
+          ],
+          "a": 0,
+          "why": "damit memperkenalkan klausa tujuan dengan verba di akhir."
+        },
+        {
+          "q": "Jika penyebab masalah belum diketahui, respons terbaik?",
+          "opts": [
+            "Fakta yang diamati dan permintaan arahan",
+            "Menebak penyebab sebagai fakta",
+            "Menghapus catatan kesalahan"
+          ],
+          "a": 0,
+          "why": "Laporan yang baik membedakan fakta dan dugaan."
+        }
+      ]
+    },
+    {
+      "id": "absence",
+      "track": "work",
+      "title": "Memberi kabar saat tidak bisa hadir",
+      "level": "A2–B1",
+      "brief": "Berlatih memberitahu pembimbing bahwa kamu tidak bisa hadir dan menanyakan prosedur selanjutnya. Ini latihan bahasa, bukan ketentuan cuti atau hukum kerja.",
+      "lines": [
+        [
+          "Leider kann ich heute nicht zur Arbeit kommen.",
+          "Sayangnya saya tidak bisa masuk kerja hari ini."
+        ],
+        [
+          "Ich bin krank.",
+          "Saya sedang sakit."
+        ],
+        [
+          "Wie soll ich weiter vorgehen?",
+          "Apa yang harus saya lakukan selanjutnya?"
+        ],
+        [
+          "Ich melde mich, sobald ich mehr weiß.",
+          "Saya akan menghubungi lagi begitu tahu lebih banyak."
+        ]
+      ],
+      "model": "Guten Morgen, leider kann ich heute nicht zur Arbeit kommen, weil ich krank bin. Ich wollte Ihnen rechtzeitig Bescheid geben. Wie soll ich weiter vorgehen? Ich melde mich, sobald ich mehr weiß.",
+      "meaning": "Saya memberi kabar secara sopan bahwa tidak bisa hadir karena sakit, memberitahu lebih awal, meminta arahan selanjutnya, dan akan menghubungi lagi ketika memiliki informasi tambahan.",
+      "task": "Tulis pesan singkat kepada pembimbing fiktif. Sebut tidak bisa hadir, waktu yang terdampak, dan minta informasi prosedur. Jangan tulis informasi medis pribadi.",
+      "checks": [
+        "Alasan singkat dan jelas.",
+        "Waktu ketidakhadiran disebut.",
+        "Meminta arahan yang tepat.",
+        "Register formal dan sopan."
+      ],
+      "tips": [
+        "Bescheid geben berarti memberi kabar.",
+        "Prosedur dan bukti yang diminta bergantung pada tempat kerja dan aturan yang berlaku."
+      ],
+      "questions": [
+        {
+          "q": "rechtzeitig Bescheid geben berarti ...",
+          "opts": [
+            "Memberi kabar tepat waktu",
+            "Memberi kabar setelah seminggu",
+            "Menghapus pesan"
+          ],
+          "a": 0,
+          "why": "rechtzeitig berarti tepat waktu atau cukup awal."
+        },
+        {
+          "q": "Kalimat dengan weil yang benar?",
+          "opts": [
+            "Ich komme nicht, weil ich krank bin.",
+            "Ich komme nicht, weil ich bin krank.",
+            "Ich komme nicht, weil bin krank ich."
+          ],
+          "a": 0,
+          "why": "weil menempatkan bin di akhir."
+        },
+        {
+          "q": "zur Arbeit berasal dari ...",
+          "opts": [
+            "zu der Arbeit",
+            "zu den Arbeit",
+            "zu das Arbeit"
+          ],
+          "a": 0,
+          "why": "Arbeit feminin dan zu mengambil Dativ: zur."
+        },
+        {
+          "q": "Jika prosedur belum jelas, apa yang sebaiknya ditanyakan?",
+          "opts": [
+            "Wie soll ich weiter vorgehen?",
+            "Warum muss niemand arbeiten?",
+            "Wo ist mein Fahrrad?"
+          ],
+          "a": 0,
+          "why": "Pertanyaan pertama meminta arahan selanjutnya."
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "track": "work",
+      "title": "Menerima masukan dan memperbaiki pekerjaan",
+      "level": "B1–B2",
+      "brief": "Latih respons profesional terhadap koreksi. Dengarkan, tanyakan perubahan spesifik dan konfirmasikan langkah perbaikan.",
+      "lines": [
+        [
+          "Danke für die Rückmeldung.",
+          "Terima kasih atas masukannya."
+        ],
+        [
+          "Was sollte ich konkret ändern?",
+          "Apa yang sebaiknya saya ubah secara konkret?"
+        ],
+        [
+          "Ich werde die Hinweise berücksichtigen.",
+          "Saya akan mempertimbangkan masukan itu."
+        ],
+        [
+          "Können wir die Änderungen danach gemeinsam prüfen?",
+          "Bisakah kita memeriksa perubahan bersama setelahnya?"
+        ]
+      ],
+      "model": "Vielen Dank für die Rückmeldung. Wenn ich Sie richtig verstanden habe, sollte ich die Informationen klarer strukturieren und die Überschrift kürzen. Ich werde die Änderungen umsetzen. Können wir das Ergebnis danach gemeinsam prüfen?",
+      "meaning": "Saya berterima kasih atas masukan, memastikan bahwa informasi perlu lebih terstruktur dan judul perlu dipersingkat, akan menerapkan perubahan, kemudian meminta pemeriksaan bersama.",
+      "task": "Bayangkan pembimbing memberi dua koreksi terhadap hasil proyek. Tulis respons dan jelaskan tindakan yang akan kamu lakukan untuk memperbaikinya.",
+      "checks": [
+        "Menanggapi masukan dengan sopan.",
+        "Menyebut perubahan spesifik.",
+        "Menjelaskan tindakan lanjutan.",
+        "Meminta konfirmasi hasil."
+      ],
+      "tips": [
+        "sollte memberi saran secara lebih halus daripada muss.",
+        "umsetzen berarti menerapkan, berücksichtigen mempertimbangkan."
+      ],
+      "questions": [
+        {
+          "q": "Rückmeldung berarti ...",
+          "opts": [
+            "Masukan atau tanggapan",
+            "Surat pengunduran diri",
+            "Keterlambatan"
+          ],
+          "a": 0,
+          "why": "Rückmeldung adalah umpan balik."
+        },
+        {
+          "q": "Lengkapi: Ich werde die Änderungen ___.",
+          "opts": [
+            "umsetzen",
+            "umgesetzt",
+            "setze um"
+          ],
+          "a": 0,
+          "why": "Futur I memakai werden + infinitif; umsetzen tetap utuh."
+        },
+        {
+          "q": "Pertanyaan yang paling konkret?",
+          "opts": [
+            "Was sollte ich an der Überschrift ändern?",
+            "Was ist alles falsch?",
+            "Warum mögen Sie mich nicht?"
+          ],
+          "a": 0,
+          "why": "Pertanyaan terfokus membantu memahami perbaikan."
+        },
+        {
+          "q": "danach berarti ...",
+          "opts": [
+            "Setelah itu",
+            "Sebelumnya",
+            "Karena itu"
+          ],
+          "a": 0,
+          "why": "danach adalah penanda urutan setelah kegiatan lain."
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "Di Berufsschule",
+      "level": "A2–B1",
+      "brief": "Berufsschule adalah sekolah kejuruan. Latih komunikasi dengan guru, memahami tugas, dan meminta bantuan belajar.",
+      "lines": [
+        [
+          "Bis wann müssen wir die Aufgabe abgeben?",
+          "Kapan batas pengumpulan tugas?"
+        ],
+        [
+          "Ich habe die Erklärung nicht ganz verstanden.",
+          "Saya belum sepenuhnya memahami penjelasan."
+        ],
+        [
+          "Könnten Sie ein Beispiel geben?",
+          "Bisakah Anda memberikan contoh?"
+        ],
+        [
+          "Ich würde gern mit Ihnen darüber sprechen.",
+          "Saya ingin membicarakan hal itu dengan Anda."
+        ]
+      ],
+      "model": "Entschuldigung, ich habe eine Frage zur Aufgabe. Bis wann müssen wir sie abgeben? Ich habe den letzten Teil noch nicht verstanden. Könnten Sie mir ein Beispiel geben?",
+      "task": "Buat percakapan dengan guru untuk meminta contoh dan memastikan tenggat tugas.",
+      "checks": [
+        "Menjelaskan bagian yang belum dipahami.",
+        "Mengajukan pertanyaan spesifik.",
+        "Memastikan tenggat.",
+        "Menggunakan register yang tepat."
+      ],
+      "track": "school-admin",
+      "meaning": "Permisi, saya punya pertanyaan tentang tugas. Kapan harus dikumpulkan? Saya belum memahami bagian terakhir. Bisakah Anda memberi contoh?",
+      "tips": [
+        "Bis wann menanyakan batas waktu, bukan sekadar kapan kegiatan dimulai.",
+        "Sebut bagian tugas yang sulit agar guru dapat memberi bantuan spesifik."
+      ],
+      "questions": [
+        {
+          "q": "Bis wann müssen wir die Aufgabe abgeben? berarti ...",
+          "opts": [
+            "Kapan batas pengumpulan tugas?",
+            "Di mana tugas itu disimpan?",
+            "Siapa yang membuat tugas?"
+          ],
+          "a": 0,
+          "why": "Bis wann menanyakan tenggat; abgeben berarti menyerahkan."
+        },
+        {
+          "q": "Permintaan contoh yang sopan?",
+          "opts": [
+            "Könnten Sie ein Beispiel geben?",
+            "Gib mir sofort alles!",
+            "Sie müssen nichts erklären."
+          ],
+          "a": 0,
+          "why": "Könnten Sie + infinitif adalah permintaan formal."
+        },
+        {
+          "q": "Lengkapi: Ich habe den letzten Teil noch nicht ___.",
+          "opts": [
+            "verstanden",
+            "verstehen",
+            "verstehe"
+          ],
+          "a": 0,
+          "why": "Perfekt verstehen memakai haben + verstanden."
+        },
+        {
+          "q": "Jika tenggat belum jelas, apa yang perlu dikonfirmasi?",
+          "opts": [
+            "Tanggal, jam dan cara pengumpulan",
+            "Nama teman saja",
+            "Warna buku pelajaran"
+          ],
+          "a": 0,
+          "why": "Konfirmasi informasi yang langsung berkaitan dengan tugas."
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "track": "school-admin",
+      "title": "Jadwal kerja dan sekolah",
+      "level": "A2–B1",
+      "brief": "Baca jadwal fiktif yang menggabungkan sekolah dan tempat kerja. Konfirmasi tanggal, jam, dan tempat jika ada perubahan.",
+      "lines": [
+        [
+          "der Stundenplan",
+          "jadwal pelajaran"
+        ],
+        [
+          "der Dienstplan",
+          "jadwal tugas/kerja"
+        ],
+        [
+          "Der Termin wurde verschoben.",
+          "Janji temu dipindahkan."
+        ],
+        [
+          "Findet der Unterricht wie geplant statt?",
+          "Apakah pelajaran berlangsung sesuai rencana?"
+        ]
+      ],
+      "model": "Beispielwoche: Montag: Berufsschule von 8 bis 13 Uhr. Dienstag: Betrieb ab 9 Uhr. Mittwoch: Besprechung um 10 Uhr. Die Besprechung wurde auf Donnerstag um 11 Uhr verschoben. Bitte bestätigen Sie den neuen Termin.",
+      "meaning": "Contoh minggu: Senin sekolah kejuruan pukul 08.00–13.00, Selasa di perusahaan mulai pukul 09.00, rapat Rabu pukul 10.00 dipindahkan ke Kamis pukul 11.00. Waktu baru perlu dikonfirmasi.",
+      "task": "Baca jadwal contoh dan tulis pesan yang mengonfirmasi perubahan rapat, dengan menyebut hari dan jam baru. Buat satu pertanyaan tentang jadwal sekolah.",
+      "checks": [
+        "Membedakan sekolah dan perusahaan.",
+        "Menyebut hari dan jam baru dengan tepat.",
+        "Menggunakan am/um sesuai fungsi.",
+        "Meminta konfirmasi dengan sopan."
+      ],
+      "tips": [
+        "am untuk hari, um untuk jam, von ... bis ... untuk rentang.",
+        "wurde verschoben adalah bentuk pasif lampau."
+      ],
+      "questions": [
+        {
+          "q": "Kapan sekolah kejuruan pada jadwal contoh?",
+          "opts": [
+            "Montag von 8 bis 13 Uhr",
+            "Dienstag um 9 Uhr",
+            "Donnerstag um 11 Uhr"
+          ],
+          "a": 0,
+          "why": "Teks menetapkan sekolah pada hari Senin."
+        },
+        {
+          "q": "Kapan rapat setelah perubahan?",
+          "opts": [
+            "Donnerstag um 11 Uhr",
+            "Mittwoch um 10 Uhr",
+            "Montag um 13 Uhr"
+          ],
+          "a": 0,
+          "why": "auf Donnerstag um 11 Uhr verschoben berarti dipindahkan ke waktu tersebut."
+        },
+        {
+          "q": "Lengkapi: Die Besprechung ist ___ Donnerstag ___ elf Uhr.",
+          "opts": [
+            "am / um",
+            "um / am",
+            "im / von"
+          ],
+          "a": 0,
+          "why": "am menandai hari dan um menandai jam."
+        },
+        {
+          "q": "Stundenplan berarti ...",
+          "opts": [
+            "Jadwal pelajaran",
+            "Daftar gaji",
+            "Surat lamaran"
+          ],
+          "a": 0,
+          "why": "Stunde + Plan merujuk jadwal pelajaran."
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "track": "school-admin",
+      "title": "Memahami istilah kontrak Ausbildung",
+      "level": "B1–B2",
+      "brief": "Pelajari istilah yang mungkin muncul dalam dokumen Ausbildung. Contoh ini hanya latihan pemahaman, bukan kontrak aktual atau penjelasan hukum.",
+      "lines": [
+        [
+          "der Ausbildungsvertrag",
+          "kontrak pelatihan kejuruan"
+        ],
+        [
+          "die Ausbildungsvergütung",
+          "imbalan pelatihan"
+        ],
+        [
+          "die Probezeit",
+          "masa percobaan"
+        ],
+        [
+          "die Ausbildungsdauer",
+          "durasi pelatihan"
+        ]
+      ],
+      "model": "Im Beispielvertrag steht, wann die Ausbildung beginnt und wie lange sie dauert. Außerdem werden die Ausbildungsvergütung und die Probezeit genannt. Bei einer unklaren Formulierung möchte ich nachfragen: Könnten Sie mir bitte diesen Abschnitt erklären?",
+      "meaning": "Contoh kontrak mencantumkan kapan pelatihan dimulai dan durasinya, serta menyebut imbalan dan masa percobaan. Jika suatu rumusan tidak jelas, saya meminta penjelasan mengenai bagian tersebut.",
+      "task": "Tandai empat istilah dalam contoh dan tulis empat pertanyaan Jerman yang dapat digunakan untuk meminta penjelasan dokumen asli. Jangan menebak besaran uang atau masa berlaku.",
+      "checks": [
+        "Memahami empat istilah utama.",
+        "Membedakan durasi dan masa percobaan.",
+        "Menanyakan bagian yang tidak dipahami.",
+        "Tidak menyimpulkan aturan hukum dari contoh."
+      ],
+      "tips": [
+        "Ausbildung adalah proses pelatihan; Vergütung adalah imbalan, bukan otomatis gaji dalam semua konteks.",
+        "Untuk ketentuan nyata, baca dokumen dan konsultasikan ke pihak yang kompeten."
+      ],
+      "questions": [
+        {
+          "q": "Ausbildungsvergütung berarti ...",
+          "opts": [
+            "Imbalan pelatihan",
+            "Lokasi pelatihan",
+            "Tenggat lamaran"
+          ],
+          "a": 0,
+          "why": "Vergütung berarti imbalan atau kompensasi."
+        },
+        {
+          "q": "Probezeit berarti ...",
+          "opts": [
+            "Masa percobaan",
+            "Hari libur",
+            "Ijazah sekolah"
+          ],
+          "a": 0,
+          "why": "Probezeit merujuk masa percobaan dalam suatu hubungan kerja atau pelatihan."
+        },
+        {
+          "q": "Pertanyaan tentang durasi?",
+          "opts": [
+            "Wie lange dauert die Ausbildung?",
+            "Wie viel kostet der Bus?",
+            "Wo ist das Formular?"
+          ],
+          "a": 0,
+          "why": "Wie lange menanyakan jangka waktu."
+        },
+        {
+          "q": "Jika klausul tidak jelas?",
+          "opts": [
+            "Könnten Sie mir diesen Abschnitt erklären?",
+            "Ich unterschreibe, ohne zu lesen.",
+            "Ich rate einfach."
+          ],
+          "a": 0,
+          "why": "Minta penjelasan sebelum menarik kesimpulan."
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "track": "school-admin",
+      "title": "Janji administrasi dan dokumen",
+      "level": "A2–B1",
+      "brief": "Berlatih bertanya di kantor layanan tentang janji temu dan dokumen. Tidak ada panduan hukum atau persyaratan visa spesifik; periksa sumber resmi untuk prosedur aktual.",
+      "lines": [
+        [
+          "Ich möchte einen Termin vereinbaren.",
+          "Saya ingin membuat janji temu."
+        ],
+        [
+          "Welche Dokumente muss ich mitbringen?",
+          "Dokumen apa yang perlu saya bawa?"
+        ],
+        [
+          "Wo finde ich das Formular?",
+          "Di mana saya menemukan formulir?"
+        ],
+        [
+          "Könnten Sie mir das bitte erklären?",
+          "Bisakah Anda menjelaskan itu kepada saya?"
+        ]
+      ],
+      "model": "Guten Tag, ich möchte einen Termin vereinbaren. Welche Unterlagen muss ich mitbringen? Gibt es ein Formular, das ich vorher ausfüllen soll? Könnten Sie mir bitte sagen, wo ich die Informationen finde? Vielen Dank.",
+      "meaning": "Saya ingin membuat janji, menanyakan berkas yang harus dibawa dan formulir yang perlu diisi sebelumnya, serta meminta lokasi informasi resmi.",
+      "task": "Buat percakapan singkat untuk membuat janji pada kantor fiktif. Tanyakan lokasi, waktu, formulir dan berkas yang diperlukan. Gunakan identitas fiktif.",
+      "checks": [
+        "Menyebut tujuan janji.",
+        "Menanyakan waktu dan lokasi.",
+        "Meminta informasi dokumen/formulir.",
+        "Tidak menganggap contoh sebagai persyaratan resmi."
+      ],
+      "tips": [
+        "mitbringen berarti membawa serta dan tetap utuh setelah modal muss.",
+        "vorher berarti sebelumnya; ausfüllen berarti mengisi formulir."
+      ],
+      "questions": [
+        {
+          "q": "einen Termin vereinbaren berarti ...",
+          "opts": [
+            "Membuat janji temu",
+            "Mengirim uang",
+            "Mengambil ujian"
+          ],
+          "a": 0,
+          "why": "vereinbaren berarti menyepakati atau mengatur."
+        },
+        {
+          "q": "Lengkapi: Welche Dokumente muss ich ___?",
+          "opts": [
+            "mitbringen",
+            "bringe mit",
+            "mitgebracht"
+          ],
+          "a": 0,
+          "why": "Setelah modal muss, mitbringen tetap infinitif utuh."
+        },
+        {
+          "q": "Formular ausfüllen berarti ...",
+          "opts": [
+            "Mengisi formulir",
+            "Membatalkan formulir",
+            "Membaca buku"
+          ],
+          "a": 0,
+          "why": "ausfüllen berarti mengisi."
+        },
+        {
+          "q": "Dari mana persyaratan aktual perlu dikonfirmasi?",
+          "opts": [
+            "Kantor atau sumber resmi terkait",
+            "Contoh latihan fiktif",
+            "Tebakan dari teman"
+          ],
+          "a": 0,
+          "why": "Latihan bahasa bukan sumber ketentuan administrasi."
+        }
       ]
     }
   ],
@@ -665,5 +1913,27 @@ window.SIAP_PRACTICE_DATA = {
         }
       ]
     }
-  }
+  },
+  "jobTracks": [
+    {
+      "id": "application",
+      "title": "Lamaran dan dokumen",
+      "desc": "Membaca lowongan, menyusun Lebenslauf dan Anschreiben, serta menyiapkan berkas."
+    },
+    {
+      "id": "interview",
+      "title": "Wawancara dan telepon",
+      "desc": "Motivasi, pengalaman nyata, kekuatan dan konfirmasi janji."
+    },
+    {
+      "id": "work",
+      "title": "Komunikasi di tempat kerja",
+      "desc": "Memahami tugas, melaporkan masalah, menerima masukan dan menyerahkan pekerjaan."
+    },
+    {
+      "id": "school-admin",
+      "title": "Berufsschule dan administrasi",
+      "desc": "Bahasa sekolah kejuruan, jadwal, kontrak dan janji administrasi."
+    }
+  ]
 };
