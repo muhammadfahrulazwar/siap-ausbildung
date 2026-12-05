@@ -1,5 +1,5 @@
 /* Scope: /belajar/ only; no interference with the upstream course. */
-const CACHE = "siap-ausbildung-preview-v10";
+const CACHE = "siap-ausbildung-preview-v11";
 const AUDIO = "siap-ausbildung-audio-v1";
 const PRECACHE = [
   "./",
@@ -52,6 +52,8 @@ const PRECACHE = [
   "../localization/id/complete/a2-u04.js",
   "../localization/id/complete/a2-u05.js",
   "../localization/id/complete/a2-u06.js",
+  "../localization/id/complete/a2-u07.js",
+  "../localization/id/complete/a2-u08.js",
   "../localization/id/complete/a1-u08.js",
   "../localization/id/complete/a1-u09.js",
   "../assets/js/verbs-data.js",
