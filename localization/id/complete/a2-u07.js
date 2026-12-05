@@ -43,7 +43,7 @@ LINGUAI.addStrings("id", {
           "Ich gratuliere dich zum Geburtstag.",
           "Ich gratuliere dir für Geburtstag."
         ],
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat. Bentuk rujukan: Ich gratuliere dir zum Geburtstag.."
+        "why": "gratulieren membutuhkan Dativ untuk penerima; dir merujuk teman. Zum Geburtstag = zu dem Geburtstag, menyatakan kesempatan."
       },
       {
         "q": "Bagaimana mengatakan ulang tahun saya tanggal 3 Oktober?",
@@ -52,7 +52,7 @@ LINGUAI.addStrings("id", {
           "Mein Geburtstag ist am 3. Oktober.",
           "Mein Geburtstag ist im 3. Oktober."
         ],
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat. Bentuk rujukan: Mein Geburtstag ist am 3. Oktober.."
+        "why": "tanggal tertentu memakai am + bilangan tingkat; 3. Oktober dibaca dritten Oktober dalam bentuk am dritten Oktober."
       },
       {
         "q": "Apa ucapan kepada orang yang akan menikah?",
@@ -61,7 +61,7 @@ LINGUAI.addStrings("id", {
           "Herzlichen Glückwunsch in der Hochzeit!",
           "Herzlichen Glückwunsch zur Hochzeit!"
         ],
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat. Bentuk rujukan: Herzlichen Glückwunsch zur Hochzeit!."
+        "why": "zur = zu der karena Hochzeit feminin. Herzlichen Glückwunsch adalah ucapan tetap untuk memberi selamat."
       },
       {
         "q": "Lengkapi: Ich schenke ___ Schwester ein Buch. (kepada saudara perempuan saya)",
@@ -70,17 +70,17 @@ LINGUAI.addStrings("id", {
           "meine",
           "meinem"
         ],
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat. Bentuk rujukan: meiner."
+        "why": "schenken mengambil Dativ untuk penerima; Schwester feminin dengan posesif mein menjadi meiner."
       },
       {
         "q": "Lengkapi: Ich gratuliere ___ zum Geburtstag. (kepadamu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat. Bentuk rujukan: dir."
+        "why": "gratulieren mengambil Dativ, sehingga du menjadi dir, bukan dich."
       },
       {
         "q": "Lengkapi: Mein Geburtstag ist ___ 3. Oktober. (pada tanggal)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat. Bentuk rujukan: am."
+        "why": "am dipakai sebelum tanggal tertentu; angka 3 diikuti titik untuk bilangan tingkat."
       },
       {
         "q": "Pasangkan kata dengan artinya.",
@@ -93,15 +93,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Saya mengucapkan selamat ulang tahun kepada Tim. (gratulieren)",
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat. Bentuk rujukan: Ich gratuliere Tim zum Geburtstag."
+        "why": "Tim sebagai nama diri menjadi penerima Dativ tanpa perubahan yang terlihat; zum Geburtstag menyatakan kesempatan."
       },
       {
         "tr": "Selamat ulang tahun, Anna! Saya mengucapkan selamat dan memberimu sebuah buku.",
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat."
+        "why": "zum Geburtstag menyatakan kesempatan; gratulieren dan schenken memakai dir sebagai penerima Dativ, ein Buch objek Akkusativ."
       },
       {
         "tr": "Saya mengucapkan selamat ulang tahun kepada saudara perempuan saya dan memberinya sebuah buku.",
-        "why": "Penerima gratulieren, danken dan schenken memakai Dativ; zu + Dativ untuk kesempatan, für + Akkusativ untuk alasan berterima kasih; tanggal tertentu: am + bilangan tingkat."
+        "why": "meiner Schwester adalah Dativ penerima; ihr merujuk perempuan itu dalam Dativ setelah schenken."
       }
     ],
     "grammar": {
@@ -213,17 +213,17 @@ LINGUAI.addStrings("id", {
           "Hast du Lust, zu mitkommen?",
           "Hast du Lust, mitkommen zu?"
         ],
-        "why": "Lust/Zeit + zu + Infinitiv di akhir; pada verba terpisah, zu di antara prefiks dan verba, misalnya mitzukommen. Verba modal tidak memakai zu. Bentuk rujukan: Hast du Lust, mitzukommen?."
+        "why": "Lust haben diikuti kelompok zu + infinitif; mitkommen adalah verba terpisah sehingga menjadi mitzukommen."
       },
       {
         "q": "Lengkapi: Hast du Lust, heute Abend ins Kino ___ gehen?",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Lust/Zeit + zu + Infinitiv di akhir; pada verba terpisah, zu di antara prefiks dan verba, misalnya mitzukommen. Verba modal tidak memakai zu. Bentuk rujukan: zu."
+        "why": "Lust haben membutuhkan zu sebelum infinitif gehen; ins Kino menunjukkan tujuan."
       },
       {
         "q": "Lengkapi: Hast du ___, mitzukommen? (keinginan)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Lust/Zeit + zu + Infinitiv di akhir; pada verba terpisah, zu di antara prefiks dan verba, misalnya mitzukommen. Verba modal tidak memakai zu. Bentuk rujukan: Lust."
+        "why": "Lust adalah nomina, ditulis kapital, dan Hast du Lust ...? merupakan ajakan informal."
       },
       {
         "q": "Pasangkan kata dengan artinya.",
@@ -236,16 +236,16 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Maukah kamu mengunjungi kami?",
-        "why": "Lust/Zeit + zu + Infinitiv di akhir; pada verba terpisah, zu di antara prefiks dan verba, misalnya mitzukommen. Verba modal tidak memakai zu. Bentuk rujukan: Hast du Lust, uns zu besuchen."
+        "why": "Hast du Lust membuka pertanyaan; uns adalah objek besuchen, zu berada sebelum infinitif besuchen."
       },
       {
         "tr": "Maukah kamu pergi ke bioskop?",
-        "why": "Lust/Zeit + zu + Infinitiv di akhir; pada verba terpisah, zu di antara prefiks dan verba, misalnya mitzukommen. Verba modal tidak memakai zu. Bentuk rujukan: Hast du Lust, ins Kino zu gehen."
+        "why": "Hast du Lust, ... zu gehen? adalah pola ajakan; ins Kino = in das Kino untuk arah tujuan."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Terima kasih atas undangannya! Saya ingin datang ke pesta kalian.",
-        "why": "Lust/Zeit + zu + Infinitiv di akhir; pada verba terpisah, zu di antara prefiks dan verba, misalnya mitzukommen. Verba modal tidak memakai zu. Bentuk rujukan: Einladung · zu."
+        "why": "Danke für die Einladung menyampaikan terima kasih; Lust haben diikuti zu kommen. Zu eurer Party menunjukkan tujuan dengan Dativ."
       },
       {
         "q": "Kamu diundang ke pesta.",
@@ -269,11 +269,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Maukah kamu datang ke pesta saya pada hari Sabtu? Sayangnya saya tidak punya waktu, tetapi terima kasih atas undangannya!",
-        "why": "Lust/Zeit + zu + Infinitiv di akhir; pada verba terpisah, zu di antara prefiks dan verba, misalnya mitzukommen. Verba modal tidak memakai zu."
+        "why": "Hast du Lust ... zu kommen? mengundang; leider keine Zeit menolak dengan sopan dan danke für die Einladung menghargai undangan."
       },
       {
         "tr": "Maukah kamu pergi ke bioskop bersama saya?",
-        "why": "Lust/Zeit + zu + Infinitiv di akhir; pada verba terpisah, zu di antara prefiks dan verba, misalnya mitzukommen. Verba modal tidak memakai zu."
+        "why": "mit mir memakai Dativ setelah mit; ins Kino zu gehen adalah kelompok infinitif yang menyatakan kegiatan yang diusulkan."
       }
     ],
     "grammar": {
@@ -385,7 +385,7 @@ LINGUAI.addStrings("id", {
           "Grüezi.",
           "Moin."
         ],
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman. Bentuk rujukan: Grüezi.."
+        "why": "Grüezi merupakan sapaan khas Swiss berbahasa Jerman; penggunaannya bergantung wilayah dan situasi."
       },
       {
         "q": "Dengan pelanggan yang belum dikenal, biasanya kamu memakai ...",
@@ -394,7 +394,7 @@ LINGUAI.addStrings("id", {
           "du",
           "ihr"
         ],
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman. Bentuk rujukan: Sie."
+        "why": "Sie adalah sapaan formal yang umumnya cocok untuk pelanggan yang belum dikenal; du lebih informal."
       },
       {
         "q": "Kalimat mana yang berhati-hati dan tidak menggeneralisasi?",
@@ -403,12 +403,12 @@ LINGUAI.addStrings("id", {
           "In Deutschland feiern alle Weihnachten gleich.",
           "Die Bräuche sind oft von Region zu Region verschieden."
         ],
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman. Bentuk rujukan: Die Bräuche sind oft von Region zu Region verschieden.."
+        "why": "oft dan von Region zu Region membatasi klaim sehingga tidak menyatakan bahwa semua orang memiliki adat yang sama."
       },
       {
         "q": "Lengkapi sapaan khas Jerman selatan dan Austria: Grüß ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman. Bentuk rujukan: Gott."
+        "why": "Grüß Gott adalah ungkapan sapaan tetap yang sering dijumpai di Jerman selatan dan Austria."
       },
       {
         "q": "Pasangkan kata dengan artinya.",
@@ -421,24 +421,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Di Austria orang sering mengucapkan Servus.",
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman. Bentuk rujukan: In Österreich sagt man oft Servus."
+        "why": "In Österreich menempati posisi pertama, sehingga sagt langsung mengikuti; man selalu orang ketiga tunggal."
       },
       {
         "tr": "Di tempat kami orang sering mengatakan Hallo.",
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman. Bentuk rujukan: Bei uns sagt man oft Hallo."
+        "why": "Bei uns berarti di tempat kami; sagt untuk man tunggal dan oft menunjukkan frekuensi."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Di Swiss orang sering mengatakan Grüezi. Di Austria orang sering mengatakan Servus.",
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman. Bentuk rujukan: Schweiz · Österreich."
+        "why": "In der Schweiz memakai artikel Dativ untuk lokasi; in Österreich tanpa artikel. Keduanya diikuti sagt man."
       },
       {
         "tr": "Di Jerman selatan dan Austria orang sering mengatakan Grüß Gott. Di Swiss orang sering mengatakan Grüezi. Di antara teman orang juga mengatakan Hallo.",
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman."
+        "why": "Grüß Gott, Grüezi dan Hallo adalah contoh sapaan dengan konteks regional dan sosial, bukan aturan yang berlaku tanpa pengecualian."
       },
       {
         "tr": "Adat sering berbeda antara satu wilayah dan wilayah lain.",
-        "why": "Gunakan man + verba orang ketiga tunggal dan oft/meistens untuk kecenderungan. Sie lazim dengan orang asing dalam situasi formal, du dengan teman."
+        "why": "Die Bräuche adalah subjek jamak sehingga sind; verschieden berarti berbeda, oft menyatakan kecenderungan."
       }
     ],
     "grammar": {
@@ -560,7 +560,7 @@ LINGUAI.addStrings("id", {
           "leider",
           "vielleicht"
         ],
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua. Bentuk rujukan: leider."
+        "why": "leider menyatakan penyesalan atas keadaan, setara dengan sayangnya; berbeda dari vielleicht yang berarti mungkin."
       },
       {
         "q": "Pada kalimat mana langsam menerangkan verba tanpa akhiran?",
@@ -569,22 +569,22 @@ LINGUAI.addStrings("id", {
           "Das ist ein langsames Kind.",
           "Das Kind spricht langsam."
         ],
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua. Bentuk rujukan: Das Kind spricht langsam.."
+        "why": "langsam menerangkan cara berbicara, sehingga berfungsi sebagai adverbia dan tidak menerima akhiran adjektiva."
       },
       {
         "q": "Lengkapi: ___ feiere ich meinen Geburtstag zu Hause. (biasanya)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua. Bentuk rujukan: Normalerweise."
+        "why": "normalerweise berarti biasanya; di awal kalimat ditulis kapital, lalu feiere menempati posisi kedua."
       },
       {
         "q": "Lengkapi: ___ habe ich am Samstag keine Zeit. (sayangnya)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua. Bentuk rujukan: Leider."
+        "why": "leider berarti sayangnya; ketika berada di posisi pertama, habe langsung mengikuti."
       },
       {
         "q": "Lengkapi: Die Kinder singen sehr ___. (dengan suara keras)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua. Bentuk rujukan: laut."
+        "why": "laut menerangkan cara bernyanyi; karena dipakai adverbial, tidak menerima akhiran."
       },
       {
         "q": "Pasangkan kata dengan artinya.",
@@ -597,20 +597,20 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Sayangnya saya tidak punya waktu.",
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua. Bentuk rujukan: Leider habe ich keine Zeit."
+        "why": "Leider menempati posisi pertama, sehingga habe berada sebelum ich. Keine Zeit haben berarti tidak punya waktu."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Dia berbicara pelan, dan saya memahaminya dengan baik. Semoga kamu datang ke pesta!",
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua. Bentuk rujukan: langsam · Hoffentlich."
+        "why": "langsam menerangkan cara berbicara tanpa akhiran; Hoffentlich mengungkapkan harapan dan langsung diikuti kommst."
       },
       {
         "tr": "Saya biasanya merayakan ulang tahun di rumah. Sayangnya saya tidak punya waktu pada hari Sabtu, tetapi mungkin kami merayakannya nanti.",
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua."
+        "why": "normalerweise menjelaskan kebiasaan, leider penyesalan, vielleicht kemungkinan. Verba finit tetap di posisi kedua setelah adverbia awal."
       },
       {
         "tr": "Semoga kamu datang ke pesta. Mungkin kami merayakannya nanti.",
-        "why": "Adjektiva sebagai adverbia tidak memiliki akhiran. Jika adverbia mengisi posisi pertama klausa utama, verba finit menempati posisi kedua."
+        "why": "Hoffentlich mengungkapkan harapan, vielleicht kemungkinan. Kommst dan feiern langsung mengikuti adverbia di awal."
       }
     ],
     "grammar": {
@@ -707,22 +707,22 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Wir gratulieren ___ zur Hochzeit. (kepada kalian)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua. Bentuk rujukan: euch."
+        "why": "gratulieren mengambil Dativ; untuk ihr bentuk pronominanya euch. Zur Hochzeit = zu der Hochzeit."
       },
       {
         "q": "Lengkapi: Der Kurs beginnt ___ 5. Mai. (pada tanggal)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua. Bentuk rujukan: am."
+        "why": "am digunakan sebelum tanggal tertentu; 5. Mai dibaca fünften Mai dalam bentuk am fünften Mai."
       },
       {
         "q": "Lengkapi: Hast du Lust, ins Kino ___ gehen?",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua. Bentuk rujukan: zu."
+        "why": "Lust haben membutuhkan kelompok zu + infinitif; gehen tetap infinitif di akhir."
       },
       {
         "q": "Lengkapi: ___ kommst du zur Party. (semoga)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua. Bentuk rujukan: Hoffentlich."
+        "why": "hoffentlich berarti semoga dan ditulis kapital di awal; kommst berada di posisi kedua."
       },
       {
         "q": "Lengkapi: Ich schenke ___ Bruder ein Buch. (kepada saudara laki-laki saya)",
@@ -731,7 +731,7 @@ LINGUAI.addStrings("id", {
           "meinen",
           "mein"
         ],
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua. Bentuk rujukan: meinem."
+        "why": "schenken membutuhkan Dativ untuk penerima; Bruder maskulin sehingga meinem Bruder."
       },
       {
         "q": "Kalimat undangan mana yang benar?",
@@ -740,7 +740,7 @@ LINGUAI.addStrings("id", {
           "Hast du Lust, mitzukommen?",
           "Hast du Lust, mitkommen?"
         ],
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua. Bentuk rujukan: Hast du Lust, mitzukommen?."
+        "why": "mitkommen adalah verba terpisah; zu disisipkan menjadi mitzukommen dalam ajakan Hast du Lust ...?"
       },
       {
         "q": "Apa arti leider?",
@@ -749,7 +749,7 @@ LINGUAI.addStrings("id", {
           "mungkin",
           "sayangnya"
         ],
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua. Bentuk rujukan: sayangnya."
+        "why": "leider menyatakan keadaan yang disayangkan, bukan harapan atau kemungkinan."
       },
       {
         "q": "Pasangkan kata dengan artinya.",
@@ -762,11 +762,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Selamat ulang tahun! Maukah kamu datang ke pesta saya pada hari Sabtu?",
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua."
+        "why": "Herzlichen Glückwunsch zum Geburtstag adalah ucapan ulang tahun; Hast du Lust ... zu kommen? mengajak datang ke pesta."
       },
       {
         "tr": "Saya mengucapkan selamat ulang tahun kepadamu. Maukah kamu merayakannya bersama kami?",
-        "why": "Ingat kasus Dativ, am untuk tanggal, zu pada infinitif, serta posisi verba kedua."
+        "why": "dir adalah Dativ setelah gratulieren; mit uns memakai Dativ setelah mit, dan zu feiern adalah infinitif setelah Lust."
       }
     ]
   }

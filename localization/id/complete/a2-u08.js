@@ -38,7 +38,7 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasi Präsens vorhaben untuk semua persona.",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu."
+        "why": "vorhaben adalah verba terpisah: ich habe vor, du hast vor, er hat vor, wir haben vor, ihr habt vor, sie haben vor. Vor terletak di akhir bagian utama."
       },
       {
         "q": "Bagaimana mengatakan saya berencana pindah rumah pada musim panas?",
@@ -47,44 +47,44 @@ LINGUAI.addStrings("id", {
           "Ich habe vor, im Sommer zu umziehen.",
           "Ich habe vor, im Sommer umziehen zu."
         ],
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu. Bentuk rujukan: Ich habe vor, im Sommer umzuziehen.."
+        "why": "vorhaben diikuti zu + infinitif; umziehen adalah verba terpisah, sehingga zu disisipkan menjadi umzuziehen."
       },
       {
         "q": "Lengkapi: Ich habe vor, nach dem Studium in Berlin ___ arbeiten.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu. Bentuk rujukan: zu."
+        "why": "Setelah Ich habe vor, gunakan zu sebelum infinitif arbeiten; nach dem Studium menyatakan waktu setelah studi."
       },
       {
         "q": "Lengkapi: Wir ___ im Sommer nach Wien ziehen. (Futur I dari werden, wir)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu. Bentuk rujukan: werden."
+        "why": "wir memakai werden dalam Futur I; ziehen tetap infinitif di akhir tanpa zu."
       },
       {
         "q": "Lengkapi: Ich habe ___, im Herbst zu studieren. (vorhaben)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu. Bentuk rujukan: vor."
+        "why": "vorhaben terpisah: Ich habe vor. Kelompok zu studieren menyatakan isi rencana."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya berencana mengakhiri kontrak sewa apartemen pada musim panas.",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu. Bentuk rujukan: habe · zu."
+        "why": "ich menggunakan habe; vor mengakhiri bagian utama. Kündigen adalah verba tak terpisah, sehingga zu berada sebelum infinitif."
       },
       {
         "q": "Susun kata-kata.",
         "tr": "Saya berencana pindah rumah pada musim panas.",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu. Bentuk rujukan: Ich habe vor, im Sommer umzuziehen."
+        "why": "Ich habe vor diikuti kelompok infinitif; umziehen menjadi umzuziehen. Im Sommer menyatakan waktu."
       },
       {
         "q": "Terjemahkan: Saya berencana pindah ke Wina pada musim panas. (gunakan vorhaben)",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu. Bentuk rujukan: Ich habe vor, im Sommer nach Wien umzuziehen."
+        "why": "vorhaben + zu menyatakan rencana; nach Wien untuk tujuan kota, umzuziehen adalah infinitif dengan zu di tengah."
       },
       {
         "tr": "Saya berencana pindah ke Wina pada musim panas. Di sana saya akan kuliah informatika.",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu."
+        "why": "habe vor ... umzuziehen menyatakan niat; werde ... studieren menyatakan masa depan dengan Futur I."
       },
       {
         "tr": "Setelah kuliah saya berencana bekerja di Berlin.",
-        "why": "vorhaben + zu + infinitif; prefiks vor terpisah. Pada verba terpisah, sisipkan zu di tengah. Futur I menggunakan werden + infinitif tanpa zu."
+        "why": "Nach dem Studium mengisi posisi pertama, sehingga habe langsung menyusul. Vorhaben diikuti zu arbeiten."
       }
     ],
     "grammar": {
@@ -192,15 +192,15 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasi Perfekt umziehen untuk semua persona.",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan."
+        "why": "umziehen dalam arti pindah rumah memakai sein dalam Perfekt; Partizip II-nya umgezogen. Sesuaikan bin, bist, ist, sind, seid, sind dengan persona."
       },
       {
         "tr": "Konjugasi Präteritum arbeiten untuk semua persona.",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan."
+        "why": "arbeiten adalah verba lemah; karena akar berakhir -t, Präteritum memakai arbeitete dan akhiran persona."
       },
       {
         "tr": "Konjugasi Konjunktiv II können untuk semua persona.",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan."
+        "why": "Konjunktiv II können memakai könnte, könntest, könnte, könnten, könntet, könnten; untuk permintaan sopan atau kemungkinan hipotetis."
       },
       {
         "q": "Kalimat mana yang benar? (Kemarin saya menulis surat.)",
@@ -209,7 +209,7 @@ LINGUAI.addStrings("id", {
           "Gestern habe ich einen Brief geschrieben.",
           "Gestern habe ich einen Brief schrieben."
         ],
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan. Bentuk rujukan: Gestern habe ich einen Brief geschrieben.."
+        "why": "Gestern mengisi posisi pertama; habe langsung mengikuti. Schreiben membentuk Partizip II geschrieben."
       },
       {
         "q": "Kalimat mana yang merupakan permintaan sopan?",
@@ -218,34 +218,34 @@ LINGUAI.addStrings("id", {
           "Können Sie mir bitte geholfen?",
           "Könnte Sie mir bitte helfen?"
         ],
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan. Bentuk rujukan: Könnten Sie mir bitte helfen?."
+        "why": "Könnten Sie ...? adalah permintaan formal sopan, dan helfen mengambil Dativ mir."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Tahun lalu kami pindah ke Wina.",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan. Bentuk rujukan: sind · umgezogen."
+        "why": "umziehen memakai sein untuk perpindahan tempat tinggal; wir → sind, Partizip II umgezogen."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saat kecil saya sering sakit dan kami tidak punya anjing.",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan. Bentuk rujukan: war · hatten."
+        "why": "sein dalam Präteritum untuk ich adalah war; haben untuk wir adalah hatten."
       },
       {
         "q": "Lengkapi kalimat (bagian pertama werden Futur I, bagian kedua haben Konjunktiv II).",
         "tr": "Besok saya akan meneleponmu. Saya ingin punya lebih banyak waktu.",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan. Bentuk rujukan: werde · hätte."
+        "why": "werde menandai Futur I untuk ich, anrufen tetap infinitif; hätte menandai keinginan memiliki lebih banyak waktu."
       },
       {
         "q": "Terjemahkan: Kemarin saya bekerja seharian. (gunakan Perfekt)",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan. Bentuk rujukan: Gestern habe ich den ganzen Tag gearbeitet."
+        "why": "arbeiten memakai haben + gearbeitet dalam Perfekt; den ganzen Tag menyatakan durasi sepanjang hari."
       },
       {
         "tr": "Tahun lalu saya pindah ke Wina. Sekarang saya bekerja di sana dan tahun depan saya akan mengikuti kursus. Saya ingin punya lebih banyak waktu.",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan."
+        "why": "bin umgezogen menunjukkan lampau; arbeite sekarang; werde ... besuchen masa depan; hätte gern menyatakan keinginan."
       },
       {
         "tr": "Tahun lalu saya pindah rumah dan pada musim gugur saya akan kuliah.",
-        "why": "Perfekt: haben/sein + Partizip II. Präteritum: war, hatte dan modal. Masa depan: Präsens + waktu atau werden. Konjunktiv II untuk permintaan dan keinginan."
+        "why": "bin ... umgezogen adalah Perfekt; werde ... studieren adalah Futur I. Keduanya memakai verba bantu finit dan bentuk verba kedua di akhir."
       }
     ],
     "grammar": {
@@ -363,7 +363,7 @@ LINGUAI.addStrings("id", {
           "Ich helfe ihn beim Umzug.",
           "Ich helfe er beim Umzug."
         ],
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina. Bentuk rujukan: Ich helfe ihm beim Umzug.."
+        "why": "helfen membutuhkan Dativ; ihm merujuk teman laki-laki. Beim Umzug = bei dem Umzug, juga Dativ."
       },
       {
         "q": "Kalimat mana yang urutannya benar?",
@@ -372,7 +372,7 @@ LINGUAI.addStrings("id", {
           "Ich gebe es ihm.",
           "Ich es gebe ihm."
         ],
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina. Bentuk rujukan: Ich gebe es ihm.."
+        "why": "Bila dua objek berupa pronomina, urutan netral Akkusativ es sebelum Dativ ihm."
       },
       {
         "q": "Kalimat mana saja yang benar?",
@@ -383,40 +383,40 @@ LINGUAI.addStrings("id", {
           "Ich sehe ihm im Büro.",
           "Wir danken euch."
         ],
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina. Bentuk rujukan: Ich helfe dir.; Das gehört mir.; Wir danken euch.."
+        "why": "helfen, gehören dan danken semuanya mengambil Dativ: dir, mir, euch."
       },
       {
         "q": "Lengkapi: Ich schenke ___ Mutter Blumen. (artikel tentu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina. Bentuk rujukan: der."
+        "why": "schenken membutuhkan Dativ penerima; Mutter feminin memakai artikel tentu der."
       },
       {
         "q": "Lengkapi: Der Schlüssel gehört ___ Vermieter. (artikel tentu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina. Bentuk rujukan: dem."
+        "why": "gehören mengambil Dativ; Vermieter maskulin menjadi dem Vermieter."
       },
       {
         "q": "Lengkapi: Kennst du Tim? Ich sehe ___ oft im Büro. (dia laki-laki)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina. Bentuk rujukan: ihn."
+        "why": "sehen mengambil Akkusativ; Tim laki-laki dirujuk ihn, bukan ihm."
       },
       {
         "q": "Lengkapi: Das sind Anna und Tim. Ich danke ___ für die Hilfe. (mereka)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina. Bentuk rujukan: ihnen."
+        "why": "danken mengambil Dativ; pronomina untuk Anna dan Tim jamak adalah ihnen."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Di mana kardusnya? Saya sudah lama mencarinya. Bisakah kamu membantu saya?",
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina. Bentuk rujukan: ihn · mir."
+        "why": "Karton maskulin menjadi ihn setelah suchen (Akkusativ); helfen membutuhkan mir (Dativ)."
       },
       {
         "tr": "Saya membantu teman perempuan saya pindah rumah. Dia memberi saya kue, dan saya berterima kasih kepadanya.",
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina."
+        "why": "meiner Freundin adalah penerima Dativ setelah helfen; mir setelah schenken dan ihr setelah danken juga Dativ."
       },
       {
         "tr": "Saya memberinya kunci dan dia membantu saya pindah rumah.",
-        "why": "Dativ artikel: dem, der, dem, den. Verba menentukan kasus. Dua nomina: biasanya Dativ dahulu; dua pronomina: Akkusativ dahulu; pronomina mendahului nomina."
+        "why": "ihm adalah penerima Dativ setelah geben; mir adalah Dativ setelah helfen; den Schlüssel adalah objek Akkusativ."
       }
     ],
     "grammar": {
@@ -544,57 +544,57 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasi Präsens wollen untuk semua persona.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan."
+        "why": "wollen dalam Präsens: will, willst, will, wollen, wollt, wollen. Verba modal diikuti infinitif tanpa zu."
       },
       {
         "tr": "Konjugasi Präteritum müssen untuk semua persona.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan."
+        "why": "müssen dalam Präteritum: musste, musstest, musste, mussten, musstet, mussten. Perhatikan hilangnya umlaut."
       },
       {
         "tr": "Konjugasi Perfekt bleiben untuk semua persona.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan."
+        "why": "bleiben memakai sein dalam Perfekt; Partizip II geblieben. Sesuaikan verba bantu dengan persona."
       },
       {
         "q": "Lengkapi: Ich bleibe hier, ___ ich arbeiten muss. (karena)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan. Bentuk rujukan: weil."
+        "why": "weil menyatakan alasan; arbeiten muss diakhiri modal finit muss."
       },
       {
         "q": "Lengkapi: Ich hoffe, ___ ich bald eine Stelle finde. (bahwa)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan. Bentuk rujukan: dass."
+        "why": "dass memperkenalkan isi harapan, sehingga finde berada di akhir klausa."
       },
       {
         "q": "Lengkapi: ___ ich in Wien angekommen bin, habe ich dich angerufen. (ketika)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan. Bentuk rujukan: Als."
+        "why": "Als untuk satu kejadian lampau; angekommen bin berada di akhir klausa."
       },
       {
         "q": "Lengkapi: ___ ich Zeit habe, lerne ich Deutsch. (ketika, kebiasaan)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan. Bentuk rujukan: Wenn."
+        "why": "Wenn menyatakan kebiasaan atau kondisi berulang; habe berada di akhir, lerne langsung setelah koma."
       },
       {
         "q": "Lengkapi: Ich weiß, dass er morgen nicht kommen ___. (können, er)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan. Bentuk rujukan: kann."
+        "why": "können untuk er dalam Präsens adalah kann; pada klausa dass modal finit berada di akhir setelah kommen."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya tinggal di rumah karena sakit.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan. Bentuk rujukan: weil · bin."
+        "why": "weil menyatakan sebab; bin adalah bentuk sein untuk ich dan berada di akhir."
       },
       {
         "q": "Terjemahkan: Saya tinggal di rumah karena harus bekerja.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan. Bentuk rujukan: Ich bleibe zu Hause, weil ich arbeiten muss."
+        "why": "weil ich arbeiten muss menjelaskan alasan; modal muss berada paling akhir setelah infinitif arbeiten."
       },
       {
         "tr": "Saya berharap mendapat pekerjaan pada musim gugur. Saat punya waktu, saya belajar bahasa Jerman karena penting untuk pekerjaan saya.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan."
+        "why": "dass memperkenalkan harapan; wenn kondisi; weil sebab. Finde, habe, ist masing-masing menjadi verba akhir klausa subordinat."
       },
       {
         "tr": "Saya tahu harus banyak belajar karena ujiannya sulit.",
-        "why": "weil/dass/als/wenn mengirim verba finit ke akhir klausa. Als untuk kejadian atau periode lampau yang tidak berulang; wenn untuk kebiasaan, kondisi, kini dan depan."
+        "why": "dass dan weil sama-sama mengirim verba finit ke akhir klausanya: lernen muss dan schwer ist."
       }
     ],
     "grammar": {
@@ -681,41 +681,41 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasi Perfekt gehen untuk semua persona.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat."
+        "why": "gehen memakai sein dalam Perfekt, dengan Partizip II gegangen. Konjugasikan sein menurut persona."
       },
       {
         "tr": "Konjugasi Konjunktiv II haben untuk semua persona.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat."
+        "why": "Konjunktiv II haben memakai hätte, hättest, hätte, hätten, hättet, hätten, untuk keinginan atau pengandaian."
       },
       {
         "q": "Lengkapi: Ich habe vor, im Herbst in Wien ___ studieren.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: zu."
+        "why": "vorhaben membutuhkan zu + infinitif; studieren bukan verba terpisah sehingga zu berada sebelum kata itu."
       },
       {
         "q": "Lengkapi: Als Kind ___ ich oft krank. (sein)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: war."
+        "why": "sein dalam Präteritum untuk ich adalah war; Als Kind memberi konteks lampau."
       },
       {
         "q": "Lengkapi: Ich helfe ___ beim Umzug. (dia laki-laki)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: ihm."
+        "why": "helfen membutuhkan Dativ; er berubah menjadi ihm. Beim Umzug juga memakai Dativ."
       },
       {
         "q": "Lengkapi: Ich bleibe zu Hause, ___ ich krank bin. (karena)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: weil."
+        "why": "weil menyatakan alasan dan bin berada di akhir klausa."
       },
       {
         "q": "Lengkapi: Ich ___ gern ein Zimmer. (saya ingin memiliki)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: hätte."
+        "why": "hätte gern menyatakan keinginan memiliki sesuatu secara halus; ein Zimmer merupakan objek Akkusativ netral."
       },
       {
         "q": "Lengkapi: Wir sind gestern in Berlin ___. (Partizip II dari ankommen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: angekommen."
+        "why": "ankommen membentuk Partizip II angekommen, dengan sein sebagai verba bantu: wir sind angekommen."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -724,20 +724,20 @@ LINGUAI.addStrings("id", {
           "Ich habe vor, nach dem Studium in Berlin arbeiten zu.",
           "Ich habe vor, nach dem Studium in Berlin zu arbeitet."
         ],
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: Ich habe vor, nach dem Studium in Berlin zu arbeiten.."
+        "why": "vorhaben terpisah: habe vor, diikuti zu arbeiten; nach dem Studium menyatakan waktu dengan Dativ."
       },
       {
         "q": "Lengkapi kalimat (gunakan ankommen dalam Perfekt).",
         "tr": "Ketika sudah tiba di Wina, saya akan meneleponmu.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: angekommen · bin."
+        "why": "ankommen memakai sein: angekommen bin di akhir klausa wenn, sebelum klausa utama rufe ich dich an."
       },
       {
         "q": "Terjemahkan: Saya memberikan kunci kepada Tim. (gunakan pronomina untuk Tim dan Perfekt)",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat. Bentuk rujukan: Ich habe ihm den Schlüssel gegeben."
+        "why": "geben membentuk Perfekt dengan haben + gegeben; ihm adalah penerima Dativ (Tim), den Schlüssel objek Akkusativ."
       },
       {
         "tr": "Saya berencana pindah rumah karena mendapat pekerjaan baru.",
-        "why": "Tinjau posisi verba, verba bantu, kasus, bentuk Konjunktiv II dan konjungsi subordinat."
+        "why": "vorhaben + umzuziehen menyatakan rencana; weil eine neue Stelle habe dengan verba di akhir menjelaskan alasannya."
       }
     ]
   }

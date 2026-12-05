@@ -35,7 +35,7 @@ LINGUAI.addStrings("id", {
           "Ich suche ein helle Wohnung.",
           "Ich suche eine heller Wohnung."
         ],
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en. Bentuk rujukan: Ich suche eine helle Wohnung.."
+        "why": "Wohnung feminin dalam Akkusativ; eine sudah menandai gender, sehingga hell mendapat akhiran -e: eine helle Wohnung."
       },
       {
         "q": "Lengkapi dengan akhiran tepat: Das ist ein ___ Haus. (alt)",
@@ -44,7 +44,7 @@ LINGUAI.addStrings("id", {
           "altes",
           "alten"
         ],
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en. Bentuk rujukan: altes."
+        "why": "Haus netral dengan artikel ein pada Nominativ; adjektiva membawa penanda -es: ein altes Haus."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -53,12 +53,12 @@ LINGUAI.addStrings("id", {
           "Wir wohnen in einer ruhigen Straße.",
           "Wir wohnen in einer ruhiger Straße."
         ],
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en. Bentuk rujukan: Wir wohnen in einer ruhigen Straße.."
+        "why": "in menunjukkan lokasi dan memakai Dativ; Straße feminin → einer ruhigen Straße, adjektiva berakhiran -en."
       },
       {
         "q": "Lengkapi: Das ist meine ___ Wohnung. (neu, dengan akhiran)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en. Bentuk rujukan: neue."
+        "why": "Untuk nomina feminin setelah eine pada Nominativ atau Akkusativ, neu mendapat -e: neue."
       },
       {
         "q": "Cocokkan adjektiva dengan arti.",
@@ -71,24 +71,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Saya mencari apartemen yang tenang dan terjangkau.",
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en. Bentuk rujukan: Ich suche eine ruhige und günstige Wohnung."
+        "why": "Wohnung adalah objek feminin; kedua adjektiva sejajar setelah eine memperoleh -e: ruhige und günstige."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Apartemen itu memiliki balkon besar dan dapur baru.",
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en. Bentuk rujukan: großen · neue."
+        "why": "Balkon maskulin Akkusativ setelah einen → großen; Küche feminin Akkusativ setelah eine → neue."
       },
       {
         "tr": "Kami mencari apartemen yang terjangkau.",
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en. Bentuk rujukan: Wir suchen eine günstige Wohnung."
+        "why": "suchen memakai Akkusativ; eine günstige Wohnung mengikuti pola feminin dengan akhiran -e."
       },
       {
         "tr": "Apartemen itu memiliki balkon besar dan dapur baru.",
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en."
+        "why": "haben membutuhkan Akkusativ: einen großen Balkon (maskulin), eine neue Küche (feminin)."
       },
       {
         "tr": "Saya mencari apartemen yang terang dan tenang.",
-        "why": "Setelah ein dan kata sejenis: maskulin Nominativ -er, netral Nominativ/Akkusativ -es, feminin Nominativ/Akkusativ -e; maskulin Akkusativ dan Dativ -en."
+        "why": "Kedua adjektiva hell dan ruhig menerangkan Wohnung feminin; setelah eine keduanya mendapat -e."
       }
     ],
     "grammar": {
@@ -195,7 +195,7 @@ LINGUAI.addStrings("id", {
           "Ich stelle das Sofa an die Wand.",
           "Ich stehe das Sofa an die Wand."
         ],
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi. Bentuk rujukan: Ich stelle das Sofa an die Wand.."
+        "why": "stellen berarti menempatkan benda; an die Wand memakai Akkusativ karena menyatakan arah penempatan."
       },
       {
         "q": "Pilih verba: Der Schrank ___ in der Ecke.",
@@ -204,7 +204,7 @@ LINGUAI.addStrings("id", {
           "stellt",
           "legt"
         ],
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi. Bentuk rujukan: steht."
+        "why": "stehen menyatakan posisi tegak atau tetap di lokasi, bukan tindakan menempatkan; subjek tunggal memakai steht."
       },
       {
         "q": "Lengkapi: Ich lege das Buch auf ___ Tisch.",
@@ -213,7 +213,7 @@ LINGUAI.addStrings("id", {
           "den",
           "der"
         ],
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi. Bentuk rujukan: den."
+        "why": "Untuk arah penempatan dengan auf dan Tisch maskulin, artikel Akkusativnya den: auf den Tisch."
       },
       {
         "q": "Kalimat mana yang benar jika stellen dan legen harus menyatakan tujuan (wohin)? Pilih semua.",
@@ -224,34 +224,34 @@ LINGUAI.addStrings("id", {
           "Der Teppich liegt unter dem Tisch.",
           "Ich stelle das Regal an der Wand."
         ],
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi. Bentuk rujukan: Ich stelle die Lampe in die Ecke.; Die Lampe steht in der Ecke.; Der Teppich liegt unter dem Tisch.."
+        "why": "stellen menunjukkan arah (in die Ecke); stehen dan liegen menunjukkan lokasi (in der Ecke, unter dem Tisch)."
       },
       {
         "q": "Lengkapi: Ich stelle das Sofa an ___ Wand. (artikel tertentu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi. Bentuk rujukan: die."
+        "why": "in + Akkusativ untuk arah ke sudut; Ecke feminin, artikelnya die."
       },
       {
         "q": "Lengkapi: Der Teppich ___ unter dem Tisch. (liegen, orang ketiga tunggal)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi. Bentuk rujukan: liegt."
+        "why": "liegen menyatakan posisi mendatar; untuk subjek tunggal gunakan liegt. Jangan tertukar dengan legen (meletakkan)."
       },
       {
         "tr": "Saya menaruh lampu di sudut.",
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi. Bentuk rujukan: Ich stelle die Lampe in die Ecke."
+        "why": "stellen adalah tindakan menempatkan lampu; in die Ecke menjawab wohin dan memakai Akkusativ."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya menaruh rak di dekat dinding. Sekarang rak itu berdiri di sana.",
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi. Bentuk rujukan: stelle · steht."
+        "why": "stelle berarti saya menempatkan rak; steht berarti rak sekarang berada pada posisinya. Es merujuk Regal netral."
       },
       {
         "tr": "Saya menaruh sofa di dekat dinding dan karpet di bawah meja.",
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi."
+        "why": "an die Wand dan unter den Tisch adalah arah penempatan, sehingga memakai Akkusativ; stellen dan legen menyatakan tindakan."
       },
       {
         "tr": "Rak berada di dekat dinding dan karpet berada di bawah meja.",
-        "why": "Dengan preposisi dua kasus: wohin? (tujuan) memakai Akkusativ; wo? (lokasi) Dativ. Stellen/legen untuk menempatkan, stehen/liegen untuk posisi."
+        "why": "an der Wand dan unter dem Tisch adalah lokasi, sehingga memakai Dativ; steht dan liegt menyatakan posisi."
       }
     ],
     "grammar": {
@@ -379,38 +379,38 @@ LINGUAI.addStrings("id", {
           "Karena schlafen adalah kata kerja.",
           "Karena berakhiran -er."
         ],
-        "why": "Gender kata majemuk mengikuti unsur terakhir: das Haus + die Tür = die Haustür. Tulis sebagai satu kata. Bentuk rujukan: Karena Zimmer netral dan gender mengikuti unsur terakhir.."
+        "why": "Schlafzimmer berakhir dengan Zimmer yang netral; unsur Schlaf tidak menentukan gender. Karena itu das Schlafzimmer."
       },
       {
         "q": "Lengkapi: Die Küche + der Schrank = ___ Küchenschrank. (artikel tertentu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Gender kata majemuk mengikuti unsur terakhir: das Haus + die Tür = die Haustür. Tulis sebagai satu kata. Bentuk rujukan: der."
+        "why": "Küchenschrank berakhir dengan Schrank maskulin; artikelnya der, bukan die dari Küche."
       },
       {
         "q": "Lengkapi huruf penghubung: Wohnung + Tür = Wohnung___tür.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Gender kata majemuk mengikuti unsur terakhir: das Haus + die Tür = die Haustür. Tulis sebagai satu kata. Bentuk rujukan: s."
+        "why": "Pada bentuk majemuk dengan Arbeit yang ditargetkan, unsur penghubung -s membentuk Arbeits-. Tidak semua gabungan membutuhkan -s."
       },
       {
         "tr": "Ruang tamunya besar dan terang.",
-        "why": "Gender kata majemuk mengikuti unsur terakhir: das Haus + die Tür = die Haustür. Tulis sebagai satu kata. Bentuk rujukan: Das Wohnzimmer ist groß und hell."
+        "why": "Wohnzimmer netral karena Zimmer; ist groß und hell memakai adjektiva predikatif tanpa akhiran."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Mesin cuci berada di ruang bawah tanah dan kulkas di dapur.",
-        "why": "Gender kata majemuk mengikuti unsur terakhir: das Haus + die Tür = die Haustür. Tulis sebagai satu kata. Bentuk rujukan: Waschmaschine · Keller · Küche."
+        "why": "Waschmaschine feminin sebagai subjek; im Keller = in dem Keller; in der Küche adalah lokasi Dativ."
       },
       {
         "tr": "Kunci ada di atas meja dapur.",
-        "why": "Gender kata majemuk mengikuti unsur terakhir: das Haus + die Tür = die Haustür. Tulis sebagai satu kata. Bentuk rujukan: Der Schlüssel liegt auf dem Küchentisch."
+        "why": "Küchentisch maskulin mengikuti Tisch; auf dem Küchentisch menyatakan lokasi dengan Dativ."
       },
       {
         "tr": "Kulkas di dapur dan mesin cuci di ruang bawah tanah.",
-        "why": "Gender kata majemuk mengikuti unsur terakhir: das Haus + die Tür = die Haustür. Tulis sebagai satu kata."
+        "why": "Kühlschrank dan Waschmaschine mengikuti gender unsur terakhir; in der Küche dan im Keller memakai Dativ lokasi."
       },
       {
         "tr": "Kamar tidur dan kamar mandi kecil, tetapi ruang tamunya besar.",
-        "why": "Gender kata majemuk mengikuti unsur terakhir: das Haus + die Tür = die Haustür. Tulis sebagai satu kata."
+        "why": "Schlafzimmer, Badezimmer dan Wohnzimmer berakhir dengan Zimmer netral; dua subjek yang dihubungkan und memakai sind."
       }
     ],
     "grammar": {
@@ -523,7 +523,7 @@ LINGUAI.addStrings("id", {
           "Könnten Sie die Heizung reparieren?",
           "Könnten Sie die Heizung repariert?"
         ],
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab. Bentuk rujukan: Könnten Sie die Heizung reparieren?."
+        "why": "Könnten Sie ...? memakai Konjunktiv II können untuk permintaan formal; reparieren tetap infinitif di akhir."
       },
       {
         "q": "Kalimat mana merupakan permintaan sopan?",
@@ -532,17 +532,17 @@ LINGUAI.addStrings("id", {
           "Sie kommen morgen.",
           "Könnten Sie morgen vorbeikommen?"
         ],
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab. Bentuk rujukan: Könnten Sie morgen vorbeikommen?."
+        "why": "vorbeikommen tetap infinitif setelah Könnten; Sie formal menggunakan bentuk jamak verba."
       },
       {
         "q": "Lengkapi: Die Heizung ist ___. (rusak)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab. Bentuk rujukan: kaputt."
+        "why": "kaputt berarti rusak dalam bahasa percakapan. Sebagai adjektiva predikatif setelah ist, bentuknya tidak berubah."
       },
       {
         "q": "Lengkapi: ___ Sie bitte morgen vorbeikommen? (bentuk sopan können)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab. Bentuk rujukan: Könnten."
+        "why": "Könnten membuka pertanyaan sopan kepada Sie; bitte dapat memperhalus permintaan."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -555,24 +555,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Bisakah Anda memperbaiki pemanasnya, tolong?",
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab. Bentuk rujukan: Könnten Sie bitte die Heizung reparieren."
+        "why": "Pertanyaan ya/tidak diawali Könnten, lalu Sie bitte, objek die Heizung, dan infinitif reparieren di akhir."
       },
       {
         "tr": "Keran di dapur menetes.",
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab. Bentuk rujukan: Der Wasserhahn in der Küche tropft."
+        "why": "Wasserhahn maskulin sebagai subjek; in der Küche memakai Dativ lokasi dan tropft berarti menetes."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Halo, ini Weber. Pemanas rusak. Bisakah Anda mampir hari ini?",
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab. Bentuk rujukan: ist · ist · Könnten."
+        "why": "Hier ist Weber memperkenalkan diri melalui telepon; ist kaputt menjelaskan masalah; Könnten Sie ...? meminta bantuan sopan."
       },
       {
         "tr": "Halo, ini Weber. Pemanas rusak. Bisakah Anda mampir hari ini?",
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab."
+        "why": "hier ist ... memperkenalkan pembicara; Heizung ist kaputt menjelaskan masalah; vorbeikommen meminta kunjungan teknisi/petugas."
       },
       {
         "tr": "Bisakah Anda memperbaiki keran dapur, tolong?",
-        "why": "Könnten Sie/Würden Sie + infinitif di akhir merupakan permintaan sopan. Gunakan Sie kepada orang yang belum akrab."
+        "why": "Wasserhahn maskulin menjadi den dalam Akkusativ setelah reparieren; in der Küche menyebut lokasi."
       }
     ],
     "grammar": {
@@ -669,27 +669,27 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Ich suche eine ___ Wohnung. (hell, dengan akhiran)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir. Bentuk rujukan: helle."
+        "why": "Wohnung feminin Akkusativ setelah eine; adjektiva hell menjadi helle."
       },
       {
         "q": "Lengkapi: Das ist ein ___ Haus. (alt, dengan akhiran)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir. Bentuk rujukan: altes."
+        "why": "Haus netral Nominativ setelah ein; adjektiva alt menjadi altes."
       },
       {
         "q": "Lengkapi: Ich stelle die Lampe in ___ Ecke. (artikel tertentu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir. Bentuk rujukan: die."
+        "why": "in die Ecke menunjukkan arah penempatan, sehingga Ecke feminin memakai artikel Akkusativ die."
       },
       {
         "q": "Lengkapi: Der Teppich ___ unter dem Tisch. (liegen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir. Bentuk rujukan: liegt."
+        "why": "Teppich tunggal menggunakan liegt untuk posisi mendatar; unter dem Tisch adalah lokasi Dativ."
       },
       {
         "q": "Lengkapi: Die Küche + der Schrank = ___ Küchenschrank. (artikel tertentu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir. Bentuk rujukan: der."
+        "why": "Küchenschrank mengikuti gender Schrank, yaitu maskulin der."
       },
       {
         "q": "Kalimat mana menyatakan tujuan penempatan buku (wohin)?",
@@ -698,7 +698,7 @@ LINGUAI.addStrings("id", {
           "Ich lege das Buch auf den Tisch.",
           "Ich liege das Buch auf den Tisch."
         ],
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir. Bentuk rujukan: Ich lege das Buch auf den Tisch.."
+        "why": "legen berarti meletakkan benda mendatar; auf den Tisch menjawab wohin dan memakai Akkusativ maskulin."
       },
       {
         "q": "Kalimat mana merupakan permintaan sopan?",
@@ -707,7 +707,7 @@ LINGUAI.addStrings("id", {
           "Könnten Sie die Heizung reparieren?",
           "Die Heizung reparieren Sie."
         ],
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir. Bentuk rujukan: Könnten Sie die Heizung reparieren?."
+        "why": "Könnten Sie ...? adalah pertanyaan formal yang diperhalus Konjunktiv II; reparieren berada di akhir."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -720,11 +720,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Kulkas ada di dapur dan sofa di ruang tamu.",
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir."
+        "why": "stehen menyatakan posisi benda di lokasi; in der Küche dan im Wohnzimmer memakai Dativ."
       },
       {
         "tr": "Saya mencari apartemen terang dengan balkon besar.",
-        "why": "Periksa akhiran adjektiva, kasus tempat, gender unsur terakhir, dan infinitif akhir."
+        "why": "eine helle Wohnung memakai Akkusativ feminin; mit einem großen Balkon memakai Dativ maskulin, sehingga großen berakhiran -en."
       }
     ]
   }

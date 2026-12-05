@@ -39,21 +39,21 @@ LINGUAI.addStrings("id", {
           "Könnten Sie zurückrufen mich bitte?",
           "Könnten Sie mich bitte zurückrufe?"
         ],
-        "why": "Pertanyaan ya/tidak tak langsung memakai ob; pertanyaan dengan kata tanya mempertahankan kata tanyanya. Verba terkonjugasi di akhir dan koma sebelum klausa. Bentuk rujukan: Könnten Sie mich bitte zurückrufen?."
+        "why": "Könnten Sie membuka permintaan formal; mich adalah orang yang ditelepon dalam Akkusativ, zurückrufen tetap infinitif di akhir."
       },
       {
         "tr": "Konjugasikan können dalam Konjunktiv II semua persona.",
-        "why": "Pertanyaan ya/tidak tak langsung memakai ob; pertanyaan dengan kata tanya mempertahankan kata tanyanya. Verba terkonjugasi di akhir dan koma sebelum klausa."
+        "why": "können dalam Konjunktiv II memakai könnte, könntest, könnte, könnten, könntet, könnten. Umlaut ö dipertahankan."
       },
       {
         "q": "Lengkapi: Ich weiß nicht, ___ Herr Weber heute im Büro ist. (apakah)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pertanyaan ya/tidak tak langsung memakai ob; pertanyaan dengan kata tanya mempertahankan kata tanyanya. Verba terkonjugasi di akhir dan koma sebelum klausa. Bentuk rujukan: ob."
+        "why": "ob mengawali pertanyaan tidak langsung ya/tidak, sehingga ist berada di akhir klausa."
       },
       {
         "q": "Lengkapi: Ich möchte wissen, ___ die Besprechung beginnt. (kapan)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pertanyaan ya/tidak tak langsung memakai ob; pertanyaan dengan kata tanya mempertahankan kata tanyanya. Verba terkonjugasi di akhir dan koma sebelum klausa. Bentuk rujukan: wann."
+        "why": "wann mempertahankan kata tanya kapan dalam pertanyaan tidak langsung; beginnt berada di akhir."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -66,12 +66,12 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Bisakah Anda menelepon saya kembali, tolong?",
-        "why": "Pertanyaan ya/tidak tak langsung memakai ob; pertanyaan dengan kata tanya mempertahankan kata tanyanya. Verba terkonjugasi di akhir dan koma sebelum klausa. Bentuk rujukan: Könnten Sie mich bitte zurückrufen."
+        "why": "Könnten Sie ...? adalah permintaan sopan; mich menjadi Akkusativ karena zurückrufen mengambil objek langsung."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Bisakah Anda menyampaikan pesan kepada Pak Weber? Saya ingin tahu apakah beliau ada di kantor.",
-        "why": "Pertanyaan ya/tidak tak langsung memakai ob; pertanyaan dengan kata tanya mempertahankan kata tanyanya. Verba terkonjugasi di akhir dan koma sebelum klausa. Bentuk rujukan: ausrichten · ob."
+        "why": "jemandem etwas ausrichten berarti menyampaikan pesan; Herrn Weber adalah penerima Dativ. Ob memperkenalkan pertanyaan ya/tidak."
       },
       {
         "q": "Kamu menelepon sebuah perusahaan.",
@@ -95,11 +95,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Selamat pagi, ini Weber. Bisakah Anda menelepon saya kembali? Saya ingin tahu apakah janji temunya Senin.",
-        "why": "Pertanyaan ya/tidak tak langsung memakai ob; pertanyaan dengan kata tanya mempertahankan kata tanyanya. Verba terkonjugasi di akhir dan koma sebelum klausa."
+        "why": "hier ist Weber memperkenalkan diri; zurückrufen meminta panggilan balik; ob der Termin am Montag ist menanyakan konfirmasi waktu."
       },
       {
         "tr": "Bisakah Anda memberi tahu Ibu Keller bahwa besok saya menelepon lagi?",
-        "why": "Pertanyaan ya/tidak tak langsung memakai ob; pertanyaan dengan kata tanya mempertahankan kata tanyanya. Verba terkonjugasi di akhir dan koma sebelum klausa."
+        "why": "Frau Keller menjadi penerima sagen; dass menyatakan isi pesan dan anrufe ditulis menyatu di akhir klausa."
       }
     ],
     "grammar": {
@@ -202,7 +202,7 @@ LINGUAI.addStrings("id", {
           "Sehr geehrte Frau Keller,",
           "Sehr geehrt Frau Keller,"
         ],
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma. Bentuk rujukan: Sehr geehrte Frau Keller,."
+        "why": "Sehr geehrte Frau Keller adalah sapaan formal untuk perempuan; geehrte berakhiran -e karena Frau feminin, diakhiri koma."
       },
       {
         "q": "Penutup mana yang benar?",
@@ -211,17 +211,17 @@ LINGUAI.addStrings("id", {
           "Mit freundliche Grüße",
           "Mit freundlichem Grüßen"
         ],
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma. Bentuk rujukan: Mit freundlichen Grüßen."
+        "why": "Mit freundlichen Grüßen adalah salam penutup formal baku; biasanya tanpa koma setelahnya."
       },
       {
         "q": "Lengkapi: Sehr ___ Herr Weber, (geehrt, dengan akhiran)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma. Bentuk rujukan: geehrter."
+        "why": "Herr maskulin Nominativ dalam sapaan, tanpa artikel; adjektiva geehrter mendapat -er."
       },
       {
         "q": "Lengkapi: Vielen Dank für ___ E-Mail. (milik Anda, formal, kapital)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma. Bentuk rujukan: Ihre."
+        "why": "Ihre adalah posesif formal yang ditulis kapital; E-Mail feminin Akkusativ setelah für."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -234,24 +234,24 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Anda dapat menemukan berkasnya dalam lampiran.",
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma. Bentuk rujukan: Im Anhang finden Sie die Datei."
+        "why": "Im Anhang mengisi posisi pertama; finden langsung menyusul sebelum Sie formal, lalu die Datei sebagai objek."
       },
       {
         "tr": "Yang terhormat Ibu Keller, terima kasih atas email Anda.",
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma. Bentuk rujukan: Sehr geehrte Frau Keller, vielen Dank für Ihre E-Mail."
+        "why": "Sehr geehrte Frau Keller adalah sapaan feminin; setelah koma lanjutkan vielen dengan huruf kecil; Ihre ditulis kapital sebagai posesif formal."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Yang terhormat Ibu Keller, terima kasih atas email Anda. Salam hormat.",
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma. Bentuk rujukan: geehrte · Ihre · Grüßen."
+        "why": "geehrte cocok dengan Frau; Ihre adalah posesif formal; mit + Dativ jamak membutuhkan freundlichen Grüßen."
       },
       {
         "tr": "Yang terhormat Ibu Keller, terima kasih atas email Anda. Berkasnya terlampir. Salam hormat.",
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma."
+        "why": "Perhatikan struktur salam pembuka, ucapan terima kasih, penyebutan lampiran, dan salam penutup formal. Sie/Ihre ditulis kapital."
       },
       {
         "tr": "Bisakah Anda mengonfirmasi janji temunya kepada saya, tolong?",
-        "why": "Sehr geehrte Frau ...; Sehr geehrter Herr ...; Sehr geehrte Damen und Herren. Penutup Mit freundlichen Grüßen tanpa koma."
+        "why": "bestätigen berarti mengonfirmasi; mir adalah penerima Dativ dan den Termin objek Akkusativ."
       }
     ],
     "grammar": {
@@ -364,7 +364,7 @@ LINGUAI.addStrings("id", {
           "Hier arbeitet man bis fünf Uhr.",
           "Hier arbeitest man bis fünf Uhr."
         ],
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann. Bentuk rujukan: Hier arbeitet man bis fünf Uhr.."
+        "why": "man adalah pronomina umum tunggal, sehingga arbeitet. Hier berada di posisi pertama dan verba langsung menyusul."
       },
       {
         "q": "Bagaimana mengatakan: Di Jerman orang makan lebih awal?",
@@ -373,7 +373,7 @@ LINGUAI.addStrings("id", {
           "In Deutschland essen man früh.",
           "In Deutschland esst man früh."
         ],
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann. Bentuk rujukan: In Deutschland isst man früh.."
+        "why": "man memakai orang ketiga tunggal; essen berubah menjadi isst. Kalimat ini menggambarkan kecenderungan, bukan aturan bagi semua orang."
       },
       {
         "q": "Kalimat mana yang benar? Pilih semua.",
@@ -384,38 +384,38 @@ LINGUAI.addStrings("id", {
           "Wie sagt man das auf Deutsch?",
           "Man fahren mit dem Bus."
         ],
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann. Bentuk rujukan: Man darf hier nicht rauchen.; Man muss pünktlich sein.; Wie sagt man das auf Deutsch?."
+        "why": "man membutuhkan verba tunggal: darf, muss, sagt. Nicht rauchen menyatakan larangan setelah dürfen."
       },
       {
         "q": "Lengkapi: In der Kantine ___ man mittags warm. (essen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann. Bentuk rujukan: isst."
+        "why": "essen untuk orang ketiga tunggal menjadi isst, termasuk setelah man."
       },
       {
         "q": "Lengkapi: Wie ___ man das auf Deutsch? (sagen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann. Bentuk rujukan: sagt."
+        "why": "sagen untuk man adalah sagt; Wie fragt tentang cara menyatakan sesuatu."
       },
       {
         "tr": "Di tempat kami orang mulai pukul delapan.",
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann. Bentuk rujukan: Bei uns beginnt man um acht Uhr."
+        "why": "Bei uns mengisi posisi pertama; beginnt mengikuti sebelum man. Um acht Uhr menyatakan jam."
       },
       {
         "tr": "Di sini orang saling menyapa dengan du.",
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann. Bentuk rujukan: Hier duzt man sich."
+        "why": "duzen berarti menyapa dengan du; sich menunjukkan hubungan saling menyapa. Man memakai bentuk duzt."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Di sini orang harus tepat waktu dan dilarang merokok.",
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann. Bentuk rujukan: muss · darf."
+        "why": "muss menandai kewajiban, darf nicht menandai larangan; keduanya bentuk orang ketiga tunggal setelah man."
       },
       {
         "tr": "Di tempat kami orang mulai pukul delapan. Saat istirahat siang orang makan di kantin. Di sini orang saling menyapa dengan du.",
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann."
+        "why": "beginnt, isst dan duzt semuanya bentuk orang ketiga tunggal untuk man, dengan sich pada duzt man sich."
       },
       {
         "tr": "Di sini orang harus tepat waktu dan dilarang merokok di kantor.",
-        "why": "Man adalah subjek umum (orang pada umumnya), selalu memakai verba orang ketiga tunggal: man isst, man muss, man darf, man kann."
+        "why": "muss pünktlich sein menyatakan kewajiban, darf nicht rauchen menyatakan larangan. Man tetap tunggal."
       }
     ],
     "grammar": {
@@ -528,17 +528,17 @@ LINGUAI.addStrings("id", {
           "Zuerst besprechen wir die Tagesordnung.",
           "Zuerst wir die Tagesordnung besprechen."
         ],
-        "why": "Zuerst, dann, danach, außerdem di awal mengisi posisi pertama; verba terkonjugasi langsung sesudahnya. Dass berbeda: verba akhir. Bentuk rujukan: Zuerst besprechen wir die Tagesordnung.."
+        "why": "zuerst menandai langkah pertama dan mengisi posisi pertama; besprechen langsung menyusul sebelum wir."
       },
       {
         "q": "Lengkapi: Zuerst besprechen wir die Tagesordnung, ___ diskutieren wir den Vorschlag. (lalu)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Zuerst, dann, danach, außerdem di awal mengisi posisi pertama; verba terkonjugasi langsung sesudahnya. Dass berbeda: verba akhir. Bentuk rujukan: dann."
+        "why": "dann menunjukkan langkah berikutnya; diskutieren berada tepat setelah dann sebelum wir."
       },
       {
         "q": "Lengkapi: Außerdem ___ wir einen neuen Drucker. (brauchen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Zuerst, dann, danach, außerdem di awal mengisi posisi pertama; verba terkonjugasi langsung sesudahnya. Dass berbeda: verba akhir. Bentuk rujukan: brauchen."
+        "why": "außerdem menambah informasi; brauchen mengikuti karena subjek wir dan verba tetap di posisi kedua."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -551,16 +551,16 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Setelah itu Anna menulis notulen.",
-        "why": "Zuerst, dann, danach, außerdem di awal mengisi posisi pertama; verba terkonjugasi langsung sesudahnya. Dass berbeda: verba akhir. Bentuk rujukan: Danach schreibt Anna das Protokoll."
+        "why": "danach menandai kegiatan setelahnya; schreibt adalah verba finit yang langsung mengikuti danach."
       },
       {
         "tr": "Selain itu saya punya pertanyaan.",
-        "why": "Zuerst, dann, danach, außerdem di awal mengisi posisi pertama; verba terkonjugasi langsung sesudahnya. Dass berbeda: verba akhir. Bentuk rujukan: Außerdem habe ich eine Frage."
+        "why": "außerdem berarti selain itu; habe mengikuti karena ich adalah subjek. Eine Frage menjadi objek Akkusativ."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Pertama kami membahas usulan. Lalu Anna menulis notulen.",
-        "why": "Zuerst, dann, danach, außerdem di awal mengisi posisi pertama; verba terkonjugasi langsung sesudahnya. Dass berbeda: verba akhir. Bentuk rujukan: Zuerst · Dann."
+        "why": "zuerst dan dann mengurutkan langkah; masing-masing menempati posisi pertama sebelum besprechen atau schreibt."
       },
       {
         "q": "Kamu sedang rapat.",
@@ -584,11 +584,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Pertama kami membahas agenda. Setelah itu kami membahas usulan. Selain itu Anna menulis notulen.",
-        "why": "Zuerst, dann, danach, außerdem di awal mengisi posisi pertama; verba terkonjugasi langsung sesudahnya. Dass berbeda: verba akhir."
+        "why": "zuerst dan danach menandai urutan; außerdem menambah informasi. Perhatikan besprechen, diskutieren, schreibt langsung setelah penghubung."
       },
       {
         "tr": "Saya mengusulkan agar kita membahas agenda terlebih dahulu.",
-        "why": "Zuerst, dann, danach, außerdem di awal mengisi posisi pertama; verba terkonjugasi langsung sesudahnya. Dass berbeda: verba akhir."
+        "why": "vorschlagen adalah verba terpisah: schlage ... vor. Klausa dass berakhir dengan besprechen."
       }
     ],
     "grammar": {
@@ -679,27 +679,27 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan können dalam Konjunktiv II: du, wir, ihr.",
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua."
+        "why": "Konjunktiv II können: du könntest, wir könnten, ihr könntet. Perhatikan akhiran tiap persona dan umlaut ö."
       },
       {
         "q": "Lengkapi: Ich weiß nicht, ___ Herr Weber im Büro ist. (apakah)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua. Bentuk rujukan: ob."
+        "why": "ob membuka pertanyaan tidak langsung ya/tidak; ist berada di akhir klausa."
       },
       {
         "q": "Lengkapi: Hier ___ man pünktlich sein. (müssen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua. Bentuk rujukan: muss."
+        "why": "man tunggal menggunakan muss, bukan müssen. Modal diikuti infinitif sein."
       },
       {
         "q": "Lengkapi: Sehr ___ Frau Keller, (geehrt, dengan akhiran)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua. Bentuk rujukan: geehrte."
+        "why": "Frau feminin dalam sapaan tanpa artikel; geehrte berakhiran -e."
       },
       {
         "q": "Lengkapi: Zuerst ___ wir die Tagesordnung. (besprechen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua. Bentuk rujukan: besprechen."
+        "why": "zuerst mengisi posisi pertama, besprechen menyusul; wir membutuhkan bentuk verba jamak."
       },
       {
         "q": "Kalimat mana merupakan permintaan sopan?",
@@ -708,7 +708,7 @@ LINGUAI.addStrings("id", {
           "Könnten Sie mich bitte zurückrufen?",
           "Sie rufen mich zurück."
         ],
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua. Bentuk rujukan: Könnten Sie mich bitte zurückrufen?."
+        "why": "Könnten Sie ...? memperhalus permintaan formal; mich adalah Akkusativ setelah zurückrufen."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -721,15 +721,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Bisakah Anda mengonfirmasi janji temunya kepada saya, tolong?",
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua. Bentuk rujukan: Könnten Sie mir den Termin bitte bestätigen."
+        "why": "mir adalah penerima Dativ, den Termin objek Akkusativ; bestätigen tetap infinitif setelah Könnten."
       },
       {
         "tr": "Saya ingin tahu apakah Pak Weber ada di kantor hari ini. Bisakah Anda menelepon saya kembali?",
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua."
+        "why": "ob Herr Weber ... ist adalah pertanyaan tidak langsung, dan Könnten Sie ...? meminta panggilan balik secara sopan."
       },
       {
         "tr": "Di tempat kami orang mulai pukul delapan dan pertama-tama kami membahas agenda.",
-        "why": "Periksa Konjunktiv II, ob dan verba akhir, kapitalisasi formal, man orang ketiga tunggal, dan verba kedua."
+        "why": "Bei uns dan zuerst mengisi posisi pertama pada masing-masing klausa; beginnt mengikuti man tunggal, besprechen mengikuti wir jamak."
       }
     ]
   }
