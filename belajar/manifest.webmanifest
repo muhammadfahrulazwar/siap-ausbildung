@@ -1,12 +1,11 @@
 {
   "id": "./",
   "name": "Siap Ausbildung (Pratinjau)",
-  "short_name": "Siap Ausbildung",
+  "short_name": "SiapAusbild",
   "description": "Latihan bahasa Jerman A1–B2 dalam bahasa Indonesia (pratinjau).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#f5f6f1",
   "theme_color": "#162a22",
   "lang": "id",

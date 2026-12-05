@@ -1,0 +1,31 @@
+const {test,expect}=require("@playwright/test");
+const {readFileSync}=require("node:fs");
+const {join}=require("node:path");
+const AXE=readFileSync(join(__dirname,"..","..","node_modules","axe-core","axe.min.js"),"utf8");
+test.use({locale:"id-ID",viewport:{width:320,height:740},serviceWorkers:"block"});
+test("curriculum first, resume and theme persist",async({page})=>{
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto("/belajar/");
+ await expect(page.locator(".unit-card")).toHaveCount(10);
+ await expect(page.locator("[data-resume]")).toHaveAttribute("data-id","a1-u01-l1");
+ await page.locator('[data-open="localizedunit"][data-id="a1-u02"]').click();
+ await page.locator('[data-open="detail"][data-id="a1-u02-l2"]').click();
+ await page.getByRole("button",{name:"Langsung ke latihan"}).click();
+ await expect(page.locator("#localizedQuiz")).toBeFocused();
+ await page.getByRole("button",{name:"Progres",exact:true}).click();
+ await page.getByRole("button",{name:"Gelap",exact:true}).click();
+ await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+ await page.reload();
+ await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+ await expect(page.locator("[data-resume]")).toHaveAttribute("data-id","a1-u02-l2");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole("button",{name:"Progres",exact:true}).click();
+ await page.getByRole("button",{name:"Terang",exact:true}).click();
+ await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+ expect(errors).toEqual([]);
+});
+for(const theme of ["light","dark"])test("Indonesian dashboard accessibility: "+theme,async({page})=>{
+ await page.addInitScript(AXE);await page.emulateMedia({colorScheme:theme});await page.goto("/belajar/");
+ const report=await page.evaluate(async()=>{const r=await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});return {passes:r.passes.length,violations:r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))};});
+ expect(report.passes).toBeGreaterThan(10);expect(report.violations,JSON.stringify(report.violations)).toEqual([]);
+});

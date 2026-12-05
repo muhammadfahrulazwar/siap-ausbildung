@@ -1,5 +1,5 @@
 /* Scope: /belajar/ only; no interference with the upstream course. */
-const CACHE = "siap-ausbildung-preview-v23";
+const CACHE = "siap-ausbildung-preview-v24";
 const AUDIO = "siap-ausbildung-audio-v1";
 const PRECACHE = [
   "./",
@@ -8,6 +8,7 @@ const PRECACHE = [
   "./bridge.js",
   "./lessons.js",
   "./app.js",
+  "./ui.js",
   "../assets/js/fsrs.js",
   "./course-a1.js",
   "./course-a2.js",
@@ -78,7 +79,8 @@ const PRECACHE = [
   "../assets/icons/icon-512.png",
   "../assets/icons/icon-maskable-512.png"
 ];
-self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE)));});
+self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE.map(path=>new Request(new URL(path,self.location.href),{cache:"reload"})))));});
+self.addEventListener("message",event=>{if(event.data?.type==="SIAP_SKIP_WAITING")event.waitUntil(self.skipWaiting());});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("siap-ausbildung-preview-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{
  const r=event.request, u=new URL(r.url);
@@ -87,6 +89,8 @@ self.addEventListener("fetch",event=>{
   event.respondWith(caches.open(CACHE).then(async c=>(await c.match("./index.html"))||fetch(r)));return;
  }
  const isAudio=/\/audio\/[0-9a-f]{2}\/[0-9a-f]{16}\.mp3$/.test(u.pathname);
+ const shell=PRECACHE.some(path=>new URL(path,self.location.href).href===u.href);
+ if(!isAudio&&!shell)return;
  const cacheName=isAudio?AUDIO:CACHE;
  event.respondWith(caches.open(cacheName).then(async c=>{
   const cached=await c.match(r);if(cached)return cached;
