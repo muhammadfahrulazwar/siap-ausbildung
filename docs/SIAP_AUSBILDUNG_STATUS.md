@@ -35,3 +35,9 @@ Status: preview; not a fully localized B2 course.
 ## V4 CI hotfix (2026-12-05)
 - CI run 47519649009 failed at Code correctness: ESLint reported two unused bindings (`plain` in `belajar/app.js` and `notice` in `belajar/localized.js`), zero warnings from ESLint. The remaining course, unit, mutation, coverage and browser gates were skipped for this run. Pages deployment run 47519648199 succeeded independently.
 - Removed both unused bindings and the redundant `notice` property from the localized controller call. No lint rule, test assertion, or CI gate was disabled or changed. JavaScript syntax compilation passed for both edited scripts. The next GitHub CI run must confirm lint and all subsequent gates; full V4 validation is not yet established.
+
+## A1 Unit 2 localization (V5)
+- Added four complete Indonesian source lesson overlays plus the unit assessment: pronouns, introductions, sein/haben, numbers, professional titles, regular present and origin/location. Adapted contrastive explanations for Indonesian speakers, retained the original German exercise keys, and preserved overlay schema.
+- Integrated the new unit into the home and course navigation; home lists available localized units dynamically. Added offline shell resource and cache version v5 (also picks up V4 hotfix).
+- Executed exact overlay structure comparison (602 nodes) with the English source and grading validation for both complete units: 95 source exercises (49 new), 154 gradeable parts; reference answers accepted, empty answers rejected. Script syntax and precache references passed. Added a mobile browser cloze and assessment smoke test; actual CI results pending.
+- Full localized theory/activities available for 8/106 main lessons (2/28 units). Remaining 26 units and independent linguistic review, B2 practice expansion, final UX and device QA are not complete.
