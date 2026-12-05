@@ -78,3 +78,42 @@ test("cloze cues are visible before grading and dictation translations are not",
  const a=L.lessons.get("a1-u01-l1"),listen=L.describe(a.core.exercises[7],a.overlay.exercises[7]);
  assert.equal(L.cue(listen),"");assert(L.feedback(listen,[listen.audio]).text.includes(listen.translation));
 });
+
+vm.runInContext(fs.readFileSync(new URL("../../belajar/study.js",import.meta.url),"utf8"),ctx);
+const S=ctx.SiapStudy;
+test("all objective localized exercises are reviewable using original descriptors",()=>{
+ const s=S.empty(),now=1e12,types=new Set();let total=0,self=0;
+ for(const {core:l,overlay:t} of L.lessons.values())for(let i=0;i<l.exercises.length;i++){
+  const key="localized:"+l.id+":"+i,d=L.describe(l.exercises[i],t.exercises[i]),q=L.reviewQuestion(key);
+  if(d.self){assert.equal(q,null);self++;continue;}
+  total++;types.add(d.kind);assert(q);assert.equal(q.desc.kind,d.kind);
+  const v=d.parts.map(p=>p.kind==="line"?null:p.kind==="text"?p.answers[0]:Array.from(p.answers));
+  assert(L.answered(q.desc,v));assert(L.feedback(q.desc,v).ok);
+  S.recordAnswer(s,"localized:"+l.id,i,null,false,now);
+  assert.equal(s.mistakes[key].kind,"localized");assert.equal(S.revisit(s,key,v,now),null);
+  assert.equal(S.revisit(s,key,[],now+600000),null);assert.equal(s.mistakes[key].streak,0);
+  assert.equal(S.revisit(s,key,v,now+600000),true);
+  assert.equal(S.revisit(s,key,v,now+600001),null);
+  assert.equal(S.revisit(s,key,v,now+600000+86400000),true);
+  assert.equal(s.mistakes[key].streak,2);
+ }
+ assert.equal(total+self,1358);assert.equal(types.size,11);assert(Object.keys(s.mistakes).length<=400);
+});
+test("localized mistakes restore from validated source references and retain old quiz backups",()=>{
+ const key="localized:a1-u02-l1:4",s=S.empty(),now=1e12;
+ S.recordAnswer(s,"localized:a1-u02-l1",4,null,false,now);
+ S.recordAnswer(s,"localized:a1-u02-l1",4,null,true,now+1);
+ assert.equal(s.mistakes[key].streak,0);
+ const old={q:"Question",opts:["A","B"],a:0,why:"Explanation",wrong:2,streak:1,due:now};
+ const raw=JSON.parse(JSON.stringify(s));raw.mistakes["lesson:a1:0"]=old;
+ raw.mistakes["localized:a1-u01-l1:0"]=old;
+ raw.mistakes["localized:a1-u01-l1:8"]={kind:"localized",wrong:2,streak:0,due:now};
+ raw.mistakes["localized:fake:0"]={kind:"localized",wrong:1,due:now};
+ const out=S.restore(raw);
+ assert.equal(out.mistakes[key].kind,"localized");assert.equal(out.mistakes["localized:a1-u01-l1:0"].kind,"localized");
+ assert.equal(out.mistakes["localized:a1-u01-l1:0"].wrong,2);
+ assert.equal(out.mistakes["lesson:a1:0"].q,"Question");
+ assert(!out.mistakes["localized:fake:0"]);assert(!out.mistakes["localized:a1-u01-l1:8"]);
+ assert.equal(S.revisit(out,key,["Ich","er"],now+600000),false);
+ assert.equal(out.mistakes[key].wrong,2);
+});

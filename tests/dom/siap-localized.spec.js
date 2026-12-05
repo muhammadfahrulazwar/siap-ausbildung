@@ -24,3 +24,27 @@ test("cloze context and per-part feedback support learning without changing scor
  await expect(ex.locator(".loc-feedback")).toContainText("Bagian 2: belum tepat");
  await expect(ex.locator(".loc-feedback")).toContainText("Bentuk rujukan: du");
 });
+
+test("wrong cloze is scheduled and can be reviewed in its original format",async({page})=>{
+ await page.clock.install({time:new Date("2026-12-06T00:00:00Z")});
+ await page.goto("/belajar/");
+ await page.locator('[data-open="localizedunit"][data-id="a1-u02"]').click();
+ await page.locator('[data-open="detail"][data-id="a1-u02-l1"]').click();
+ const ex=page.locator('[data-loc-ex="4"]');
+ await ex.locator("input").nth(0).fill("Ich");await ex.locator("input").nth(1).fill("er");
+ await ex.getByRole("button",{name:"Periksa jawaban"}).click();
+ await page.getByRole("button",{name:"Belajar",exact:true}).click();
+ await page.locator('[data-open="mistakes"]').click();
+ const btn=page.locator('[data-open="mistake"][data-id="localized:a1-u02-l1:4"]');
+ await expect(btn).toBeDisabled();await page.clock.fastForward(601000);
+ await page.getByRole("button",{name:"Belajar",exact:true}).click();
+ await page.locator('[data-open="mistakes"]').click();
+ await btn.click();
+ const review=page.locator('[data-loc-ex="4"]');
+ await expect(review.locator(".loc-cue")).toBeVisible();
+ await review.locator("input").nth(0).fill("Ich");await review.locator("input").nth(1).fill("du");
+ await review.getByRole("button",{name:"Periksa jawaban"}).click();
+ await expect(page.locator(".loc-feedback")).toContainText("Benar.");
+ await page.getByRole("button",{name:"Kembali ke catatan"}).click();
+ await expect(btn).toBeDisabled();await expect(btn.locator("..")).toContainText("1/2 benar berurutan");
+});
