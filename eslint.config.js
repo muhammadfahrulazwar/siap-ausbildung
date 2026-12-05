@@ -98,6 +98,45 @@ module.exports = defineConfig([
     rules: { "no-unused-vars": NIEUZYWANE }
   },
 
+  /* Siap Ausbildung's separate Indonesian preview. Keep the existing
+     correctness rules; only describe the actual execution environments. */
+  {
+    files: ["belajar/*.js"],
+    ignores: ["belajar/sw.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      globals: { ...globals.browser }
+    },
+    rules: { "no-unused-vars": NIEUZYWANE }
+  },
+
+  {
+    files: ["belajar/app.js"],
+    languageOptions: {
+      globals: { SiapStudy: "readonly", Recordings: "readonly" }
+    }
+  },
+
+  {
+    files: ["belajar/sw.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      globals: { ...globals.serviceworker }
+    },
+    rules: { "no-unused-vars": NIEUZYWANE }
+  },
+
+  {
+    files: ["localization/id/**/*.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      globals: { LINGUAI: "readonly" }
+    }
+  },
+
   {
     files: ["scripts/**/*.mjs", "tests/unit/**/*.mjs"],
     languageOptions: {
