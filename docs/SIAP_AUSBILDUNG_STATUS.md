@@ -41,3 +41,7 @@ Status: preview; not a fully localized B2 course.
 - Integrated the new unit into the home and course navigation; home lists available localized units dynamically. Added offline shell resource and cache version v5 (also picks up V4 hotfix).
 - Executed exact overlay structure comparison (602 nodes) with the English source and grading validation for both complete units: 95 source exercises (49 new), 154 gradeable parts; reference answers accepted, empty answers rejected. Script syntax and precache references passed. Added a mobile browser cloze and assessment smoke test; actual CI results pending.
 - Full localized theory/activities available for 8/106 main lessons (2/28 units). Remaining 26 units and independent linguistic review, B2 practice expansion, final UX and device QA are not complete.
+
+## A1 units 3–4
+- Indonesian overlays for preferences, food orders, accusative, negation, clothing, prices and demonstratives; original German keys retained. Eight additional main lessons and two assessments. Theory is a concise contrastive adaptation, not a word-for-word translation.
+- Combined coverage: 4/10 A1 units, 16/40 A1 main lessons, 195 original exercises, 295 gradeable parts. Exact source shape and answer-key checks passed in isolated JavaScript; browser CI and linguistic review pending.
