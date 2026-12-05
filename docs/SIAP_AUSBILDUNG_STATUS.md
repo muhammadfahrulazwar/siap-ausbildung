@@ -25,3 +25,9 @@ Status: preview; not a fully localized B2 course.
 - Added validated local placement results and rubrics to existing backup schema; added speaking practice timer and offline shell resources.
 - Executed JavaScript syntax, dataset shape, placement recommendation, backup validation, cache inclusion checks in isolated JavaScript. Added unit and Chromium mobile-viewport tests for CI; execution results pending at commit time.
 - Full translation of the original lesson theories, dialogues, exercises and complete B2 exam simulation remain unfinished. Prior CI lint fix passed lint and upstream unit/coverage gates; browser gates were still running when this batch began.
+
+## Localized lesson engine (V4)
+- Unit 1 complete Indonesian overlay is now loaded by the preview; four original lessons and one unit assessment (46 source exercises). Reuses upstream German keys and conjugation engine. Text matching ignores capitalization and accepts reference forms; speaking is explicitly unscored self-practice. Objective scores use a new key so the previous two-question detail score is not misrepresented as a full lesson.
+- Source exercise types supported: mcq, multi, fill, trans-to-German, order, conj, gender, match, cloze, dialogue, listen, speak. Future untranslated target-language answer keys are rejected rather than silently graded incorrectly.
+- Verified in isolated JavaScript: 46 exercises, 74 gradeable parts, answer index validity, correct/blank cases, source coverage, JS syntax and precache references. Unit and mobile browser tests added; actual CI for this commit not yet observed. V3 CI completed successfully.
+- Remaining: translate and integrate other units, linguistic review, full B2 exam practice and final device testing.

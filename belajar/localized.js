@@ -1,0 +1,89 @@
+/* Siap Ausbildung localized lesson controller, MIT. German answer keys from upstream. */
+(function(global){
+"use strict";
+const source=global.SIAP_SOURCE,strings=source.strings,lessons=new Map(),units=new Map();
+for(const u of source.units){const items=[...(u.lessons||[]),...(u.test?[u.test]:[])];if(!strings["unit:"+u.id]||!items.every(l=>strings["lesson:"+l.id]?.exercises?.length===l.exercises.length))continue;units.set(u.id,u);for(const l of items)lessons.set(l.id,{core:l,overlay:strings["lesson:"+l.id],unit:u});}
+const available=id=>lessons.has(id);
+const clean=s=>String(s??"").replace(/<\/p>\s*<p>/gi,"\n\n").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&");
+const norm=s=>String(s??"").normalize("NFC").trim().toLocaleLowerCase("de-DE").replace(/[.!?]+$/u,"").replace(/\s+/gu," ").trim();
+const textPart=(label,answers)=>({kind:"text",label,answers});
+const pickPart=(label,opts,a,multi=false)=>({kind:multi?"multi":"pick",label,opts,answers:multi?a:[a]});
+function describe(x,t){
+ const d={kind:x.t,prompt:clean(t.q||t.tr||""),explain:clean(t.why),parts:[],audio:"",translation:"",tokens:[],setting:"",self:false};
+ switch(x.t){
+ case "mcq":d.parts=[pickPart("",t.opts,x.a)];break;
+ case "multi":d.parts=[pickPart("",t.opts,x.a,true)];break;
+ case "fill":case "trans":
+  if(x.dir==="toBase")throw Error("Unadapted target-language answer");
+  d.parts=[textPart("Jawaban bahasa Jerman",x.a)];if(t.hint)d.hint=clean(t.hint);break;
+ case "order":d.prompt="Susun kalimat Jerman: "+clean(t.tr||t.q);d.tokens=x.tokens;d.parts=[textPart("Tulis susunan kata",x.a)];break;
+ case "conj":{
+  const forms=global.Verbs.conjugate(x.verb,x.tense||"praes");d.prompt=(d.prompt||"Lengkapi konjugasi")+" · "+x.verb+" ("+(x.tense||"praes")+")";
+  d.parts=x.persons.map(i=>textPart(["ich","du","er / sie / es","wir","ihr","sie / Sie"][i],[forms[i]]));break;}
+ case "gender":d.parts=x.items.map((v,i)=>pickPart(v.it+" — "+(t.items?.[i]||""),x.opts,x.opts.indexOf(v.a)));break;
+ case "match":d.parts=x.pairs.map((v,i)=>pickPart(v.it,t.pairs,i));break;
+ case "cloze":d.prompt=clean(t.q)+"\n"+x.text;d.translation=clean(t.tr);d.parts=x.gaps.map((a,i)=>textPart("Bagian "+(i+1),a));break;
+ case "dialogue":d.setting=clean(t.setting);d.parts=x.lines.flatMap((v,i)=>v.sp==="TY"?[pickPart(clean(t.lines[i].tr),v.choices,v.a)]:[{kind:"line",label:v.it,translation:clean(t.lines[i].tr)}]);break;
+ case "listen":d.prompt="Dengarkan, lalu ketik kalimat dalam bahasa Jerman.";d.audio=x.it;d.translation=clean(t.tr);d.parts=[textPart("Kalimat yang kamu dengar",[x.it,...(x.alt||[])])];break;
+ case "speak":d.prompt="Dengarkan dan ucapkan kalimat berikut dengan suara keras.";d.audio=x.it;d.translation=clean(t.tr);d.self=true;break;
+ default:throw Error("Unsupported localized exercise: "+x.t);
+ }
+ return d;
+}
+function grade(part,value){
+ if(part.kind==="text")return typeof value==="string"&&value.trim()!==""&&part.answers.some(a=>norm(a)===norm(value));
+ if(!Array.isArray(value))return false;const want=[...part.answers].sort((a,b)=>a-b),got=[...value].sort((a,b)=>a-b);
+ return got.length===want.length&&got.every((x,i)=>x===want[i]);
+}
+const answerText=p=>p.kind==="text"?p.answers.join(" / "):p.answers.map(i=>p.opts[i]).join(" · ");
+function create(ctx){
+ const {root,esc,listen,back,title,notice,save,go,getState,record}=ctx;
+ let active=null,results=new Map(),spoken=new Set();
+ const button=(page,id,label,primary=false)=>`<button class="${primary?"primary":"secondary"}" data-open="${page}" data-id="${esc(id)}">${esc(label)}</button>`;
+ const score=id=>getState().scores["localized:"+id];
+ function unitPage(id){
+  const u=units.get(id);if(!u){go("course");return;}
+  const t=strings["unit:"+id];const complete=u.lessons.filter(l=>{const s=score(l.id);return s&&s.hit>=Math.ceil(s.total*.7);}).length;
+  root.innerHTML=back("course")+title(t.title,u.lessons[0].cefr+" · Unit "+u.id.split("-u")[1])+`<section class="hero"><p>${esc(t.grammarNote)}</p><p>${complete}/${u.lessons.length} pelajaran mencapai target latihan objektif.</p><progress value="${complete}" max="${u.lessons.length}"></progress></section>`+u.lessons.map(l=>{const s=score(l.id);return `<article class="card item"><div><b>${esc(strings["lesson:"+l.id].title)}</b><br><small>${s?`${s.hit}/${s.total} benar`:"Belum dilatih"}</small></div>${button("detail",l.id,"Mulai",true)}</article>`;}).join("")+(u.test?`<section class="card"><h2>Evaluasi akhir unit</h2><p>Kerjakan tanpa membuka catatan. Latihan berbicara dievaluasi sendiri dan tidak dihitung dalam skor objektif.</p>${button("detail",u.test.id,"Mulai evaluasi",true)}</section>`:"");
+ }
+ function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+ function partHTML(p,i,j){
+  const key=`loc-${i}-${j}`;
+  if(p.kind==="line")return `<div class="loc-dialogue"><b lang="de">${esc(p.label)}</b><p>${esc(p.translation)}</p>${listen(p.label)}</div>`;
+  if(p.kind==="text")return `<label for="${key}">${esc(p.label)}</label><input id="${key}" data-loc-part="${j}" type="text" lang="de" autocomplete="off" spellcheck="false" maxlength="1000">`;
+  if(p.kind==="multi")return `<fieldset class="loc-options"><legend>${esc(p.label||"Pilih semua jawaban benar")}</legend>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<label class="loc-choice"><input type="checkbox" data-loc-part="${j}" value="${k}"> <span>${esc(v)}</span></label>`).join("")}</fieldset>`;
+  if(p.label)return `<label for="${key}">${esc(p.label)}</label><select id="${key}" data-loc-part="${j}"><option value="">Pilih jawaban</option>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<option value="${k}">${esc(v)}</option>`).join("")}</select>`;
+  return `<fieldset class="loc-options"><legend>Pilih satu jawaban</legend>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<label class="loc-choice"><input type="radio" name="${key}" data-loc-part="${j}" value="${k}"> <span>${esc(v)}</span></label>`).join("")}</fieldset>`;
+ }
+ function exerciseHTML(d,i){
+  if(d.self)return `<article class="card loc-ex" data-loc-ex="${i}"><h3>${i+1}. Berbicara (mandiri)</h3><p>${esc(d.prompt)}</p><h2 lang="de">${esc(d.audio)}</h2><p>${esc(d.translation)}</p>${listen(d.audio)} <button class="secondary" data-loc-speak="${i}">Sudah berlatih</button><p role="status" class="loc-feedback">Tidak dinilai otomatis.</p></article>`;
+  return `<article class="card loc-ex" data-loc-ex="${i}"><h3>${i+1}. ${esc(d.prompt||"Latihan")}</h3>${d.setting?`<p>${esc(d.setting)}</p>`:""}${d.hint?`<details><summary>Petunjuk</summary><p>${esc(d.hint)}</p></details>`:""}${d.tokens.length?`<p class="muted">Kata tersedia: ${shuffle(d.tokens).map(esc).join(" · ")}</p>`:""}${d.audio?listen(d.audio,false,"Putar audio"):""}${d.parts.map((p,j)=>partHTML(p,i,j)).join("")}<button class="primary loc-check" data-loc-check="${i}">Periksa jawaban</button><p role="status" class="loc-feedback"></p></article>`;
+ }
+ function lessonPage(id){
+  const data=lessons.get(id);if(!data){go("course");return;}
+  const {core:l,overlay:t,unit:u}=data;active={id,descs:l.exercises.map((x,i)=>describe(x,t.exercises[i]))};results=new Map();spoken=new Set();
+  const rows=(arr,tr)=>arr.map((v,i)=>`<article class="card item"><div><strong lang="de">${esc(v.it)}</strong><br><small>${esc(typeof tr[i]==="string"?tr[i]:tr[i]?.tr||"")}</small>${v.plural?`<br><small lang="de">${esc(v.plural)}</small>`:""}${tr[i]?.note?`<p class="small">${esc(clean(tr[i].note))}</p>`:""}</div>${listen(v.it)}</article>`).join("");
+  const table=t.grammar?.table;
+  const tableHTML=table?`<div class="loc-table-wrap"><table class="loc-table"><thead><tr>${table.head.map(h=>`<th scope="col">${esc(clean(h))}</th>`).join("")}</tr></thead><tbody>${table.rows.map(row=>`<tr>${row.map(v=>`<td>${esc(clean(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
+  root.innerHTML=`<button class="back secondary" data-open="localizedunit" data-id="${u.id}">← Kembali ke unit</button>`+title(t.title,l.cefr+" · "+strings["unit:"+u.id].title)+`<section class="card"><h2>Tujuan belajar</h2><ul>${t.objectives.map(x=>`<li>${esc(clean(x))}</li>`).join("")}</ul></section>`+t.theory.map(b=>`<section class="card">${b.h?`<h2>${esc(clean(b.h))}</h2>`:""}${[b.p,b.contrast,b.trap,b.tip].filter(Boolean).map(v=>`<p>${esc(clean(v))}</p>`).join("")}${b.list?`<ul>${b.list.map(v=>`<li>${esc(clean(v))}</li>`).join("")}</ul>`:""}</section>`).join("")+(t.grammar?`<section class="card"><h2>${esc(t.grammar.title)}</h2><p>${esc(clean(t.grammar.note))}</p>${tableHTML}</section><h2>Contoh</h2>${rows(l.grammar.examples,t.grammar.examples)}`:"")+(l.vocab?.length?`<h2>Kosakata</h2>${button("vocab",l.id,"Simpan ke flashcard")}${rows(l.vocab,t.vocab)}`:"")+(l.dialogue?`<h2>Dialog</h2>${rows(l.dialogue.lines,t.dialogue)}`:"")+(t.culture?`<section class="card"><h2>${esc(t.culture.title)}</h2><p class="model">${esc(clean(t.culture.text))}</p></section>`:"")+`<h2>Latihan</h2><p class="muted">Soal dan kunci asli dipertahankan. Jawaban ketik memakai pencocokan bentuk rujukan tanpa membedakan kapitalisasi; alternatif yang benar mungkin tidak dikenali. Pelafalan tidak dinilai otomatis.</p><section id="localizedQuiz">${active.descs.map(exerciseHTML).join("")}</section><div id="localizedResult" role="status"></div><p class="source">Deutsch lernen, Andrea Bonacci · adaptasi Indonesia CC BY-SA 4.0.</p>`;
+ }
+ function check(i,b){
+  if(!active||results.has(i))return;const d=active.descs[i],node=b.closest("[data-loc-ex]");if(!d||d.self||!node)return;
+  const checks=[];
+  for(let j=0;j<d.parts.length;j++){const p=d.parts[j];if(p.kind==="line")continue;const inputs=[...node.querySelectorAll(`[data-loc-part="${j}"]`)];const val=p.kind==="text"?inputs[0]?.value:inputs.filter(el=>el.tagName==="SELECT"?el.value!=="":el.checked).map(el=>Number(el.value));if(p.kind==="text"?!val?.trim():!val?.length){node.querySelector(".loc-feedback").textContent="Lengkapi semua jawaban terlebih dahulu.";return;}checks.push(grade(p,val));}
+  const ok=checks.every(Boolean);results.set(i,ok);node.querySelectorAll("input,select").forEach(el=>el.disabled=true);b.disabled=true;
+  const f=node.querySelector(".loc-feedback");f.classList.add(ok?"good":"bad");f.textContent=(ok?"Benar. ":"Belum tepat. Jawaban rujukan: "+d.parts.filter(p=>p.kind!=="line").map(answerText).join("; ")+". ")+(d.explain||"")+(d.translation?" Arti: "+d.translation:"");
+  const p=d.parts[0];const q=d.kind==="mcq"?{q:d.prompt,opts:p.opts,a:p.answers[0],why:d.explain}:null;record("localized:"+active.id,i,q,ok);
+  finish();
+ }
+ function finish(){
+  const total=active.descs.filter(d=>!d.self).length,hit=[...results.values()].filter(Boolean).length;
+  if(results.size!==total)return;const s=getState(),key="localized:"+active.id,old=s.scores[key];if(!old||old.total!==total||hit>old.hit){s.scores[key]={hit,total};save();}
+  const u=lessons.get(active.id).unit;
+  root.querySelector("#localizedResult").innerHTML=`<section class="card"><h2>${hit}/${total} jawaban objektif benar</h2><p>${hit>=Math.ceil(total*.7)?"Target latihan objektif tercapai.":"Ulangi bagian yang masih sulit."}</p><p>Latihan berbicara: ${spoken.size}/${active.descs.filter(d=>d.self).length} ditandai (evaluasi mandiri).</p>${button("detail",active.id,"Ulangi pelajaran")} ${button("localizedunit",u.id,"Kembali ke unit",true)}</section>`;
+ }
+ function handle(b){if(b.dataset.locCheck!==undefined){check(Number(b.dataset.locCheck),b);return true;}if(b.dataset.locSpeak!==undefined){const i=Number(b.dataset.locSpeak);if(active?.descs[i]?.self){spoken.add(i);b.disabled=true;b.textContent="Sudah berlatih ✓";b.closest("[data-loc-ex]").querySelector(".loc-feedback").textContent="Latihan mandiri ditandai. Tidak memengaruhi nilai objektif.";finish();}return true;}return false;}
+ return {render:(page,id)=>page==="localizedunit"?unitPage(id):lessonPage(id||"a1-u01-l1"),handle};
+}
+global.SiapLocalized={available,units,lessons,describe,grade,create};
+})(window);

@@ -7,3 +7,6 @@
 
 /* Accessible self-assessment toggles. */
 button[data-practice-check][aria-pressed="true"]{border:2px solid var(--good);color:var(--good);background:var(--soft)}#practiceTimer{font-size:2rem;font-variant-numeric:tabular-nums;padding:10px;margin:8px 0}
+
+/* Localized exercises and grammar tables. */
+.loc-ex h3{white-space:pre-line;overflow-wrap:anywhere}.loc-ex label{display:block;margin:10px 0 6px}.loc-ex input[type=text],.loc-ex select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;padding:10px}.loc-options{border:0;padding:0;margin:10px 0;min-width:0}.loc-choice{display:flex!important;align-items:center;gap:10px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px}.loc-choice span{flex:1;overflow-wrap:anywhere}.loc-choice input{flex:none;width:18px;height:18px;accent-color:var(--accent)}.loc-check{margin-top:12px}.loc-feedback{white-space:pre-line;overflow-wrap:anywhere}.loc-dialogue{border-left:3px solid var(--line);padding-left:12px;margin:12px 0}.loc-table-wrap{max-width:100%;overflow:auto}.loc-table{width:100%;border-collapse:collapse;font-size:.9rem}.loc-table th,.loc-table td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.loc-table th{color:var(--muted)}
