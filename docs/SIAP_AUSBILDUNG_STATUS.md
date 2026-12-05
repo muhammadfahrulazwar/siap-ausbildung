@@ -68,3 +68,7 @@ Status: preview; not a fully localized B2 course.
 - Corrected the bridge to load A2 source units. CI #14 passed unit tests with the original 798-exercise target; full CI result not yet confirmed at authoring time.
 - Added Units 7–8 (8 lessons and 2 assessments, 105 source exercises) covering celebrations, invitations, regional customs, adverbs, future plans, tenses, cases and subordinate clauses. Source-shaped Indonesian adaptations validated by the authoring helper; original German core untouched.
 - Expected combined coverage: 18 units, 72 main lessons, 18 assessments, 903 source exercises. Updated regression targets upward and added A2 mobile browser test. Full CI and independent linguistic review pending. Preview cache advanced to v11.
+
+## B1 content completion (V12)
+- Added all four B1 units: 16 main lessons, four unit assessments, 203 original exercises. Covers hypothetical conditions, opinions, fixed prepositions, relative clauses, administration, passive voice, contracts, media and argumentation. Indonesian contrastive adaptations were checked against source overlay shape; original core answer keys unchanged. Contract examples teach language, not universal legal rules.
+- Bridge, HTML and offline cache now load B1; cache v12. Combined regression target increased to 1,106 exercises, 22 units, 110 lesson/assessment IDs. Added B1 availability and mobile-browser grading tests. A2 CI #15 passed unit, mutation and coverage gates; browser gate was still running at last check. B1 full CI and independent linguistic/device review pending.
