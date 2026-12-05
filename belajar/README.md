@@ -22,7 +22,7 @@ Buka **Simulasi ujian A1–B2**, pilih paket dan keterampilan. Lesen/Hören mema
 - Gunakan hanya satu tab aktif. Jika peringatan perubahan dari tab lain muncul, ekspor cadangan tab tersebut sebelum memuat ulang. Tidak ada penggabungan progres otomatis.
 - Di **Progres**, pilih **Unduh cadangan** secara berkala. JSON memuat catatan pribadi tanpa enkripsi aplikasi; simpan di tempat privat. Pilih file JSON maksimal 2 MiB untuk memulihkan dan konfirmasi penggantian progres. Data yang rusak tidak ditimpa otomatis.
 - Tema Sistem, Terang dan Gelap tersedia di Progres.
-- Di Chrome Android, gunakan menu instal aplikasi/tambahkan ke layar utama jika tersedia. Setelah status cache teks aktif, coba buka aplikasi tanpa koneksi. Audio asli memerlukan pengunduhan sebelumnya; suara sistem bergantung pada perangkat. Jangan menyamakan indikator online dengan cache siap.
+- Di Chrome Android, gunakan menu instal aplikasi/tambahkan ke layar utama jika tersedia. Bacaan, Menulis dan Bunyi dimuat saat pertama kali dibuka; jika gagal, gunakan Coba lagi setelah memeriksa koneksi atau cache. Setelah status cache teks aktif, coba buka aplikasi tanpa koneksi. Audio asli memerlukan pengunduhan sebelumnya; suara sistem bergantung pada perangkat. Jangan menyamakan indikator online dengan cache siap.
 - Untuk pembaruan, selesaikan sesi di semua tab, ekspor cadangan, lalu pilih **Periksa pembaruan** dan **Pasang pembaruan** jika tersedia. Aplikasi memuat ulang tab yang meminta pembaruan bila progres aman tersimpan. Jika versi baru aktif di tab lain, selesaikan sesi, ekspor cadangan bila perlu, dan muat ulang tab tersebut.
  
 ## Lisensi dan batas penggunaan

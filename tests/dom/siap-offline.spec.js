@@ -34,6 +34,10 @@ test("Indonesian PWA installs scoped shell and opens lessons and exams offline",
   await page.getByRole("button",{name:"Belajar",exact:true}).click();
   await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();
   await expect(page.locator("[data-exam-pack]")).toHaveCount(5);
+  for(const [label,target] of [["Bacaan","read"],["Menulis","write"],["Bunyi","sound"]]){
+   await page.getByRole("button",{name:label,exact:true}).click();
+   await expect(page.locator('[data-open="'+target+'"]').first()).toBeVisible();
+  }
   await page.getByRole("button",{name:"Progres",exact:true}).click();
   await expect(page.getByRole("button",{name:"Periksa pembaruan"})).toBeDisabled();
   expect(errors).toEqual([]);

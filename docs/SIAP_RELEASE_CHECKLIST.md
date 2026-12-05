@@ -2,18 +2,18 @@
  
 Status: **release candidate, belum dirilis**. Jangan menandai rilis final atau menggabungkan branch ke main sebelum bukti gate tersedia.
  
-| Gate | Bukti yang harus diperiksa | Bukti V26 / QA2 |
+| Gate | Bukti yang harus diperiksa | Bukti V27 / QA3 |
 |---|---|---|
 | Kurikulum | 28 unit, 134 pelajaran/evaluasi, 1.358 latihan; sumber/kunci tetap sama | V26: 24/24 unit, seluruh 134 halaman dan 1.358 latihan dirender sesuai hitungan |
-| Kualitas konten | Peninjau bilingual independen mengulas materi, penjelasan dan kesesuaian level; catat koreksi | Paket review independen QA2 disiapkan; belum ada persetujuan reviewer |
+| Kualitas konten | Peninjau bilingual independen mengulas materi, penjelasan dan kesesuaian level; catat koreksi | Generator V27 lulus, seluruh materi masih UNREVIEWED |
 | Ausbildung | 18 modul, 72 soal, rubrik dan cadangan | V26: seluruh 18 modul dirender; unit dan browser lulus |
 | Exam center | 5 paket, 60 slot soal objektif, 10 tugas terbuka, timeout dan hasil | V26: seluruh 20 halaman keterampilan dirender; unit dan browser lulus |
-| UX dan aksesibilitas | 320px, tema terang/gelap, keyboard, axe, pembacaan layar dan pemeriksaan visual | 320px, resume/tema, axe terang/gelap V25 lulus; pemeriksaan visual/pembaca layar terbuka |
+| UX dan aksesibilitas | 320px, tema terang/gelap, keyboard, axe, pembacaan layar dan pemeriksaan visual | V27 axe lima halaman pada dua tema lulus; keyboard gagal, koreksi V28 menunggu CI; pembaca layar fisik terbuka |
 | PWA | Instalasi, offline, pembaruan, pemulihan cache dan audio di perangkat | V26 offline/update/multi-tab lulus; perangkat nyata terbuka |
 | Penyimpanan | Cadangan valid/rusak, quota, perubahan antar-tab, pemulihan | Browser V25 lulus: konflik antar-tab, backup invalid/valid, penyimpanan rusak |
-| Performa | Catat waktu muat pertama/ulang, ukuran shell, respons interaksi di perangkat target dan jaringan terbatas | V26: 1.925.690 byte mentah, 75 file unik; QA2 menambah pengukuran emulasi jaringan/CPU; Android fisik terbuka |
+| Performa | Catat waktu muat pertama/ulang, ukuran shell, respons interaksi di perangkat target dan jaringan terbatas | V27 lab: cold 21.043 ms, offline 660 ms, level 92 ms, lesson 158 ms; V28 defer/lazy-load menunggu benchmark; Android fisik terbuka |
 | CI penuh | Lint, validasi data, parity, precache, unit, mutation, coverage, browser | QA1 lint/data/parity/precache/unit/mutation/coverage lulus; suite browser penuh belum terkonfirmasi |
-| CI khusus | Workflow Siap Ausbildung release checks, laporan dan trace jika gagal | V26: 24/24 unit dan 26/26 browser lulus; QA2 menambah pengujian aksesibilitas dan performa, hasil ulang terbuka |
+| CI khusus | Workflow Siap Ausbildung release checks, laporan dan trace jika gagal | V27: 24/24 unit, 29/30 browser; skip link dikoreksi V28, hasil ulang terbuka |
 | Dokumentasi | Panduan pengguna, batas kemampuan, privasi dan atribusi | Ditambahkan V25 |
 | Rilis | Tinjau diff, pastikan tidak ada masalah pemblokir, persetujuan maintainer, tag/rilis/deploy dan smoke test URL publik | Terbuka |
  
@@ -46,4 +46,4 @@ Buka http://localhost:8123/belajar/ untuk pengujian manual. Uji satu sesi latiha
  
 ## Keputusan rilis
  
-Versi V26 adalah nomor cache/iterasi, bukan tag semver produk. Tag V1.0 hanya setelah gate selesai. Pertahankan `localization/id-v1` sampai review. Sebelum deploy, cadangkan progres penguji, uji update dari versi sebelumnya, verifikasi URL publik dan dokumentasikan rollback ke commit sebelumnya dengan cache baru jika perlu. Jangan mengubah baseline tes, menghapus tes gagal, atau mengklaim pemeriksaan manusia yang belum dilakukan.
+Versi V28 adalah nomor cache/iterasi, bukan tag semver produk. Tag V1.0 hanya setelah gate selesai. Pertahankan `localization/id-v1` sampai review. Sebelum deploy, cadangkan progres penguji, uji update dari versi sebelumnya, verifikasi URL publik dan dokumentasikan rollback ke commit sebelumnya dengan cache baru jika perlu. Jangan mengubah baseline tes, menghapus tes gagal, atau mengklaim pemeriksaan manusia yang belum dilakukan.

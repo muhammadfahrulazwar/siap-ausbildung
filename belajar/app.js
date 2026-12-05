@@ -43,9 +43,29 @@ function applyTheme(){
 applyTheme();window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 storageWarning();
 let page="home",currentId="",audioUrl="",audioSeq=0,quizSerial=0;
-const readings=source.readings.filter(r=>levels.includes(r.cefr)&&strings["read:"+r.id]);
-const writings=(window.WRITING||[]).filter(r=>levels.includes(r.cefr)&&strings["write:"+r.id]);
-const sounds=(window.PHONETICS||[]).filter(r=>strings["ph:"+r.id]);
+let readings=[],writings=[],sounds=[];
+const supplement=window.SiapSupplemental.create(path=>new Promise((resolve,reject)=>{
+ const script=document.createElement("script");script.src=path;script.async=false;
+ script.onload=()=>resolve();script.onerror=()=>{script.remove();reject(Error("Gagal memuat "+path));};
+ document.head.appendChild(script);
+}));
+const groupFor=page=>({reading:"reading",read:"reading",writing:"writing",write:"writing",sounds:"sounds",sound:"sounds"})[page];
+function loadSupplement(group){
+ if(supplement.status(group)==="loading"||supplement.status(group)==="ready")return;
+ supplement.load(group).then(()=>{
+  if(group==="reading")readings=source.readings.filter(r=>levels.includes(r.cefr)&&strings["read:"+r.id]);
+  if(group==="writing")writings=(window.WRITING||[]).filter(r=>levels.includes(r.cefr)&&strings["write:"+r.id]);
+  if(group==="sounds")sounds=(window.PHONETICS||[]).filter(r=>strings["ph:"+r.id]);
+  if(groupFor(page)===group)render(false);
+ },()=>{if(groupFor(page)===group)render(false);});
+}
+function supplementPage(group){
+ const state=supplement.status(group),label={reading:"Bacaan",writing:"Menulis",sounds:"Bunyi"}[group];
+ const error=state==="error";
+ root.innerHTML=title(label,error?"Materi belum berhasil dimuat.":"Memuat materi tambahan…")+
+ (error?'<section class="card"><p role="alert">Periksa koneksi atau pastikan cache offline aktif. Jika masalah berlanjut, muat ulang aplikasi.</p><button class="primary" data-retry-supplement="1">Coba lagi</button></section>':'<p role="status">Menyiapkan materi. Kamu dapat membuka bagian lain sambil menunggu.</p>');
+ if(state==="idle")loadSupplement(group);
+}
 const title=(t,s="")=>`<h1>${esc(t)}</h1>${s?`<p class="muted">${esc(s)}</p>`:""}`;
 const notice=t=>`<div class="notice" role="note">${esc(t)}</div>`;
 const back=(p)=>`<button class="back secondary" data-go="${p}">← Kembali</button>`;
@@ -65,7 +85,8 @@ function setPage(next,id="",focus=true){
 }
 function render(focus=true){
  document.querySelectorAll("nav [data-page]").forEach(b=>{const selected=b.dataset.page===(page==="lesson"||page==="detail"||page==="localizedunit"||study.supports(page)||practice.supports(page)?"home":page==="read"?"reading":page==="write"?"writing":page==="sound"?"sounds":page);if(selected)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
- if(page==="home")home();else if(page==="lesson")lesson(currentId);else if(page==="detail"||page==="localizedunit")localized.render(page,currentId);else if(page==="reading")readingList();else if(page==="read")reading(currentId);else if(page==="writing")writingList();else if(page==="write")write(currentId);else if(page==="sounds")soundList();else if(page==="sound")sound(currentId);else if(study.supports(page))study.render(page,currentId);else if(practice.supports(page))practice.render(page,currentId);else progress();
+ const group=groupFor(page);
+ if(group&&supplement.status(group)!=="ready")supplementPage(group);else if(page==="home")home();else if(page==="lesson")lesson(currentId);else if(page==="detail"||page==="localizedunit")localized.render(page,currentId);else if(page==="reading")readingList();else if(page==="read")reading(currentId);else if(page==="writing")writingList();else if(page==="write")write(currentId);else if(page==="sounds")soundList();else if(page==="sound")sound(currentId);else if(study.supports(page))study.render(page,currentId);else if(practice.supports(page))practice.render(page,currentId);else progress();
  for(const p of root.querySelectorAll("progress:not([aria-label])"))p.setAttribute("aria-label","Progres latihan");
  const heading=root.querySelector("h1");document.title=heading?heading.textContent+" · Siap Ausbildung":"Siap Ausbildung · Belajar bahasa Jerman";
  updateConnectionUI();
@@ -148,9 +169,11 @@ async function play(text,recordOnly=false){
  const utterance=new SpeechSynthesisUtterance(text);utterance.lang="de-DE";utterance.voice=voice;utterance.rate=.9;utterance.onerror=()=>{if(seq===audioSeq)status.textContent="Suara perangkat gagal diputar.";};status.textContent="Suara Jerman dari perangkat (bukan rekaman asli).";speechSynthesis.speak(utterance);
 }
 document.getElementById("stopAudio").addEventListener("click",stopAudio);
+document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();root.focus({preventScroll:true});root.scrollIntoView({block:"start"});});
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)setPage(b.dataset.page);});
 root.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.retrySupplement){const group=groupFor(page);if(group){loadSupplement(group);render(false);}return;}
  if(b.dataset.audio!==undefined){play(b.dataset.audio,b.dataset.recordOnly==="1");return;}
  if(localized.handle(b)||practice.handle(b)||study.handle(b))return;
  if(b.dataset.themeChoice){if(["system","light","dark"].includes(b.dataset.themeChoice)){state.ui.theme=b.dataset.themeChoice;applyTheme();save();for(const btn of root.querySelectorAll("[data-theme-choice]"))btn.setAttribute("aria-pressed",String(btn.dataset.themeChoice===state.ui.theme));}return;}
@@ -223,5 +246,6 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  });
  navigator.serviceWorker.register("./sw.js").then(watchRegistration).catch(()=>{cacheError=true;updateConnectionUI();});
 }
-render();
+// On initial load keep the natural tab order; only user navigation moves focus.
+render(false);
 })();
