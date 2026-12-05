@@ -557,7 +557,7 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Ich bleibe hier, ___ ich arbeiten muss. (karena)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "weil menyatakan alasan; arbeiten muss diakhiri modal finit muss."
+        "why": "weil dan da sama-sama memperkenalkan sebab; bekerja sebagai konjungsi subordinatif sehingga modal muss berada di akhir, setelah arbeiten."
       },
       {
         "q": "Lengkapi: Ich hoffe, ___ ich bald eine Stelle finde. (bahwa)",
@@ -586,7 +586,7 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Saya tinggal di rumah karena harus bekerja.",
-        "why": "weil ich arbeiten muss menjelaskan alasan; modal muss berada paling akhir setelah infinitif arbeiten."
+        "why": "weil/da memperkenalkan klausa sebab dengan modal di akhir (arbeiten muss). Alternatif dengan denn juga diterima: denn menghubungkan dua klausa utama sehingga urutannya ich muss arbeiten. Zu Hause dan daheim bermakna di rumah."
       },
       {
         "tr": "Saya berharap mendapat pekerjaan pada musim gugur. Saat punya waktu, saya belajar bahasa Jerman karena penting untuk pekerjaan saya.",
@@ -705,7 +705,7 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Ich bleibe zu Hause, ___ ich krank bin. (karena)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "weil menyatakan alasan dan bin berada di akhir klausa."
+        "why": "weil dan da dapat memperkenalkan sebab; keduanya menempatkan verba finit di akhir klausa (ich krank bin)."
       },
       {
         "q": "Lengkapi: Ich ___ gern ein Zimmer. (saya ingin memiliki)",

@@ -28,6 +28,8 @@ jobs:
           mkdir -p reports
           set -o pipefail
           node scripts/siap-shell-report.mjs | tee reports/siap-shell.json
+      - name: Independent reviewer inventory (unreviewed)
+        run: node scripts/siap-review-packet.mjs
       - name: Indonesian browser regressions
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: reports/siap-dom.json
@@ -42,5 +44,6 @@ jobs:
           path: |
             reports/siap-dom.json
             reports/siap-shell.json
+            reports/siap-linguistic-review.json
             test-results/
           if-no-files-found: warn
