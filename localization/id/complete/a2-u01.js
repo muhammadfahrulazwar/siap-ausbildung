@@ -30,15 +30,15 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan Präteritum sein, semua persona.",
-        "why": "War, warst, war, waren, wart, waren."
+        "why": "sein dalam Präteritum memiliki bentuk war, warst, war, waren, wart, waren. Tidak memakai akhiran -te seperti verba lemah."
       },
       {
         "tr": "Konjugasikan Präteritum haben, semua persona.",
-        "why": "Hatte, hattest, hatte, hatten, hattet, hatten."
+        "why": "haben dalam Präteritum memakai hatte, hattest, hatte, hatten, hattet, hatten. Ini menyatakan kepemilikan lampau."
       },
       {
         "tr": "Konjugasikan Präteritum können, semua persona.",
-        "why": "Konnte, konntest, konnte, konnten, konntet, konnten."
+        "why": "können dalam Präteritum memakai konnte, konntest, konnte, konnten, konntet, konnten. Bentuk lampau kehilangan umlaut ö."
       },
       {
         "q": "Bagaimana mengatakan: Semasa kecil saya punya anjing?",
@@ -47,34 +47,34 @@ LINGUAI.addStrings("id", {
           "Als Kind hatte ich einen Hund.",
           "Als Kind habe ich einen Hund war."
         ],
-        "why": "Hatte menyatakan kepemilikan lampau. Bentuk rujukan: Als Kind hatte ich einen Hund.."
+        "why": "Als Kind berarti semasa kecil. Hatte adalah Präteritum haben; einen Hund adalah objek Akkusativ maskulin."
       },
       {
         "q": "Lengkapi: Früher ___ wir ein Fahrrad. (dulu kami punya; haben)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Sein → war, haben → hatte, können → konnte; konjugasikan menurut subjek. Keterangan waktu pertama diikuti verba. Bentuk rujukan: hatten."
+        "why": "Subjek wir membutuhkan hatten, bukan hatte. Früher menandai masa lampau."
       },
       {
         "q": "Lengkapi: Als Kind ___ ich oft krank. (dulu saya; sein)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Sein → war, haben → hatte, können → konnte; konjugasikan menurut subjek. Keterangan waktu pertama diikuti verba. Bentuk rujukan: war."
+        "why": "ich menggunakan war sebagai bentuk lampau sein; krank adalah adjektiva predikatif tanpa akhiran."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Dulu kami punya rumah di desa. Rumah itu kecil, tetapi kakek-nenek saya punya kebun.",
-        "why": "Sein → war, haben → hatte, können → konnte; konjugasikan menurut subjek. Keterangan waktu pertama diikuti verba. Bentuk rujukan: hatten · war · hatten."
+        "why": "Wir dan meine Großeltern adalah jamak sehingga hatten; es tunggal menggunakan war untuk keadaan rumah."
       },
       {
         "q": "Terjemahkan: Semasa kecil saya sering sakit.",
-        "why": "Sein → war, haben → hatte, können → konnte; konjugasikan menurut subjek. Keterangan waktu pertama diikuti verba. Bentuk rujukan: Als Kind war ich oft krank."
+        "why": "Als Kind menyatakan periode masa kecil; war adalah bentuk Präteritum sein untuk ich, oft krank berarti sering sakit."
       },
       {
         "tr": "Semasa kecil saya punya anjing dan anjing itu sangat manis.",
-        "why": "Sein → war, haben → hatte, können → konnte; konjugasikan menurut subjek. Keterangan waktu pertama diikuti verba."
+        "why": "Hatte menyatakan kepemilikan lampau; er merujuk der Hund, dan war sehr lieb menggambarkan sifatnya."
       },
       {
-        "tr": "Waktu itu kami menghabiskan setiap musim panas di laut dan sangat bersenang-senang.",
-        "why": "Sein → war, haben → hatte, können → konnte; konjugasikan menurut subjek. Keterangan waktu pertama diikuti verba."
+        "tr": "Dulu kami menghabiskan setiap musim panas di tepi laut dan sangat bersenang-senang.",
+        "why": "Waren cocok dengan wir; jeden Sommer berarti setiap musim panas. Viel Spaß haben berarti bersenang-senang."
       }
     ],
     "grammar": {
@@ -199,7 +199,7 @@ LINGUAI.addStrings("id", {
           "Wenn",
           "Wann"
         ],
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir. Bentuk rujukan: Als."
+        "why": "als memperkenalkan satu periode atau kejadian masa lampau, misalnya masa kecil. War terletak di akhir klausa."
       },
       {
         "q": "Pilih: ___ es geschneit hat, sind wir Schlitten gefahren. (setiap kali turun salju)",
@@ -208,7 +208,7 @@ LINGUAI.addStrings("id", {
           "Wenn",
           "Wann"
         ],
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir. Bentuk rujukan: Wenn."
+        "why": "wenn dipakai untuk kejadian yang berulang, termasuk setiap kali salju turun pada masa lalu."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -217,7 +217,7 @@ LINGUAI.addStrings("id", {
           "Als ich klein war, haben wir viel gespielt.",
           "Als ich war klein, haben wir viel gespielt."
         ],
-        "why": "Anak kalimat war di akhir, klausa utama haben pertama. Bentuk rujukan: Als ich klein war, haben wir viel gespielt.."
+        "why": "als ich klein war adalah klausa lampau dengan war di akhir. Haben langsung menyusul koma sebelum wir."
       },
       {
         "q": "Kalimat mana yang benar? Pilih semua.",
@@ -227,34 +227,34 @@ LINGUAI.addStrings("id", {
           "Als ich Kind war, ich habe viel gespielt.",
           "Immer wenn wir Ferien hatten, sind wir ans Meer gefahren."
         ],
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir. Bentuk rujukan: Als ich zehn war, sind wir umgezogen.; Wenn ich müde bin, trinke ich Kaffee.; Immer wenn wir Ferien hatten, sind wir ans Meer gefahren.."
+        "why": "Als untuk satu kejadian lampau; wenn untuk keadaan sekarang atau kebiasaan berulang; immer wenn menegaskan pengulangan lampau."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Ketika kecil, kami tinggal di desa.",
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir. Bentuk rujukan: Als · gewohnt."
+        "why": "Als menandai periode masa kecil. Wohnen membentuk Perfekt dengan haben + gewohnt."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Setiap kali turun salju pada musim dingin, kami bermain kereta luncur.",
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir. Bentuk rujukan: wenn · sind."
+        "why": "Immer wenn memperjelas kejadian berulang. Schlitten fahren dalam konteks perpindahan memakai sein dalam Perfekt: sind ... gefahren."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Ketika kami tinggal di Wina, saya sering bersepeda.",
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir. Bentuk rujukan: gewohnt · haben."
+        "why": "Wohnen membentuk Perfekt dengan haben; dalam klausa als, gewohnt berada sebelum haben. Ich bin ... gefahren memakai sein."
       },
       {
         "q": "Terjemahkan: Ketika usia saya sepuluh tahun, kami pindah ke Berlin. (umziehen)",
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir. Bentuk rujukan: Als ich zehn Jahre alt war, sind wir nach Berlin umgezogen."
+        "why": "Als ich zehn Jahre alt war menyatakan satu periode lampau; umziehen memakai sein dalam Perfekt: sind umgezogen."
       },
       {
         "tr": "Ketika usia saya sepuluh tahun, kami pindah ke Berlin dan saya tidak punya teman di sana.",
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir."
+        "why": "Als ich zehn war menandai usia saat pindah. Sind ... umgezogen adalah Perfekt, hatte menyatakan kepemilikan lampau."
       },
       {
         "tr": "Setiap kali turun salju, kami bermain kereta luncur.",
-        "why": "Als untuk satu kejadian atau periode lampau; wenn untuk kejadian berulang, masa kini/depan. Verba anak kalimat di akhir."
+        "why": "Immer wenn berarti setiap kali; geschneit hat berada di akhir klausa, sind ... gefahren mengisi klausa utama."
       }
     ],
     "grammar": {
@@ -357,22 +357,22 @@ LINGUAI.addStrings("id", {
           "Ich konnte nicht kommen, weil ich musste arbeiten.",
           "Ich konnte nicht kommen, weil ich arbeiten musste."
         ],
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif. Bentuk rujukan: Ich konnte nicht kommen, weil ich arbeiten musste.."
+        "why": "konnte ... kommen adalah modal lampau dengan infinitif. Setelah weil, arbeiten musste berakhir dengan modal finit musste."
       },
       {
         "q": "Lengkapi: Ich ___ jeden Tag Hausaufgaben machen. (saya harus, lampau; müssen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif. Bentuk rujukan: musste."
+        "why": "müssen menjadi musste untuk ich dalam Präteritum; machen tetap infinitif."
       },
       {
         "q": "Lengkapi: Wir ___ nicht lange fernsehen. (kami tidak diizinkan; dürfen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif. Bentuk rujukan: durften."
+        "why": "dürfen dalam Präteritum memakai durften untuk wir; nicht durften menyatakan tidak diizinkan."
       },
       {
         "q": "Lengkapi: Ich war traurig, ___ ich nicht ins Kino gehen durfte. (karena; weil)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif. Bentuk rujukan: weil."
+        "why": "weil menyatakan alasan, sehingga durfte berada di akhir klausa setelah gehen."
       },
       {
         "q": "Cocokkan bentuk dengan arti.",
@@ -386,24 +386,24 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata.",
         "tr": "Saya tidak bisa datang karena harus bekerja.",
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif. Bentuk rujukan: Ich konnte nicht kommen, weil ich arbeiten musste."
+        "why": "konnte menempati posisi kedua dan kommen di akhir klausa utama; weil menempatkan musste paling akhir."
       },
       {
         "q": "Lengkapi dengan aufstehen dan müssen dalam Präteritum.",
         "tr": "Saya lelah karena harus bangun pagi.",
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif. Bentuk rujukan: weil · aufstehen · musste."
+        "why": "weil menunjukkan sebab; aufstehen tetap infinitif karena ada modal musste, yang berada paling akhir."
       },
       {
         "q": "Terjemahkan: Saya tidak bisa bermain karena harus mengerjakan PR.",
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif. Bentuk rujukan: Ich konnte nicht spielen, weil ich Hausaufgaben machen musste."
+        "why": "konnte ... spielen menyatakan ketidakmampuan lampau; weil ich Hausaufgaben machen musste menjelaskan alasannya."
       },
       {
         "tr": "Saya tidak diizinkan menonton TV lama karena harus tidur lebih awal.",
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif."
+        "why": "durfte nicht berarti tidak diizinkan, bukan tidak mampu. Musste menutup klausa weil karena menyatakan kewajiban."
       },
       {
         "tr": "Semasa kecil saya tidak boleh makan permen karena orang tua saya tegas.",
-        "why": "Modal lampau memakai musste, konnte, durfte, wollte. Setelah weil, modal terkonjugasi berada di akhir sesudah infinitif."
+        "why": "durfte keine Süßigkeiten essen berarti tidak boleh makan permen; streng waren adalah keadaan orang tua pada masa lampau."
       }
     ],
     "grammar": {
@@ -516,17 +516,17 @@ LINGUAI.addStrings("id", {
           "Ich erinnere mich an meine Schule.",
           "Ich erinnere mich meine Schule."
         ],
-        "why": "Sich erinnern an, sich freuen auf/über dan sich interessieren für mengambil Akkusativ. Pronomina mengikuti subjek; Perfekt verba refleksif memakai haben. Bentuk rujukan: Ich erinnere mich an meine Schule.."
+        "why": "sich erinnern an memakai pronomina refleksif mich untuk ich serta an + Akkusativ."
       },
       {
         "q": "Lengkapi: Erinnerst du ___ an unsere Lehrerin? (pronomina refleksif)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Sich erinnern an, sich freuen auf/über dan sich interessieren für mengambil Akkusativ. Pronomina mengikuti subjek; Perfekt verba refleksif memakai haben. Bentuk rujukan: dich."
+        "why": "du memakai pronomina refleksif Akkusativ dich. An unsere Lehrerin menyatakan orang yang diingat."
       },
       {
         "q": "Lengkapi: Wir freuen ___ auf die Ferien. (pronomina refleksif)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Sich erinnern an, sich freuen auf/über dan sich interessieren für mengambil Akkusativ. Pronomina mengikuti subjek; Perfekt verba refleksif memakai haben. Bentuk rujukan: uns."
+        "why": "wir memakai pronomina refleksif uns; sich freuen auf berarti menantikan."
       },
       {
         "q": "Cocokkan verba dengan arti.",
@@ -540,16 +540,16 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata.",
         "tr": "Saya ingat guru perempuan saya dengan baik.",
-        "why": "Sich erinnern an, sich freuen auf/über dan sich interessieren für mengambil Akkusativ. Pronomina mengikuti subjek; Perfekt verba refleksif memakai haben. Bentuk rujukan: Ich erinnere mich gut an meine Lehrerin."
+        "why": "erinnere mich adalah verba refleksif untuk ich; an meine Lehrerin adalah pelengkap Akkusativ."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Kemarin saya bertemu Anna dan kami mengenang sekolah kami.",
-        "why": "Sich erinnern an, sich freuen auf/über dan sich interessieren für mengambil Akkusativ. Pronomina mengikuti subjek; Perfekt verba refleksif memakai haben. Bentuk rujukan: mich · getroffen · uns."
+        "why": "sich treffen membentuk Perfekt habe mich getroffen; untuk wir pronomina refleksifnya uns. Sich erinnern memakai an."
       },
       {
         "q": "Terjemahkan: Saya ingat sekolah saya dengan baik.",
-        "why": "Sich erinnern an, sich freuen auf/über dan sich interessieren für mengambil Akkusativ. Pronomina mengikuti subjek; Perfekt verba refleksif memakai haben. Bentuk rujukan: Ich erinnere mich gut an meine Schule."
+        "why": "erinnere mich gut an ... menggunakan mich dan an + Akkusativ untuk sesuatu yang diingat."
       },
       {
         "q": "Teman lama mengenalimu.",
@@ -580,11 +580,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Kami dulu sering bertemu sepulang sekolah dan saya senang mengenang masa itu.",
-        "why": "Sich erinnern an, sich freuen auf/über dan sich interessieren für mengambil Akkusativ. Pronomina mengikuti subjek; Perfekt verba refleksif memakai haben."
+        "why": "wir haben uns getroffen memakai refleksif jamak; ich erinnere mich an diese Zeit menggunakan mich dan Akkusativ."
       },
       {
         "tr": "Saya ingat sekolah dasar saya dengan baik dan menantikan reuni kelas.",
-        "why": "Sich erinnern an, sich freuen auf/über dan sich interessieren für mengambil Akkusativ. Pronomina mengikuti subjek; Perfekt verba refleksif memakai haben."
+        "why": "sich erinnern an menyatakan kenangan; sich freuen auf menyatakan antisipasi. Keduanya memakai mich untuk ich."
       }
     ],
     "grammar": {
@@ -685,26 +685,26 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan Präteritum sein semua persona.",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina."
+        "why": "sein pada Präteritum berubah menjadi war/warst/waren/wart sesuai persona; bentuk ini lazim untuk keadaan lampau."
       },
       {
         "tr": "Konjugasikan Präteritum müssen semua persona.",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina."
+        "why": "müssen memiliki akar Präteritum musst- tanpa umlaut, diikuti akhiran persona."
       },
       {
         "q": "Lengkapi: Immer ___ ich Zeit hatte, habe ich gelesen. (setiap kali)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina. Bentuk rujukan: wenn."
+        "why": "immer wenn menyatakan kebiasaan yang berulang, termasuk pada masa lalu."
       },
       {
         "q": "Lengkapi: Meine Eltern haben viel gearbeitet, ___ ich klein war. (satu periode lampau)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina. Bentuk rujukan: als."
+        "why": "als ich klein war menyatakan satu periode masa kecil, bukan kejadian berulang."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya punya kenangan indah tentang masa kecil saya.",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina. Bentuk rujukan: mich · an."
+        "why": "ich memakai mich; sich erinnern membutuhkan an + Akkusativ: meine Kindheit."
       },
       {
         "q": "Kalimat mana benar?",
@@ -713,25 +713,25 @@ LINGUAI.addStrings("id", {
           "Ich bleibe zu Hause, weil ich bin müde.",
           "Ich bleibe zu Hause, weil bin ich müde."
         ],
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina. Bentuk rujukan: Ich bleibe zu Hause, weil ich müde bin.."
+        "why": "weil mengirim bin ke akhir klausa sebab; bleibe tetap posisi kedua di klausa utama."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Ketika kecil saya punya anjing.",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina. Bentuk rujukan: war · hatte."
+        "why": "war cocok dengan ich dalam klausa als; hatte menjadi verba utama yang langsung mengikuti koma."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya tidak bisa bermain karena harus mengerjakan PR. (können atau dürfen, kemudian machen dan müssen)",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina. Bentuk rujukan: konnte · machen · musste."
+        "why": "konnte dan musste menyatakan kemampuan dan kewajiban lampau; machen tetap infinitif sebelum musste di akhir klausa weil."
       },
       {
         "tr": "Ketika kecil saya tidak boleh menonton TV lama karena orang tua tegas.",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina."
+        "why": "als menandai satu periode lampau; durfte nicht menyatakan larangan; waren berada di akhir klausa sebab dengan weil."
       },
       {
         "tr": "Semasa kecil saya punya anjing dan bisa bermain dengannya setiap hari.",
-        "why": "Perhatikan bentuk lampau, kata penghubung dan kasus pronomina."
+        "why": "hatte menunjukkan kepemilikan lampau; konnte ... spielen kemampuan; mit ihm memakai Dativ."
       }
     ]
   }

@@ -35,7 +35,7 @@ LINGUAI.addStrings("id", {
           "Mir tut der Kopf weh.",
           "Mich tut der Kopf weh."
         ],
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir. Bentuk rujukan: Mir tut der Kopf weh.."
+        "why": "Der Kopf adalah subjek tunggal sehingga tut; mir adalah orang yang mengalami sakit dalam Dativ. Wehtun adalah verba terpisah."
       },
       {
         "q": "Bagaimana mengatakan telapak kaki saya sakit?",
@@ -44,22 +44,22 @@ LINGUAI.addStrings("id", {
           "Mir tun die Füße weh.",
           "Mich tun die Füße weh."
         ],
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir. Bentuk rujukan: Mir tun die Füße weh.."
+        "why": "die Füße jamak membutuhkan tun; mir tetap Dativ untuk orang yang merasakan sakit."
       },
       {
         "q": "Lengkapi: Mir ___ die Beine weh. (tun, bagian tubuh jamak)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir. Bentuk rujukan: tun."
+        "why": "die Beine jamak sehingga tun, bukan tut."
       },
       {
         "q": "Lengkapi: Anna ist krank. ___ tut der Hals weh. (Dativ sie)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir. Bentuk rujukan: ihr."
+        "why": "Anna dirujuk ihr dalam Dativ; der Hals tunggal sehingga tut."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya lelah. Kaki saya sakit. Dan Lisa? Punggungnya sakit.",
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir. Bentuk rujukan: mir · ihr."
+        "why": "mir merujuk pembicara, ihr merujuk Lisa; Beine jamak → tun, Rücken tunggal → tut."
       },
       {
         "q": "Cocokkan kalimat dengan arti.",
@@ -73,19 +73,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata.",
         "tr": "Telapak kaki saya sakit.",
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir. Bentuk rujukan: Mir tun die Füße weh."
+        "why": "Mir menempati posisi pertama; tun mengikuti karena Füße jamak, dan weh berada di akhir."
       },
       {
         "q": "Terjemahkan menggunakan tun ... weh dan Dativ: Kepala saya sakit.",
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir. Bentuk rujukan: Mir tut der Kopf weh."
+        "why": "Kopf tunggal memakai tut, mir Dativ; tut ... weh adalah pola menyatakan sakit."
       },
       {
         "tr": "Halo, Dokter. Kepala saya sakit dan telinga saya juga sakit.",
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir."
+        "why": "Frau Doktor adalah sapaan untuk dokter perempuan; Kopf tunggal → tut, Ohren jamak → tun."
       },
       {
         "tr": "Saya sakit. Tenggorokan dan kaki saya sakit.",
-        "why": "Wehtun: orang Dativ, bagian tubuh Nominativ; tut untuk tunggal, tun untuk jamak. Weh di akhir."
+        "why": "Hals tunggal memakai tut, Beine jamak memakai tun; keduanya memakai mir untuk pengalaman pembicara."
       }
     ],
     "grammar": {
@@ -209,22 +209,22 @@ LINGUAI.addStrings("id", {
           "Ich bin beim Arzt.",
           "Ich bin bei Arzt."
         ],
-        "why": "Bei = berada; zu = menuju, keduanya Dativ. Am untuk hari, um jam, seit durasi yang masih berlangsung, vor waktu lampau. Bentuk rujukan: Ich bin beim Arzt.."
+        "why": "beim = bei dem, menunjukkan sudah berada di tempat dokter. Zum Arzt menunjukkan arah menuju dokter."
       },
       {
         "q": "Lengkapi: Ich gehe ___ Ärztin. (zu dengan artikel gabungan)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Bei = berada; zu = menuju, keduanya Dativ. Am untuk hari, um jam, seit durasi yang masih berlangsung, vor waktu lampau. Bentuk rujukan: zur."
+        "why": "zur = zu der; zu mengambil Dativ dan Ärztin feminin."
       },
       {
         "q": "Lengkapi: Ich habe ___ drei Tagen Fieber. (sudah tiga hari)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Bei = berada; zu = menuju, keduanya Dativ. Am untuk hari, um jam, seit durasi yang masih berlangsung, vor waktu lampau. Bentuk rujukan: seit."
+        "why": "seit + Dativ menyatakan keadaan yang dimulai tiga hari lalu dan masih berlangsung; drei Tagen adalah Dativ jamak."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya ingin membuat janji. Apakah Senin pukul sepuluh memungkinkan?",
-        "why": "Bei = berada; zu = menuju, keduanya Dativ. Am untuk hari, um jam, seit durasi yang masih berlangsung, vor waktu lampau. Bentuk rujukan: am · um."
+        "why": "am digunakan untuk hari (am Montag), um untuk jam (um zehn Uhr). Einen Termin vereinbaren berarti membuat janji temu."
       },
       {
         "q": "Cocokkan ungkapan dengan arti.",
@@ -238,11 +238,11 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata.",
         "tr": "Besok saya pergi ke dokter.",
-        "why": "Bei = berada; zu = menuju, keduanya Dativ. Am untuk hari, um jam, seit durasi yang masih berlangsung, vor waktu lampau. Bentuk rujukan: Ich gehe morgen zum Arzt."
+        "why": "morgen menunjukkan waktu; zum = zu dem, digunakan untuk tujuan ke tempat dokter."
       },
       {
         "q": "Terjemahkan menggunakan am dan zu: Senin saya pergi ke dokter perempuan.",
-        "why": "Bei = berada; zu = menuju, keduanya Dativ. Am untuk hari, um jam, seit durasi yang masih berlangsung, vor waktu lampau. Bentuk rujukan: Ich gehe am Montag zur Ärztin."
+        "why": "am Montag untuk hari, zur = zu der untuk tujuan ke tempat dokter perempuan."
       },
       {
         "q": "Kamu menelepon klinik untuk membuat janji.",
@@ -266,11 +266,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Halo, saya ingin membuat janji. Saya sudah demam tiga hari dan kepala saya sakit.",
-        "why": "Bei = berada; zu = menuju, keduanya Dativ. Am untuk hari, um jam, seit durasi yang masih berlangsung, vor waktu lampau."
+        "why": "seit drei Tagen Fieber haben menyatakan demam yang sudah berlangsung tiga hari; mir tut der Kopf weh menyatakan gejala lain."
       },
       {
         "tr": "Senin pukul sepuluh saya punya janji di tempat dokter.",
-        "why": "Bei = berada; zu = menuju, keduanya Dativ. Am untuk hari, um jam, seit durasi yang masih berlangsung, vor waktu lampau."
+        "why": "am Montag menyebut hari, um zehn Uhr menyebut jam, beim Arzt menyatakan lokasi janji."
       }
     ],
     "grammar": {
@@ -398,30 +398,30 @@ LINGUAI.addStrings("id", {
           "Du solltest dich ausruhen.",
           "Du solltest ausruhen dich."
         ],
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir. Bentuk rujukan: Du solltest dich ausruhen.."
+        "why": "solltest adalah Konjunktiv II sollen untuk du, yang memperhalus saran. Sich ausruhen memakai dich untuk du."
       },
       {
         "tr": "Konjugasikan Konjunktiv II sollen semua persona.",
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir."
+        "why": "sollen dalam Konjunktiv II: sollte, solltest, sollte, sollten, solltet, sollten. Bentuk ini sama dengan Präteritum; konteks menentukan makna."
       },
       {
         "tr": "Konjugasikan Konjunktiv II sich ausruhen dengan würde, semua persona.",
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir."
+        "why": "Pola würde + sich ausruhen membutuhkan bentuk würde sesuai persona dan pronomina refleksif yang sesuai (mich/dich/sich/uns/euch/sich)."
       },
       {
         "q": "Lengkapi: Du bist krank. Du ___ zum Arzt gehen. (sebaiknya; sollen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir. Bentuk rujukan: solltest."
+        "why": "du memakai solltest untuk saran; zum Arzt gehen adalah infinitif tanpa zu setelah modal."
       },
       {
         "q": "Lengkapi: Wir sind müde. Wir sollten ___ ausruhen. (wir)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir. Bentuk rujukan: uns."
+        "why": "wir memakai pronomina refleksif uns dalam sich ausruhen; ausruhen tetap infinitif setelah sollten."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Kamu demam. Kalau saya jadi kamu, saya akan pergi ke dokter. Dan kamu sebaiknya beristirahat.",
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir. Bentuk rujukan: würde · dich."
+        "why": "An deiner Stelle würde ich ... adalah saran hipotetis; du solltest dich ... memakai refleksif dich."
       },
       {
         "q": "Cocokkan kalimat dengan arti.",
@@ -434,15 +434,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan menggunakan sich ausruhen: Kalau saya jadi kamu, saya akan beristirahat.",
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir. Bentuk rujukan: An deiner Stelle würde ich mich ausruhen."
+        "why": "An deiner Stelle mengisi posisi pertama; würde langsung menyusul, mich adalah refleksif untuk ich."
       },
       {
         "tr": "Kamu terlihat lelah. Kalau saya jadi kamu, saya akan berbaring, dan kamu sebaiknya minum banyak teh.",
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir."
+        "why": "siehst ... aus adalah aussehen; würde mich hinlegen dan solltest ... trinken menyampaikan saran tanpa perintah keras."
       },
       {
         "tr": "Kamu sebaiknya beristirahat, dan saya akan pergi ke dokter.",
-        "why": "Solltest/solltet/sollten memberi saran; würde + infinitif menyatakan apa yang akan dilakukan. Pronomina refleksif sebelum infinitif akhir."
+        "why": "solltest dich ausruhen adalah saran kepada du; würde zum Arzt gehen menyatakan apa yang akan dilakukan pembicara."
       }
     ],
     "grammar": {
@@ -572,7 +572,7 @@ LINGUAI.addStrings("id", {
           "Ich finde, dass Sport wichtig ist.",
           "Ich finde dass, Sport wichtig ist."
         ],
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya. Bentuk rujukan: Ich finde, dass Sport wichtig ist.."
+        "why": "dass memperkenalkan isi pendapat, sehingga ist berada di akhir klausa subordinat."
       },
       {
         "q": "Kalimat mana benar? Tidur saya buruk. Karena itu saya lelah.",
@@ -581,27 +581,27 @@ LINGUAI.addStrings("id", {
           "Ich schlafe schlecht. Deshalb bin ich müde.",
           "Ich schlafe schlecht. Deshalb ich müde bin."
         ],
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya. Bentuk rujukan: Ich schlafe schlecht. Deshalb bin ich müde.."
+        "why": "deshalb menyatakan akibat dan mengisi posisi pertama klausa utama; bin langsung menyusul sebelum ich."
       },
       {
         "q": "Lengkapi: Der Arzt sagt, ___ ich mehr Wasser trinken soll. (bahwa)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya. Bentuk rujukan: dass."
+        "why": "dass menghubungkan isi pernyataan/pendapat; verba finit berada di akhir."
       },
       {
         "q": "Lengkapi: Ich glaube, dass er viel Gemüse ___. (essen, er)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya. Bentuk rujukan: isst."
+        "why": "essen berubah menjadi isst pada orang ketiga tunggal; subjek menentukan bentuk verba."
       },
       {
         "q": "Lengkapi: Ich bin oft müde. Deshalb ___ ich früh ins Bett. (gehen, ich)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya. Bentuk rujukan: gehe."
+        "why": "gehen untuk ich memakai gehe; perhatikan posisi kedua ketika penghubung akibat berada di depan."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya tahu olahraga baik bagi kesehatan. Tetapi saya terlalu jarang melakukannya. Karena itu saya sering lelah.",
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya. Bentuk rujukan: dass · deshalb."
+        "why": "dass menempatkan ist di akhir klausa; deshalb menghubungkan akibat dengan bin langsung sesudahnya."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -614,15 +614,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan menggunakan dass: Dokter mengatakan saya harus lebih banyak tidur.",
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya. Bentuk rujukan: Der Arzt sagt, dass ich mehr schlafen soll."
+        "why": "sagt, dass ... soll melaporkan saran dokter; schlafen tetap infinitif sebelum modal soll di akhir klausa dass."
       },
       {
         "tr": "Dokter mengatakan saya harus lebih banyak tidur. Tidur saya buruk, karena itu sering lelah.",
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya."
+        "why": "dass menempatkan soll di akhir; deshalb menempatkan bin sebelum ich sebagai akibat dari tidur yang buruk."
       },
       {
         "tr": "Saya pikir olahraga baik untuk kesehatan. Karena itu saya berjalan-jalan setiap hari.",
-        "why": "Dass mengirim verba terkonjugasi ke akhir; deshalb mengawali klausa utama sehingga verba tepat sesudahnya."
+        "why": "dass Sport gesund ist menyampaikan pendapat; deshalb gehe ich ... menyatakan akibat dengan posisi verba kedua."
       }
     ],
     "grammar": {
@@ -713,27 +713,27 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan Konjunktiv II sollen semua persona.",
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass."
+        "why": "Konjunktiv II sollen memiliki bentuk sollte, solltest, sollte, sollten, solltet, sollten. Dalam konteks saran, terjemahkan sebaiknya."
       },
       {
         "q": "Lengkapi: Anna hat Fieber. ___ tut der Kopf weh. (kepadanya)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass. Bentuk rujukan: ihr."
+        "why": "ihr adalah Dativ yang merujuk perempuan tunggal; orang yang sakit bukan subjek tut weh."
       },
       {
         "q": "Lengkapi: Wir sind müde. ___ tun die Beine weh. (kepada kami)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass. Bentuk rujukan: uns."
+        "why": "wir memakai uns pada verba refleksif, misalnya sich ausruhen."
       },
       {
         "q": "Lengkapi: Ich denke, ___ du dich ausruhen solltest. (bahwa)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass. Bentuk rujukan: dass."
+        "why": "dass memperkenalkan isi pikiran atau ucapan dengan verba finit di akhir."
       },
       {
         "q": "Lengkapi: Du bist krank. An deiner Stelle ___ ich zum Arzt gehen. (Konjunktiv II werden)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass. Bentuk rujukan: würde."
+        "why": "würde untuk ich mengungkapkan saran hipotetis atau apa yang akan dilakukan dalam situasi orang lain."
       },
       {
         "q": "Bagaimana mengatakan kaki saya sakit?",
@@ -742,7 +742,7 @@ LINGUAI.addStrings("id", {
           "Mir tun die Beine weh.",
           "Ich tun die Beine weh."
         ],
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass. Bentuk rujukan: Mir tun die Beine weh.."
+        "why": "die Beine jamak, sehingga tun; mir adalah Dativ orang yang merasakan sakit, weh di akhir."
       },
       {
         "q": "Cocokkan kalimat dengan arti.",
@@ -755,15 +755,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan dengan dass dan sollen (Präsens): Dokter mengatakan saya sebaiknya beristirahat.",
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass. Bentuk rujukan: Der Arzt sagt, dass ich mich ausruhen soll."
+        "why": "dass memperkenalkan saran yang dilaporkan; mich adalah refleksif untuk ich, ausruhen soll berada di akhir."
       },
       {
         "tr": "Kepala saya sakit. Saya pikir sebaiknya beristirahat.",
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass."
+        "why": "mir tut der Kopf weh memakai Dativ; dass ich mich ausruhen sollte menempatkan modal di akhir klausa."
       },
       {
         "tr": "Saudara laki-laki saya sakit. Punggungnya sakit dan saya pikir dia sebaiknya pergi ke dokter.",
-        "why": "Periksa tut/tun, Dativ, bentuk sollte/würde, serta verba terakhir setelah dass."
+        "why": "ihm merujuk saudara laki-laki dalam Dativ; tut sesuai Rücken tunggal; dass ... gehen sollte menyampaikan saran."
       }
     ]
   }

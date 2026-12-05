@@ -35,7 +35,7 @@ LINGUAI.addStrings("id", {
           "Ich sehe ihn oft.",
           "Ich sehe ihm oft."
         ],
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ. Bentuk rujukan: Ich sehe ihn oft.."
+        "why": "sehen mengambil Akkusativ; saudara laki-laki dirujuk oleh ihn, bukan er atau ihm."
       },
       {
         "q": "Lengkapi: Das Kind ist krank. Ich besuche ___ heute.",
@@ -44,7 +44,7 @@ LINGUAI.addStrings("id", {
           "sie",
           "es"
         ],
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ. Bentuk rujukan: es."
+        "why": "das Kind netral sehingga pronomina Akkusativnya es; besuchen membutuhkan Akkusativ."
       },
       {
         "q": "Kalimat mana benar? Pilih semua.",
@@ -54,39 +54,39 @@ LINGUAI.addStrings("id", {
           "Er kennt mich gut.",
           "Ich treffe ihm heute."
         ],
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ. Bentuk rujukan: Ich sehe dich morgen.; Wir laden sie zur Party ein.; Er kennt mich gut.."
+        "why": "sehen → dich, einladen → sie, kennen → mich. Ketiga verba mengambil objek Akkusativ."
       },
       {
         "q": "Lengkapi: Das ist mein Bruder. Ich kenne ___ sehr gut. (er, Akkusativ)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ. Bentuk rujukan: ihn."
+        "why": "kennen membutuhkan Akkusativ; Bruder maskulin dirujuk oleh ihn."
       },
       {
         "q": "Lengkapi: Wo ist Lisa? Ich sehe ___ nicht. (Lisa)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ. Bentuk rujukan: sie."
+        "why": "Lisa adalah perempuan, sehingga sehen mengambil pronomina Akkusativ sie."
       },
       {
         "q": "Lengkapi kalimat. (Bagian kedua ich, Akkusativ)",
         "tr": "Rekan perempuan saya baik. Saya sering bertemu dengannya dan kadang ia mengundang saya.",
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ. Bentuk rujukan: sie · mich."
+        "why": "treffen memakai sie untuk Kollegin; einladen memakai mich untuk ich. Lädt ... ein terpisah di klausa utama."
       },
       {
         "q": "Susun kata.",
         "tr": "Hari ini saya bertemu dengannya di kafe.",
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ. Bentuk rujukan: Heute treffe ich sie im Café."
+        "why": "Heute mengisi posisi pertama; treffe menyusul sebelum ich. Sie adalah Akkusativ yang merujuk perempuan."
       },
       {
         "q": "Terjemahkan tentang saudara laki-lakimu: Besok saya melihatnya.",
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ. Bentuk rujukan: Ich sehe ihn morgen."
+        "why": "sehen mengatur Akkusativ; ihn merujuk saudara laki-laki, morgen menyatakan waktu."
       },
       {
         "tr": "Kamu kenal saudara laki-laki saya? Saya melihatnya setiap hari dan dia sering mengunjungi saya.",
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ."
+        "why": "Kennst du meinen Bruder? memakai Akkusativ maskulin; ihn merujuk Bruder, mich merujuk pembicara."
       },
       {
         "tr": "Rekan perempuan saya baik. Saya sering bertemu dengannya dan kadang ia mengundang saya.",
-        "why": "Der → ihn, die → sie, das → es; mich, dich, uns, euch, sie/Sie. Sehen mengambil Akkusativ."
+        "why": "treffe sie dan lädt mich ein menggunakan objek Akkusativ; manchmal menunjukkan frekuensi."
       }
     ],
     "grammar": {
@@ -214,7 +214,7 @@ LINGUAI.addStrings("id", {
           "Ich helfe ihm.",
           "Ich helfe er."
         ],
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ. Bentuk rujukan: Ich helfe ihm.."
+        "why": "helfen membutuhkan Dativ; ihm merujuk saudara laki-laki, bukan ihn."
       },
       {
         "q": "Bagaimana mengatakan saya suka jaket itu?",
@@ -223,7 +223,7 @@ LINGUAI.addStrings("id", {
           "Die Jacke gefällt mir.",
           "Ich gefalle die Jacke."
         ],
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ. Bentuk rujukan: Die Jacke gefällt mir.."
+        "why": "gefallen memakai Dativ untuk orang yang menyukai; Die Jacke menjadi subjek, mir penerima kesan."
       },
       {
         "q": "Verba mana mengambil Dativ? Pilih semua.",
@@ -233,39 +233,39 @@ LINGUAI.addStrings("id", {
           "sehen",
           "danken"
         ],
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ. Bentuk rujukan: helfen; gehören; danken."
+        "why": "helfen, gehören dan danken semuanya mengambil Dativ untuk orang, bukan Akkusativ."
       },
       {
         "q": "Lengkapi: Das ist mein Handy. Es gehört ___. (ich, Dativ)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ. Bentuk rujukan: mir."
+        "why": "gehören memakai Dativ; ich berubah menjadi mir."
       },
       {
         "q": "Lengkapi: Meine Schwester braucht Hilfe. Ich helfe ___ gern. (saudara perempuan)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ. Bentuk rujukan: ihr."
+        "why": "helfen memakai Dativ; Schwester feminin dirujuk oleh ihr."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Terima kasih, Anna! Saya berterima kasih atas bantuanmu.",
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ. Bentuk rujukan: danke · dir."
+        "why": "danken mengatur Dativ, sehingga ich danke dir kepada Anna; für deine Hilfe menerangkan alasan terima kasih."
       },
       {
         "q": "Susun kata.",
         "tr": "Saya sangat suka jaket itu.",
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ. Bentuk rujukan: Die Jacke gefällt mir sehr."
+        "why": "Die Jacke adalah subjek tunggal → gefällt; mir menandai orang yang menyukainya; sehr memperkuat kesan."
       },
       {
         "q": "Terjemahkan kepada teman: Saya senang membantumu.",
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ. Bentuk rujukan: Ich helfe dir gern."
+        "why": "helfen mengambil Dativ dir untuk lawan bicara informal; gern menyatakan kesediaan."
       },
       {
         "tr": "Bisakah kamu membantu saya? Terima kasih, baik sekali kamu.",
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ."
+        "why": "helfen mir dan danken dir menggunakan Dativ; von dir juga memakai Dativ setelah von."
       },
       {
         "tr": "Ransel itu milik saya dan saya sangat suka jaket itu.",
-        "why": "Helfen, danken, antworten, gehören, gefallen mengambil Dativ. Pada gefallen benda adalah subjek; orang yang menyukai dalam Dativ."
+        "why": "gehört mir berarti milik saya; gefällt mir sehr berarti saya sangat menyukainya."
       }
     ],
     "grammar": {
@@ -398,7 +398,7 @@ LINGUAI.addStrings("id", {
           "Ich gebe es ihm.",
           "Ich gebe ihm ihn."
         ],
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu. Bentuk rujukan: Ich gebe es ihm.."
+        "why": "Bila kedua objek adalah pronomina, urutan netral Akkusativ lalu Dativ: es ihm."
       },
       {
         "q": "Kalimat mana memakai urutan netral dua nomina?",
@@ -407,7 +407,7 @@ LINGUAI.addStrings("id", {
           "Ich schenke meiner Schwester ein Buch.",
           "Ich meiner Schwester schenke ein Buch."
         ],
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu. Bentuk rujukan: Ich schenke meiner Schwester ein Buch.."
+        "why": "Bila kedua objek berupa frasa nomina, urutan netral umumnya Dativ penerima lalu Akkusativ benda: meiner Schwester ein Buch."
       },
       {
         "q": "Kalimat mana memakai urutan lazim? Pilih semua.",
@@ -417,22 +417,22 @@ LINGUAI.addStrings("id", {
           "Ich schicke dem Chef es.",
           "Ich schenke ihm einen Schlüssel."
         ],
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu. Bentuk rujukan: Ich gebe es ihm.; Ich zeige dir das Foto.; Ich schenke ihm einen Schlüssel.."
+        "why": "es ihm mengikuti pola dua pronomina, sedangkan dir das Foto dan ihm einen Schlüssel menempatkan pronomina sebelum nomina."
       },
       {
         "q": "Lengkapi: Wo ist das Foto? Ich zeige ___ dir gleich. (das Foto)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu. Bentuk rujukan: es."
+        "why": "Foto netral dirujuk es; bila kedua objek pronomina, es mendahului dir."
       },
       {
         "q": "Lengkapi: Der Schlüssel gehört Paul. Ich gebe ihn ___ heute. (Paul)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu. Bentuk rujukan: ihm."
+        "why": "Paul dirujuk oleh ihm dalam Dativ sebagai penerima; ihn (kunci) mendahuluinya sebagai objek Akkusativ."
       },
       {
         "q": "Lengkapi kalimat. (der Brief; penerima du)",
         "tr": "Suratnya siap. Besok saya mengirimkannya kepadamu.",
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu. Bentuk rujukan: ihn · dir."
+        "why": "Brief maskulin menjadi ihn dalam Akkusativ; penerima du menjadi dir, sehingga ihn dir."
       },
       {
         "q": "Cocokkan kalimat dengan arti.",
@@ -445,15 +445,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Besok saya memberikannya kepadamu. (es untuk buku, du untuk teman)",
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu. Bentuk rujukan: Ich gebe es dir morgen."
+        "why": "es merujuk buku, dir adalah penerima informal. Urutan netral dua pronomina adalah es dir."
       },
       {
         "tr": "Saya menemukan fotomu. Saya segera menunjukkannya kepadamu dan besok mengirimkannya kepada saudara perempuanmu.",
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu."
+        "why": "Foto netral dirujuk es; es dir untuk dua pronomina, es deiner Schwester untuk pronomina dan nomina."
       },
       {
         "tr": "Kunci itu milik saudara laki-laki saya. Besok saya memberikannya kepadanya.",
-        "why": "Urutan netral: dua nomina Dativ dahulu; nomina + pronomina, pronomina dahulu; dua pronomina Akkusativ dahulu."
+        "why": "Schlüssel maskulin menjadi ihn; Bruder sebagai penerima menjadi ihm. Urutan netral adalah ihn ihm."
       }
     ],
     "grammar": {
@@ -565,7 +565,7 @@ LINGUAI.addStrings("id", {
           "Wartest einen Moment!",
           "Warten einen Moment!"
         ],
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir. Bentuk rujukan: Warte einen Moment!."
+        "why": "warten membentuk imperatif du Warte!; einen Moment adalah durasi Akkusativ."
       },
       {
         "q": "Kamu meminta seorang teman: Bacalah ini! (lesen)",
@@ -574,44 +574,44 @@ LINGUAI.addStrings("id", {
           "Lies das!",
           "Les das!"
         ],
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir. Bentuk rujukan: Lies das!."
+        "why": "lesen memiliki perubahan vokal e menjadi ie pada imperatif du: Lies!, bukan Lese! dalam bentuk baku yang ditargetkan."
       },
       {
         "q": "Lengkapi: ___ bitte einen Moment, Kinder! (warten, ihr)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir. Bentuk rujukan: wartet."
+        "why": "Untuk ihr, imperatif menggunakan bentuk Präsens tanpa subjek: wartet."
       },
       {
         "q": "Lengkapi: Ruf mich doch ___! (anrufen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir. Bentuk rujukan: an."
+        "why": "anrufen adalah verba terpisah; imperatif Ruf ... an menaruh an di akhir."
       },
       {
         "q": "Lengkapi: ___ vorsichtig! (sein, du)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir. Bentuk rujukan: sei."
+        "why": "sein memiliki bentuk imperatif du sei; hati-hati dengan perbedaan sei dan seid untuk ihr."
       },
       {
         "q": "Lengkapi kalimat. (doch atau mal)",
         "tr": "Kamu lelah? Kalau begitu istirahatlah sebentar!",
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir. Bentuk rujukan: mach · doch."
+        "why": "mach adalah imperatif du dari machen; doch atau mal dapat memperhalus ajakan. Eine Pause machen berarti beristirahat."
       },
       {
         "q": "Susun kata.",
         "tr": "Telepon saya saja!",
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir. Bentuk rujukan: Ruf mich doch mal an."
+        "why": "Ruf mengawali imperatif, mich menjadi objek Akkusativ dan an menutup verba terpisah. Doch mal memberi nuansa ajakan."
       },
       {
         "q": "Terjemahkan kepada teman menggunakan doch: Telepon saya saja!",
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir. Bentuk rujukan: Ruf mich doch an."
+        "why": "anrufen memakai imperatif Ruf ... an; mich adalah objek Akkusativ, doch memperhalus permintaan."
       },
       {
         "tr": "Katakan, besok kamu punya waktu? Telepon saya saja, lalu kita makan bersama.",
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir."
+        "why": "Sag mal dan ruf mich doch an merupakan ajakan informal; dann menghubungkan langkah berikutnya."
       },
       {
         "tr": "Mampirlah kapan-kapan dan luangkan waktu sebentar!",
-        "why": "Du: Komm!, Warte!, Nimm!, Lies!, Sei! Ihr: Kommt!, Wartet!, Nehmt!, Lest!, Seid! Prefiks pisah di akhir."
+        "why": "vorbeikommen membentuk Komm ... vorbei; nehmen memiliki imperatif nimm, dengan dir sebagai Dativ refleksif."
       }
     ],
     "grammar": {
@@ -713,27 +713,27 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Wo ist Anna? Ich sehe ___ nicht. (Anna)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek. Bentuk rujukan: sie."
+        "why": "Anna feminin menjadi sie dalam Akkusativ karena sehen mengambil objek langsung."
       },
       {
         "q": "Lengkapi: Du brauchst Hilfe? Ich helfe ___ gern. (du)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek. Bentuk rujukan: dir."
+        "why": "helfen membutuhkan Dativ; du menjadi dir."
       },
       {
         "q": "Lengkapi: Das Handy gehört ___. (ich)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek. Bentuk rujukan: mir."
+        "why": "gehören mengatur Dativ; ich menjadi mir."
       },
       {
         "q": "Lengkapi: Ich habe das Buch. Ich gebe es ___ gleich. (saudara laki-laki)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek. Bentuk rujukan: ihm."
+        "why": "Bruder sebagai penerima geben dirujuk oleh ihm; es mendahuluinya sebagai objek Akkusativ."
       },
       {
         "q": "Lengkapi: Ihr helft uns oft. Wir danken ___ sehr. (ihr)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek. Bentuk rujukan: euch."
+        "why": "danken membutuhkan Dativ; ihr menjadi euch."
       },
       {
         "q": "Bagaimana mengatakan saya sangat suka ide itu?",
@@ -742,7 +742,7 @@ LINGUAI.addStrings("id", {
           "Die Idee gefällt mir sehr.",
           "Ich gefalle die Idee sehr."
         ],
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek. Bentuk rujukan: Die Idee gefällt mir sehr.."
+        "why": "Die Idee adalah subjek tunggal → gefällt; mir adalah Dativ orang yang menyukai."
       },
       {
         "q": "Saya akan menunjukkannya (buku) kepadamu. Kalimat mana berurutan lazim?",
@@ -751,19 +751,19 @@ LINGUAI.addStrings("id", {
           "Ich zeige dir es.",
           "Ich zeige du es."
         ],
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek. Bentuk rujukan: Ich zeige es dir.."
+        "why": "Kedua objek berupa pronomina, sehingga es (Akkusativ) sebelum dir (Dativ)."
       },
       {
         "q": "Terjemahkan: Besok saya memberikan buku kepadanya.",
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek. Bentuk rujukan: Ich gebe ihm das Buch morgen."
+        "why": "geben memakai ihm sebagai penerima Dativ sebelum das Buch, objek Akkusativ berupa nomina."
       },
       {
         "tr": "Saudara laki-laki saya berulang tahun. Saya menghadiahinya buku dan besok memberikannya.",
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek."
+        "why": "ihm ein Buch mengikuti urutan Dativ–Akkusativ untuk pronomina dan nomina; es ihm mengikuti urutan dua pronomina."
       },
       {
         "tr": "Rekan perempuan saya perlu bantuan. Saya senang membantunya dan besok meneleponnya.",
-        "why": "Pilih kasus berdasarkan verba dan urutan netral objek."
+        "why": "helfen mengambil ihr (Dativ), sedangkan anrufen mengambil sie (Akkusativ) untuk Kollegin yang sama."
       }
     ]
   }

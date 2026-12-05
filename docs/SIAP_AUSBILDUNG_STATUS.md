@@ -94,3 +94,6 @@ Status: preview; all 106 main lessons and 28 unit assessments now have Indonesia
 
 ## Phase 2 — B1 question-specific rationale review (V16, batch 2)
 - Reviewed all 203 B1 prompts and source answer references; replaced 189 rationale fields with question-specific Indonesian notes. Fourteen source tasks lack a rationale field and retain per-part feedback. Corrected selected translation nuances. Source answer keys and option indices unchanged. Offline cache bumped to v16 for B1/B2 corrections. Full CI and independent review pending.
+
+## Phase 2 — A2 units 1–4 rationale review (V17, batch 3)
+- Reviewed 200 A2 exercise prompts and source references, replaced 185 existing explanation fields with individual Indonesian notes; 15 tasks without source explanation fields retain original structure and per-part feedback. Updated a seaside translation. No German answer keys or option ordering changed. Cache v17; CI and independent bilingual review pending.

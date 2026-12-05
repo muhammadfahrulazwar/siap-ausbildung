@@ -35,7 +35,7 @@ LINGUAI.addStrings("id", {
           "in",
           "zu"
         ],
-        "why": "Nach untuk kota/negara tanpa artikel; in + Akkusativ untuk negara berartikel; zu + Dativ menuju orang/tempat. Wo? dengan in + Dativ. Bentuk rujukan: nach."
+        "why": "nach digunakan untuk tujuan kota seperti Wien yang tidak memiliki artikel."
       },
       {
         "q": "Kamu pergi ke Swiss. Kalimat mana benar?",
@@ -44,22 +44,22 @@ LINGUAI.addStrings("id", {
           "Wir fahren in die Schweiz.",
           "Wir fahren in der Schweiz."
         ],
-        "why": "Nach untuk kota/negara tanpa artikel; in + Akkusativ untuk negara berartikel; zu + Dativ menuju orang/tempat. Wo? dengan in + Dativ. Bentuk rujukan: Wir fahren in die Schweiz.."
+        "why": "Schweiz memakai artikel die; tujuan ke negara ini dinyatakan in + Akkusativ: in die Schweiz."
       },
       {
         "q": "Lengkapi: Morgen fliege ich ___ Italien. (negara tanpa artikel)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Nach untuk kota/negara tanpa artikel; in + Akkusativ untuk negara berartikel; zu + Dativ menuju orang/tempat. Wo? dengan in + Dativ. Bentuk rujukan: nach."
+        "why": "Italien tidak memakai artikel, sehingga arah tujuan memakai nach."
       },
       {
         "q": "Lengkapi: Ich fahre ___ meiner Tante. (menuju orang)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Nach untuk kota/negara tanpa artikel; in + Akkusativ untuk negara berartikel; zu + Dativ menuju orang/tempat. Wo? dengan in + Dativ. Bentuk rujukan: zu."
+        "why": "zu menunjukkan tujuan ke tempat seseorang; meiner Tante adalah Dativ feminin."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya pergi ke Wina. Lalu kami ke Swiss, dan malam hari saya ke tempat teman saya.",
-        "why": "Nach untuk kota/negara tanpa artikel; in + Akkusativ untuk negara berartikel; zu + Dativ menuju orang/tempat. Wo? dengan in + Dativ. Bentuk rujukan: nach · in · zu."
+        "why": "nach untuk kota Wien, in die untuk negara berartikel Schweiz, zu + Dativ untuk menuju tempat seorang teman."
       },
       {
         "q": "Cocokkan tujuan dengan arti.",
@@ -72,7 +72,7 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Besok kami pergi ke Swiss.",
-        "why": "Nach untuk kota/negara tanpa artikel; in + Akkusativ untuk negara berartikel; zu + Dativ menuju orang/tempat. Wo? dengan in + Dativ. Bentuk rujukan: Morgen fahren wir in die Schweiz."
+        "why": "Morgen mengisi posisi pertama sehingga fahren menyusul; in die Schweiz memakai Akkusativ untuk arah."
       },
       {
         "q": "Di loket tiket stasiun.",
@@ -103,11 +103,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Selamat pagi, saya ingin tiket pulang-pergi ke Wina, tolong.",
-        "why": "Nach untuk kota/negara tanpa artikel; in + Akkusativ untuk negara berartikel; zu + Dativ menuju orang/tempat. Wo? dengan in + Dativ."
+        "why": "eine Fahrkarte nach Wien menggunakan Akkusativ sebagai objek möchte; hin und zurück berarti pulang-pergi."
       },
       {
         "tr": "Musim panas saya pergi ke Swiss, lalu ke tempat bibi saya di Wina.",
-        "why": "Nach untuk kota/negara tanpa artikel; in + Akkusativ untuk negara berartikel; zu + Dativ menuju orang/tempat. Wo? dengan in + Dativ."
+        "why": "in die Schweiz menunjukkan arah; zu meiner Tante memakai Dativ untuk tujuan orang, nach Wien untuk kota."
       }
     ],
     "grammar": {
@@ -215,15 +215,15 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan Präsens werden semua persona.",
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir."
+        "why": "werden dalam Präsens memiliki bentuk werde, wirst, wird, werden, werdet, werden. Perhatikan perubahan vokal untuk du dan er/sie/es."
       },
       {
         "tr": "Konjugasikan Futur I fahren semua persona.",
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir."
+        "why": "Futur I fahren memakai werden sesuai persona + infinitif fahren di akhir; fahren tidak dikonjugasikan lagi."
       },
       {
         "tr": "Konjugasikan Futur I fliegen semua persona.",
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir."
+        "why": "Futur I fliegen dibentuk dengan werden sesuai subjek dan infinitif fliegen, bukan Partizip II geflogen."
       },
       {
         "q": "Kalimat mana menggunakan Futur I dengan benar?",
@@ -232,7 +232,7 @@ LINGUAI.addStrings("id", {
           "Ich werde morgen nach Wien fahre.",
           "Ich werde fahren morgen nach Wien."
         ],
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir. Bentuk rujukan: Ich werde morgen nach Wien fahren.."
+        "why": "werde adalah bentuk untuk ich, morgen menyatakan waktu, dan fahren tetap infinitif di akhir."
       },
       {
         "q": "Kalimat mana benar? (Besok saya pergi ke Berlin.)",
@@ -241,30 +241,30 @@ LINGUAI.addStrings("id", {
           "Morgen fahre ich nach Berlin.",
           "Morgen werde fahre ich nach Berlin."
         ],
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir. Bentuk rujukan: Morgen fahre ich nach Berlin.."
+        "why": "Präsens fahre dapat menyatakan rencana masa depan karena Morgen sudah menunjukkan waktu; verba tetap di posisi kedua."
       },
       {
         "q": "Lengkapi: Wir ___ im Sommer nach Spanien fliegen. (werden, wir)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir. Bentuk rujukan: werden."
+        "why": "wir memakai werden; fliegen tetap infinitif di akhir dalam Futur I."
       },
       {
         "q": "Lengkapi: Nächste Woche ___ ich nach Hamburg. (Präsens fahren)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir. Bentuk rujukan: fahre."
+        "why": "fahren pada Präsens untuk ich adalah fahre; Nächste Woche menempati posisi pertama sehingga fahre langsung sesudahnya."
       },
       {
         "q": "Lengkapi kalimat. (schicken atau senden)",
         "tr": "Besok saya akan mengirimimu foto.",
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir. Bentuk rujukan: werde · schicken."
+        "why": "Morgen mengisi posisi pertama; werde adalah verba bantu finit dan schicken/senden tetap infinitif di akhir. Dir adalah penerima Dativ."
       },
       {
         "tr": "Minggu depan saya naik kereta ke Wina dan musim panas kami terbang ke Swiss.",
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir."
+        "why": "fahre dengan keterangan waktu dapat menyatakan rencana; werden ... fliegen memakai Futur I untuk rencana musim panas."
       },
       {
         "tr": "Besok saya pergi ke Hamburg dan minggu depan mengunjungi teman.",
-        "why": "Präsens + waktu lazim untuk rencana. Futur I: werden terkonjugasi di posisi kedua, infinitif utuh di akhir."
+        "why": "Präsens fahre dan Futur I werde ... besuchen sama-sama dapat menyatakan masa depan. Meine Freundin menjadi objek Akkusativ."
       }
     ],
     "grammar": {
@@ -382,27 +382,27 @@ LINGUAI.addStrings("id", {
           "reserviert",
           "reservieren"
         ],
-        "why": "Perfekt haben + reserviert/gebucht; sein + angekommen/abgefahren. Gunakan Sie dan Könnten Sie ...? di resepsionis. Bentuk rujukan: reserviert."
+        "why": "reservieren berakhiran -ieren, sehingga Partizip II reserviert tidak memakai awalan ge-."
       },
       {
         "q": "Lengkapi: Wir haben ein Doppelzimmer ___. (Partizip II buchen)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Perfekt haben + reserviert/gebucht; sein + angekommen/abgefahren. Gunakan Sie dan Könnten Sie ...? di resepsionis. Bentuk rujukan: gebucht."
+        "why": "buchen adalah verba lemah; Partizip II-nya gebucht."
       },
       {
         "q": "Lengkapi: Wir ___ gestern Abend im Hotel angekommen. (haben atau sein?)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Perfekt haben + reserviert/gebucht; sein + angekommen/abgefahren. Gunakan Sie dan Könnten Sie ...? di resepsionis. Bentuk rujukan: sind."
+        "why": "ankommen menyatakan tiba dan memakai sein dalam Perfekt; wir memakai sind."
       },
       {
         "q": "Lengkapi: Guten Abend, ___ Sie ein Zimmer frei? (Präsens haben, formal)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Perfekt haben + reserviert/gebucht; sein + angekommen/abgefahren. Gunakan Sie dan Könnten Sie ...? di resepsionis. Bentuk rujukan: haben."
+        "why": "Sie formal memakai bentuk haben, bukan hast atau hat. Haben Sie ...? menempatkan verba di awal pertanyaan."
       },
       {
         "q": "Lengkapi kalimat. (reservieren atau buchen)",
         "tr": "Saya sudah memesan kamar. Kami tiba tadi malam.",
-        "why": "Perfekt haben + reserviert/gebucht; sein + angekommen/abgefahren. Gunakan Sie dan Könnten Sie ...? di resepsionis. Bentuk rujukan: habe · reserviert · sind · angekommen."
+        "why": "reservieren/buchen memakai haben; ankommen memakai sein. Ich habe, wir sind; Partizip II berada di akhir."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -415,7 +415,7 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Kami sudah memesan kamar ganda untuk dua malam.",
-        "why": "Perfekt haben + reserviert/gebucht; sein + angekommen/abgefahren. Gunakan Sie dan Könnten Sie ...? di resepsionis. Bentuk rujukan: Wir haben ein Doppelzimmer für zwei Nächte reserviert."
+        "why": "wir memakai haben, reserviert adalah Partizip II, für zwei Nächte memakai Akkusativ untuk durasi."
       },
       {
         "q": "Di resepsionis.",
@@ -446,11 +446,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Selamat malam, saya telah memesan kamar ganda untuk dua malam.",
-        "why": "Perfekt haben + reserviert/gebucht; sein + angekommen/abgefahren. Gunakan Sie dan Könnten Sie ...? di resepsionis."
+        "why": "habe ... reserviert menunjukkan pemesanan telah dilakukan; für zwei Nächte berarti untuk dua malam."
       },
       {
         "tr": "Kami sudah memesan kamar dan tadi malam tiba di hotel.",
-        "why": "Perfekt haben + reserviert/gebucht; sein + angekommen/abgefahren. Gunakan Sie dan Könnten Sie ...? di resepsionis."
+        "why": "haben ... gebucht menunjukkan pemesanan; sind ... angekommen menunjukkan kedatangan, keduanya Perfekt."
       }
     ],
     "grammar": {
@@ -558,7 +558,7 @@ LINGUAI.addStrings("id", {
           "Wenn ich ankomme bin, rufe ich dich an.",
           "Wenn ich bin angekommen, rufe ich dich an."
         ],
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba. Bentuk rujukan: Wenn ich angekommen bin, rufe ich dich an.."
+        "why": "wenn ich angekommen bin menyatakan kondisi/waktu masa depan setelah kedatangan selesai; rufe menyusul koma dan an berada di akhir."
       },
       {
         "q": "Pilih: ___ ich gestern angekommen bin, hat es geregnet.",
@@ -567,22 +567,22 @@ LINGUAI.addStrings("id", {
           "Wenn",
           "Wann"
         ],
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba. Bentuk rujukan: Als."
+        "why": "gestern menunjukkan satu peristiwa lampau, sehingga gunakan als, bukan wenn untuk kejadian berulang."
       },
       {
         "q": "Lengkapi: Ich rufe dich an, ___ ich angekommen bin. (gunakan wenn)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba. Bentuk rujukan: wenn."
+        "why": "wenn menghubungkan waktu kedatangan di masa depan; angekommen bin berada di akhir klausa."
       },
       {
         "q": "Lengkapi: Wenn ich angekommen ___, rufe ich dich an. (sein, ich)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba. Bentuk rujukan: bin."
+        "why": "ankommen memakai sein dalam Perfekt; untuk ich bentuknya bin, berada sesudah angekommen di klausa wenn."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Setelah kami menemukan hotel, kami akan makan.",
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba. Bentuk rujukan: Wenn · haben · gehen."
+        "why": "Wenn menghubungkan kondisi waktu; finden memakai haben, Partizip II gefunden. Gehen langsung mengikuti koma sebelum wir."
       },
       {
         "q": "Cocokkan verba dengan arti.",
@@ -596,19 +596,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata.",
         "tr": "Setelah tiba, saya akan meneleponmu.",
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba. Bentuk rujukan: Wenn ich angekommen bin, rufe ich dich an."
+        "why": "angekommen bin mengakhiri klausa wenn; rufe ich dich an adalah klausa utama dengan an di akhir."
       },
       {
         "q": "Terjemahkan: Ketika saya tiba, saya akan meneleponmu.",
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba. Bentuk rujukan: Wenn ich ankomme, rufe ich dich an."
+        "why": "ankomme adalah Präsens dari ankommen, ditulis menyatu di akhir klausa wenn; rufe ... an tetap terpisah di klausa utama."
       },
       {
         "tr": "Setelah tiba, saya akan meneleponmu lalu kita makan bersama.",
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba."
+        "why": "wenn ich angekommen bin menunjukkan tiba terlebih dahulu; rufe ... an lalu gehen ... essen menunjukkan urutan tindakan."
       },
       {
         "tr": "Setelah tiba di hotel, saya akan mengirimimu pesan.",
-        "why": "Wenn + Perfekt menekankan tindakan selesai sebelum tindakan lain. Kata bantu di akhir anak kalimat; klausa utama diikuti verba."
+        "why": "im Hotel menunjukkan lokasi; angekommen bin adalah Perfekt dalam klausa wenn; schicke dir eine Nachricht menyatakan tindakan berikutnya."
       }
     ],
     "grammar": {
@@ -694,32 +694,32 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan Futur I kommen semua persona.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn."
+        "why": "Futur I kommen: konjugasikan werden menurut persona dan pertahankan infinitif kommen di akhir."
       },
       {
         "q": "Lengkapi: Wir fahren ___ Italien. (negara tanpa artikel)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn. Bentuk rujukan: nach."
+        "why": "Italien tanpa artikel, sehingga arah perjalanan memakai nach."
       },
       {
         "q": "Lengkapi: Ich fahre ___ die Schweiz. (negara berartikel)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn. Bentuk rujukan: in."
+        "why": "die Schweiz adalah negara berartikel; arah tujuan memakai in die dengan Akkusativ."
       },
       {
         "q": "Lengkapi: Wir fahren ___ meiner Oma. (menuju orang)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn. Bentuk rujukan: zu."
+        "why": "zu + Dativ digunakan untuk tujuan ke tempat seseorang, di sini meiner Oma."
       },
       {
         "q": "Lengkapi: Ich ___ morgen nach Wien fahren. (Futur I, ich)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn. Bentuk rujukan: werde."
+        "why": "ich memakai werde dalam Futur I; fahren adalah infinitif di akhir."
       },
       {
         "q": "Lengkapi: Ich rufe dich an, ___ ich im Hotel angekommen bin. (wenn)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn. Bentuk rujukan: wenn."
+        "why": "wenn menyatakan waktu/kondisi di masa depan, dengan angekommen bin di akhir klausa."
       },
       {
         "q": "Lengkapi: Meine Tante wohnt ___ Schweiz. (lokasi)",
@@ -728,19 +728,19 @@ LINGUAI.addStrings("id", {
           "in die",
           "nach der"
         ],
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn. Bentuk rujukan: in der."
+        "why": "Lokasi di Swiss memakai in + Dativ; artikel feminin die menjadi der."
       },
       {
         "q": "Terjemahkan: Besok kami pergi ke Wina.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn. Bentuk rujukan: Morgen fahren wir nach Wien."
+        "why": "Morgen mengisi posisi pertama; fahren langsung menyusul, dan nach Wien menunjukkan tujuan kota."
       },
       {
         "tr": "Besok saya pergi ke Wina dan setelah tiba saya akan meneleponmu.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn."
+        "why": "nach Wien menunjukkan arah; wenn ich angekommen bin memakai Perfekt untuk kedatangan sebelum panggilan."
       },
       {
         "tr": "Musim panas kami pergi ke Swiss, lalu saya ke tempat bibi saya.",
-        "why": "Periksa tujuan, konjugasi werden, serta verba akhir setelah wenn."
+        "why": "werden ... fahren memakai Futur I; in die Schweiz menyatakan tujuan negara berartikel dan zu meiner Tante tujuan orang."
       }
     ]
   }
