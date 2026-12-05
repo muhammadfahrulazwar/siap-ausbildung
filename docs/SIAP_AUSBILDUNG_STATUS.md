@@ -100,3 +100,6 @@ Status: preview; all 106 main lessons and 28 unit assessments now have Indonesia
 
 ## Phase 2 — A2 units 5–8 rationale review (V18, batch 4)
 - Reviewed 205 additional A2 exercise prompts and reference forms; replaced 188 existing explanation fields with question-specific notes. 17 source tasks lack a rationale field and retain their source shape and per-part feedback. All 405 A2 exercises have now received a rationale review. Across A2–B2 the reviewed count is 860 of 1,358. Core answers and choice order unchanged. Cache v18. Final CI and independent linguistic review pending; A1 rationale audit remains.
+
+## Phase 2 — A1 units 1–3 rationale review (V19, batch 5)
+- Reviewed 145 A1 source prompts, reference forms and existing rationales; refined 59 rationale fields, retained adequate existing individual notes and original no-rationale fields. Clarified Torte translation, greeting/grammar nuance, and A2 Wohnungstür rationale. No source answer keys or option ordering changed. Cumulative rationale review: 1,005/1,358. Cache v19; CI and independent linguistic review pending. A1 units 4–10 remain.

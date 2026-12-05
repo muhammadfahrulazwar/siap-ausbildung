@@ -152,7 +152,7 @@ LINGUAI.addStrings("id", {
           "Guten Morgen",
           "Gute Nacht"
         ],
-        "why": "<i>Guten Morgen</i> untuk pagi hari. <i>Gute Nacht</i> untuk berpamitan larut malam atau menjelang tidur."
+        "why": "Guten Morgen digunakan pada pagi hari, Guten Tag untuk sapaan umum pada siang hari, dan Guten Abend pada malam hari. Gute Nacht biasanya untuk berpamitan menjelang tidur."
       },
       {
         "q": "Kalimat pernyataan manakah yang menempatkan kata kerja dengan benar?",
@@ -165,7 +165,7 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Lengkapi seluruh konjugasi tanpa melihat catatan.",
-        "why": "<i>Heißen</i> mengikuti pola Präsens dengan akar <i>heiß-</i> dan akhiran. Untuk <i>du</i>, <i>er</i>, dan <i>ihr</i>, bentuknya sama: <b>heißt</b>."
+        "why": "Akar heiß- berakhir dengan ß; du tidak mendapat tambahan s sebelum -t. Karena itu du heißt, er/sie/es heißt, ihr heißt. Ich heiße, wir/sie/Sie heißen."
       },
       {
         "q": "Lengkapi: “Wie ___ du?” (Siapa namamu?)",
@@ -195,7 +195,7 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Selamat siang, satu kopi, tolong.",
-        "why": "Di Jerman <i>Kaffee</i> biasanya diberi tekanan pada suku kata pertama: KA-ffee."
+        "why": "Dalam bahasa Jerman baku di Jerman, Kaffee lazim diberi tekanan pada suku kata pertama. Variasi regional, termasuk Austria, dapat memakai tekanan berbeda."
       }
     ]
   },
@@ -358,7 +358,7 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Pilih artikel tertentu yang tepat.",
-        "why": "Hafalkan gender dan bentuk jamak bersama kata bendanya: <i>der Tisch</i>, <i>die Tasse</i>, <i>das Buch</i>.",
+        "why": "Tisch dan Mann maskulin (der), Tasse dan Zeitung feminin (die), Buch dan Haus netral (das). Hafalkan artikel bersama kata benda, bukan dari terjemahan.",
         "items": [
           "meja",
           "cangkir",
@@ -497,7 +497,7 @@ LINGUAI.addStrings("id", {
       "anggur (minuman)",
       "es krim",
       "kue apel",
-      "kue lapis; tar",
+      "kue tar",
       "roti",
       "pretzel",
       "daftar menu",
@@ -520,7 +520,7 @@ LINGUAI.addStrings("id", {
           "kein",
           "keine"
         ],
-        "why": "Untuk menegasikan kata benda maskulin dalam Nominativ, gunakan <b>kein</b>, bukan <i>nicht ein</i>."
+        "why": "kein menegasikan nomina tak tentu: Das ist kein Tee. Tee maskulin dalam Nominativ setelah sein. Nicht ein dapat dipakai dalam konteks kontras khusus, bukan jawaban netral latihan ini."
       },
       {
         "q": "Pilih artikel tak tentu yang benar.",
@@ -528,7 +528,7 @@ LINGUAI.addStrings("id", {
         "items": [
           "jus",
           "kola",
-          "kue lapis",
+          "kue tar",
           "roti",
           "daftar menu",
           "pelayan laki-laki"
@@ -557,18 +557,18 @@ LINGUAI.addStrings("id", {
         "q": "Cocokkan ungkapan dengan artinya.",
         "pairs": [
           "secangkir kopi",
-          "sebuah kue lapis",
+          "sebuah kue tar",
           "sebuah roti",
           "tidak ada kola"
         ]
       },
       {
         "tr": "Ini daftar menu dan airnya.",
-        "why": "Hier menempati posisi pertama; verba ist tetap di posisi kedua dan subjek berada setelahnya."
+        "why": "Hier mengisi posisi pertama, lalu verba finit menempati posisi kedua. Kalimat sumber memakai ist dalam ungkapan pengenalan dengan unsur pertama tunggal; sind juga dapat digunakan jika dua benda diperlakukan sebagai subjek jamak."
       },
       {
-        "tr": "Ini sebuah kue lapis.",
-        "why": "<i>Torte</i>: e terakhir diucapkan sebagai vokal pendek tanpa tekanan, kira-kira e pepet pada kata pertama; tekanan pada suku kata pertama."
+        "tr": "Ini sebuah kue tar.",
+        "why": "Torte berarti kue tar, bukan khusus kue lapis tradisional Indonesia. Tekanan berada pada suku kata pertama; e terakhir pendek dan tanpa tekanan."
       }
     ]
   },
@@ -802,7 +802,7 @@ LINGUAI.addStrings("id", {
           "meja",
           "cangkir",
           "anak",
-          "kue lapis"
+          "kue tar"
         ]
       },
       {

@@ -142,7 +142,7 @@ LINGUAI.addStrings("id", {
           "sie",
           "es"
         ],
-        "why": "Gunakan <b>sie</b> (huruf kecil di tengah kalimat). Er untuk laki-laki; es untuk kata benda netral."
+        "why": "sie merujuk perempuan tunggal dan ditulis huruf kecil di tengah kalimat. Sie dengan kapital di tengah kalimat adalah sapaan formal. Heißt membedakan sie tunggal dari sie jamak."
       },
       {
         "q": "Lengkapi: “___ heißt Lena.” (Namanya Lena.)",
@@ -157,7 +157,7 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi dengan pronomina yang tepat.",
         "tr": "Hai! Nama saya Paolo. Siapa namamu?",
-        "why": "Klausa utama memerlukan subjek: <i>Ich heiße Paolo</i>. Kepada teman, tanyakan <i>Wie heißt du?</i>."
+        "why": "Ich menjadi subjek perkenalan Ich heiße Paolo. Dalam Wie heißt du?, kata tanya wie diikuti verba heißt, lalu subjek du. Klausa pertanyaan tetap memerlukan subjek."
       },
       {
         "q": "Kenalan baru menyapamu di kelas bahasa Jerman.",
@@ -323,7 +323,7 @@ LINGUAI.addStrings("id", {
           "fünfundvierzig",
           "vierzigfünf"
         ],
-        "why": "<i>Fünfundvierzig</i>: satuan fünf + und + puluhan vierzig. Vierundfünfzig adalah 54."
+        "why": "45 dibaca fünfundvierzig: satuan fünf, und, lalu puluhan vierzig. 54 sebaliknya vierundfünfzig. Bilangan majemuk ini ditulis serangkai."
       },
       {
         "tr": "Konjugasikan haben untuk semua orang.",
@@ -496,7 +496,7 @@ LINGUAI.addStrings("id", {
           "die Lehrerinnen",
           "die Lehrerine"
         ],
-        "why": "Bentuk -in mendapat -nen saat jamak: <i>die Lehrerinnen</i>."
+        "why": "Lehrerin membentuk jamak dengan tambahan -nen: Lehrerinnen. Artikel Nominativ jamaknya die; akhiran -innen lazim untuk sebutan profesi perempuan."
       },
       {
         "tr": "Konjugasikan studieren untuk semua orang.",
@@ -682,7 +682,7 @@ LINGUAI.addStrings("id", {
           "ihr arbeitest",
           "ihr wohnt"
         ],
-        "why": "Akhiran ihr adalah -t (-et jika batangnya berakhir -t). Wohnen untuk wir dan sie/Sie; -st untuk du."
+        "why": "Bentuk ihr memakai -t: ihr kommt, ihr wohnt. Akar arbeit- berakhir dengan -t sehingga memerlukan -et: ihr arbeitet. Wir dan sie/Sie memakai -en."
       },
       {
         "tr": "Konjugasikan arbeiten untuk semua orang.",

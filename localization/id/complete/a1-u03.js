@@ -43,17 +43,17 @@ LINGUAI.addStrings("id", {
           "Ich trinke gern Tee.",
           "Gern ich trinke Tee."
         ],
-        "why": "Verba kedua dan gern setelahnya. Gern trinke ich Tee juga benar."
+        "why": "trinken untuk ich adalah trinke. Gern menerangkan kesenangan melakukan kegiatan: Ich trinke gern Tee. Gern trinke ich Tee juga memenuhi aturan verba kedua."
       },
       {
         "q": "Lengkapi: Ich ___ Käse. (Saya suka keju.)",
         "hint": "mögen, orang pertama tunggal",
-        "why": "Ich mag tanpa umlaut."
+        "why": "mögen memiliki bentuk tak beraturan mag untuk ich dan er/sie/es. Käse adalah objek kesukaan."
       },
       {
         "q": "Lengkapi: Ich ___ gern Fisch. (Saya suka makan ikan.)",
         "hint": "essen, orang pertama tunggal",
-        "why": "Ich esse; perubahan vokal hanya du dan er/sie/es."
+        "why": "essen berbentuk esse untuk ich; hanya du dan er/sie/es mengalami perubahan e menjadi i dalam Präsens."
       },
       {
         "q": "Bagaimana mengatakan: Saya suka piza?",
@@ -62,7 +62,7 @@ LINGUAI.addStrings("id", {
           "Ich Pizza mag.",
           "Mag ich Pizza."
         ],
-        "why": "Verba kedua, tanpa artikel untuk kesukaan umum."
+        "why": "mögen mengambil objek Akkusativ; Pizza di sini menyatakan makanan secara umum sehingga tidak memerlukan artikel."
       },
       {
         "q": "Kalimat mana dengan posisi verba benar?",
@@ -71,11 +71,11 @@ LINGUAI.addStrings("id", {
           "Heute esse ich Salat.",
           "Ich heute esse Salat."
         ],
-        "why": "Heute esse ich Salat."
+        "why": "Heute mengisi posisi pertama. Verba finit esse harus langsung mengikuti, kemudian subjek ich."
       },
       {
         "q": "Terjemahkan: Hari ini saya suka minum teh.",
-        "why": "Heute trinke ich gern Tee; Ich trinke heute gern Tee juga benar."
+        "why": "Heute berada di awal sehingga trinke mengikuti sebelum ich. Gern menerangkan aktivitas minum teh; Ich trinke heute gern Tee juga benar."
       },
       {
         "q": "Cocokkan kata dengan arti.",
@@ -89,15 +89,15 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi dua kalimat.",
         "tr": "Saya suka minum teh. Apakah kamu juga suka minum teh?",
-        "why": "Trinkst du ...? merupakan pertanyaan ya/tidak."
+        "why": "trinke sesuai ich; Trinkst mengawali pertanyaan ya/tidak untuk du, lalu subjek du. Auch gern berarti juga suka."
       },
       {
         "tr": "Saya suka makan salad dan minum air.",
-        "why": "S awal Salat bersuara; w pada Wasser seperti v."
+        "why": "esse gern dan trinke gern menyatakan kesukaan melakukan dua aktivitas. Subjek ich yang sama dapat dihilangkan setelah und."
       },
       {
         "tr": "Saya suka minum teh dan makan roti.",
-        "why": "Tee memiliki satu vokal e panjang."
+        "why": "trinke dan esse sesuai ich; gern menerangkan kegiatan. Tee memiliki vokal e panjang."
       }
     ],
     "grammar": {
@@ -218,7 +218,7 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan nehmen untuk semua persona, tanpa melihat tabel.",
-        "why": "Nimmst dan nimmt berubah vokal dan konsonan; lainnya memakai nehm-."
+        "why": "nehmen berubah menjadi nimmst dan nimmt pada du dan er/sie/es; ich nehme, wir/sie nehmen, ihr nehmt menggunakan akar nehm-."
       },
       {
         "q": "Bagaimana mengatakan: kamu makan?",
@@ -227,17 +227,17 @@ LINGUAI.addStrings("id", {
           "du isst",
           "du esse"
         ],
-        "why": "Du isst; esst untuk ihr."
+        "why": "essen berubah menjadi du isst. Ihr memakai esst tanpa perubahan vokal."
       },
       {
         "q": "Lengkapi: Er ___ einen Apfel. (Dia mengambil apel.)",
         "hint": "nehmen, orang ketiga tunggal",
-        "why": "Er nimmt."
+        "why": "nehmen memiliki bentuk orang ketiga tunggal nimmt, dengan perubahan e dan konsonan. Einen Apfel adalah objek Akkusativ."
       },
       {
         "q": "Lengkapi: Du ___ sehr gut Deutsch. (Kamu sangat lancar berbahasa Jerman.)",
         "hint": "sprechen, orang kedua tunggal",
-        "why": "Du sprichst, e menjadi i."
+        "why": "sprechen berubah dari e menjadi i pada du: sprichst. Ich spreche dan wir sprechen tidak berubah."
       },
       {
         "q": "Pada pronomina mana vokal TIDAK berubah?",
@@ -246,7 +246,7 @@ LINGUAI.addStrings("id", {
           "er",
           "wir"
         ],
-        "why": "Wir essen, nehmen, sprechen; perubahan hanya du dan er/sie/es."
+        "why": "Perubahan vokal verba kuat ini terjadi pada du dan er/sie/es, bukan wir. Karena itu wir essen, nehmen, sprechen."
       },
       {
         "q": "Kalimat mana yang benar? Pilih semua.",
@@ -257,23 +257,23 @@ LINGUAI.addStrings("id", {
           "Ich nimme Tee.",
           "Sie nimmt eine Suppe."
         ],
-        "why": "Du sprichst, bukan sprecht; ich nehme, bukan nimme."
+        "why": "Er isst dan sie nimmt mengalami perubahan vokal; ihr esst mengikuti bentuk ihr tanpa perubahan akar."
       },
       {
         "tr": "Hari ini Anna makan nasi dan sayuran.",
-        "why": "Heute pertama, isst kedua."
+        "why": "Heute menempati posisi pertama; isst mengikuti dan Anna menjadi subjek orang ketiga tunggal."
       },
       {
         "q": "Terjemahkan: Kamu berbicara bahasa Italia dan saya berbicara bahasa Jerman.",
-        "why": "Du sprichst berubah, ich spreche tidak."
+        "why": "du sprichst mengalami perubahan e menjadi i; ich spreche mempertahankan e. Nama bahasa Italienisch dan Deutsch ditulis kapital dalam fungsi nomina."
       },
       {
         "tr": "Kamu makan nasi dan saya memilih kentang.",
-        "why": "I pada isst pendek, ss tidak bersuara."
+        "why": "isst adalah bentuk du dengan i pendek, sedangkan nehme adalah bentuk ich dengan e panjang. Reis dan Kartoffeln merupakan objek."
       },
       {
         "tr": "Saya makan nasi dan kamu makan kentang.",
-        "why": "Ich esse, du isst."
+        "why": "ich esse memakai akar ess-, du isst memakai perubahan vokal. Reis dan Kartoffeln digunakan tanpa artikel untuk makanan secara umum."
       }
     ],
     "grammar": {
@@ -401,21 +401,21 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan trinken untuk semua persona.",
-        "why": "Trink- ditambah akhiran reguler."
+        "why": "trinken menggunakan akar trink- dengan akhiran Präsens: trinke, trinkst, trinkt, trinken, trinkt, trinken."
       },
       {
         "tr": "Konjugasikan bestellen: ich, er, ihr.",
-        "why": "Ich bestelle, er bestellt, ihr bestellt."
+        "why": "bestellen beraturan dalam Präsens: ich bestelle, er bestellt, ihr bestellt. Prefiks be- tidak terpisah."
       },
       {
         "q": "Lengkapi: Ich möchte ___ Saft. (Saya ingin jus.)",
         "hint": "Saft maskulin, Akkusativ",
-        "why": "Einen untuk objek maskulin."
+        "why": "Saft maskulin sebagai objek möchten, sehingga ein berubah menjadi einen dalam Akkusativ."
       },
       {
         "q": "Lengkapi: Ich nehme ___ Cola. (Saya memilih kola.)",
         "hint": "Cola feminin",
-        "why": "Eine tetap."
+        "why": "Cola feminin, sehingga eine tetap sama dalam Nominativ dan Akkusativ. Nehmen mengambil objek Akkusativ."
       },
       {
         "q": "Seseorang menawarkan Möchtest du ein Bier? Kamu menolak. Apa jawabannya?",
@@ -424,7 +424,7 @@ LINGUAI.addStrings("id", {
           "Nein, danke.",
           "Prost!"
         ],
-        "why": "Nein, danke menolak; Ja, gern menerima; Prost untuk bersulang."
+        "why": "Nein, danke menolak tawaran dengan sopan; Ja, gern menerima tawaran, Prost digunakan saat bersulang."
       },
       {
         "q": "Kalimat mana yang benar? Pilih semua.",
@@ -435,23 +435,23 @@ LINGUAI.addStrings("id", {
           "Ich nehme ein Brot.",
           "Ich nehme eine Brot."
         ],
-        "why": "Einen Tee, eine Suppe, ein Brot mengikuti gender."
+        "why": "Tee maskulin → einen, Suppe feminin → eine, Brot netral → ein. Ketiganya adalah objek Akkusativ."
       },
       {
         "tr": "Saya ingin jus apel dan air.",
-        "why": "Apfelsaft maskulin, Wasser netral."
+        "why": "Apfelsaft maskulin → einen; Wasser netral → ein. Möchte mengawali pola pemesanan sopan."
       },
       {
         "q": "Terjemahkan: Satu jus jeruk dan satu air, tolong.",
-        "why": "Einen Orangensaft dan ein Wasser; objek pesanan."
+        "why": "Orangensaft maskulin memakai einen, Wasser netral memakai ein. Dalam pemesanan, bentuk elipsis tanpa verba lazim."
       },
       {
         "tr": "Saya ingin jus jeruk dan sebotol air, tolong.",
-        "why": "G pada Orange lazim /ʒ/; s awal Saft bersuara."
+        "why": "möchte merupakan bentuk sopan untuk memesan. Einen Orangensaft dan eine Flasche Wasser adalah objek Akkusativ; Flasche menunjukkan wadah."
       },
       {
         "tr": "Satu jus apel dan segelas air, tolong.",
-        "why": "Glas memiliki a panjang; jamak Gläser."
+        "why": "einen Apfelsaft maskulin, ein Glas netral. Glas Wasser berarti segelas air; bitte memperhalus pesanan."
       }
     ],
     "grammar": {
@@ -574,7 +574,7 @@ LINGUAI.addStrings("id", {
           "Ich trinke keinen Bier.",
           "Ich trinke keine Bier."
         ],
-        "why": "Bier netral: kein."
+        "why": "kein menegasikan nomina tak tentu tanpa artikel; Bier netral memakai kein dalam Akkusativ."
       },
       {
         "q": "Negasi mana yang diperlukan? Ich komme heute ___.",
@@ -583,21 +583,21 @@ LINGUAI.addStrings("id", {
           "nicht",
           "keine"
         ],
-        "why": "Verba memakai nicht."
+        "why": "nicht menegasikan tindakan atau predikat kommen. Heute memberi konteks waktu; nicht berada sesudahnya pada kalimat ini."
       },
       {
         "q": "Lengkapi: Ich habe ___ Hunger. (Saya tidak lapar.)",
         "hint": "Hunger maskulin, Akkusativ",
-        "why": "Keinen Hunger."
+        "why": "Hunger maskulin dan menjadi objek haben; kein mendapat akhiran -en dalam Akkusativ: keinen Hunger."
       },
       {
         "q": "Lengkapi: Der Kaffee ist ___ heiß. (Kopi tidak panas.)",
         "hint": "negasi sifat",
-        "why": "Nicht sebelum sifat."
+        "why": "nicht mendahului adjektiva predikatif heiß untuk menegasikan sifat kopi."
       },
       {
         "q": "Ich trinke ___ ... (objek dengan artikel tertentu). Pilih bentuk tepat.",
-        "why": "Den Tee, den Saft; die dan das tetap. Nomina tertentu dinegasikan dengan nicht.",
+        "why": "Tee dan Saft maskulin menjadi den dalam Akkusativ. Cola/Limonade feminin tetap die, Bier/Wasser netral tetap das.",
         "items": [
           "teh",
           "kola",
@@ -609,12 +609,12 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Hari ini saya tidak minum bir.",
-        "why": "Heute trinke ich kein Bier."
+        "why": "Heute mengisi posisi pertama, lalu trinke mengikuti; kein Bier menegasikan objek netral tanpa artikel tertentu."
       },
       {
         "q": "Lengkapi jawaban.",
         "tr": "Kamu tidak minum bir? Minum kok, saya suka minum bir.",
-        "why": "Doch menyangkal pertanyaan negatif."
+        "why": "Doch membantah asumsi negatif pada pertanyaan Trinkst du kein Bier?. Ich trinke gern Bier menguatkan jawaban positif."
       },
       {
         "q": "Teman melihatmu tanpa gelas yang biasa kamu pegang.",
@@ -638,11 +638,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Saya lapar, tetapi hari ini saya tidak makan ikan.",
-        "why": "Fisch maskulin: keinen Fisch; sch berbunyi /ʃ/."
+        "why": "Hunger haben menyatakan lapar. Fisch maskulin dalam Akkusativ menerima keinen; aber memperkenalkan pertentangan."
       },
       {
         "tr": "Tidak, terima kasih. Hari ini saya tidak minum alkohol.",
-        "why": "Eu pada heute berbunyi seperti oi."
+        "why": "Alkohol maskulin dan menjadi objek trinken: keinen Alkohol. Heute berada sebelum verba trinke sesuai aturan posisi kedua."
       }
     ],
     "grammar": {
@@ -741,25 +741,25 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Du ___ gern Fisch. (Kamu suka makan ikan.)",
         "hint": "essen, orang kedua tunggal",
-        "why": "Du isst."
+        "why": "essen berubah vokal untuk du: isst, bukan esst. Gern menyatakan kesukaan melakukan aktivitas."
       },
       {
         "tr": "Konjugasikan sprechen: du, er, ihr.",
-        "why": "Du sprichst, er spricht, ihr sprecht."
+        "why": "sprechen berubah e menjadi i untuk du dan er: sprichst, spricht. Ihr sprecht mempertahankan e."
       },
       {
         "tr": "Konjugasikan nehmen: ich, du, wir.",
-        "why": "Ich nehme, du nimmst, wir nehmen."
+        "why": "nehmen memiliki perubahan pada du: nimmst, sedangkan ich nehme dan wir nehmen memakai nehm-."
       },
       {
         "q": "Lengkapi: Ich möchte ___ Apfelsaft. (Saya ingin jus apel.)",
         "hint": "Apfelsaft maskulin",
-        "why": "Einen pada Akkusativ."
+        "why": "Apfelsaft maskulin dalam Akkusativ setelah möchte, sehingga ein berubah menjadi einen."
       },
       {
         "q": "Lengkapi: Der Saft ist ___ kalt. (Jusnya tidak dingin.)",
         "hint": "negasi sifat",
-        "why": "Nicht."
+        "why": "nicht menegasikan adjektiva kalt yang mengikuti sein; gunakan nicht kalt, bukan kein kalt."
       },
       {
         "q": "Pilih artikel tak tentu: Ich nehme ___ ...",
@@ -777,19 +777,19 @@ LINGUAI.addStrings("id", {
           "Ich esse keinen Fleisch.",
           "Ich esse keine Fleisch."
         ],
-        "why": "Fleisch netral: kein."
+        "why": "Fleisch netral dalam Akkusativ, sehingga negasi nomina tanpa artikel memakai kein Fleisch."
       },
       {
         "q": "Terjemahkan: Hari ini saya tidak minum bir, saya memilih jus.",
-        "why": "Kein Bier dan einen Saft."
+        "why": "kein Bier menegasikan objek netral; einen Saft adalah objek maskulin Akkusativ dari nehmen. Heute mendahului verba finit."
       },
       {
         "tr": "Kamu suka makan ikan, tetapi saya tidak makan ikan.",
-        "why": "Du isst, keinen Fisch."
+        "why": "du isst memakai perubahan e menjadi i; keinen Fisch memakai negasi Akkusativ maskulin. Aber menghubungkan dua klausa utama."
       },
       {
         "tr": "Saya ingin jus, bukan bir, tolong.",
-        "why": "Einen Saft, kein Bier."
+        "why": "einen Saft adalah objek maskulin Akkusativ, kein Bier objek netral yang dinegasikan. Bitte memperhalus permintaan."
       }
     ]
   }

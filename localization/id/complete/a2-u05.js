@@ -389,7 +389,7 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi huruf penghubung: Wohnung + Tür = Wohnung___tür.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Pada bentuk majemuk dengan Arbeit yang ditargetkan, unsur penghubung -s membentuk Arbeits-. Tidak semua gabungan membutuhkan -s."
+        "why": "Wohnung + Tür membentuk Wohnungstür dengan huruf penghubung -s: Wohnungs-tür. Gender mengikuti Tür yang feminin. Tidak semua kata majemuk memerlukan huruf penghubung -s."
       },
       {
         "tr": "Ruang tamunya besar dan terang.",
