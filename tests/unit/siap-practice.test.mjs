@@ -41,3 +41,41 @@ test("all vocational pages render and mount their own quiz",()=>{
  for(const t of D.scenarios){ui.render("job",t.id);assert(root.innerHTML.includes('data-draft="practice:job:'+t.id+'"'));assert(root.innerHTML.includes('id="quiz"'));assert(root.innerHTML.includes("Makna dan struktur:"));}
  assert.equal(calls.length,18);assert(calls.every(([id,n])=>id.startsWith("jobquiz:")&&n===4));
 });
+
+test("five timed packs span A1–B2, cover all four skills and preserve balanced choices",()=>{
+ assert.equal(D.examPacks.length,5);assert.equal(new Set(D.examPacks.map(p=>p.id)).size,5);
+ assert.deepEqual(Array.from(new Set(D.examPacks.map(p=>p.level))),["A1","A2","B1","B2"]);
+ let n=0;for(const p of D.examPacks){
+  for(const k of ["reading","listening"]){const m=p[k];assert(m.seconds>=480);assert.equal(m.texts.length,2);assert.equal(m.questions.length,6);
+   for(const [i,q] of m.questions.entries()){assert.equal(q.textIndex,Math.floor(i/3));assert.equal(new Set(q.opts).size,3);assert(q.opts[q.a]&&q.why);n++;}
+   for(let a=0;a<3;a++)assert.equal(m.questions.filter(q=>q.a===a).length,2);
+  }
+  for(const k of ["writing","speaking"]){const t=p[k];assert(t.seconds>=60&&t.seconds<=3600);assert.equal(t.checks.length,5);assert(t.prompt&&t.model&&t.hint);}
+ }
+ assert.equal(n,60);
+});
+test("exam grading counts only valid answers and scores blanks as zero",()=>{
+ const m=D.examPacks[0].reading,correct=m.questions.map(q=>q.a);
+ const full=P.gradeExam(m.questions,correct);assert.equal(full.hit,6);assert.equal(full.answered,6);assert.equal(full.total,6);
+ const partial=P.gradeExam(m.questions,[correct[0],null,-1,99,"1",undefined]);assert.equal(partial.hit,1);assert.equal(partial.answered,1);
+ assert.equal(P.remainingSeconds(5000,3999),2);assert.equal(P.remainingSeconds(5000,4999),1);assert.equal(P.remainingSeconds(5000,5000),0);assert.equal(P.remainingSeconds(5000,9000),0);
+});
+test("exam backups validate references, choices and durations and keep rubric separate",()=>{
+ const p=D.examPacks[0],key=p.id+":reading",answers=p.reading.questions.map(q=>q.a);
+ const raw={examResults:{[key]:{answers,elapsed:42,timedOut:false,at:1},[p.id+":listening"]:{answers:[99,0,0,0,0,0],elapsed:1,timedOut:false,at:1},[p.id+":writing"]:{answers,elapsed:1,timedOut:false,at:1},fake:{answers,elapsed:1,timedOut:false,at:1}},checks:{["exam:"+p.id+":writing"]:[true,true,1,false,true]}};
+ const restored=P.restore(raw);assert.equal(Object.keys(restored.examResults).length,1);
+ const progress=P.examProgress({practice:restored},p);assert.equal(progress.objectiveDone,1);assert.equal(progress.results.reading.hit,6);assert.equal(progress.results.listening,null);assert.equal(progress.checks.writing,3);assert.equal(progress.openReviewed,0);
+ raw.examResults[key].timedOut=true;assert.equal(Object.keys(P.restore(raw).examResults).length,0);
+ raw.examResults[key].elapsed=p.reading.seconds;assert.equal(Object.keys(P.restore(raw).examResults).length,1);
+ raw.examResults[key].elapsed=p.reading.seconds+1;assert.equal(Object.keys(P.restore(raw).examResults).length,0);
+ assert.equal(Object.keys(P.restore({}).examResults).length,0);
+});
+test("all exam packs, introduction pages, and open task pages render without exposing answers before start",()=>{
+ const root={innerHTML:""},state={practice:P.empty(),scores:{},drafts:{}},ui=P.create({root,esc:String,listen:()=>"<button>Audio</button>",back:()=>"",title:String,notice:String,save:()=>{},go:()=>{throw Error("unexpected navigation")},rerender:()=>{},mountQuiz:()=>{throw Error("unexpected quiz")},getState:()=>state});
+ ui.render("examcenter");assert.equal((root.innerHTML.match(/data-exam-pack=/g)||[]).length,5);
+ for(const p of D.examPacks){
+  ui.render("exampack",p.id);assert.equal((root.innerHTML.match(/data-exam-skill=/g)||[]).length,4);
+  for(const k of ["reading","listening"]){ui.render("examobjective",p.id+":"+k);assert(root.innerHTML.includes("data-exam-start"));assert(!root.innerHTML.includes(p[k].texts[0].body));assert(!root.innerHTML.includes("data-exam-review"));}
+  for(const k of ["writing","speaking"]){ui.render("examtask",p.id+":"+k);assert(root.innerHTML.includes('data-draft="practice:exam:'+p.id+":"+k+'"'));assert(root.innerHTML.includes("data-practice-seconds"));}
+ }
+});

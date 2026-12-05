@@ -3,11 +3,38 @@
 "use strict";
 const D=global.SIAP_PRACTICE_DATA,levels=["A1","A2","B1","B2"];
 const tasks=new Map([...D.scenarios.map(t=>["job:"+t.id,t]),...["writing","speaking"].flatMap(k=>D.exam[k].tasks.map(t=>["b2:"+t.id,t]))]);
-const empty=()=>({placement:null,checks:{}});
+const objectiveKinds=["reading","listening"],openKinds=["writing","speaking"];
+const skillNames={reading:"Lesen · Membaca",listening:"Hören · Menyimak",writing:"Schreiben · Menulis",speaking:"Sprechen · Berbicara"};
+const packs=new Map(D.examPacks.map(p=>[p.id,p]));
+const examModules=new Map(D.examPacks.flatMap(p=>[...objectiveKinds,...openKinds].map(kind=>[p.id+":"+kind,{pack:p,kind,module:p[kind]}])));
+for(const [key,m] of examModules)if(openKinds.includes(m.kind))tasks.set("exam:"+key,m.module);
+const empty=()=>({placement:null,checks:{},examResults:{}});
+function gradeExam(questions,answers){
+ const valid=questions.map((q,i)=>Number.isInteger(answers?.[i])&&answers[i]>=0&&answers[i]<q.opts.length?answers[i]:null);
+ return {hit:questions.reduce((n,q,i)=>n+(valid[i]===q.a?1:0),0),answered:valid.filter(a=>a!==null).length,total:questions.length,answers:valid};
+}
+function remainingSeconds(deadline,now){return Math.max(0,Math.ceil((deadline-now)/1000));}
+function clockText(seconds){return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");}
+function validResult(raw,m){
+ if(!raw||!Array.isArray(raw.answers)||raw.answers.length!==m.questions.length)return null;
+ if(!raw.answers.every((a,i)=>a===null||(Number.isInteger(a)&&a>=0&&a<m.questions[i].opts.length)))return null;
+ if(!Number.isInteger(raw.elapsed)||raw.elapsed<0||raw.elapsed>m.seconds||typeof raw.timedOut!=="boolean")return null;
+ if(raw.timedOut&&raw.elapsed!==m.seconds)return null;
+ return {answers:Array.from(raw.answers),elapsed:raw.elapsed,timedOut:raw.timedOut,at:Number.isFinite(raw.at)&&raw.at>=0&&raw.at<=8.64e15?raw.at:0};
+}
+function examProgress(state,pack){
+ const results=Object.fromEntries(objectiveKinds.map(k=>{
+  const m=pack[k],v=validResult(state?.practice?.examResults?.[pack.id+":"+k],m);
+  return [k,v?{...gradeExam(m.questions,v.answers),timedOut:v.timedOut,elapsed:v.elapsed}:null];
+ }));
+ const checks=Object.fromEntries(openKinds.map(k=>[k,pack[k].checks.filter((_,i)=>state?.practice?.checks?.["exam:"+pack.id+":"+k]?.[i]===true).length]));
+ return {results,checks,objectiveDone:objectiveKinds.filter(k=>results[k]!==null).length,openReviewed:openKinds.filter(k=>checks[k]===pack[k].checks.length).length};
+}
 function recommend(scores){const idx=levels.findIndex(l=>!Number.isInteger(scores?.[l])||scores[l]<5);return idx<0?"B2":levels[idx];}
 function restore(raw){const r=empty(),x=raw&&typeof raw==="object"?raw:{};
  if(levels.every(l=>Number.isInteger(x.placement?.scores?.[l])&&x.placement.scores[l]>=0&&x.placement.scores[l]<=D.placement[l].length))r.placement={scores:Object.fromEntries(levels.map(l=>[l,x.placement.scores[l]])),at:Number.isFinite(x.placement.at)&&x.placement.at>=0&&x.placement.at<=8.64e15?x.placement.at:0};
  for(const [key,t] of tasks){const arr=x.checks?.[key];if(Array.isArray(arr))r.checks[key]=t.checks.map((_,i)=>arr[i]===true);}
+ for(const [key,m] of examModules){if(!objectiveKinds.includes(m.kind))continue;const v=validResult(x.examResults?.[key],m.module);if(v)r.examResults[key]=v;}
  return r;
 }
 function evaluate(answers){const scores={};for(const l of levels){const list=D.placement[l];scores[l]=list.reduce((n,q,i)=>n+(answers?.[l+":"+i]===q.a?1:0),0);}return {scores,level:recommend(scores)};}
@@ -19,12 +46,12 @@ function jobProgress(state,t){
  return {hit,total,checks,checkTotal:t.checks.length,quizPassed,selfChecked,complete:quizPassed&&selfChecked};
 }
 function create(ctx){
- const {root,esc,listen,back,title,notice,save,go,rerender,mountQuiz}=ctx;
+ const {root,esc,listen,back,title,notice,save,go,rerender,mountQuiz,stopAudio}=ctx;
  const state=()=>ctx.getState(),p=()=>state().practice;
- let attempt=null,quizIndex=0,order=[],timer=null;
+ let attempt=null,quizIndex=0,order=[],timer=null,examRun=null;
  const all=levels.flatMap(l=>D.placement[l].map((q,i)=>({q,key:l+":"+i,l})));
  const button=(page,label,id="",primary=false)=>`<button class="${primary?"primary":"secondary"}" data-open="${page}"${id?` data-id="${esc(id)}"`:""}>${esc(label)}</button>`;
- function summary(){return `<section class="card"><h2>Persiapan & evaluasi</h2><div class="stack">${button("placement","Tes penempatan level")}${button("ausbildung","Latihan Ausbildung")}${button("b2","Latihan empat keterampilan B2")}</div></section>`;}
+ function summary(){return `<section class="card"><h2>Persiapan & evaluasi</h2><div class="stack">${button("placement","Tes penempatan level")}${button("ausbildung","Latihan Ausbildung")}${button("examcenter","Simulasi ujian A1–B2")}${button("b2","Latihan empat keterampilan B2")}</div></section>`;}
  function placementHome(){attempt=null;const last=p().placement;root.innerHTML=back("home")+title("Tes penempatan","24 soal singkat · 6 soal per level A1–B2")+notice("Tes ini menilai sebagian kosakata dan tata bahasa. Tidak mengukur seluruh keterampilan CEFR dan tidak menghasilkan sertifikat.")+`<section class="card"><h2>Cara kerja</h2><p>Jawab tanpa kamus. Kamu mendapat saran level pertama yang belum mencapai 5 dari 6 jawaban benar. Jika semua level mencapai ambang, lanjutkan latihan B2; ini tidak membuktikan kelulusan B2.</p><p>Jika keluar sebelum selesai, sesi tes tidak disimpan.</p><button class="primary" data-practice-start="1">Mulai tes</button></section>${last?`<section class="card"><h2>Hasil terakhir</h2>${scoreRows(last.scores)}<p>Saran: ${recommend(last.scores)}</p><button data-practice-apply="${recommend(last.scores)}" class="primary">Gunakan saran level</button></section>`:""}`;}
  function scoreRows(scores){return levels.map(l=>`<p><b>${l}</b> · ${scores[l]} / ${D.placement[l].length}<progress value="${scores[l]}" max="${D.placement[l].length}"></progress></p>`).join("");}
  function placeQuiz(){
@@ -56,18 +83,104 @@ function create(ctx){
  if(k==="reading"||k==="listening"){root.innerHTML+=m.texts.map(t=>`<section class="card"><h2 lang="de">${esc(t.title)}</h2>${k==="reading"?`<p lang="de">${esc(t.body)}</p>`:`${listen(t.body,false,"Putar audio")}<details><summary>Transkrip — setelah mengerjakan</summary><p lang="de">${esc(t.body)}</p></details>`}</section>`).join("")+'<section id="quiz"></section>';mountQuiz("b2:"+k,m.questions);}
  else root.innerHTML+=m.tasks.map(t=>`<article class="card item"><div><b>${esc(t.title)}</b><br><small>${(p().checks["b2:"+t.id]||[]).filter(Boolean).length}/${t.checks.length} aspek ditandai</small></div>${button("b2task","Mulai",t.id,true)}</article>`).join("");
  }
- function stopTimer(){if(timer!==null){global.clearInterval(timer);timer=null;}}
+ function stopTimer(){if(timer!==null){global.clearInterval(timer);timer=null;}examRun=null;}
+ function examCenter(){
+  root.innerHTML=back("home")+title("Exam Preparation Center","5 paket simulasi mini · A1, A2, B1 dan B2")+
+   notice("Latihan orisinal untuk membangun keterampilan. Bukan simulasi lengkap, soal resmi, skala penilaian resmi, atau bukti kelulusan CEFR.")+
+   `<section class="card"><h2>Cara menggunakan</h2><p>Lesen dan Hören memiliki batas waktu latihan; jawaban dapat diubah sebelum dikirim, lalu pembahasan ditampilkan. Schreiben dan Sprechen memakai timer latihan, contoh, dan rubrik mandiri. Pilih paket sesuai levelmu.</p><p>Audio menyimak memakai suara Jerman dari perangkat bila tidak ada rekaman. Periksa suara sebelum mulai; jika tidak tersedia, tunda latihan Hören.</p></section>`+
+   D.examPacks.map(pack=>{
+    const r=examProgress(state(),pack);
+    return `<article class="card item" data-exam-pack="${esc(pack.id)}"><div><b>${esc(pack.level)} · ${esc(pack.title)}</b><br><small>${r.objectiveDone}/2 sesi objektif dikirim · ${r.openReviewed}/2 rubrik lengkap</small></div>${button("exampack","Buka paket",pack.id,true)}</article>`;
+   }).join("")+`<section class="card"><h2>Latihan bebas dan sumber resmi</h2><p>Gunakan paket B2 awal untuk latihan dengan umpan balik langsung. Untuk persiapan ujian tertentu, periksa format dan soal contoh pada penyelenggara ujian.</p>${button("b2","Latihan bebas B2")}<p><a href="https://www.goethe.de/en/spr/prf/ueb.html">Goethe-Institut — latihan ujian</a></p></section>`;
+ }
+ function examPack(id){
+  const pack=packs.get(id);if(!pack){go("examcenter");return;}
+  const progress=examProgress(state(),pack);
+  root.innerHTML=back("examcenter")+title(pack.title,pack.level+" · simulasi mini")+
+   [...objectiveKinds,...openKinds].map(kind=>{
+    const key=id+":"+kind,m=pack[kind],objective=objectiveKinds.includes(kind),r=progress.results[kind];
+    const description=objective?(r?r.hit+"/"+r.total+" benar · hasil terakhir":"Belum mengirim jawaban"):(progress.checks[kind]+"/"+m.checks.length+" aspek ditandai");
+    return `<article class="card item" data-exam-skill="${esc(key)}"><div><b>${esc(skillNames[kind])}</b><br><small>${esc(description)} · ${Math.round(m.seconds/60)} menit latihan</small></div>${button(objective?"examobjective":"examtask","Buka",key,true)}</article>`;
+   }).join("")+notice("Hasil tiap keterampilan ditampilkan secara terpisah. Rubrik menulis dan berbicara bukan skor objektif dan tidak digabung menjadi nilai kelulusan.");
+ }
+ function examObjective(key){
+  const m=examModules.get(key);if(!m||!objectiveKinds.includes(m.kind)){go("examcenter");return;}
+  const last=validResult(p().examResults[key],m.module),score=last&&gradeExam(m.module.questions,last.answers);
+  root.innerHTML=button("exampack","← Kembali",m.pack.id)+title(skillNames[m.kind],m.pack.level+" · "+m.pack.title)+
+   `<section class="card"><h2>Simulasi ${Math.round(m.module.seconds/60)} menit</h2><p>${m.module.questions.length} soal pilihan tunggal. Pilih atau ubah jawaban hingga dikirim. Soal kosong bernilai nol. Saat waktu habis, jawaban yang ada otomatis dikirim. Jika keluar atau memuat ulang sebelum selesai, percobaan aktif dibatalkan dan hasil terakhir tetap disimpan.</p>${m.kind==="listening"?`<p>Periksa suara Jerman terlebih dahulu. Audio dapat diputar ulang selama sesi, tanpa transkrip. Jika suara tidak dapat didengar, jangan anggap hasil ini sebagai pengukuran menyimak.</p>${listen("Guten Tag. Können Sie mich gut hören?",false,"Coba audio Jerman")}`:""}<p><button class="primary" data-exam-start="${esc(key)}">${m.kind==="listening"?"Mulai setelah audio terdengar":"Mulai simulasi"}</button></p></section>`+
+   (last?`<section class="card"><h2>Hasil terakhir</h2><p>${score.hit}/${score.total} benar · ${score.answered} dijawab</p>${button("examscore","Lihat pembahasan terakhir",key,true)}</section>`:"");
+ }
+ function startExam(key){
+  const m=examModules.get(key);if(!m||!objectiveKinds.includes(m.kind))return;
+  stopTimer();stopAudio?.();
+  const started=Date.now(),deadline=started+m.module.seconds*1000;
+  examRun={key,m,started,deadline,answers:m.module.questions.map(()=>null)};
+  const block=(t,i)=>`<section class="card"><h2 lang="de">${esc(t.title)}</h2>${m.kind==="reading"?`<p lang="de">${esc(t.body)}</p>`:listen(t.body,false,"Putar audio "+(i+1))}</section>`+
+   m.module.questions.map((q,j)=>q.textIndex===i?`<section class="card" data-exam-question="${j}"><h3 lang="de">${j+1}. ${esc(q.q)}</h3><div class="stack" role="group" aria-label="Soal ${j+1}">${q.opts.map((o,k)=>`<button class="option" lang="de" data-exam-answer="${k}" data-exam-index="${j}" aria-pressed="false">${esc(o)}</button>`).join("")}</div></section>`:"").join("");
+  root.innerHTML=button("exampack","← Keluar dari sesi",m.pack.id)+title(skillNames[m.kind],m.pack.level+" · "+m.pack.title)+
+   `<section class="hero"><h2>Sisa waktu</h2><p id="examTimer" role="timer" aria-label="Sisa waktu simulasi" class="flash-face">${clockText(m.module.seconds)}</p><p id="examAnswered" role="status">0/${m.module.questions.length} dijawab</p><p>Jawaban dan pembahasan baru muncul setelah dikirim.</p></section>`+
+   m.module.texts.map(block).join("")+`<section class="card"><button class="primary" data-exam-submit="1">Kirim jawaban</button></section>`;
+  const node=root.querySelector("#examTimer");
+  timer=global.setInterval(()=>{
+   if(!examRun||!node?.isConnected){stopTimer();return;}
+   const left=remainingSeconds(examRun.deadline,Date.now());node.textContent=clockText(left);
+   if(left===0)finishExam(true);
+  },250);
+ }
+ function finishExam(expired){
+  if(!examRun)return;
+  const {key,m,started,deadline,answers}=examRun,now=Date.now();
+  const timedOut=expired||now>=deadline;
+  const elapsed=timedOut?m.module.seconds:Math.max(0,Math.min(m.module.seconds,Math.floor((now-started)/1000)));
+  const v=validResult({answers,elapsed,timedOut,at:now},m.module);
+  stopTimer();stopAudio?.();if(!v)return;
+  p().examResults[key]=v;save();go("examscore",key);
+ }
+ function examScore(key){
+  const m=examModules.get(key);if(!m||!objectiveKinds.includes(m.kind)){go("examcenter");return;}
+  const last=validResult(p().examResults[key],m.module);if(!last){go("examobjective",key);return;}
+  const score=gradeExam(m.module.questions,last.answers);
+  root.innerHTML=button("exampack","← Kembali ke paket",m.pack.id)+title("Hasil "+skillNames[m.kind],m.pack.level)+
+   `<section class="hero"><h2>${score.hit}/${score.total} benar</h2><p>${score.answered}/${score.total} dijawab · ${last.timedOut?"Waktu habis, jawaban dikirim otomatis.":"Dikirim dalam "+clockText(last.elapsed)+ " (menit:detik)."}</p><progress aria-label="Skor latihan" value="${score.hit}" max="${score.total}"></progress><p>Skor latihan ini bukan nilai resmi ujian.</p>${button("examobjective","Ulangi simulasi",key,true)}</section>`+
+   (m.kind==="listening"?m.module.texts.map(t=>`<section class="card"><details><summary>Transkrip · ${esc(t.title)}</summary><p lang="de">${esc(t.body)}</p></details></section>`).join(""):"")+
+   m.module.questions.map((q,i)=>{
+    const choice=score.answers[i],ok=choice===q.a;
+    return `<section class="card" data-exam-review="${i}"><h3 lang="de">${i+1}. ${esc(q.q)}</h3><p class="${ok?"good":"bad"}">${ok?"Benar":choice===null?"Tidak dijawab":"Belum tepat"}</p><p>Jawabanmu: ${choice===null?"—":esc(q.opts[choice])}</p><p>Rujukan: <b lang="de">${esc(q.opts[q.a])}</b></p><p>${esc(q.why)}</p></section>`;
+   }).join("");
+ }
+ function examTask(key){
+  const m=examModules.get(key);if(!m||!openKinds.includes(m.kind)){go("examcenter");return;}
+  const t=m.module,draftKey="exam:"+key,isSpeak=m.kind==="speaking",initialWords=(state().drafts["practice:"+draftKey]||"").trim().split(/\s+/).filter(Boolean).length;
+  root.innerHTML=button("exampack","← Kembali",m.pack.id)+title(t.title,m.pack.level+" · "+skillNames[m.kind])+
+   `<section class="card"><h2>Aufgabe</h2><p lang="de">${esc(t.prompt)}</p><p>${esc(t.hint)}</p></section><section class="card"><h2>Timer latihan</h2><p id="practiceTimer" class="flash-face" role="timer" aria-label="Sisa waktu praktik">${clockText(t.seconds)}</p><button class="primary" data-practice-timer="start" data-practice-seconds="${t.seconds}">Mulai timer</button> <button class="secondary" data-practice-timer="stop">Hentikan</button><p class="muted">Timer adalah panduan latihan; tulisan atau catatan tidak dihapus ketika waktu habis.</p></section>`+
+   answerBox(draftKey,isSpeak?"Kata kunci presentasi atau diskusi":"Tulis jawaban bahasa Jerman")+
+   (isSpeak?notice("Berbicaralah sendiri atau bersama partner. Suara tidak direkam atau dinilai otomatis."):`<p id="examWordCount" role="status">Jumlah kata: ${initialWords}</p>`)+
+   `<section class="card"><details><summary>Contoh jawaban atau kerangka — buka setelah berlatih</summary><p lang="de" class="model" style="white-space:pre-wrap">${esc(t.model)}</p></details></section>`+checkUI(draftKey,t);
+ }
  function b2task(id){const t=tasks.get("b2:"+id);if(!t){go("b2");return;}const isSpeak=D.exam.speaking.tasks.some(a=>a.id===id),key="b2:"+id;
  root.innerHTML=back("b2")+title(t.title,isSpeak?"Sprechen":"Schreiben")+`<section class="card"><h2>Aufgabe</h2><p lang="de">${esc(t.prompt)}</p><p>${esc(t.hint)}</p></section>${isSpeak?'<section class="card"><h2>Timer latihan</h2><p id="practiceTimer" class="flash-face" role="timer">03:00</p><button class="primary" data-practice-timer="start">Mulai 3 menit</button> <button class="secondary" data-practice-timer="stop">Hentikan</button></section>':""}`+answerBox(key,isSpeak?"Kata kunci dan catatan presentasi":"Tulis teks bahasa Jerman")+`<section class="card"><details><summary>${isSpeak?"Contoh kerangka / ungkapan":"Contoh jawaban"}</summary><p class="model" lang="de">${esc(t.model)}</p></details></section>`+checkUI(key,t);}
- function render(page,id){stopTimer();if(page==="placement")placementHome();else if(page==="placementquiz")placeQuiz();else if(page==="ausbildung")jobs();else if(page==="job")job(id);else if(page==="b2")b2home();else if(page==="b2module")b2module(id);else if(page==="b2task")b2task(id);}
+ function render(page,id){stopTimer();if(page==="placement")placementHome();else if(page==="placementquiz")placeQuiz();else if(page==="ausbildung")jobs();else if(page==="job")job(id);else if(page==="b2")b2home();else if(page==="b2module")b2module(id);else if(page==="b2task")b2task(id);else if(page==="examcenter")examCenter();else if(page==="exampack")examPack(id);else if(page==="examobjective")examObjective(id);else if(page==="examscore")examScore(id);else if(page==="examtask")examTask(id);}
  function handle(b){const d=b.dataset;
+ if(d.examStart){startExam(d.examStart);return true;}
+ if(d.examAnswer!==undefined){
+  if(!examRun)return true;
+  if(Date.now()>=examRun.deadline){finishExam(true);return true;}
+  const i=Number(d.examIndex),a=Number(d.examAnswer),q=examRun.m.module.questions[i];
+  if(!Number.isInteger(i)||!q||!Number.isInteger(a)||a<0||a>=q.opts.length)return true;
+  examRun.answers[i]=a;
+  const group=b.closest("[data-exam-question]");
+  for(const opt of group?.querySelectorAll("[data-exam-answer]")||[])opt.setAttribute("aria-pressed",String(Number(opt.dataset.examAnswer)===a));
+  const counter=root.querySelector("#examAnswered");if(counter)counter.textContent=examRun.answers.filter(x=>x!==null).length+"/"+examRun.answers.length+" dijawab";
+  return true;
+ }
+ if(d.examSubmit){finishExam(false);return true;}
  if(d.practiceStart){attempt={};quizIndex=0;nextOrder();go("placementquiz");return true;}
  if(d.practiceAnswer!==undefined){if(attempt&&quizIndex<all.length){const i=Number(d.practiceAnswer),a=all[quizIndex];if(Number.isInteger(i)&&i>=0&&i<a.q.opts.length){attempt[a.key]=i;quizIndex++;nextOrder();rerender();}}return true;}
  if(d.practiceApply){if(levels.includes(d.practiceApply)){state().level=d.practiceApply;save();go("home");}return true;}
  if(d.practiceCheck){const t=tasks.get(d.practiceCheck),i=Number(d.practiceIndex);if(t&&Number.isInteger(i)&&i>=0&&i<t.checks.length){const a=p().checks[d.practiceCheck]||t.checks.map(()=>false);a[i]=!a[i];p().checks[d.practiceCheck]=a;save();b.setAttribute("aria-pressed",String(a[i]));b.textContent=(a[i]?"✓ ":"○ ")+t.checks[i];const footer=b.closest("section")?.lastElementChild;if(footer)footer.textContent=a.filter(Boolean).length+"/"+t.checks.length+" aspek ditandai.";}return true;}
- if(d.practiceTimer){stopTimer();const node=root.querySelector("#practiceTimer");if(d.practiceTimer==="start"&&node){const end=Date.now()+180000;node.textContent="03:00";timer=global.setInterval(()=>{if(!node.isConnected){stopTimer();return;}const seconds=Math.max(0,Math.ceil((end-Date.now())/1000));node.textContent=seconds?`${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`:"Selesai";if(!seconds)stopTimer();},250);}return true;}
+ if(d.practiceTimer){stopTimer();const node=root.querySelector("#practiceTimer");if(d.practiceTimer==="start"&&node){const requested=Number(d.practiceSeconds),duration=Number.isInteger(requested)&&requested>=60&&requested<=3600?requested:180;const end=Date.now()+duration*1000;node.textContent=clockText(duration);timer=global.setInterval(()=>{if(!node.isConnected){stopTimer();return;}const seconds=remainingSeconds(end,Date.now());node.textContent=seconds?clockText(seconds):"Selesai";if(!seconds)stopTimer();},250);}return true;}
  return false;}
- return {supports:page=>["placement","placementquiz","ausbildung","job","b2","b2module","b2task"].includes(page),render,handle,summary,stopTimer};
+ return {supports:page=>["placement","placementquiz","ausbildung","job","b2","b2module","b2task","examcenter","exampack","examobjective","examscore","examtask"].includes(page),render,handle,summary,stopTimer};
 }
-global.SiapPractice={empty,restore,recommend,evaluate,jobProgress,create};
+global.SiapPractice={empty,restore,recommend,evaluate,jobProgress,gradeExam,examProgress,remainingSeconds,create};
 })(window);

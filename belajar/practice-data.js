@@ -1935,5 +1935,982 @@ window.SIAP_PRACTICE_DATA = {
       "title": "Berufsschule dan administrasi",
       "desc": "Bahasa sekolah kejuruan, jadwal, kontrak dan janji administrasi."
     }
+  ],
+  "examPacks": [
+    {
+      "id": "a1-start",
+      "level": "A1",
+      "title": "Alltag und Termine — Kehidupan sehari-hari",
+      "reading": {
+        "seconds": 480,
+        "texts": [
+          {
+            "title": "Nachricht von Lara",
+            "body": "Hallo Mia, ich habe am Samstag Geburtstag. Wir feiern um 15 Uhr bei mir zu Hause. Meine Adresse ist Blumenstraße 12. Bring bitte etwas zu trinken mit. Du musst keinen Kuchen mitbringen. Bis Samstag! Lara"
+          },
+          {
+            "title": "Öffnungszeiten",
+            "body": "Stadtbibliothek: Montag bis Freitag 10–18 Uhr, Samstag 10–14 Uhr. Sonntag geschlossen. Am Donnerstag, 14. Mai, bleibt die Bibliothek wegen einer Veranstaltung geschlossen. Bücher können Sie am Freitag wieder abgeben."
+          }
+        ],
+        "questions": [
+          {
+            "textIndex": 0,
+            "q": "Wann beginnt Laras Feier?",
+            "opts": [
+              "Um 15 Uhr.",
+              "Um 12 Uhr.",
+              "Um 18 Uhr."
+            ],
+            "a": 0,
+            "why": "Um 15 Uhr menyatakan jam mulai pesta."
+          },
+          {
+            "textIndex": 0,
+            "q": "Was soll Mia mitbringen?",
+            "opts": [
+              "Ein Buch.",
+              "Etwas zu trinken.",
+              "Einen Kuchen."
+            ],
+            "a": 1,
+            "why": "Lara meminta minuman; kue tidak diperlukan."
+          },
+          {
+            "textIndex": 0,
+            "q": "Wo feiern sie?",
+            "opts": [
+              "In der Bibliothek.",
+              "In einem Café.",
+              "Bei Lara zu Hause."
+            ],
+            "a": 2,
+            "why": "Bei mir zu Hause merujuk rumah Lara."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wann ist die Bibliothek normalerweise samstags geöffnet?",
+            "opts": [
+              "Von 10 bis 14 Uhr.",
+              "Von 10 bis 18 Uhr.",
+              "Von 14 bis 18 Uhr."
+            ],
+            "a": 0,
+            "why": "Jadwal Sabtu berbeda dari Senin–Jumat."
+          },
+          {
+            "textIndex": 1,
+            "q": "Warum ist sie am 14. Mai geschlossen?",
+            "opts": [
+              "Wegen eines kaputten Busses.",
+              "Wegen einer Veranstaltung.",
+              "Wegen der Ferien."
+            ],
+            "a": 1,
+            "why": "Wegen einer Veranstaltung menyebut alasan penutupan."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wann kann man die Bücher wieder abgeben?",
+            "opts": [
+              "Am Donnerstag.",
+              "Am Sonntag.",
+              "Am Freitag."
+            ],
+            "a": 2,
+            "why": "Teks menyatakan buku dapat dikembalikan pada Jumat."
+          }
+        ]
+      },
+      "listening": {
+        "seconds": 480,
+        "texts": [
+          {
+            "title": "Sprachnachricht",
+            "body": "Hallo Ben, hier ist Nora. Der Film beginnt heute Abend um halb sieben. Treffen wir uns um sechs Uhr vor dem Kino? Ich komme mit dem Bus. Bitte ruf mich an, wenn du später kommst."
+          },
+          {
+            "title": "Im Geschäft",
+            "body": "Guten Tag! Die schwarzen Schuhe kosten heute nur dreißig Euro. Die blauen Schuhe kosten vierzig Euro. Sie finden die Schuhe im ersten Stock. Die Kasse ist unten neben dem Eingang."
+          }
+        ],
+        "questions": [
+          {
+            "textIndex": 0,
+            "q": "Wann beginnt der Film?",
+            "opts": [
+              "Um 18.30 Uhr.",
+              "Um 17.30 Uhr.",
+              "Um 19.00 Uhr."
+            ],
+            "a": 0,
+            "why": "Halb sieben berarti setengah menuju pukul tujuh; konteks pertemuan sore/malam memberi 18.30."
+          },
+          {
+            "textIndex": 0,
+            "q": "Wo treffen sie sich?",
+            "opts": [
+              "Bei Nora.",
+              "Vor dem Kino.",
+              "Im Bus."
+            ],
+            "a": 1,
+            "why": "Vor dem Kino berarti di depan bioskop."
+          },
+          {
+            "textIndex": 0,
+            "q": "Wie kommt Nora?",
+            "opts": [
+              "Mit dem Fahrrad.",
+              "Mit dem Zug.",
+              "Mit dem Bus."
+            ],
+            "a": 2,
+            "why": "Nora mengatakan Ich komme mit dem Bus."
+          },
+          {
+            "textIndex": 1,
+            "q": "Was kosten die schwarzen Schuhe?",
+            "opts": [
+              "30 Euro.",
+              "40 Euro.",
+              "13 Euro."
+            ],
+            "a": 0,
+            "why": "Dreißig adalah tiga puluh."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wo sind die Schuhe?",
+            "opts": [
+              "Vor dem Geschäft.",
+              "Im ersten Stock.",
+              "Neben dem Eingang."
+            ],
+            "a": 1,
+            "why": "Im ersten Stock menunjukkan lantai satu di atas lantai dasar dalam penggunaan Jerman."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wo ist die Kasse?",
+            "opts": [
+              "Im ersten Stock.",
+              "Auf der Straße.",
+              "Unten neben dem Eingang."
+            ],
+            "a": 2,
+            "why": "Unten neben dem Eingang berarti di bawah, di samping pintu masuk."
+          }
+        ]
+      },
+      "writing": {
+        "title": "Pesan: janji bertemu",
+        "seconds": 600,
+        "prompt": "Schreiben Sie eine kurze Nachricht an Ihre Freundin oder Ihren Freund. Sie können heute nicht kommen. Nennen Sie den Grund, schlagen Sie einen neuen Tag und eine Uhrzeit vor und bitten Sie um eine Antwort.",
+        "hint": "Target 30–50 kata. Gunakan nama fiktif. Perhatikan jam dengan um, hari dengan am.",
+        "model": "Hallo Lina,\nleider kann ich heute nicht kommen. Ich muss arbeiten. Hast du am Freitag Zeit? Wir können uns um fünf Uhr vor dem Café treffen. Schreib mir bitte.\nLiebe Grüße\n[Name]",
+        "checks": [
+          "Menjelaskan bahwa tidak bisa datang.",
+          "Memberi alasan sederhana.",
+          "Mengusulkan hari dan jam.",
+          "Meminta balasan.",
+          "Menggunakan salam dan kalimat yang dapat dipahami."
+        ]
+      },
+      "speaking": {
+        "title": "Memperkenalkan diri",
+        "seconds": 120,
+        "prompt": "Stellen Sie sich kurz vor. Sagen Sie Ihren Namen, woher Sie kommen, welche Sprachen Sie sprechen, was Sie lernen und was Sie gern machen. Stellen Sie am Ende eine Frage.",
+        "hint": "Target 1–2 menit. Pakai informasi fiktif bila berlatih. Catat kata kunci.",
+        "model": "Guten Tag. Ich heiße Alex. Ich komme aus Indonesien. Ich spreche Indonesisch und ein bisschen Deutsch. Ich lerne Deutsch. In meiner Freizeit höre ich gern Musik. Und was machen Sie gern?",
+        "checks": [
+          "Menyampaikan perkenalan.",
+          "Menyebut asal dan bahasa.",
+          "Menyebut kegiatan belajar atau hobi.",
+          "Mengajukan satu pertanyaan sederhana.",
+          "Berbicara cukup jelas untuk dipahami."
+        ]
+      }
+    },
+    {
+      "id": "a2-routine",
+      "level": "A2",
+      "title": "Reisen und Arbeit — Perjalanan dan pekerjaan",
+      "reading": {
+        "seconds": 600,
+        "texts": [
+          {
+            "title": "An die Kolleginnen und Kollegen",
+            "body": "Liebe Kolleginnen und Kollegen, ab Montag wird der Eingang an der Hauptstraße renoviert. Benutzen Sie bitte für zwei Wochen den Seiteneingang am Parkplatz. Ihre Arbeitszeiten ändern sich nicht. Wer mit dem Fahrrad kommt, kann es wie bisher hinter dem Gebäude abstellen. Bei Fragen wenden Sie sich an Herrn Roth im Büro."
+          },
+          {
+            "title": "Ausflug am Sonntag",
+            "body": "Unser Ausflug nach Bamberg findet am Sonntag statt. Wir treffen uns um 8.15 Uhr am Bahnhof. Der Zug fährt um 8.40 Uhr ab. Da wir mittags in einem Restaurant essen, brauchen Sie kein Essen mitzubringen. Bitte denken Sie an eine Wasserflasche und bequeme Schuhe. Wenn es stark regnet, besuchen wir statt der Stadtführung ein Museum."
+          }
+        ],
+        "questions": [
+          {
+            "textIndex": 0,
+            "q": "Welchen Eingang sollen die Beschäftigten benutzen?",
+            "opts": [
+              "Den Seiteneingang am Parkplatz.",
+              "Den Eingang an der Hauptstraße.",
+              "Den Eingang hinter dem Gebäude."
+            ],
+            "a": 0,
+            "why": "Seiteneingang berarti pintu samping; pintu jalan utama direnovasi."
+          },
+          {
+            "textIndex": 0,
+            "q": "Was ändert sich nicht?",
+            "opts": [
+              "Der Parkplatz.",
+              "Die Arbeitszeiten.",
+              "Der Eingang."
+            ],
+            "a": 1,
+            "why": "Ihre Arbeitszeiten ändern sich nicht menyatakan jam kerja tetap."
+          },
+          {
+            "textIndex": 0,
+            "q": "An wen kann man sich bei Fragen wenden?",
+            "opts": [
+              "An einen Fahrer.",
+              "An einen Besucher.",
+              "An Herrn Roth im Büro."
+            ],
+            "a": 2,
+            "why": "Sich an jemanden wenden berarti menghubungi orang tersebut."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wann sollen alle am Bahnhof sein?",
+            "opts": [
+              "Um 8.15 Uhr.",
+              "Um 8.40 Uhr.",
+              "Um 12 Uhr."
+            ],
+            "a": 0,
+            "why": "08.15 waktu bertemu; 08.40 waktu keberangkatan."
+          },
+          {
+            "textIndex": 1,
+            "q": "Was brauchen die Teilnehmer nicht mitzubringen?",
+            "opts": [
+              "Bequeme Schuhe.",
+              "Essen.",
+              "Eine Wasserflasche."
+            ],
+            "a": 1,
+            "why": "Da ... essen menjelaskan alasan tidak perlu membawa makanan."
+          },
+          {
+            "textIndex": 1,
+            "q": "Was ist bei starkem Regen geplant?",
+            "opts": [
+              "Der Ausflug fällt aus.",
+              "Ein längerer Spaziergang.",
+              "Ein Museumsbesuch."
+            ],
+            "a": 2,
+            "why": "Statt der Stadtführung ein Museum: kunjungan museum menggantikan tur kota."
+          }
+        ]
+      },
+      "listening": {
+        "seconds": 600,
+        "texts": [
+          {
+            "title": "Nachricht zur Reparatur",
+            "body": "Guten Tag, Frau Keller. Hier spricht Herr Weber von der Hausverwaltung. Unser Techniker kann morgen leider nicht um neun Uhr kommen. Er hat aber am Donnerstag nachmittags zwischen zwei und vier Uhr Zeit. Bitte sagen Sie uns bis heute Abend, ob Ihnen der Termin passt. Sie müssen für die Reparatur nichts vorbereiten."
+          },
+          {
+            "title": "Im Ausbildungsbetrieb",
+            "body": "Morgen beginnt unser Arbeitstag etwas später. Bitte kommen Sie erst um neun Uhr ins Büro. Zuerst besprechen wir gemeinsam die Aufgaben. Danach zeigt Ihnen Frau Meier das neue Computerprogramm. Bringen Sie bitte Ihren Notizblock mit. Die Mittagspause bleibt wie immer um zwölf Uhr."
+          }
+        ],
+        "questions": [
+          {
+            "textIndex": 0,
+            "q": "Warum ruft Herr Weber an?",
+            "opts": [
+              "Der Reparaturtermin muss geändert werden.",
+              "Die Heizung funktioniert wieder.",
+              "Frau Keller soll ausziehen."
+            ],
+            "a": 0,
+            "why": "Teknisi tidak dapat datang pada waktu yang semula."
+          },
+          {
+            "textIndex": 0,
+            "q": "Wann könnte der Techniker kommen?",
+            "opts": [
+              "Am Donnerstag vor zwölf Uhr.",
+              "Am Donnerstag zwischen 14 und 16 Uhr.",
+              "Morgen um neun Uhr."
+            ],
+            "a": 1,
+            "why": "Zwischen zwei und vier Uhr dalam konteks waktu kunjungan siang berarti 14–16."
+          },
+          {
+            "textIndex": 0,
+            "q": "Bis wann soll Frau Keller antworten?",
+            "opts": [
+              "Bis Donnerstagabend.",
+              "In zwei Wochen.",
+              "Bis heute Abend."
+            ],
+            "a": 2,
+            "why": "Bis heute Abend menunjukkan batas konfirmasi."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wann beginnt die Arbeit morgen?",
+            "opts": [
+              "Um neun Uhr.",
+              "Um acht Uhr.",
+              "Um zwölf Uhr."
+            ],
+            "a": 0,
+            "why": "Pengumuman menyebut erst um neun Uhr."
+          },
+          {
+            "textIndex": 1,
+            "q": "Was zeigt Frau Meier?",
+            "opts": [
+              "Den Notizblock.",
+              "Das neue Computerprogramm.",
+              "Den neuen Parkplatz."
+            ],
+            "a": 1,
+            "why": "Danach zeigt ... das neue Computerprogramm."
+          },
+          {
+            "textIndex": 1,
+            "q": "Was bleibt unverändert?",
+            "opts": [
+              "Der Arbeitsbeginn.",
+              "Die Reihenfolge aller Aufgaben.",
+              "Die Mittagspause."
+            ],
+            "a": 2,
+            "why": "Die Mittagspause bleibt wie immer um zwölf Uhr."
+          }
+        ]
+      },
+      "writing": {
+        "title": "Email: meminta informasi kursus",
+        "seconds": 900,
+        "prompt": "Sie möchten einen Deutschkurs besuchen. Schreiben Sie eine E-Mail an die Sprachschule. Stellen Sie sich kurz vor, erklären Sie, warum Sie Deutsch lernen, fragen Sie nach Unterrichtszeiten und Kosten und bitten Sie um eine Antwort.",
+        "hint": "Target 60–90 kata. Gunakan Sie formal dan dua pertanyaan spesifik.",
+        "model": "Sehr geehrte Damen und Herren,\n\nich interessiere mich für Ihren Deutschkurs. Ich lerne Deutsch, weil ich später eine Ausbildung machen möchte. Zurzeit lerne ich zu Hause und habe am Nachmittag Zeit. Können Sie mir bitte sagen, wann der nächste Kurs beginnt und wie viel er kostet? Gibt es auch Unterricht am Wochenende?\n\nIch freue mich über Ihre Antwort.\nMit freundlichen Grüßen\n[Name]",
+        "checks": [
+          "Memperkenalkan tujuan email.",
+          "Menjelaskan alasan belajar.",
+          "Menanyakan jadwal dan biaya.",
+          "Meminta balasan secara sopan.",
+          "Memakai sapaan formal serta posisi verba yang dapat dipahami."
+        ]
+      },
+      "speaking": {
+        "title": "Rencana akhir pekan bersama",
+        "seconds": 180,
+        "prompt": "Planen Sie mit einer anderen Person einen Ausflug. Sprechen Sie über Ziel, Verkehrsmittel, Uhrzeit, Essen und einen Plan bei schlechtem Wetter. Reagieren Sie auf einen anderen Vorschlag.",
+        "hint": "Target 3 menit. Gunakan partner atau jawab dua peran secara mandiri.",
+        "model": "Wir könnten am Samstag nach Bandung fahren. Was hältst du davon? Wir treffen uns um acht Uhr am Bahnhof. Ich würde gern mit dem Zug fahren. Sollen wir etwas zu essen mitbringen? Wenn es regnet, können wir ein Museum besuchen. Dein Vorschlag klingt auch gut.",
+        "checks": [
+          "Mengusulkan tempat dan waktu.",
+          "Membahas kendaraan dan makanan.",
+          "Menyampaikan alternatif cuaca.",
+          "Menanggapi usulan lawan bicara.",
+          "Memakai kalimat yang mudah dipahami."
+        ]
+      }
+    },
+    {
+      "id": "b1-planning",
+      "level": "B1",
+      "title": "Lernen und Zusammenarbeit — Belajar dan kerja sama",
+      "reading": {
+        "seconds": 720,
+        "texts": [
+          {
+            "title": "Ein Lernraum für alle",
+            "body": "Seit einigen Monaten gibt es in einem Stadtteil einen kostenlosen Lernraum. Jugendliche können dort nach der Schule ihre Hausaufgaben machen, während Erwachsene an Sprachkursen teilnehmen. Freiwillige helfen bei Fragen, übernehmen jedoch nicht die Aufgaben der Lernenden. Anfangs kamen nur wenige Besucher. Nachdem die Organisatoren die Öffnungszeiten bis 19 Uhr verlängert hatten, stieg die Zahl deutlich. Weil die Räume an manchen Tagen voll sind, wird jetzt über eine Anmeldung für besonders beliebte Kurse nachgedacht. Der offene Lernbereich soll weiterhin ohne Anmeldung zugänglich bleiben."
+          },
+          {
+            "title": "Ein Projekt im Betrieb",
+            "body": "Eine kleine Firma wollte ihren Papierverbrauch senken. Statt sofort alle Abläufe zu ändern, testete ein Team zunächst ein digitales Formular in einer Abteilung. Dabei stellte sich heraus, dass einige Angaben doppelt erfasst wurden. Das Team änderte das Formular und bot kurze Schulungen an. Nach drei Monaten wurden weniger Formulare ausgedruckt und Rückfragen konnten schneller beantwortet werden. Die Beschäftigten wünschen sich trotzdem, dass wichtige Anleitungen auch in Papierform verfügbar bleiben. Die Firma will das System daher schrittweise einführen und die Erfahrungen weiter sammeln."
+          }
+        ],
+        "questions": [
+          {
+            "textIndex": 0,
+            "q": "Welche Aufgabe übernehmen die Freiwilligen?",
+            "opts": [
+              "Sie helfen bei Fragen, ohne die Aufgaben zu erledigen.",
+              "Sie schreiben alle Hausaufgaben.",
+              "Sie kontrollieren nur die Anmeldung."
+            ],
+            "a": 0,
+            "why": "Teks membedakan memberi bantuan dan mengerjakan tugas untuk peserta."
+          },
+          {
+            "textIndex": 0,
+            "q": "Warum kamen später mehr Menschen?",
+            "opts": [
+              "Die Sprachkurse wurden beendet.",
+              "Die Öffnungszeiten wurden verlängert.",
+              "Der Besuch wurde kostenpflichtig."
+            ],
+            "a": 1,
+            "why": "Nachdem ... verlängert hatten menghubungkan perpanjangan jam dengan kenaikan pengunjung."
+          },
+          {
+            "textIndex": 0,
+            "q": "Was soll weiterhin ohne Anmeldung möglich sein?",
+            "opts": [
+              "Jeder beliebte Kurs.",
+              "Die Mitarbeit als Freiwilliger.",
+              "Die Nutzung des offenen Lernbereichs."
+            ],
+            "a": 2,
+            "why": "Rencana pendaftaran hanya dibahas untuk kursus yang sangat diminati."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wie begann die Firma mit der Umstellung?",
+            "opts": [
+              "Mit einem Test in einer Abteilung.",
+              "Mit einer sofortigen Umstellung aller Bereiche.",
+              "Mit dem Verbot von Schulungen."
+            ],
+            "a": 0,
+            "why": "Zunächst menandai uji coba terbatas pada satu bagian."
+          },
+          {
+            "textIndex": 1,
+            "q": "Welches Problem wurde entdeckt?",
+            "opts": [
+              "Die Firma hatte keine Beschäftigten.",
+              "Einige Angaben wurden doppelt erfasst.",
+              "Es gab zu wenige Papierformulare."
+            ],
+            "a": 1,
+            "why": "Doppelt erfasst berarti informasi dimasukkan dua kali."
+          },
+          {
+            "textIndex": 1,
+            "q": "Warum wird das System schrittweise eingeführt?",
+            "opts": [
+              "Alle Probleme wurden bereits endgültig gelöst.",
+              "Die Firma möchte wieder mehr Papier verbrauchen.",
+              "Man möchte Erfahrungen sammeln und wichtige Anleitungen auf Papier behalten."
+            ],
+            "a": 2,
+            "why": "Teks menyebut kebutuhan panduan cetak dan pembelajaran dari pengalaman."
+          }
+        ]
+      },
+      "listening": {
+        "seconds": 720,
+        "texts": [
+          {
+            "title": "Gespräch über einen Kurs",
+            "body": "Hallo, ich wollte dir von unserem neuen Abendkurs erzählen. Eigentlich sollte er zweimal pro Woche stattfinden, aber wegen der geringen Teilnehmerzahl findet er vorerst nur dienstags statt. Die Lehrerin stellt zusätzliche Übungen online bereit. Wer keine Möglichkeit hat, sie zu Hause auszudrucken, kann sie im Unterricht bekommen. Im nächsten Monat wird entschieden, ob ein zweiter Termin angeboten werden kann."
+          },
+          {
+            "title": "Mitteilung der Projektleitung",
+            "body": "Liebe Teammitglieder, wir müssen die Präsentation für Freitag etwas kürzen. Bei der letzten Probe haben wir festgestellt, dass der zweite Teil zu viel Zeit beansprucht. Bitte behaltet die wichtigsten Ergebnisse bei und verschiebt die ausführlichen Tabellen in den Anhang. Die überarbeitete Fassung möchte ich bis Mittwochmittag sehen. Am Donnerstag machen wir eine kurze Generalprobe."
+          }
+        ],
+        "questions": [
+          {
+            "textIndex": 0,
+            "q": "Wie oft findet der Kurs vorerst statt?",
+            "opts": [
+              "Einmal pro Woche, dienstags.",
+              "Zweimal pro Woche, wie geplant.",
+              "Jeden Abend."
+            ],
+            "a": 0,
+            "why": "Vorerst nur dienstags menunjukkan jadwal sementara satu kali."
+          },
+          {
+            "textIndex": 0,
+            "q": "Was können Personen ohne Drucker tun?",
+            "opts": [
+              "Einen Drucker kaufen.",
+              "Die Übungen im Unterricht bekommen.",
+              "Den Kurs nicht besuchen."
+            ],
+            "a": 1,
+            "why": "Die Lehrerin menyediakan latihan cetak di kelas."
+          },
+          {
+            "textIndex": 0,
+            "q": "Wann wird über einen zweiten Termin entschieden?",
+            "opts": [
+              "Heute Abend.",
+              "Am nächsten Dienstag.",
+              "Im nächsten Monat."
+            ],
+            "a": 2,
+            "why": "Im nächsten Monat wird entschieden."
+          },
+          {
+            "textIndex": 1,
+            "q": "Warum soll die Präsentation gekürzt werden?",
+            "opts": [
+              "Der zweite Teil dauert zu lange.",
+              "Es fehlen sämtliche Ergebnisse.",
+              "Der Termin wurde abgesagt."
+            ],
+            "a": 0,
+            "why": "Zu viel Zeit beanspruchen berarti memakan terlalu banyak waktu."
+          },
+          {
+            "textIndex": 1,
+            "q": "Was soll mit den ausführlichen Tabellen geschehen?",
+            "opts": [
+              "Sie sollen am Anfang vorgelesen werden.",
+              "Sie sollen in den Anhang verschoben werden.",
+              "Sie sollen gelöscht werden."
+            ],
+            "a": 1,
+            "why": "In den Anhang verschieben berarti memindahkan ke lampiran."
+          },
+          {
+            "textIndex": 1,
+            "q": "Bis wann soll die neue Fassung fertig sein?",
+            "opts": [
+              "Bis Freitagabend.",
+              "Bis Donnerstagabend.",
+              "Bis Mittwochmittag."
+            ],
+            "a": 2,
+            "why": "Bis Mittwochmittag adalah tenggat versi revisi."
+          }
+        ]
+      },
+      "writing": {
+        "title": "Email: mengusulkan perubahan jadwal",
+        "seconds": 1200,
+        "prompt": "Sie nehmen an einem Sprachkurs teil und können einen neuen Kurstermin regelmäßig nicht besuchen. Schreiben Sie der Kursleitung. Erklären Sie die Situation, beschreiben Sie die Folgen, schlagen Sie zwei Lösungen vor und bitten Sie um Rückmeldung.",
+        "hint": "Target 100–130 kata. Gunakan penghubung weil, deshalb, außerdem, wenn sesuai kebutuhan.",
+        "model": "Sehr geehrte Frau Berger,\n\nseit dieser Woche beginnt unser Kurs bereits um 17 Uhr. Leider kann ich zu dieser Zeit nicht regelmäßig teilnehmen, weil ich an zwei Tagen bis 17 Uhr arbeiten muss. Deshalb würde ich wichtige Inhalte verpassen. Wäre es möglich, den Kurs etwas später beginnen zu lassen? Alternativ könnte ich die verpassten Aufgaben selbstständig bearbeiten und meine Fragen beim nächsten Termin stellen. Außerdem wäre eine kurze schriftliche Zusammenfassung hilfreich. Mir ist bewusst, dass auch die anderen Teilnehmer ihre Termine planen müssen. Könnten Sie mir bitte mitteilen, welche Lösung für die Gruppe möglich wäre?\n\nVielen Dank für Ihre Unterstützung.\nMit freundlichen Grüßen\n[Name]",
+        "checks": [
+          "Menjelaskan konflik waktu dan dampaknya.",
+          "Menawarkan dua alternatif konkret.",
+          "Mempertimbangkan kebutuhan pihak lain.",
+          "Meminta tanggapan secara formal.",
+          "Menggunakan struktur dan penghubung yang tepat."
+        ]
+      },
+      "speaking": {
+        "title": "Diskusi: belajar dalam kelompok",
+        "seconds": 240,
+        "prompt": "Sprechen Sie über das Lernen in Gruppen. Beschreiben Sie eine Erfahrung, nennen Sie einen Vorteil und einen Nachteil, schlagen Sie eine Verbesserung vor und reagieren Sie auf die Meinung Ihres Partners.",
+        "hint": "Target 3–4 menit. Gunakan contoh pengalaman nyata atau contoh hipotetis yang dinyatakan.",
+        "model": "Meiner Meinung nach kann Gruppenarbeit sehr hilfreich sein. Bei einem Projekt habe ich gemerkt, dass wir Fragen schneller klären konnten. Allerdings war es manchmal schwierig, alle Termine zu koordinieren. Deshalb würde ich feste Aufgaben verteilen und kurze Treffen planen. Ich verstehe deinen Einwand, dass man allein besser arbeiten kann. Vielleicht können wir beide Methoden kombinieren.",
+        "checks": [
+          "Menyampaikan pendapat dan contoh.",
+          "Menjelaskan manfaat dan kekurangan.",
+          "Mengusulkan perbaikan konkret.",
+          "Menanggapi pendapat berbeda.",
+          "Memakai penghubung dan alur yang jelas."
+        ]
+      }
+    },
+    {
+      "id": "b2-baseline",
+      "level": "B2",
+      "title": "Mobilität und Ausbildung — Mobilitas dan Ausbildung",
+      "reading": {
+        "seconds": 900,
+        "texts": [
+          {
+            "title": "Ein neuer Lernrhythmus",
+            "body": "Ein mittelständischer Betrieb führte vor einem Jahr einen zusätzlichen Lerntag für seine Auszubildenden ein. Statt neuer Vorträge sollen sie in kleinen Gruppen Aufgaben aus dem Arbeitsalltag lösen und ihre Entscheidungen begründen. Anfangs befürchteten einige Ausbilder, dass dadurch weniger Zeit für die reguläre Arbeit bliebe. Inzwischen berichten sie jedoch, dass Rückfragen gezielter gestellt werden und typische Fehler früher auffallen. Die Geschäftsleitung weist darauf hin, dass sich noch nicht beurteilen lässt, ob die Abschlussprüfungsergebnisse dadurch besser werden. Das Modell soll deshalb ein weiteres Jahr erprobt werden. Für Abteilungen mit Schichtbetrieb werden flexible Termine angeboten."
+          },
+          {
+            "title": "Mobilität zwischen Stadt und Land",
+            "body": "Eine Gemeinde plant, ihren Busverkehr um einen Rufbus zu ergänzen. Fahrgäste könnten eine Fahrt per Telefon oder App bestellen, wenn keine reguläre Verbindung zur Verfügung steht. Der Gemeinderat erhofft sich davon eine bessere Anbindung kleiner Ortschaften, ohne ständig leere Busse fahren lassen zu müssen. Kritiker bezweifeln allerdings, dass spontane Fahrten zuverlässig möglich wären, da Fahrzeuge und Personal begrenzt sind. Eine Befragung ergab, dass viele Bewohner das Angebot nutzen würden, sofern die Fahrtkosten überschaubar bleiben. Die Gemeinde möchte zunächst einen begrenzten Probebetrieb einrichten. Danach soll anhand tatsächlicher Fahrgastzahlen über den weiteren Ausbau entschieden werden."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Text 1: Was unterscheidet den Lerntag von einem klassischen Vortrag?",
+            "opts": [
+              "Die Lernenden bearbeiten praxisnahe Aufgaben und begründen ihre Entscheidungen.",
+              "Die Auszubildenden werden ausschließlich geprüft.",
+              "Der Betrieb verzichtet auf Gruppenarbeit."
+            ],
+            "a": 0,
+            "why": "Teks menyebut kerja kelompok dan alasan keputusan.",
+            "textIndex": 0
+          },
+          {
+            "q": "Text 1: Was hat sich laut Ausbildern bereits verändert?",
+            "opts": [
+              "Schichtarbeit wurde abgeschafft.",
+              "Fragen werden gezielter gestellt.",
+              "Alle Abschlussprüfungen werden besser bestanden."
+            ],
+            "a": 1,
+            "why": "Hasil ujian akhir belum dapat dinilai.",
+            "textIndex": 0
+          },
+          {
+            "q": "Text 1: Warum wird das Modell weiter erprobt?",
+            "opts": [
+              "Die Gruppen haben keine Aufgaben gefunden.",
+              "Die Leitung hat den Lerntag bereits beendet.",
+              "Seine Wirkung auf Prüfungsergebnisse ist noch unklar."
+            ],
+            "a": 2,
+            "why": "Efek terhadap nilai ujian belum diketahui.",
+            "textIndex": 0
+          },
+          {
+            "q": "Text 2: Wann soll der Rufbus eingesetzt werden?",
+            "opts": [
+              "Wenn keine reguläre Verbindung verfügbar ist.",
+              "Nur während des morgendlichen Berufsverkehrs.",
+              "Ausschließlich auf Strecken mit vielen leeren Bussen."
+            ],
+            "a": 0,
+            "why": "Rufbus melengkapi rute reguler.",
+            "textIndex": 1
+          },
+          {
+            "q": "Text 2: Welche Sorge äußern die Kritiker?",
+            "opts": [
+              "Die Befragung sei bereits abgeschlossen.",
+              "Kurzfristige Fahrten könnten wegen begrenzter Kapazität schwierig sein.",
+              "Eine App sei grundsätzlich unzulässig."
+            ],
+            "a": 1,
+            "why": "Keterbatasan armada dan petugas menjadi kekhawatiran.",
+            "textIndex": 1
+          },
+          {
+            "q": "Text 2: Wovon soll der Ausbau abhängen?",
+            "opts": [
+              "Ausschließlich von der Zahl installierter Apps.",
+              "Von einem bereits endgültig festgelegten Fahrplan.",
+              "Von den tatsächlichen Fahrgastzahlen im Probebetrieb."
+            ],
+            "a": 2,
+            "why": "Keputusan mengikuti data penumpang nyata.",
+            "textIndex": 1
+          }
+        ]
+      },
+      "listening": {
+        "seconds": 780,
+        "texts": [
+          {
+            "title": "Durchsage am Bahnhof",
+            "body": "Achtung, eine Information für Reisende nach Hannover. Wegen einer technischen Störung endet der Regionalexpress heute bereits in Celle. Von dort stehen Ersatzbusse bereit. Fahrgäste mit Anschlussverbindungen werden gebeten, sich beim Zugpersonal zu melden. Die Fahrkarten behalten ihre Gültigkeit. Reisende mit Fahrrädern beachten bitte, dass in den Ersatzbussen nur begrenzt Platz zur Verfügung steht. Wir bitten um Verständnis."
+          },
+          {
+            "title": "Besprechung im Ausbildungsbetrieb",
+            "body": "Ab nächster Woche findet unsere wöchentliche Teambesprechung nicht mehr montags, sondern mittwochs um halb neun statt. Der neue Termin soll es auch den Kolleginnen und Kollegen aus der Spätschicht ermöglichen, regelmäßig teilzunehmen. Wer wegen des Berufsschulunterrichts nicht dabei sein kann, erhält anschließend eine kurze schriftliche Zusammenfassung. Bitte tragt Themen, die ihr besprechen möchtet, spätestens am Vortag in die gemeinsame Liste ein. Die erste Besprechung im neuen Rhythmus beginnt mit einer Auswertung unserer bisherigen Arbeitsabläufe."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Durchsage 1: Wo endet der Zug heute?",
+            "opts": [
+              "In Celle.",
+              "In Hannover.",
+              "Am Ausgangsbahnhof."
+            ],
+            "a": 0,
+            "why": "Pengumuman menyebut Celle.",
+            "textIndex": 0
+          },
+          {
+            "q": "Durchsage 1: Was gilt für die vorhandenen Fahrkarten?",
+            "opts": [
+              "Sie gelten nur im Zug.",
+              "Sie bleiben gültig.",
+              "Sie müssen neu gekauft werden."
+            ],
+            "a": 1,
+            "why": "Tiket tetap berlaku.",
+            "textIndex": 0
+          },
+          {
+            "q": "Durchsage 1: Worauf sollen Reisende mit Fahrrädern achten?",
+            "opts": [
+              "Fahrräder müssen vorher verkauft werden.",
+              "Fahrräder dürfen kostenlos in jedem Bus mitfahren.",
+              "In den Ersatzbussen ist der Platz begrenzt."
+            ],
+            "a": 2,
+            "why": "Ruang sepeda terbatas.",
+            "textIndex": 0
+          },
+          {
+            "q": "Mitteilung 2: Wann findet die Besprechung künftig statt?",
+            "opts": [
+              "Mittwochs um 8.30 Uhr.",
+              "Montags um 9.30 Uhr.",
+              "Mittwochs um 9.30 Uhr."
+            ],
+            "a": 0,
+            "why": "halb neun berarti 08.30.",
+            "textIndex": 1
+          },
+          {
+            "q": "Mitteilung 2: Was bekommen Personen, die wegen des Unterrichts fehlen?",
+            "opts": [
+              "Eine zusätzliche Prüfung.",
+              "Eine schriftliche Zusammenfassung.",
+              "Eine neue Unterrichtszeit."
+            ],
+            "a": 1,
+            "why": "Ringkasan tertulis diberikan setelah rapat.",
+            "textIndex": 1
+          },
+          {
+            "q": "Mitteilung 2: Bis wann sollen Themen eingetragen werden?",
+            "opts": [
+              "Erst nach der Besprechung.",
+              "Eine Woche im Voraus.",
+              "Spätestens am Vortag."
+            ],
+            "a": 2,
+            "why": "am Vortag berarti pada hari sebelumnya.",
+            "textIndex": 1
+          }
+        ]
+      },
+      "writing": {
+        "title": "Forum: Digitales Lernen",
+        "prompt": "Schreiben Sie einen Forumsbeitrag zum Thema digitales Lernen. Äußern Sie Ihre Meinung, nennen Sie Vorteile und Nachteile, gehen Sie auf eine Alternative ein und ziehen Sie ein Fazit.",
+        "hint": "Target latihan 150–180 kata. Gunakan contoh nyata atau hipotetis yang dinyatakan jelas.",
+        "model": "Meiner Ansicht nach kann digitales Lernen den Unterricht sinnvoll ergänzen. Wer zu Hause lernt, spart beispielsweise den Weg zur Schule und kann Übungen in seinem eigenen Tempo wiederholen. Darüber hinaus stehen viele Materialien jederzeit zur Verfügung. Allerdings fehlt manchen Lernenden der direkte Austausch mit anderen. Auch technische Probleme können dazu führen, dass wertvolle Lernzeit verloren geht. Deshalb halte ich es für sinnvoll, digitale Angebote mit Präsenzunterricht zu verbinden. In einem solchen Modell könnten die Lernenden theoretische Inhalte zunächst selbstständig bearbeiten und offene Fragen anschließend in der Gruppe klären. So ließen sich die Vorteile beider Formen nutzen. Entscheidend ist aus meiner Sicht, dass die Technik nicht um ihrer selbst willen eingesetzt wird. Vielmehr sollte sie das Verständnis fördern und auch Menschen mit unterschiedlichen Voraussetzungen die Teilnahme ermöglichen. Insgesamt bin ich dafür, digitale Methoden gezielt einzusetzen, ohne den persönlichen Kontakt zu ersetzen.",
+        "checks": [
+          "Membahas seluruh poin tugas dengan jelas.",
+          "Memberikan argumen, contoh, dan alternatif yang relevan.",
+          "Menggunakan struktur pembuka, isi, dan kesimpulan.",
+          "Memakai konektor serta posisi verba dengan tepat.",
+          "Memeriksa ejaan, kasus, dan ragam bahasa."
+        ],
+        "seconds": 1800
+      },
+      "speaking": {
+        "title": "Presentasi: Nachhaltige Mobilität",
+        "prompt": "Stellen Sie mehrere Möglichkeiten nachhaltiger Mobilität vor. Beschreiben Sie eine Möglichkeit genauer. Nennen Sie Vor- und Nachteile und bewerten Sie diese. Schließen Sie mit einem persönlichen Fazit.",
+        "hint": "Target latihan tiga menit. Siapkan kata kunci, bukan hafalan teks lengkap.",
+        "model": "Einleitung: Verkehr und Umwelt. Möglichkeiten: Fahrrad, öffentlicher Verkehr, Fahrgemeinschaften. Vertiefung: öffentliche Verkehrsmittel, Kosten, Verbindungen, Zuverlässigkeit. Bewertung: je nach Wohnort unterschiedlich. Fazit: Angebote kombinieren und Barrieren abbauen.",
+        "checks": [
+          "Menyampaikan beberapa pilihan dan satu penjelasan terperinci.",
+          "Membandingkan manfaat dan kerugian.",
+          "Memberi kesimpulan yang beralasan.",
+          "Berbicara dengan alur yang jelas dan cukup lancar.",
+          "Mengevaluasi pelafalan sendiri atau dengan partner."
+        ],
+        "seconds": 180
+      }
+    },
+    {
+      "id": "b2-future",
+      "level": "B2",
+      "title": "Arbeitswelt und Gesellschaft — Dunia kerja dan masyarakat",
+      "reading": {
+        "seconds": 900,
+        "texts": [
+          {
+            "title": "Feedback ohne dauernde Kontrolle",
+            "body": "Ein Unternehmen führte für seine Auszubildenden kurze digitale Lernprotokolle ein. Statt am Ende jeder Woche eine umfangreiche Liste erledigter Aufgaben vorzulegen, sollten die Lernenden selbst festhalten, welche Schwierigkeiten aufgetreten waren und wie sie damit umgegangen waren. Die Ausbilder erhofften sich davon eine gezieltere Unterstützung. In den ersten Monaten zeigte sich allerdings, dass manche Einträge aus Angst vor einer negativen Bewertung sehr allgemein blieben. Daraufhin wurde vereinbart, dass die Protokolle nicht zur Leistungsbewertung herangezogen, sondern ausschließlich in vertraulichen Lerngesprächen besprochen werden. Seitdem sind die Einträge konkreter geworden. Ob die neue Regelung langfristig zu besseren fachlichen Leistungen führt, wurde noch nicht untersucht. Die Verantwortlichen betonen, dass das Protokoll persönliche Gespräche ergänzen, aber keinesfalls ersetzen soll."
+          },
+          {
+            "title": "Reparieren statt ersetzen",
+            "body": "Eine Stadt unterstützt seit Kurzem ehrenamtliche Reparaturtreffs, in denen Bürgerinnen und Bürger defekte Alltagsgegenstände gemeinsam mit erfahrenen Helfern untersuchen können. Befürworter sehen darin nicht nur einen Beitrag zur Abfallvermeidung, sondern auch eine Gelegenheit, handwerkliche Kenntnisse weiterzugeben. Kritiker wenden ein, dass nicht jedes Gerät sicher repariert werden könne und dass Ersatzteile häufig fehlen. Die Organisatoren reagieren darauf mit klaren Grenzen: Arbeiten, die besondere Fachkenntnisse erfordern oder eine Gefahr darstellen, werden nicht durchgeführt. Auch eine erfolgreiche Reparatur kann nicht zugesichert werden. Die Stadt möchte zunächst erfassen, wie viele Gegenstände tatsächlich weitergenutzt werden und welche Unterstützung die Helfer benötigen. Eine Ausweitung des Angebots soll erst nach dieser Auswertung beschlossen werden."
+          }
+        ],
+        "questions": [
+          {
+            "textIndex": 0,
+            "q": "Welches Ziel hatten die Lernprotokolle ursprünglich?",
+            "opts": [
+              "Schwierigkeiten erkennen und gezielter unterstützen.",
+              "Die Zahl erledigter Aufgaben täglich kontrollieren.",
+              "Persönliche Gespräche vollständig abschaffen."
+            ],
+            "a": 0,
+            "why": "Teks menekankan pencatatan kesulitan dan cara menanganinya agar pembimbing memberi dukungan terarah."
+          },
+          {
+            "textIndex": 0,
+            "q": "Weshalb blieben manche Einträge zunächst allgemein?",
+            "opts": [
+              "Die Ausbilder verlangten ausschließlich kurze Zahlen.",
+              "Die Auszubildenden befürchteten negative Bewertungen.",
+              "Die Formulare waren nicht digital verfügbar."
+            ],
+            "a": 1,
+            "why": "Aus Angst vor einer negativen Bewertung berarti karena takut memperoleh penilaian negatif."
+          },
+          {
+            "textIndex": 0,
+            "q": "Welche Aussage trifft nach der Änderung zu?",
+            "opts": [
+              "Die fachliche Leistung ist nachweislich gestiegen.",
+              "Persönliche Gespräche finden nicht mehr statt.",
+              "Die Einträge sind konkreter, die langfristige Wirkung ist aber noch offen."
+            ],
+            "a": 2,
+            "why": "Catatan menjadi lebih konkret, tetapi dampaknya pada keterampilan jangka panjang belum diteliti."
+          },
+          {
+            "textIndex": 1,
+            "q": "Welchen zusätzlichen Vorteil nennen Befürworter?",
+            "opts": [
+              "Handwerkliche Kenntnisse können weitergegeben werden.",
+              "Jedes Gerät wird garantiert repariert.",
+              "Fachbetriebe werden überflüssig."
+            ],
+            "a": 0,
+            "why": "Nicht nur ... sondern auch menggabungkan pengurangan sampah dan penerusan keterampilan praktik."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wie gehen die Organisatoren mit riskanten Reparaturen um?",
+            "opts": [
+              "Sie garantieren die Sicherheit sämtlicher Geräte.",
+              "Sie führen solche Arbeiten nicht durch.",
+              "Sie überlassen riskante Arbeiten ungeübten Besuchern."
+            ],
+            "a": 1,
+            "why": "Teks menetapkan batas tegas: pekerjaan berisiko atau yang menuntut keahlian khusus tidak dilakukan."
+          },
+          {
+            "textIndex": 1,
+            "q": "Wovon hängt eine mögliche Ausweitung ab?",
+            "opts": [
+              "Von der bloßen Anzahl der angemeldeten Personen.",
+              "Von einer Zusage, dass alle Geräte repariert werden.",
+              "Von der Auswertung der tatsächlichen Nutzung und des Unterstützungsbedarfs."
+            ],
+            "a": 2,
+            "why": "Erst nach dieser Auswertung menyatakan perlu evaluasi penggunaan nyata dan kebutuhan bantuan sebelum perluasan."
+          }
+        ]
+      },
+      "listening": {
+        "seconds": 780,
+        "texts": [
+          {
+            "title": "Mitteilung zum Mentoring",
+            "body": "Ab kommendem Monat wird das Mentoringprogramm in unserem Betrieb anders organisiert. Bisher hatten alle Auszubildenden denselben Gesprächstermin, unabhängig davon, in welcher Abteilung sie eingesetzt waren. Das führte dazu, dass manche Gespräche ausfielen, weil betriebliche Aufgaben Vorrang hatten. Künftig können die Auszubildenden gemeinsam mit ihren Mentoren einen passenden Termin vereinbaren. Mindestens ein Gespräch im Monat bleibt vorgesehen. Wer ein dringendes Anliegen hat, muss jedoch nicht bis zum nächsten regulären Gespräch warten. Eine Auswertung nach sechs Monaten soll zeigen, ob die flexiblere Regelung tatsächlich mehr Austausch ermöglicht."
+          },
+          {
+            "title": "Interview über digitale Weiterbildung",
+            "body": "Moderatorin: In vielen Unternehmen werden inzwischen Onlinekurse angeboten. Welche Erfahrungen haben Sie damit gemacht? Expertin: Die Angebote sind besonders hilfreich, wenn Beschäftigte einzelne Inhalte in ihrem eigenen Tempo bearbeiten können. Problematisch wird es jedoch, wenn die Teilnahme zusätzlich zur normalen Arbeitsbelastung erwartet wird. Dann bleibt häufig keine Zeit, das Gelernte anzuwenden. Wir empfehlen deshalb, Lernzeiten ausdrücklich einzuplanen und Gelegenheit zum Austausch zu schaffen. Außerdem sollte nicht allein erfasst werden, wie viele Kurse abgeschlossen wurden. Entscheidend ist vielmehr, ob die Beschäftigten die erworbenen Kenntnisse im Arbeitsalltag sinnvoll nutzen können."
+          }
+        ],
+        "questions": [
+          {
+            "textIndex": 0,
+            "q": "Warum fielen früher manche Mentoringgespräche aus?",
+            "opts": [
+              "Betriebliche Aufgaben hatten Vorrang.",
+              "Es gab keine Mentoren.",
+              "Die Auszubildenden hatten keine Anliegen."
+            ],
+            "a": 0,
+            "why": "Vorrang haben berarti menjadi prioritas; tugas perusahaan mengakibatkan sebagian pertemuan batal."
+          },
+          {
+            "textIndex": 0,
+            "q": "Was ändert sich künftig?",
+            "opts": [
+              "Dringende Anliegen müssen bis Monatsende warten.",
+              "Mentoren und Auszubildende vereinbaren einen passenden Termin gemeinsam.",
+              "Es gibt nur noch einen Termin pro Jahr."
+            ],
+            "a": 1,
+            "why": "Künftig menandai aturan baru: peserta dan mentor menyepakati waktu bersama."
+          },
+          {
+            "textIndex": 0,
+            "q": "Was soll nach sechs Monaten überprüft werden?",
+            "opts": [
+              "Ob alle Abteilungen geschlossen werden.",
+              "Ob die Auszubildenden ihre Prüfung bestanden haben.",
+              "Ob die flexiblere Regelung mehr Austausch ermöglicht."
+            ],
+            "a": 2,
+            "why": "Evaluasi enam bulan menilai apakah pertukaran dan komunikasi meningkat, bukan hasil ujian."
+          },
+          {
+            "textIndex": 1,
+            "q": "Unter welcher Voraussetzung sieht die Expertin ein Problem?",
+            "opts": [
+              "Wenn Lernen zusätzlich zur üblichen Arbeitsbelastung erwartet wird.",
+              "Wenn Lernende in ihrem eigenen Tempo arbeiten.",
+              "Wenn Lernzeiten bewusst eingeplant werden."
+            ],
+            "a": 0,
+            "why": "Jika belajar ditambahkan di luar beban normal, waktu untuk menerapkan materi berkurang."
+          },
+          {
+            "textIndex": 1,
+            "q": "Was empfiehlt die Expertin?",
+            "opts": [
+              "Die Zahl der Kurse täglich erhöhen.",
+              "Lernzeiten einplanen und Austausch ermöglichen.",
+              "Alle Onlinekurse durch Prüfungen ersetzen."
+            ],
+            "a": 1,
+            "why": "Rekomendasinya adalah menjadwalkan waktu belajar dan menyediakan kesempatan bertukar pengalaman."
+          },
+          {
+            "textIndex": 1,
+            "q": "Welches Erfolgskriterium hält sie für besonders wichtig?",
+            "opts": [
+              "Wie viele Videos geöffnet werden.",
+              "Wie lange die Kursplattform online ist.",
+              "Ob das Gelernte im Arbeitsalltag sinnvoll angewendet wird."
+            ],
+            "a": 2,
+            "why": "Entscheidend ist vielmehr menekankan penerapan pengetahuan di pekerjaan, bukan hanya jumlah kursus selesai."
+          }
+        ]
+      },
+      "writing": {
+        "title": "Forumsbeitrag: Lernen am Arbeitsplatz",
+        "seconds": 1800,
+        "prompt": "Schreiben Sie einen Forumsbeitrag zum Thema Weiterbildung am Arbeitsplatz. Äußern Sie Ihre Meinung, erläutern Sie Chancen und Schwierigkeiten, beschreiben Sie eine Alternative zu reinen Onlinekursen und begründen Sie Ihr Fazit.",
+        "hint": "Target 150–190 kata. Bedakan fakta, contoh hipotetis dan pendapat; gunakan konsesi serta kesimpulan.",
+        "model": "Meiner Ansicht nach sollte Weiterbildung ein fester Bestandteil des Arbeitsalltags sein. Unternehmen profitieren davon, wenn Beschäftigte neue Aufgaben selbstständig übernehmen können. Auch für die Lernenden entsteht die Möglichkeit, ihre beruflichen Perspektiven zu verbessern. Digitale Kurse bieten dabei den Vorteil, dass Inhalte flexibel wiederholt werden können. Allerdings reicht es nicht aus, lediglich eine Plattform zur Verfügung zu stellen. Wer ohnehin unter Zeitdruck steht, wird zusätzliche Lernangebote kaum sinnvoll nutzen können. Eine Alternative wäre ein kombiniertes Modell: Beschäftigte bearbeiten zunächst kurze digitale Einheiten und wenden das Gelernte anschließend in einem gemeinsamen Praxisprojekt an. Dabei könnten erfahrene Kolleginnen und Kollegen Rückmeldung geben. Zwar erfordert ein solches Vorgehen mehr Planung, doch es erleichtert den Transfer in den Arbeitsalltag. Zudem sollte der Erfolg nicht ausschließlich anhand abgeschlossener Kurse beurteilt werden. Entscheidend ist vielmehr, ob neue Kenntnisse tatsächlich genutzt werden. Insgesamt halte ich eine Mischung aus geschützter Lernzeit, praktischen Aufgaben und persönlichem Austausch für besonders sinnvoll.",
+        "checks": [
+          "Mengembangkan seluruh poin tugas.",
+          "Memberi argumen dan alternatif yang relevan.",
+          "Membedakan konsesi dan kesimpulan.",
+          "Menggunakan ragam tulisan dan konektor bervariasi.",
+          "Memeriksa kasus, ejaan dan posisi verba."
+        ]
+      },
+      "speaking": {
+        "title": "Presentasi: konsumsi dan reparasi",
+        "seconds": 300,
+        "prompt": "Halten Sie einen kurzen Vortrag über Möglichkeiten, den Ressourcenverbrauch im Alltag zu verringern. Stellen Sie mehrere Ansätze vor, erläutern Sie einen genauer, diskutieren Sie Grenzen und reagieren Sie auf eine kritische Rückfrage.",
+        "hint": "Target 4–5 menit, termasuk tanggapan terhadap pertanyaan kritis. Jangan meniru teks model kata demi kata.",
+        "model": "Einleitung: Ressourcenverbrauch im Alltag. Ansätze: langlebige Produkte, gemeinschaftliche Nutzung, Reparatur. Vertiefung: Reparaturtreffs können Kenntnisse vermitteln und Abfall vermeiden. Grenzen: Sicherheit, fehlende Ersatzteile, Kosten. Kritische Frage: Lohnt sich jede Reparatur? Antwort: Nicht unbedingt; Sicherheit und tatsächlicher Nutzen müssen berücksichtigt werden. Fazit: bewusste Entscheidungen statt pauschaler Regeln.",
+        "checks": [
+          "Memaparkan beberapa pendekatan.",
+          "Memperdalam satu pendekatan dengan alasan.",
+          "Menyebut batasan atau keberatan.",
+          "Menjawab pertanyaan kritis dan menyimpulkan.",
+          "Menjaga alur, kelancaran dan keterpahaman."
+        ]
+      }
+    }
   ]
 };

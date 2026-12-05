@@ -32,7 +32,7 @@ const scoreText=id=>state.scores[id]?`${state.scores[id].hit}/${state.scores[id]
 const tabs=()=>`<div class="levels" role="group" aria-label="Pilih level">${levels.map(l=>`<button class="level" data-level="${l}" aria-pressed="${l===state.level}">${l}</button>`).join("")}</div>`;
 const study=SiapStudy.create({root,esc,listen,back,title,notice,tabs,save,go:setPage,rerender:()=>render(false),getState:()=>state});
 const localized=window.SiapLocalized.create({root,esc,listen,back,title,save,go:setPage,getState:()=>state,record:(id,i,q,ok)=>study.record(id,i,q,ok)});
-const practice=window.SiapPractice.create({root,esc,listen,back,title,notice,save,go:setPage,rerender:()=>render(false),mountQuiz,getState:()=>state});
+const practice=window.SiapPractice.create({root,esc,listen,back,title,notice,save,go:setPage,rerender:()=>render(false),mountQuiz,stopAudio,getState:()=>state});
 function setPage(next,id="",focus=true){practice.stopTimer();page=next;currentId=id;stopAudio();render(focus);}
 function render(focus=true){
  document.querySelectorAll("nav [data-page]").forEach(b=>{const selected=b.dataset.page===(page==="lesson"||page==="detail"||page==="localizedunit"||study.supports(page)||practice.supports(page)?"home":page==="read"?"reading":page==="write"?"writing":page==="sound"?"sounds":page);if(selected)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
@@ -88,7 +88,7 @@ function write(id){
  else inner+=`<section class="card"><h2>Terjemahkan ke Jerman</h2>${w.items.map((x,i)=>`<div class="card"><label for="trans-${i}">${esc(t.items?.[i]?.q)}</label><input type="text" id="trans-${i}" data-draft="${key}:${i}" value="${esc(state.drafts[key+":"+i]||"")}" maxlength="2000" autocomplete="off"><button class="secondary" data-trans="${i}">Periksa</button><p id="transfb-${i}" role="status"></p></div>`).join("")}<p class="muted">Pemeriksaan hanya mencocokkan contoh jawaban yang tersedia. Kalimat lain yang benar mungkin tidak dikenali.</p></section>`;
  root.innerHTML=inner;updateWordCount();
 }
-function updateWordCount(){const a=document.getElementById("composition"),b=document.getElementById("wordCount");if(a&&b)b.textContent="Jumlah kata: "+(a.value.trim()?a.value.trim().split(/\s+/).length:0);}
+function updateWordCount(){for(const [input,output] of [["composition","wordCount"],["practiceAnswer","examWordCount"]]){const a=document.getElementById(input),b=document.getElementById(output);if(a&&b)b.textContent="Jumlah kata: "+(a.value.trim()?a.value.trim().split(/\s+/).length:0);}}
 function soundList(){
  root.innerHTML=title("Aussprache","Latih telinga membedakan bunyi Jerman dengan pasangan kata asli.")+sounds.map(s=>`<article class="card item"><div><strong>${esc(strings["ph:"+s.id].title)}</strong><br><small>${s.cefr} · ${s.pairs.length} pasangan</small></div><button class="primary" data-open="sound" data-id="${s.id}">Latihan</button></article>`).join("")+notice("Rekaman minimal pair menggunakan audio asli. Dengarkan dahulu, lalu tirukan; tidak ada penilaian suara otomatis.");
 }

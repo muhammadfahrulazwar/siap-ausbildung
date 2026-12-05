@@ -62,3 +62,56 @@ test("Ausbildung CV practice saves quiz, rubric and draft across reload",async({
  await expect(page.locator("#practiceAnswer")).toHaveValue("Schulbildung: Beispielschule");
  await expect(page.locator('[data-practice-check="job:cv"][aria-pressed="true"]')).toHaveCount(4);
 });
+
+test("timed reading accepts changes, reveals feedback only after submission, and restores last result",async({page})=>{
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto("/belajar/");
+ await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();
+ await expect(page.locator("[data-exam-pack]")).toHaveCount(5);
+ await page.locator('[data-exam-pack="a1-start"]').getByRole("button",{name:"Buka paket"}).click();
+ await page.locator('[data-exam-skill="a1-start:reading"]').getByRole("button",{name:"Buka"}).click();
+ await page.getByRole("button",{name:"Mulai simulasi"}).click();
+ await expect(page.locator("[data-exam-question]")).toHaveCount(6);
+ await expect(page.locator("[data-exam-review]")).toHaveCount(0);
+ await page.locator('[data-exam-question="0"] [data-exam-answer="1"]').click();
+ await page.locator('[data-exam-question="0"] [data-exam-answer="0"]').click();
+ await expect(page.locator("#examAnswered")).toHaveText("1/6 dijawab");
+ for(let i=1;i<6;i++)await page.locator('[data-exam-question="'+i+'"] [data-exam-answer="'+(i%3)+'"]').click();
+ await page.getByRole("button",{name:"Kirim jawaban"}).click();
+ await expect(page.getByRole("heading",{name:"6/6 benar",exact:true})).toBeVisible();
+ await expect(page.locator("[data-exam-review]")).toHaveCount(6);
+ await page.reload();
+ await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();
+ await page.locator('[data-exam-pack="a1-start"]').getByRole("button",{name:"Buka paket"}).click();
+ await expect(page.locator('[data-exam-skill="a1-start:reading"]')).toContainText("6/6 benar");
+ await page.locator('[data-exam-skill="a1-start:reading"]').getByRole("button",{name:"Buka"}).click();
+ await page.getByRole("button",{name:"Lihat pembahasan terakhir"}).click();
+ await expect(page.locator("[data-exam-review]")).toHaveCount(6);
+ expect(errors).toEqual([]);
+});
+test("timed listening hides transcripts and submits unanswered items at deadline",async({page})=>{
+ await page.clock.install({time:new Date("2026-12-06T00:00:00Z")});
+ await page.goto("/belajar/");
+ await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();
+ await page.locator('[data-exam-pack="a1-start"]').getByRole("button",{name:"Buka paket"}).click();
+ await page.locator('[data-exam-skill="a1-start:listening"]').getByRole("button",{name:"Buka"}).click();
+ await page.getByRole("button",{name:"Mulai setelah audio terdengar"}).click();
+ await expect(page.locator("details")).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Putar audio 1"})).toBeVisible();
+ await page.clock.fastForward(481000);
+ await expect(page.getByRole("heading",{name:"0/6 benar",exact:true})).toBeVisible();
+ await expect(page.getByText("Waktu habis, jawaban dikirim otomatis.",{exact:false})).toBeVisible();
+ await expect(page.locator("details")).toHaveCount(2);
+ await expect(page.locator("details[open]")).toHaveCount(0);
+});
+test("exam writing draft, word count and independent rubric survive reload",async({page})=>{
+ await page.goto("/belajar/");
+ const open=async()=>{await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();await page.locator('[data-exam-pack="b2-future"]').getByRole("button",{name:"Buka paket"}).click();await page.locator('[data-exam-skill="b2-future:writing"]').getByRole("button",{name:"Buka"}).click();};
+ await open();await page.locator("#practiceAnswer").fill("Ich lerne jeden Tag.");
+ await expect(page.locator("#examWordCount")).toHaveText("Jumlah kata: 4");
+ await page.locator('[data-practice-check="exam:b2-future:writing"]').first().click();
+ await page.reload();await open();
+ await expect(page.locator("#practiceAnswer")).toHaveValue("Ich lerne jeden Tag.");
+ await expect(page.locator("#examWordCount")).toHaveText("Jumlah kata: 4");
+ await expect(page.locator('[data-practice-check="exam:b2-future:writing"]').first()).toHaveAttribute("aria-pressed","true");
+});
