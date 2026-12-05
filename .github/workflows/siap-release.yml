@@ -23,6 +23,11 @@ jobs:
         run: npx eslint belajar localization/id tests/unit/siap-*.test.mjs tests/dom/siap-*.spec.js
       - name: Indonesian unit regressions
         run: node --test tests/unit/siap-*.test.mjs
+      - name: Indonesian shell inventory and size
+        run: |
+          mkdir -p reports
+          set -o pipefail
+          node scripts/siap-shell-report.mjs | tee reports/siap-shell.json
       - name: Indonesian browser regressions
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: reports/siap-dom.json
@@ -36,5 +41,6 @@ jobs:
           name: siap-release-evidence
           path: |
             reports/siap-dom.json
+            reports/siap-shell.json
             test-results/
           if-no-files-found: warn

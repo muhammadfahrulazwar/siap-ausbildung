@@ -1,0 +1,15 @@
+import {readFileSync,statSync} from "node:fs";
+import {resolve,relative} from "node:path";
+import vm from "node:vm";
+import {fileURLToPath} from "node:url";
+const root=fileURLToPath(new URL("../",import.meta.url)),dir=resolve(root,"belajar");
+const source=readFileSync(resolve(dir,"sw.js"),"utf8");
+const shell=vm.runInNewContext(source+"\n;({name:CACHE,paths:PRECACHE})",{self:{addEventListener(){}}});
+const html=readFileSync(resolve(dir,"index.html"),"utf8");
+const paths=new Map(shell.paths.map(path=>[path,resolve(dir,path==="./"?"index.html":path)]));
+const required=["./index.html",...Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g),m=>m[1]),...Array.from(html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g),m=>m[1])];
+const cached=new Set(paths.values());
+for(const path of required)if(!cached.has(resolve(dir,path)))throw Error("Not in Indonesian shell: "+path);
+const files=[...cached].map(path=>({path:relative(root,path),bytes:statSync(path).size})).sort((a,b)=>b.bytes-a.bytes);
+const bytes=files.reduce((n,x)=>n+x.bytes,0);
+console.log(JSON.stringify({cache:shell.name,requests:shell.paths.length,uniqueFiles:files.length,rawBytes:bytes,largest:files.slice(0,10),note:"Uncompressed repository bytes; not network transfer or device latency. Audio recordings are excluded from shell."},null,2));

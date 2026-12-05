@@ -2,18 +2,18 @@
  
 Status: **release candidate, belum dirilis**. Jangan menandai rilis final atau menggabungkan branch ke main sebelum bukti gate tersedia.
  
-| Gate | Bukti yang harus diperiksa | Status awal V25 |
+| Gate | Bukti yang harus diperiksa | Bukti V25 / QA1 |
 |---|---|---|
-| Kurikulum | 28 unit, 134 pelajaran/evaluasi, 1.358 latihan; sumber/kunci tetap sama | Tes regresi tersedia; unit V24 lulus |
+| Kurikulum | 28 unit, 134 pelajaran/evaluasi, 1.358 latihan; sumber/kunci tetap sama | 23/23 unit V25 lulus; browser A1–B2 lulus |
 | Kualitas konten | Peninjau bilingual independen mengulas materi, penjelasan dan kesesuaian level; catat koreksi | Terbuka |
-| Ausbildung | 18 modul, 72 soal, rubrik dan cadangan | Unit V24 lulus; browser belum dikonfirmasi |
-| Exam center | 5 paket, 60 slot soal objektif, 10 tugas terbuka, timeout dan hasil | Unit V24 lulus; browser belum dikonfirmasi |
-| UX dan aksesibilitas | 320px, tema terang/gelap, keyboard, axe, pembacaan layar dan pemeriksaan visual | Tes tersedia; belum dikonfirmasi |
-| PWA | Instalasi, offline, pembaruan, pemulihan cache dan audio di perangkat | Tes tersedia; perangkat nyata terbuka |
-| Penyimpanan | Cadangan valid/rusak, quota, perubahan antar-tab, pemulihan | Tes V25 ditambahkan |
-| Performa | Catat waktu muat pertama/ulang, ukuran shell, respons interaksi di perangkat target dan jaringan terbatas | Terbuka |
-| CI penuh | Lint, validasi data, parity, precache, unit, mutation, coverage, browser | V24 belum selesai saat inspeksi; V25 perlu bukti |
-| CI khusus | Workflow Siap Ausbildung release checks, laporan dan trace jika gagal | Ditambahkan V25 |
+| Ausbildung | 18 modul, 72 soal, rubrik dan cadangan | Unit dan browser V25 lulus |
+| Exam center | 5 paket, 60 slot soal objektif, 10 tugas terbuka, timeout dan hasil | Unit dan browser V25 lulus |
+| UX dan aksesibilitas | 320px, tema terang/gelap, keyboard, axe, pembacaan layar dan pemeriksaan visual | 320px, resume/tema, axe terang/gelap V25 lulus; pemeriksaan visual/pembaca layar terbuka |
+| PWA | Instalasi, offline, pembaruan, pemulihan cache dan audio di perangkat | Tes offline V25 gagal pada nama cache lama; QA1 memperbaiki dan memperkuat tes; perangkat nyata terbuka |
+| Penyimpanan | Cadangan valid/rusak, quota, perubahan antar-tab, pemulihan | Browser V25 lulus: konflik antar-tab, backup invalid/valid, penyimpanan rusak |
+| Performa | Catat waktu muat pertama/ulang, ukuran shell, respons interaksi di perangkat target dan jaringan terbatas | Laporan ukuran shell ditambahkan QA1; latensi perangkat nyata terbuka |
+| CI penuh | Lint, validasi data, parity, precache, unit, mutation, coverage, browser | V25 lint/data/parity/precache/unit lulus; mutation/coverage/browser belum terkonfirmasi |
+| CI khusus | Workflow Siap Ausbildung release checks, laporan dan trace jika gagal | 23/23 unit dan 19/20 browser V25; kegagalan nama cache diperbaiki QA1, hasil ulang belum tersedia |
 | Dokumentasi | Panduan pengguna, batas kemampuan, privasi dan atribusi | Ditambahkan V25 |
 | Rilis | Tinjau diff, pastikan tidak ada masalah pemblokir, persetujuan maintainer, tag/rilis/deploy dan smoke test URL publik | Terbuka |
  
