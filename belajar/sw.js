@@ -1,0 +1,51 @@
+/* Scope: /belajar/ only; no interference with the upstream course. */
+const CACHE = "siap-ausbildung-preview-v1";
+const AUDIO = "siap-ausbildung-audio-v1";
+const PRECACHE = [
+  "./",
+  "./index.html",
+  "./style.css",
+  "./bridge.js",
+  "./lessons.js",
+  "./app.js",
+  "./manifest.webmanifest",
+  "../assets/icons/icon-192.png",
+  "../data/core/a1-01.js",
+  "../data/core/readings.js",
+  "../data/core/library-a1.js",
+  "../data/core/library-a2.js",
+  "../data/core/library-b1.js",
+  "../data/core/library-b2.js",
+  "../data/core/writing.js",
+  "../data/core/phonetics.js",
+  "../localization/id/complete/curriculum-index.js",
+  "../localization/id/complete/readings-a1-b2.js",
+  "../localization/id/complete/library-a1.js",
+  "../localization/id/complete/library-a2.js",
+  "../localization/id/complete/library-b1.js",
+  "../localization/id/complete/library-b2.js",
+  "../localization/id/complete/writing.js",
+  "../localization/id/complete/phonetics.js",
+  "../localization/id/drafts/a1-u01-l1.js",
+  "../data/audio-index.js",
+  "../assets/js/recordings.js",
+  "../assets/icons/icon-512.png",
+  "../assets/icons/icon-maskable-512.png"
+];
+self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE)));});
+self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("siap-ausbildung-preview-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener("fetch",event=>{
+ const r=event.request, u=new URL(r.url);
+ if(r.method!=="GET"||u.origin!==self.location.origin||r.headers.has("range"))return;
+ if(r.mode==="navigate"&&u.pathname.startsWith(new URL("./",self.location.href).pathname)){
+  event.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match("./index.html"))));return;
+ }
+ const isAudio=/\/audio\/[0-9a-f]{2}\/[0-9a-f]{16}\.mp3$/.test(u.pathname);
+ const cacheName=isAudio?AUDIO:CACHE;
+ event.respondWith(caches.open(cacheName).then(async c=>{
+  const cached=await c.match(r);if(cached)return cached;
+  const response=await fetch(r);
+  if(isAudio&&response.ok&&response.status===200){try{await c.put(r,response.clone());}catch(_e){/* storage quota: playback still works */}}
+  return response;
+ }));
+});
