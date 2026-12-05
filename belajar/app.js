@@ -18,9 +18,21 @@ function validateState(raw){
  for(const [key,val] of Object.entries(raw.drafts||{}))if(validId(key)&&typeof val==="string"&&val.length<=12000)result.drafts[key]=val;
  return result;
 }
-let storageOK=true,state=initial();
-try{state=validateState(JSON.parse(localStorage.getItem(STORAGE)||"null"));}catch(_e){storageOK=false;}
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));storageOK=true;}catch(_e){storageOK=false;}const warning=document.getElementById("storageWarning");if(warning)warning.hidden=storageOK;}
+const disk={getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v)};
+const persistence=window.SiapUI.openStorage(disk,STORAGE,validateState,initial);
+let state=persistence.state,baseline=persistence.baseline,storageMode=persistence.mode,storageOK=storageMode==="ready";
+const storageMessages={recover:"Data lama tidak dapat dibaca atau penyimpanan tidak tersedia. Data lama tidak akan ditimpa otomatis.",conflict:"Progres berubah di tab lain. Perubahan tab ini belum disimpan. Ekspor cadangan sebelum memuat ulang.",quota:"Penyimpanan penuh atau gagal. Perubahan tab ini belum disimpan. Unduh cadangan sebelum menutup aplikasi."};
+function storageWarning(){
+ storageOK=storageMode==="ready";
+ const warning=document.getElementById("storageWarning");
+ if(warning){warning.hidden=storageOK;warning.textContent=storageMessages[storageMode]||"";}
+}
+function save(){
+ if(storageMode==="conflict"||storageMode==="recover"){storageWarning();return;}
+ const result=window.SiapUI.storeSnapshot(disk,STORAGE,baseline,state);
+ storageMode=result.mode;if(result.ok)baseline=result.baseline;storageWarning();
+}
+window.addEventListener("storage",e=>{if(e.key===STORAGE||e.key===null){if(e.newValue!==baseline){storageMode="conflict";storageWarning();}}});
 function applyTheme(){
  const theme=state.ui.theme;
  if(theme==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",theme);
@@ -28,7 +40,7 @@ function applyTheme(){
  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#101913":"#f5f6f1");
 }
 applyTheme();window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
-document.getElementById("storageWarning").hidden=storageOK;
+storageWarning();
 let page="home",currentId="",audioUrl="",audioSeq=0,quizSerial=0;
 const readings=source.readings.filter(r=>levels.includes(r.cefr)&&strings["read:"+r.id]);
 const writings=(window.WRITING||[]).filter(r=>levels.includes(r.cefr)&&strings["write:"+r.id]);
@@ -120,7 +132,7 @@ function sound(id){
 }
 function progress(){
  const entries=Object.entries(state.scores),completed=entries.filter(([,s])=>s.hit>=Math.ceil(s.total*.7)).length;
- root.innerHTML=title("Progres belajar","Data tersimpan di browser ini.")+(!storageOK?notice("Penyimpanan tidak tersedia. Ekspor cadangan agar data tidak hilang."):"")+`<div class="stats"><div class="stat"><strong>${entries.length}</strong>Latihan dikerjakan</div><div class="stat"><strong>${completed}</strong>Target 70% tercapai</div></div><section class="card"><h2>Cadangan progres</h2><p>Unduh data pribadi secara lokal. Jangan hapus data situs sebelum membuat cadangan. Tidak ada akun atau sinkronisasi.</p><button class="secondary" data-export="1">Unduh cadangan</button><p><label for="backup">Pulihkan dari berkas JSON</label></p><input type="file" id="backup" accept=".json,application/json"><p id="backupStatus" role="status"></p></section><section class="card"><h2>Tampilan</h2><p>Pilih tema. Preferensi tersimpan bersama progres pada perangkat.</p><div class="theme-options" role="group" aria-label="Tema tampilan">${[["system","Sistem"],["light","Terang"],["dark","Gelap"]].map(([id,label])=>`<button class="secondary" data-theme-choice="${id}" aria-pressed="${state.ui.theme===id}">${label}</button>`).join("")}</div></section><section class="card"><h2>Pemasangan dan akses offline</h2><p>Buka melalui Chrome Android, lalu pilih Instal aplikasi atau Tambahkan ke layar utama jika tersedia. Materi teks tersedia offline setelah cache aktif; rekaman audio perlu dimuat terlebih dahulu. Suara perangkat tidak dijamin tersedia offline.</p><p id="offlineStatus" role="status"></p><div class="row"><button class="secondary" data-check-update="1">Periksa pembaruan</button><button class="primary" data-apply-update="1" hidden>Pasang pembaruan</button></div><p class="muted small">Pemasangan pembaruan memuat ulang aplikasi. Selesaikan latihan yang sedang berlangsung di semua tab terlebih dahulu.</p></section><section class="card"><h2>Persiapan ujian A1–B2</h2><p>Paket latihan mini bukan simulasi sertifikasi resmi. Gunakan materi resmi Goethe untuk format ujian yang sesuai.</p><a href="https://www.goethe.de/en/spr/prf/ueb.html" rel="noopener noreferrer">Materi latihan Goethe-Institut</a></section><section class="card"><h2>Sumber dan lisensi</h2><p>Adaptasi dan materi tambahan Siap Ausbildung. Kursus asli Deutsch lernen karya Andrea Bonacci (kode MIT, konten CC BY-SA 4.0). Penggunaan rekaman dan materi mempertahankan atribusi.</p><a href="https://github.com/AndreaBonn/lerne-deutsch" rel="noopener noreferrer">Repository sumber</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">Lisensi materi</a></section>`;
+ root.innerHTML=title("Progres belajar","Data tersimpan di browser ini.")+(!storageOK?notice(storageMessages[storageMode]+" Cadangan JSON tersedia di bawah."):"")+`<div class="stats"><div class="stat"><strong>${entries.length}</strong>Latihan dikerjakan</div><div class="stat"><strong>${completed}</strong>Target 70% tercapai</div></div><section class="card"><h2>Cadangan progres</h2><p>Unduh data pribadi secara lokal. Cadangan dapat memuat jawaban dan catatan pribadi; simpan secara aman dan jangan unggah ke layanan publik. Gunakan satu tab belajar aktif. Tidak ada akun atau sinkronisasi.</p><button class="secondary" data-export="1">Unduh cadangan</button> <button class="secondary" data-reload-local="1">Muat ulang data tersimpan</button><p><label for="backup">Pulihkan dari berkas JSON</label></p><input type="file" id="backup" accept=".json,application/json"><p id="backupStatus" role="status"></p></section><section class="card"><h2>Tampilan</h2><p>Pilih tema. Preferensi tersimpan bersama progres pada perangkat.</p><div class="theme-options" role="group" aria-label="Tema tampilan">${[["system","Sistem"],["light","Terang"],["dark","Gelap"]].map(([id,label])=>`<button class="secondary" data-theme-choice="${id}" aria-pressed="${state.ui.theme===id}">${label}</button>`).join("")}</div></section><section class="card"><h2>Pemasangan dan akses offline</h2><p>Buka melalui Chrome Android, lalu pilih Instal aplikasi atau Tambahkan ke layar utama jika tersedia. Materi teks tersedia offline setelah cache aktif; rekaman audio perlu dimuat terlebih dahulu. Suara perangkat tidak dijamin tersedia offline.</p><p id="offlineStatus" role="status"></p><div class="row"><button class="secondary" data-check-update="1">Periksa pembaruan</button><button class="primary" data-apply-update="1" hidden>Pasang pembaruan</button></div><p class="muted small">Pemasangan pembaruan memuat ulang aplikasi. Selesaikan latihan yang sedang berlangsung di semua tab terlebih dahulu.</p></section><section class="card"><h2>Persiapan ujian A1–B2</h2><p>Paket latihan mini bukan simulasi sertifikasi resmi. Gunakan materi resmi Goethe untuk format ujian yang sesuai.</p><a href="https://www.goethe.de/en/spr/prf/ueb.html" rel="noopener noreferrer">Materi latihan Goethe-Institut</a></section><section class="card"><h2>Sumber dan lisensi</h2><p>Adaptasi dan materi tambahan Siap Ausbildung. Kursus asli Deutsch lernen karya Andrea Bonacci (kode MIT, konten CC BY-SA 4.0). Penggunaan rekaman dan materi mempertahankan atribusi.</p><a href="https://github.com/AndreaBonn/lerne-deutsch" rel="noopener noreferrer">Repository sumber</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">Lisensi materi</a></section>`;
 }
 function stopAudio(){document.body.classList.remove("audio-open");audioSeq++;player.pause();player.removeAttribute("src");player.load();player.hidden=true;if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl="";}if("speechSynthesis" in window)speechSynthesis.cancel();playerbox.hidden=true;}
 async function play(text,recordOnly=false){
@@ -154,10 +166,27 @@ root.addEventListener("click",e=>{
   const answer=Math.random()<.5?"a":"b";box.innerHTML=`<div class="row"><button data-audio="${esc(p[answer])}" data-record-only="1">Ulang audio</button>${["a","b"].map(k=>`<button data-sound-answer="${k}" data-correct="${answer}" data-pair="${i}" lang="de">${esc(p[k])}</button>`).join("")}</div><p role="status"></p>`;play(p[answer],true);return;
  }
  if(b.dataset.soundAnswer!==undefined){const box=document.getElementById("soundquiz-"+b.dataset.pair);box.querySelector("p").textContent=b.dataset.soundAnswer===b.dataset.correct?"Benar!":"Belum tepat. Dengarkan kedua bunyi lalu coba kembali.";box.querySelectorAll("[data-sound-answer]").forEach(x=>x.disabled=true);return;}
+ if(b.dataset.reloadLocal){if(storageOK||window.confirm("Muat ulang data tersimpan? Perubahan yang belum disimpan pada tab ini dapat hilang."))location.reload();return;}
  if(b.dataset.export){const u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="siap-ausbildung-cadangan.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 });
 root.addEventListener("input",e=>{if(e.target.id==="courseSearch"){study.filter(e.target.value);return;}const key=e.target.dataset.draft;if(validId(key)){state.drafts[key]=e.target.value.slice(0,12000);save();updateWordCount();}});
-root.addEventListener("change",async e=>{if(e.target.id!=="backup")return;const f=e.target.files?.[0],s=document.getElementById("backupStatus");if(!f)return;try{if(f.size>2*1024*1024)throw Error("large");const raw=JSON.parse(await f.text());if(!raw||typeof raw!=="object"||!raw.scores||!raw.drafts)throw Error("invalid");if(!window.confirm("Ganti progres pratinjau pada perangkat ini dengan isi cadangan?"))return;state=validateState(raw);applyTheme();save();render(false);}catch(_e){s.textContent="Berkas cadangan tidak valid."; }});
+root.addEventListener("change",async e=>{
+ if(e.target.id!=="backup")return;
+ const f=e.target.files?.[0],input=e.target,output=document.getElementById("backupStatus");if(!f)return;
+ try{
+  if(f.size>window.SiapUI.BACKUP_LIMIT)throw Error("large");
+  const raw=JSON.parse(await f.text());if(!window.SiapUI.validBackup(raw))throw Error("invalid");
+  const next=validateState(raw);
+  if(!input.isConnected||page!=="progress")return;
+  if(!window.confirm("Ganti progres tersimpan pada perangkat ini dengan isi cadangan? Ekspor progres saat ini dahulu bila diperlukan.")){input.value="";return;}
+  // An explicit confirmed restore is the only path that may replace unreadable or externally changed data.
+  let result;
+  try{const current=disk.getItem(STORAGE);result=window.SiapUI.storeSnapshot(disk,STORAGE,current,next);}catch(_e){result={ok:false,mode:"quota"};}
+  if(!result.ok){storageMode=result.mode;storageWarning();output.textContent="Pemulihan tidak tersimpan. Progres tab ini dipertahankan.";input.value="";return;}
+  state=next;baseline=result.baseline;storageMode="ready";storageWarning();applyTheme();render(false);
+  document.getElementById("backupStatus").textContent="Cadangan berhasil dipulihkan dan disimpan.";
+ }catch(_e){if(output?.isConnected){output.textContent="Berkas cadangan tidak valid atau terlalu besar (maksimal 2 MiB).";input.value="";}}
+});
 let registration=null,cacheError=false,checking=false,updateMessage="",updateRequested=false;
 function updateConnectionUI(){
  const connection=document.getElementById("connectionStatus");

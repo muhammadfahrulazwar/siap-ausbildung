@@ -1,22 +1,30 @@
-# Siap Ausbildung — pratinjau Indonesia
-Aplikasi web mobile-first tanpa server. Ini adalah **pratinjau**, bukan lokalisasi seluruh Deutsch lernen dan bukan kursus lengkap atau sertifikasi B2.
-
-- 16 materi pengantar (4 per level A1–B2), 64 soal pilihan ganda, contoh Jerman/Indonesia, latihan menyimak, berbicara, menulis.
-- 16 bacaan pendek dan 4 bacaan panjang dari kursus asli dengan glosarium Indonesia. Pertanyaan dan jawaban Jerman asli dipertahankan.
-- 5 tugas menulis A1–B2 dari kursus asli, 4 set fonetik, serta pelajaran A1 asli pertama.
-- Rekaman asli ketika tersedia; TTS Jerman dari perangkat untuk kalimat tambahan. Tidak ada penilaian suara otomatis.
-- PWA dengan cache materi teks. Audio asli dicache setelah dimuat penuh; ketersediaan offline bergantung pada perangkat dan kuota penyimpanan.
-- Progres lokal, cadangan JSON, tanpa akun. Progres terpisah dari aplikasi asli.
-- Materi resmi ujian hanya ditautkan, tidak disalin. Pratinjau tidak menggantikan kursus atau evaluasi B2.
-
-## Jalankan
-Aktifkan GitHub Pages dari branch yang berisi folder ini, root (/). Buka `/siap-ausbildung/belajar/`. Atau dari root repo jalankan `node scripts/serve.mjs 8080`, buka `http://localhost:8080/belajar/`. Setelah halaman terbuka melalui HTTPS, pasang dari menu Chrome Android.
-
-## Pengujian
-`node scripts/test-id-preview.mjs` memeriksa struktur materi, jawaban, glosarium terhadap data asli, cakupan cache shell, dan manifest. Pengujian browser nyata masih diperlukan. Aplikasi upstream pada root tidak diubah.
-
-## Atribusi
-“Deutsch lernen” oleh Andrea Bonacci, https://github.com/AndreaBonn/lerne-deutsch. Kode asli MIT. Materi asli dan adaptasi lokal CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Lisensi pihak ketiga tetap berlaku; lihat LICENSE dan LICENSE-CONTENT. Materi pengantar tambahan oleh Siap Ausbildung dirilis dengan CC BY-SA 4.0; kode antarmuka pratinjau MIT.
-
-## Pekerjaan belum selesai
-Lokalisasi penuh antarmuka 962+ kunci dan semua pelajaran asli A1–B2, ulasan pengajar, integrasi native dengan mesin asli, dan simulasi ujian B2 empat modul. Jangan menyebut rilis ini sebagai terjemahan 100%.
+# Siap Ausbildung — Panduan pengguna (kandidat rilis V1.0)
+ 
+Siap Ausbildung adalah adaptasi pembelajaran bahasa Jerman untuk penutur Indonesia. Kurikulum A1–B2 berisi 28 unit, 106 pelajaran utama, 28 evaluasi unit dan 1.358 latihan. Pusat persiapan Ausbildung memiliki 18 modul; pusat ujian memiliki lima paket mini empat keterampilan. Aplikasi statis, tanpa akun, tanpa layanan penilaian AI dan tanpa sinkronisasi cloud.
+ 
+## Memulai belajar
+ 
+1. Buka `/belajar/` melalui server web (untuk pemasangan PWA, gunakan HTTPS atau localhost). Pilih A1, A2, B1 atau B2. Tes penempatan 24 soal hanya memberi rekomendasi awal.
+2. Pilih **Lanjut belajar** atau **Buka unit**. Baca tujuan, teori, contoh, kosakata dan dialog. Gunakan tombol **Langsung ke latihan** bila ingin langsung berlatih.
+3. Jawab soal objektif dan periksa pembahasan. Target 70% adalah target belajar internal, bukan bukti sertifikasi. Jawaban terjemahan yang sama maknanya tetapi berbeda dari bentuk rujukan mungkin tidak dikenali. Latihan berbicara dilakukan mandiri.
+4. Simpan kosakata dari menu **Kurikulum & kosakata**. **Ulangi** membuka kartu yang sudah jatuh tempo. Catatan kesalahan dapat diulang setelah sepuluh menit; dua jawaban benar terpisah satu hari menandai penguasaan ulang.
+5. **Bacaan**, **Menulis**, dan **Bunyi** menyediakan latihan tambahan. Periksa apakah suara Jerman tersedia; rekaman asli dan suara sintetis dibedakan di pemutar.
+ 
+## Persiapan Ausbildung dan ujian
+ 
+Pada halaman Belajar, buka **Latihan Ausbildung** untuk empat jalur: dokumen, wawancara, komunikasi kerja, serta sekolah/administrasi. Gunakan contoh fiktif, bukan data pribadi. Setiap modul mempunyai empat pertanyaan dan empat aspek evaluasi mandiri; targetnya minimal tiga jawaban benar dan seluruh aspek ditandai.
+ 
+Buka **Simulasi ujian A1–B2**, pilih paket dan keterampilan. Lesen/Hören memakai batas waktu; hasil terakhir disimpan setelah dikirim dan transkrip muncul setelah sesi. Keluar atau memuat ulang sebelum selesai membatalkan percobaan. Schreiben/Sprechen memakai timer panduan, draf, contoh dan rubrik mandiri. Ini bukan replika ujian resmi Goethe/telc, tes CEFR lengkap atau jaminan kelulusan. Untuk format resmi, gunakan materi penyelenggara yang relevan.
+ 
+## Progres, privasi, pemulihan, dan offline
+ 
+- Progres, draf, tema dan riwayat disimpan dalam penyimpanan browser ini. Tidak ada akun. Jangan masukkan nomor identitas, berkas asli, atau data sensitif pada latihan.
+- Gunakan hanya satu tab aktif. Jika peringatan perubahan dari tab lain muncul, ekspor cadangan tab tersebut sebelum memuat ulang. Tidak ada penggabungan progres otomatis.
+- Di **Progres**, pilih **Unduh cadangan** secara berkala. JSON memuat catatan pribadi tanpa enkripsi aplikasi; simpan di tempat privat. Pilih file JSON maksimal 2 MiB untuk memulihkan dan konfirmasi penggantian progres. Data yang rusak tidak ditimpa otomatis.
+- Tema Sistem, Terang dan Gelap tersedia di Progres.
+- Di Chrome Android, gunakan menu instal aplikasi/tambahkan ke layar utama jika tersedia. Setelah status cache teks aktif, coba buka aplikasi tanpa koneksi. Audio asli memerlukan pengunduhan sebelumnya; suara sistem bergantung pada perangkat. Jangan menyamakan indikator online dengan cache siap.
+- Untuk pembaruan, selesaikan sesi di semua tab, ekspor cadangan, lalu pilih **Periksa pembaruan** dan **Pasang pembaruan** jika tersedia. Aplikasi memuat ulang.
+ 
+## Lisensi dan batas penggunaan
+ 
+Adaptasi dari Deutsch lernen karya Andrea Bonacci. Kode MIT; materi adaptasi CC BY-SA 4.0, dengan atribusi sumber. [Repository sumber](https://github.com/AndreaBonn/lerne-deutsch). Materi administrasi dan kontrak adalah latihan bahasa, bukan nasihat hukum atau persyaratan visa aktual. Status kandidat rilis masih menunggu pemeriksaan pada [checklist rilis](../docs/SIAP_RELEASE_CHECKLIST.md).

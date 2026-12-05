@@ -19,3 +19,21 @@ test("dashboard counts validated objective scores, separates assessments and rec
  scores["localized:"+l2.id]={hit:1,total:2};assert.equal(U.dashboard(units,lessons,scores,"A1",{}).done,1);
  scores["localized:"+l2.id]={hit:1,total:1};d=U.dashboard(units,lessons,scores,"A1",{});assert.equal(d.done,2);assert.equal(d.next.completed,true);
 });
+
+test("backup shape rejects arrays, primitives and oversized dictionaries",()=>{
+ const good=vm.runInContext("({scores:{},drafts:{},study:{},ui:{}})",ctx);assert(U.validBackup(good));
+ for(const raw of ["null","[]","({scores:[],drafts:{}})","({scores:{},drafts:'x'})","({scores:{},drafts:{},ui:[]})","({scores:Object.fromEntries(Array.from({length:1001},(_,i)=>['x'+i,{}])),drafts:{}})"])assert.equal(U.validBackup(vm.runInContext(raw,ctx)),false);
+});
+test("storage snapshots preserve corrupt or externally changed data and report quota failures",()=>{
+ ctx.TextEncoder=TextEncoder;
+ const initial=()=>({scores:{},drafts:{}}),decode=x=>x,key="progress";let value=null,fail=false;
+ const disk={getItem:()=>value,setItem:(_k,v)=>{if(fail)throw Error("quota");value=v;}};
+ let opened=U.openStorage(disk,key,decode,initial);assert.equal(opened.mode,"ready");
+ const r=U.storeSnapshot(disk,key,opened.baseline,{scores:{},drafts:{note:"new"}});assert(r.ok);
+ const previous=value;value='{"scores":{},"drafts":{"note":"other tab"}}';
+ assert.equal(U.storeSnapshot(disk,key,previous,initial()).mode,"conflict");assert(value.includes("other tab"));
+ value="{broken";opened=U.openStorage(disk,key,decode,initial);assert.equal(opened.mode,"recover");assert.equal(value,"{broken");
+ fail=true;assert.equal(U.storeSnapshot(disk,key,opened.baseline,initial()).mode,"quota");assert.equal(value,"{broken");
+ fail=false;assert.equal(U.storeSnapshot(disk,key,value,{drafts:{note:"x".repeat(U.BACKUP_LIMIT)},scores:{}}).mode,"quota");
+ assert.equal(value,"{broken");
+});

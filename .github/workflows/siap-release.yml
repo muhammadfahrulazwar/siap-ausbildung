@@ -1,0 +1,40 @@
+name: Siap Ausbildung release checks
+on:
+  push:
+    branches: [localization/id-v1]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  siap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Indonesian source lint
+        run: npx eslint belajar localization/id tests/unit/siap-*.test.mjs tests/dom/siap-*.spec.js
+      - name: Indonesian unit regressions
+        run: node --test tests/unit/siap-*.test.mjs
+      - name: Indonesian browser regressions
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: reports/siap-dom.json
+        run: |
+          mkdir -p reports
+          npx playwright test tests/dom/siap-*.spec.js --reporter=list,json
+      - name: Evidence for debugging and release review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: siap-release-evidence
+          path: |
+            reports/siap-dom.json
+            test-results/
+          if-no-files-found: warn

@@ -15,5 +15,27 @@ function dashboard(units,lessons,scores,level,resume){
  const last=main.find(l=>l.id===resume?.[level]),next=last&&!result(last.id)?.passed?last:main.find(l=>!result(l.id)?.passed)||last||main[0];
  return {summaries,done,total:main.length,tests,testTotal:list.filter(u=>u.test).length,next:next?{id:next.id,title:lessons.get(next.id)?.overlay.title||next.id,completed:!!result(next.id)?.passed}:null};
 }
-global.SiapUI={restoreUI,dashboard};
+const BACKUP_LIMIT=2*1024*1024;
+const plain=x=>!!x&&typeof x==="object"&&!Array.isArray(x)&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null);
+function validBackup(raw){
+ if(!plain(raw)||!plain(raw.scores)||!plain(raw.drafts))return false;
+ if(Object.keys(raw.scores).length>1000||Object.keys(raw.drafts).length>500)return false;
+ for(const k of ["study","practice","ui"])if(Object.hasOwn(raw,k)&&!plain(raw[k]))return false;
+ return true;
+}
+function openStorage(storage,key,decode,initial){
+ let state=initial(),baseline=null,mode="ready";
+ try{baseline=storage.getItem(key);if(baseline!==null){const raw=JSON.parse(baseline);if(!validBackup(raw))throw Error("invalid");state=decode(raw);}}
+ catch(_e){mode="recover";}
+ return {state,mode,baseline};
+}
+function storeSnapshot(storage,key,baseline,state){
+ try{
+  if(storage.getItem(key)!==baseline)return {ok:false,mode:"conflict"};
+  const value=JSON.stringify(state);
+  if(new TextEncoder().encode(value).length>BACKUP_LIMIT)return {ok:false,mode:"quota"};
+  storage.setItem(key,value);return {ok:true,baseline:value,mode:"ready"};
+ }catch(_e){return {ok:false,mode:"quota"};}
+}
+global.SiapUI={restoreUI,dashboard,validBackup,openStorage,storeSnapshot,BACKUP_LIMIT};
 })(window);

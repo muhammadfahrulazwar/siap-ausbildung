@@ -2,6 +2,9 @@
 
 # Deutsch lernen
 
+> **Siap Ausbildung (Indonesia):** [Belajar A1–B2](./belajar/) · [Panduan pengguna](./belajar/README.md) · [Checklist kandidat rilis](./docs/SIAP_RELEASE_CHECKLIST.md). Cabang pengembangan, belum rilis final.
+
+
 A German course from A1 to C2 that runs entirely in the browser, with explanations in Italian, English, Spanish, French or Polish.
 
 Live course: <https://andreabonn.github.io/lerne-deutsch/>. Open it and start a lesson; there is nothing to sign up for.
