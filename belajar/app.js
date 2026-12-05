@@ -5,7 +5,6 @@ const strings=source.strings, lessons=window.SIAP_LESSONS||[], levels=["A1","A2"
 const root=document.getElementById("main"), player=document.getElementById("audioPlayer"), playerbox=document.getElementById("playerbox"), status=document.getElementById("audioStatus");
 const STORAGE="siap-ausbildung.preview.v1";
 const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x]);
-const plain=v=>String(v??"").replace(/<[^>]*>/g,"");
 const validId=s=>typeof s==="string"&&/^[a-z0-9:-]{1,100}$/.test(s);
 const initial=()=>({scores:{},drafts:{},level:"A1",study:SiapStudy.empty(),practice:window.SiapPractice.empty()});
 function validateState(raw){
@@ -32,7 +31,7 @@ const listen=(t,recordOnly=false,label="Dengar")=>`<button type="button" class="
 const scoreText=id=>state.scores[id]?`${state.scores[id].hit}/${state.scores[id].total} benar`:"Belum dilatih";
 const tabs=()=>`<div class="levels" role="group" aria-label="Pilih level">${levels.map(l=>`<button class="level" data-level="${l}" aria-pressed="${l===state.level}">${l}</button>`).join("")}</div>`;
 const study=SiapStudy.create({root,esc,listen,back,title,notice,tabs,save,go:setPage,rerender:()=>render(false),getState:()=>state});
-const localized=window.SiapLocalized.create({root,esc,listen,back,title,notice,save,go:setPage,getState:()=>state,record:(id,i,q,ok)=>study.record(id,i,q,ok)});
+const localized=window.SiapLocalized.create({root,esc,listen,back,title,save,go:setPage,getState:()=>state,record:(id,i,q,ok)=>study.record(id,i,q,ok)});
 const practice=window.SiapPractice.create({root,esc,listen,back,title,notice,save,go:setPage,rerender:()=>render(false),mountQuiz,getState:()=>state});
 function setPage(next,id="",focus=true){practice.stopTimer();page=next;currentId=id;stopAudio();render(focus);}
 function render(focus=true){

@@ -31,3 +31,7 @@ Status: preview; not a fully localized B2 course.
 - Source exercise types supported: mcq, multi, fill, trans-to-German, order, conj, gender, match, cloze, dialogue, listen, speak. Future untranslated target-language answer keys are rejected rather than silently graded incorrectly.
 - Verified in isolated JavaScript: 46 exercises, 74 gradeable parts, answer index validity, correct/blank cases, source coverage, JS syntax and precache references. Unit and mobile browser tests added; actual CI for this commit not yet observed. V3 CI completed successfully.
 - Remaining: translate and integrate other units, linguistic review, full B2 exam practice and final device testing.
+
+## V4 CI hotfix (2026-12-05)
+- CI run 47519649009 failed at Code correctness: ESLint reported two unused bindings (`plain` in `belajar/app.js` and `notice` in `belajar/localized.js`), zero warnings from ESLint. The remaining course, unit, mutation, coverage and browser gates were skipped for this run. Pages deployment run 47519648199 succeeded independently.
+- Removed both unused bindings and the redundant `notice` property from the localized controller call. No lint rule, test assertion, or CI gate was disabled or changed. JavaScript syntax compilation passed for both edited scripts. The next GitHub CI run must confirm lint and all subsequent gates; full V4 validation is not yet established.

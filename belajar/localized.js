@@ -37,7 +37,7 @@ function grade(part,value){
 }
 const answerText=p=>p.kind==="text"?p.answers.join(" / "):p.answers.map(i=>p.opts[i]).join(" · ");
 function create(ctx){
- const {root,esc,listen,back,title,notice,save,go,getState,record}=ctx;
+ const {root,esc,listen,back,title,save,go,getState,record}=ctx;
  let active=null,results=new Map(),spoken=new Set();
  const button=(page,id,label,primary=false)=>`<button class="${primary?"primary":"secondary"}" data-open="${page}" data-id="${esc(id)}">${esc(label)}</button>`;
  const score=id=>getState().scores["localized:"+id];
