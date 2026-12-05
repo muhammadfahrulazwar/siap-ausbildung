@@ -40,7 +40,7 @@ LINGUAI.addStrings("id", {
           "Ich warte den Bus.",
           "Ich warte für den Bus."
         ],
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ. Bentuk rujukan: Ich warte auf den Bus.."
+        "why": "warten auf mengambil Akkusativ untuk orang atau benda yang ditunggu: auf den Bus."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -49,44 +49,44 @@ LINGUAI.addStrings("id", {
           "Sie hat Angst von dem Test.",
           "Sie hat Angst auf den Test."
         ],
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ. Bentuk rujukan: Sie hat Angst vor dem Test.."
+        "why": "Angst haben vor memakai Dativ; der Test menjadi dem Test."
       },
       {
         "q": "Lengkapi: Ich warte ___ dich.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ. Bentuk rujukan: auf."
+        "why": "warten membutuhkan auf + Akkusativ; dich adalah pronomina objek informal du."
       },
       {
         "q": "Lengkapi: Er denkt oft ___ seine Familie.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ. Bentuk rujukan: an."
+        "why": "denken an menggunakan Akkusativ; seine Familie adalah objek feminin."
       },
       {
         "q": "Lengkapi: Wir kümmern uns ___ die Kinder.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ. Bentuk rujukan: um."
+        "why": "sich kümmern um membutuhkan pronomina refleksif uns untuk wir dan um + Akkusativ."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Dia tertarik pada musik.",
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ. Bentuk rujukan: interessiert · für."
+        "why": "sich interessieren für: sie tunggal → interessiert sich; für mengatur Akkusativ."
       },
       {
         "q": "Susun kata-kata.",
         "tr": "Saya sering memikirkanmu.",
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ. Bentuk rujukan: Ich denke oft an dich."
+        "why": "denke adalah Präsens untuk ich; an dich memakai Akkusativ."
       },
       {
         "q": "Terjemahkan: Saya menunggu Anna. (gunakan warten)",
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ. Bentuk rujukan: Ich warte auf Anna."
+        "why": "Anna adalah nama orang tanpa artikel; warten tetap memerlukan auf."
       },
       {
         "tr": "Saya menunggumu. Saya sering memikirkan liburan kita. Dia tertarik pada musik dan mengurus anak-anak.",
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ."
+        "why": "warten auf, denken an, sich interessieren für, sich kümmern um adalah empat pasangan tetap dengan Akkusativ."
       },
       {
         "tr": "Saya menunggumu dan memikirkan ujian.",
-        "why": "warten auf, denken an, sich interessieren für, sich kümmern um + Akkusativ. Angst haben vor, träumen von, teilnehmen an + Dativ."
+        "why": "Auf dich dan an die Prüfung memakai Akkusativ; denke untuk ich tetap berakhiran -e."
       }
     ],
     "grammar": {
@@ -218,7 +218,7 @@ LINGUAI.addStrings("id", {
           "Wonach denkst du?",
           "Wohin denkst du?"
         ],
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi. Bentuk rujukan: Woran denkst du?."
+        "why": "denken an bertanya tentang hal dengan wo + r + an = woran; denkst adalah bentuk du."
       },
       {
         "q": "Ganti dengan bentuk da-: Ich warte auf den Bus. Ich warte ___.",
@@ -227,7 +227,7 @@ LINGUAI.addStrings("id", {
           "daran",
           "davon"
         ],
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi. Bentuk rujukan: darauf."
+        "why": "Bus adalah benda; auf den Bus dapat diganti darauf, bukan auf ihn jika yang dimaksud bentuk da-."
       },
       {
         "q": "Tanyakan: Siapa yang kamu tunggu?",
@@ -236,22 +236,22 @@ LINGUAI.addStrings("id", {
           "Worauf wartest du?",
           "Wen wartest du?"
         ],
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi. Bentuk rujukan: Auf wen wartest du?."
+        "why": "Untuk orang gunakan auf wen (Akkusativ), bukan worauf yang merujuk hal."
       },
       {
         "q": "Lengkapi pertanyaan: ___ freust du dich? – Auf das Wochenende.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi. Bentuk rujukan: Worauf."
+        "why": "sich freuen auf untuk sesuatu yang dinantikan; wo + r + auf = worauf."
       },
       {
         "q": "Lengkapi: Er denkt oft an den Urlaub. Er denkt oft ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi. Bentuk rujukan: daran."
+        "why": "an den Urlaub merujuk hal; da + r + an = daran."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Apa yang membuatmu kesal? Saya kesal karena kebisingan.",
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi. Bentuk rujukan: Worüber · über."
+        "why": "Worüber menanyakan hal yang membuat kesal; sich ärgern über + Akkusativ: über den Lärm."
       },
       {
         "q": "Pasangkan kalimat dengan artinya.",
@@ -264,15 +264,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Saya sering memikirkan hal itu. (gunakan denken)",
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi. Bentuk rujukan: Ich denke oft daran."
+        "why": "denken an + benda dapat diganti daran; r diperlukan karena an diawali vokal."
       },
       {
-        "tr": "Apa yang kamu nantikan? Saya menantikan akhir pekan. Dan apa yang membuatmu kesal? Kebisingan. Saya sering kesal karenanya.",
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi."
+        "tr": "Apa yang kamu nantikan? Saya menantikan akhir pekan. Dan apa yang tadi membuatmu kesal? Kebisingan. Saya sering kesal karenanya.",
+        "why": "sich freuen auf menyatakan antisipasi; sich ärgern über menyatakan penyebab rasa kesal. Darüber merujuk kebisingan."
       },
       {
         "tr": "Saya menantikan akhir pekan dan sudah memikirkannya.",
-        "why": "Untuk benda atau situasi gunakan da(r)+preposisi; untuk menanyakan benda gunakan wo(r)+preposisi. Untuk orang gunakan preposisi + pronomina atau wen/wem. sich freuen auf menantikan, sich freuen über gembira atas hal yang terjadi."
+        "why": "auf das Wochenende adalah hal yang dinantikan; daran menggantikan an das Wochenende dalam denken an."
       }
     ],
     "grammar": {
@@ -400,7 +400,7 @@ LINGUAI.addStrings("id", {
           "den",
           "dem"
         ],
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen. Bentuk rujukan: den."
+        "why": "Film maskulin; dalam klausa relatif ia objek gesehen haben, jadi den (Akkusativ)."
       },
       {
         "q": "Pilih pronomina relatif: Das ist der Kollege, mit ___ ich arbeite.",
@@ -409,44 +409,44 @@ LINGUAI.addStrings("id", {
           "den",
           "der"
         ],
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen. Bentuk rujukan: dem."
+        "why": "mit mengambil Dativ; Kollege maskulin → mit dem. Arbeite berada di akhir klausa relatif."
       },
       {
         "q": "Lengkapi: Das ist das Buch, ___ ich gelesen habe.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen. Bentuk rujukan: das."
+        "why": "Buch netral dan merupakan objek lesen; pronomina relatif Akkusativ netral adalah das."
       },
       {
         "q": "Lengkapi: Die Frau, ___ ich gestern getroffen habe, heißt Eva.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen. Bentuk rujukan: die."
+        "why": "Frau feminin dan objek getroffen; pronomina relatif Akkusativ feminin adalah die."
       },
       {
         "q": "Lengkapi: Die Kinder, ___ ich das Buch gebe, sind sieben Jahre alt.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen. Bentuk rujukan: denen."
+        "why": "Kinder jamak dan penerima geben (Dativ); pronomina relatif Dativ jamak adalah denen."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Ini kunci yang saya hilangkan.",
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen. Bentuk rujukan: den · verloren."
+        "why": "Schlüssel maskulin, objek verlieren → den; verloren adalah Partizip II verlieren."
       },
       {
         "q": "Susun kata-kata.",
         "tr": "Ini tas yang saya beli kemarin.",
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen. Bentuk rujukan: Das ist die Tasche, die ich gestern gekauft habe."
+        "why": "Tasche feminin dan objek kaufen → die; habe berada di akhir klausa relatif."
       },
       {
         "q": "Terjemahkan: Film yang kami tonton berdurasi panjang.",
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen. Bentuk rujukan: Der Film, den wir gesehen haben, war lang."
+        "why": "Film maskulin, objek sehen → den; gesehen haben berada di akhir klausa relatif, war lang menjadi predikat utama."
       },
       {
         "tr": "Ini buku yang saya baca. Novel ini menarik. Rekan kerja yang saya beri rekomendasi novel itu juga menganggapnya menarik.",
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen."
+        "why": "Buch memakai das sebagai objek; Kollegin memakai der karena empfehlen mengambil penerima Dativ; ihn merujuk Roman maskulin."
       },
       {
         "tr": "Kunci yang saya hilangkan ternyata ada di tas saya.",
-        "why": "Gender dan jumlah pronomina relatif mengikuti nomina rujukan, kasus mengikuti fungsinya dalam klausa relatif. Verba finit di akhir, klausa dipisahkan koma. Dativ jamak: denen."
+        "why": "Schlüssel maskulin, objek verlieren → den; in meiner Tasche menunjukkan lokasi dengan Dativ."
       }
     ],
     "grammar": {
@@ -566,7 +566,7 @@ LINGUAI.addStrings("id", {
           "Ich habe niemanden gemacht.",
           "Ich habe etwas nicht gemacht."
         ],
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif. Bentuk rujukan: Ich habe nichts gemacht.."
+        "why": "nichts sudah bermakna tidak ada sesuatu; jangan menambah nicht. Gemacht adalah Partizip II machen."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -575,7 +575,7 @@ LINGUAI.addStrings("id", {
           "Jeder wissen das.",
           "Jeder wisst das."
         ],
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif. Bentuk rujukan: Jeder weiß das.."
+        "why": "jeder tunggal, sehingga memakai weiß, bukan wissen."
       },
       {
         "q": "Kalimat mana saja yang benar?",
@@ -586,40 +586,40 @@ LINGUAI.addStrings("id", {
           "Jeder sind da.",
           "Alle ist da."
         ],
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif. Bentuk rujukan: Ich kenne niemanden hier.; Hat jemand Fragen?; Alle sind da.."
+        "why": "niemanden dapat menjadi objek Akkusativ; jemand menjadi subjek tunggal; alle membutuhkan verba jamak sind."
       },
       {
         "q": "Lengkapi: Ich habe ___ gesehen. (saya tidak melihat siapa pun)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif. Bentuk rujukan: niemanden."
+        "why": "sehen mengambil Akkusativ, sehingga niemanden; bentuk niemand tanpa akhiran juga lazim."
       },
       {
         "q": "Lengkapi: Ich habe ___ geholfen. (seseorang)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif. Bentuk rujukan: jemandem."
+        "why": "helfen mengambil Dativ, sehingga jemandem; seseorang yang dibantu bukan objek Akkusativ."
       },
       {
         "q": "Lengkapi: ___ weiß das. (semua orang)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif. Bentuk rujukan: Jeder."
+        "why": "Jeder berarti setiap orang dan memakai verba tunggal weiß."
       },
       {
         "q": "Lengkapi: Ich habe gestern ___ gegessen. (tidak makan apa pun)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif. Bentuk rujukan: nichts."
+        "why": "nichts menegasikan objek makanan tanpa menambah nicht; gegessen ialah Partizip II essen."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya tidak melihat siapa pun dan tidak mendengar apa pun.",
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif. Bentuk rujukan: niemanden · nichts."
+        "why": "niemanden merujuk orang yang tidak dilihat, nichts merujuk sesuatu yang tidak didengar."
       },
       {
         "tr": "Ada yang melihat kacamata saya? Tidak, tak seorang pun melihatnya. Semua orang mencarinya, tetapi kami tidak menemukan apa pun.",
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif."
+        "why": "jemand menanyakan apakah ada seseorang; niemand menegasikan orang, jeder menyatakan setiap orang, nichts menegasikan benda/hasil."
       },
       {
         "tr": "Saya tidak melihat siapa pun dan tidak mendengar apa pun.",
-        "why": "jemand/niemand dapat memiliki akhiran kasus -en (Akkusativ), -em (Dativ), atau tanpa akhiran dalam pemakaian umum. jeder tunggal, alle jamak; nichts dan niemand sudah bermakna negatif."
+        "why": "niemanden adalah objek orang dalam Akkusativ; nichts adalah objek hal. Tidak perlu nicht tambahan."
       }
     ],
     "grammar": {
@@ -716,32 +716,32 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Ich warte ___ dich.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal. Bentuk rujukan: auf."
+        "why": "warten auf adalah pasangan tetap; dich menandai Akkusativ untuk du."
       },
       {
         "q": "Lengkapi: Sie hat Angst ___ dem Test.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal. Bentuk rujukan: vor."
+        "why": "Angst haben vor memakai Dativ: vor dem Test."
       },
       {
         "q": "Lengkapi pertanyaan: ___ denkst du? – An den Urlaub.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal. Bentuk rujukan: Woran."
+        "why": "denken an merujuk hal; wo + r + an membentuk Woran."
       },
       {
         "q": "Lengkapi: Das ist der Mann, ___ ich gestern gesehen habe.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal. Bentuk rujukan: den."
+        "why": "Mann maskulin dan objek gesehen; pronomina relatif Akkusativnya den."
       },
       {
         "q": "Lengkapi: Das Buch, ___ ich gelesen habe, ist spannend.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal. Bentuk rujukan: das."
+        "why": "Buch netral, objek gelesen, sehingga pronomina relatif das."
       },
       {
         "q": "Lengkapi: Ich habe ___ gesehen. (saya tidak melihat siapa pun)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal. Bentuk rujukan: niemanden."
+        "why": "niemanden dalam Akkusativ menyatakan tidak melihat siapa pun."
       },
       {
         "q": "Kamu sudah menerima hadiah dan merasa senang karenanya. Kalimat mana yang benar?",
@@ -750,7 +750,7 @@ LINGUAI.addStrings("id", {
           "Ich freue mich für das Geschenk.",
           "Ich freue mich mit das Geschenk."
         ],
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal. Bentuk rujukan: Ich freue mich über das Geschenk.."
+        "why": "sich freuen über untuk kegembiraan atas sesuatu yang diterima; auf untuk menantikan sesuatu."
       },
       {
         "q": "Pilih pronomina relatif: Die Frau, mit ___ ich spreche, ist meine Chefin.",
@@ -759,15 +759,15 @@ LINGUAI.addStrings("id", {
           "die",
           "dem"
         ],
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal. Bentuk rujukan: der."
+        "why": "mit mengatur Dativ; Frau feminin → der dalam klausa relatif."
       },
       {
         "tr": "Saya menunggumu. Perempuan yang berdiri di sana takut pada ujian. Tak seorang pun membantunya.",
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal."
+        "why": "auf dich memakai Akkusativ, die sebagai subjek klausa relatif feminin, vor dem Test Dativ, dan ihr Dativ setelah helfen."
       },
       {
         "tr": "Saya sering memikirkan buku yang saya baca.",
-        "why": "Periksa pasangan preposisi dan kasus, bentuk da/wo untuk hal, pronomina relatif menurut fungsi, serta negasi tunggal."
+        "why": "denken an mengatur Akkusativ; Buch netral adalah objek lesen, maka klausa relatif memakai das."
       }
     ]
   }

@@ -48,32 +48,32 @@ LINGUAI.addStrings("id", {
           "Anna sagt, dass ich keine Zeit habe.",
           "Anna sagt, dass sie hat keine Zeit."
         ],
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua. Bentuk rujukan: Anna sagt, dass sie keine Zeit hat.."
+        "why": "Ich dari Anna menjadi sie dalam laporan; dass menempatkan hat di akhir klausa. Indikativ lazim dalam percakapan."
       },
       {
         "q": "Lengkapi: Tom hat gesagt, ___ er morgen kommt.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua. Bentuk rujukan: dass."
+        "why": "dass menyatakan isi ucapan; kommt menjadi verba akhir."
       },
       {
         "q": "Lengkapi: Sie fragt, ___ du mitkommst.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua. Bentuk rujukan: ob."
+        "why": "ob memperkenalkan pertanyaan ya/tidak; mitkommst ditulis menyatu di akhir klausa."
       },
       {
         "q": "Paul berkata: Ich bin müde. Lengkapi: Paul sagt, dass ___ müde ist.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua. Bentuk rujukan: er."
+        "why": "ich dari ucapan Paul menjadi er dalam laporan, dan ist berada di akhir setelah dass."
       },
       {
         "q": "Lengkapi: Sie hat mir alles ___.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua. Bentuk rujukan: erzählt."
+        "why": "erzählt adalah Partizip II erzählen (prefiks er- tidak mengambil ge-); hat membentuk Perfekt."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Berita itu menyebutkan bahwa harga-harga naik.",
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua. Bentuk rujukan: sagt · steigen."
+        "why": "Meldung tunggal → sagt; Preise jamak → steigen di akhir klausa dass."
       },
       {
         "q": "Pasangkan kalimat dengan artinya.",
@@ -86,15 +86,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Anna berkata bahwa dia tidak punya waktu. (pertahankan Präsens dalam bagian yang dilaporkan)",
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua. Bentuk rujukan: Anna hat gesagt, dass sie keine Zeit hat."
+        "why": "hat gesagt menyatakan ucapan lampau, tetapi keine Zeit hat mempertahankan keadaan yang dilaporkan."
       },
       {
         "tr": "Sudah dengar kabarnya? Anna bercerita kepada kami bahwa dia akan pindah rumah. Dia mengatakan apartemennya sangat besar dan bertanya apakah kami akan membantunya.",
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua."
+        "why": "dass melaporkan isi, ob melaporkan pertanyaan ya/tidak. Ihr helfen memakai Dativ karena helfen."
       },
       {
         "tr": "Rekan kerja saya mengatakan bahwa dia datang pagi-pagi besok.",
-        "why": "dass/ob + subjek dan verba finit di akhir. Sesuaikan pronomina dengan sudut pandang pelapor. Setelah sagen, meinen, glauben, laporan tanpa dass dapat mempertahankan verba di posisi kedua."
+        "why": "hat erzählt adalah Perfekt; er morgen früh kommt berada dalam klausa dass dengan verba akhir."
       }
     ],
     "grammar": {
@@ -210,7 +210,7 @@ LINGUAI.addStrings("id", {
           "schreibte",
           "geschrieben"
         ],
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir. Bentuk rujukan: schrieb."
+        "why": "schreiben adalah verba kuat: Präteritum untuk er ialah schrieb."
       },
       {
         "q": "Pilih verba bantu: Nachdem die Redaktion die Quelle geprüft ___, veröffentlichte sie den Artikel.",
@@ -219,7 +219,7 @@ LINGUAI.addStrings("id", {
           "wurde",
           "war"
         ],
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir. Bentuk rujukan: hatte."
+        "why": "geprüft hatte adalah Plusquamperfekt dengan haben; kejadian pemeriksaan mendahului penerbitan."
       },
       {
         "q": "Kalimat mana yang urutan katanya tepat?",
@@ -228,27 +228,27 @@ LINGUAI.addStrings("id", {
           "Nachdem er hatte den Artikel gelesen, rief er die Redaktion an.",
           "Nachdem er den Artikel gelesen hatte, er rief die Redaktion an."
         ],
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir. Bentuk rujukan: Nachdem er den Artikel gelesen hatte, rief er die Redaktion an.."
+        "why": "nachdem menempatkan hatte di akhir; rief langsung mengikuti koma dan an menutup verba terpisah anrufen."
       },
       {
         "q": "Lengkapi: Die Zeitung ___ jeden Morgen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir. Bentuk rujukan: erschien."
+        "why": "erscheinen memiliki Präteritum erschien untuk die Zeitung tunggal."
       },
       {
         "q": "Lengkapi: Bevor er den Artikel ___, recherchierte er lange.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir. Bentuk rujukan: schrieb."
+        "why": "schreiben → schrieb. Bevor menunjukkan kegiatan riset terjadi sebelum penulisan."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Setelah menteri berbicara, para tamu pulang.",
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir. Bentuk rujukan: gesprochen · hatte."
+        "why": "sprechen → gesprochen, memakai haben; gesprochen hatte berada di akhir klausa nachdem."
       },
       {
         "q": "Pasangkan kalimat dengan artinya.",
         "pairs": [
-          "Dia sedang membaca koran.",
+          "Dia membaca koran.",
           "Dia menulis laporan.",
           "Artikel itu terbit kemarin.",
           "Redaksi memeriksa sumbernya."
@@ -256,15 +256,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Jurnalis menulis artikel kemarin malam.",
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir. Bentuk rujukan: Der Journalist schrieb den Artikel gestern Abend."
+        "why": "schrieb adalah Präteritum schreiben; gestern Abend menandai waktu lampau."
       },
       {
         "tr": "Koran menerbitkan artikel pada hari Senin. Setelah redaksi memeriksa sumber, jurnalis menulis judul. Banyak pembaca membaca artikel pada pagi itu juga.",
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir."
+        "why": "veröffentlichte, schrieb dan lasen adalah Präteritum; geprüft hatte menandai pemeriksaan lebih dahulu."
       },
       {
         "tr": "Setelah jurnalis menulis laporan, dia pulang.",
-        "why": "Präteritum lazim dalam narasi tertulis. Plusquamperfekt = hatte/war + Partizip II untuk kejadian lebih dahulu. nachdem dan bevor mengawali klausa dengan verba finit di akhir."
+        "why": "geschrieben hatte adalah Plusquamperfekt; ging er nach Hause mengikuti klausa nachdem."
       }
     ],
     "grammar": {
@@ -401,7 +401,7 @@ LINGUAI.addStrings("id", {
           "Die Sendung ist zwar lang, aber ist sie interessant.",
           "Die Sendung ist zwar lang, aber sie interessant ist."
         ],
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya. Bentuk rujukan: Die Sendung ist zwar lang, aber sie ist interessant.."
+        "why": "zwar mengakui durasi panjang, aber menyampaikan pertentangan; sie ist tetap berurutan subjek-verba."
       },
       {
         "q": "Pasangan mana yang berarti baik ... maupun?",
@@ -410,7 +410,7 @@ LINGUAI.addStrings("id", {
           "zwar ... aber",
           "weder ... noch"
         ],
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya. Bentuk rujukan: sowohl ... als auch."
+        "why": "sowohl ... als auch menghubungkan dua unsur setara, bermakna baik ... maupun."
       },
       {
         "q": "Kalimat mana berarti saya mendengarkan radio maupun podcast?",
@@ -419,21 +419,21 @@ LINGUAI.addStrings("id", {
           "Ich höre zwar Radio als auch Podcasts.",
           "Ich höre sowohl Radio aber Podcasts."
         ],
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya. Bentuk rujukan: Ich höre sowohl Radio als auch Podcasts.."
+        "why": "Radio dan Podcasts adalah dua objek yang dihubungkan oleh sowohl ... als auch."
       },
       {
         "q": "Lengkapi: Das Programm ist ___ gut, aber ich habe wenig Zeit.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya. Bentuk rujukan: zwar."
+        "why": "zwar mengakui program bagus; aber memperkenalkan keterbatasan waktu."
       },
       {
         "q": "Lengkapi: Der Sender bringt sowohl Nachrichten ___ auch Musik.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya. Bentuk rujukan: als."
+        "why": "Pasangan tetap sowohl ... als auch membutuhkan als sebelum auch."
       },
       {
         "q": "Lengkapi dengan pasangan zwar ... aber: Die Sendung ist ___ kurz, ___ sie ist sehr interessant.",
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya. Bentuk rujukan: zwar · aber."
+        "why": "zwar mengakui singkatnya acara, aber menyampaikan bahwa acara tetap menarik."
       },
       {
         "q": "Pasangkan kalimat dengan artinya.",
@@ -447,15 +447,15 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Programnya memang panjang, tetapi menarik.",
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya. Bentuk rujukan: Das Programm ist zwar lang, aber es ist interessant."
+        "why": "ist zwar lang mengakui fakta; aber es ist interessant memakai posisi verba kedua pada klausa berikut."
       },
       {
         "tr": "Saya mendengarkan radio setiap pagi. Stasiun itu menyiarkan berita maupun musik. Acaranya memang panjang, tetapi benar-benar menarik.",
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya."
+        "why": "sowohl Nachrichten als auch Musik menggabungkan objek; zwar ... aber menyeimbangkan fakta durasi dan kualitas."
       },
       {
         "tr": "Saya mendengarkan radio maupun podcast, tetapi tidak setiap hari.",
-        "why": "zwar ... aber = memang ... tetapi; aber tidak mengubah pola verba kedua. sowohl ... als auch menggabungkan unsur setara. weder ... noch menegasikan keduanya."
+        "why": "sowohl ... als auch menggabungkan dua media; aber nicht jeden Tag membatasi frekuensi."
       }
     ],
     "grammar": {
@@ -571,7 +571,7 @@ LINGUAI.addStrings("id", {
           "Das ist ein gute Standpunkt.",
           "Das ist ein guten Standpunkt."
         ],
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah. Bentuk rujukan: Das ist ein guter Standpunkt.."
+        "why": "Standpunkt maskulin Nominativ; ein tidak menunjukkan -er, sehingga adjektiva guter membawa penanda itu."
       },
       {
         "q": "Lengkapi: mit der ___ Idee.",
@@ -580,27 +580,27 @@ LINGUAI.addStrings("id", {
           "gute",
           "guter"
         ],
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah. Bentuk rujukan: guten."
+        "why": "mit mengatur Dativ; setelah der untuk feminin, adjektiva lemah berakhiran -en: guten."
       },
       {
         "q": "Lengkapi: Ich lese einen ___ Beitrag.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah. Bentuk rujukan: interessanten."
+        "why": "Beitrag maskulin Akkusativ; einen sudah menandai kasus, sehingga interessanten berakhiran -en."
       },
       {
         "q": "Lengkapi: Sie hat ein ___ Argument.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah. Bentuk rujukan: starkes."
+        "why": "Argument netral Akkusativ; setelah ein, starkes membawa akhiran -es."
       },
       {
         "q": "Lengkapi kalimat: Mit dem ___ Beispiel ___ sie alle.",
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah. Bentuk rujukan: guten · überzeugt."
+        "why": "mit dem Beispiel adalah Dativ netral dengan artikel tentu; guten berakhiran -en. Sie tunggal → überzeugt."
       },
       {
         "q": "Pasangkan ungkapan dengan artinya.",
         "pairs": [
           "Saya berpendapat bahwa ...",
-          "Saya harus tidak setuju mengenai hal itu.",
+          "Saya harus menyanggah hal itu.",
           "Saya setuju denganmu.",
           "Itu argumen yang kuat."
         ]
@@ -608,19 +608,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Saya berpendapat bahwa ini merupakan keuntungan besar.",
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah. Bentuk rujukan: Ich bin der Meinung, dass das ein großer Vorteil ist."
+        "why": "Vorteil maskulin Nominativ setelah sein; ein großer Vorteil. Ist berada di akhir klausa dass."
       },
       {
         "q": "Terjemahkan dengan bentuk lampau: Saya membaca artikel panjang.",
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah. Bentuk rujukan: Ich habe einen langen Artikel gelesen."
+        "why": "Artikel maskulin Akkusativ; einen langen Artikel. Perfekt dari lesen adalah habe ... gelesen."
       },
       {
         "tr": "Saya berpendapat bahwa ini rencana yang bagus. Rencana itu memiliki kelebihan dan kekurangan, tetapi kelebihannya lebih besar. Memang membutuhkan uang, tetapi memberikan hasil yang bagus.",
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah."
+        "why": "ein guter Plan (maskulin Nominativ), ein gutes Ergebnis (netral Akkusativ); sowohl ... als auch dan zwar ... aber menghubungkan argumen."
       },
       {
         "tr": "Itu argumen yang kuat, tetapi pendapat saya berbeda.",
-        "why": "Akhiran adjektiva atributif mengikuti gender, jumlah, kasus, dan jenis artikel. Setelah der/die/das: -e atau -en. Setelah ein dan tanpa artikel, adjektiva membawa penanda yang belum ditunjukkan artikel. Adjektiva predikatif tidak berubah."
+        "why": "Argument netral Nominativ: ein starkes Argument. Anderer Meinung sein adalah ungkapan berbeda pendapat."
       }
     ],
     "grammar": {
@@ -721,37 +721,37 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan gehen dalam Plusquamperfekt untuk semua persona.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus."
+        "why": "gehen memakai sein dalam Perfekt; Plusquamperfekt memakai war, warst, war, waren, wart, waren + gegangen."
       },
       {
         "q": "Lengkapi: Anna hat gesagt, ___ sie keine Zeit hat.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: dass."
+        "why": "dass menyampaikan isi ucapan; hat di akhir klausa subordinat."
       },
       {
         "q": "Lengkapi: Nachdem sie die Nachricht gelesen ___, rief sie an.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: hatte."
+        "why": "lesen memakai haben; gelesen hatte menandai membaca sebelum menelepon."
       },
       {
         "q": "Lengkapi dengan Präteritum veröffentlichen: Bevor die Zeitung den Artikel ___, prüfte die Redaktion die Quelle.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: veröffentlichte."
+        "why": "veröffentlichen adalah verba lemah; Präteritum veröffentlichte untuk Zeitung tunggal, di akhir klausa bevor."
       },
       {
         "q": "Lengkapi: Die Sendung ist ___ kurz, aber sie ist sehr interessant.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: zwar."
+        "why": "zwar mengakui acara singkat sebelum aber memperkenalkan penilaian positif."
       },
       {
         "q": "Lengkapi: Er hört sowohl Radio ___ auch Podcasts.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: als."
+        "why": "sowohl ... als auch adalah pasangan tetap, sehingga bagian yang hilang als."
       },
       {
         "q": "Lengkapi dengan adjektiva kurz: Sie schreibt einen ___ Kommentar.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: kurzen."
+        "why": "Kommentar maskulin Akkusativ; einen kurzen Kommentar membutuhkan -en pada adjektiva."
       },
       {
         "q": "Tom berkata: Ich komme morgen. Kalimat mana yang melaporkan ucapannya tanpa dass?",
@@ -760,7 +760,7 @@ LINGUAI.addStrings("id", {
           "Tom hat gesagt, er morgen kommt.",
           "Tom hat gesagt, dass er kommt morgen."
         ],
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: Tom hat gesagt, er kommt morgen.."
+        "why": "Setelah gesagt tanpa dass, klausa er kommt morgen memakai posisi verba kedua."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -769,19 +769,19 @@ LINGUAI.addStrings("id", {
           "Das ist ein guter Argument.",
           "Das ist ein gute Argument."
         ],
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: Das ist ein gutes Argument.."
+        "why": "Argument netral Nominativ setelah sein; ein gutes Argument membawa -es pada adjektiva."
       },
       {
         "q": "Terjemahkan: Tom berkata bahwa dia memiliki argumen yang bagus. (pertahankan Präsens dalam bagian yang dilaporkan)",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus. Bentuk rujukan: Tom hat gesagt, dass er ein gutes Argument hat."
+        "why": "hat gesagt adalah Perfekt; ein gutes Argument adalah objek netral Akkusativ, hat berada di akhir klausa dass."
       },
       {
         "tr": "Anna bercerita kepada kami bahwa dia membaca koran setiap pagi. Setelah membaca judul berita, dia menelepon seorang teman. Artikelnya memang panjang, tetapi memiliki sudut pandang yang jelas.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus."
+        "why": "liest adalah Präsens untuk kebiasaan; gelesen hatte kejadian lebih dahulu; rief ... an Präteritum; zwar ... aber menyatakan pertentangan."
       },
       {
         "tr": "Dia berkata bahwa dia mendengarkan radio maupun podcast.",
-        "why": "Periksa sudut pandang, posisi verba, urutan kejadian, konjungsi berpasangan, dan akhiran adjektiva menurut artikel dan kasus."
+        "why": "dass melaporkan isi ucapan dengan hört di akhir; sowohl Radio als auch Podcasts menggabungkan dua objek."
       }
     ]
   }

@@ -44,7 +44,7 @@ LINGUAI.addStrings("id", {
           "Das Formular ist ausgefüllt.",
           "Das Formular hat ausgefüllt."
         ],
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil. Bentuk rujukan: Das Formular wird ausgefüllt.."
+        "why": "wird + ausgefüllt adalah pasif proses Präsens; objek aktif Formular menjadi subjek."
       },
       {
         "q": "Permohonan diperiksa kemarin. Kalimat mana yang tepat?",
@@ -53,7 +53,7 @@ LINGUAI.addStrings("id", {
           "Der Antrag wird gestern geprüft.",
           "Der Antrag werden gestern geprüft."
         ],
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil. Bentuk rujukan: Der Antrag wurde gestern geprüft.."
+        "why": "gestern menunjukkan lampau; wurde + geprüft membentuk pasif Präteritum."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -62,22 +62,22 @@ LINGUAI.addStrings("id", {
           "Der Ausweis wird von die Beamtin geprüft.",
           "Der Ausweis wird von der Beamtin prüfen."
         ],
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil. Bentuk rujukan: Der Ausweis wird von der Beamtin geprüft.."
+        "why": "von der Beamtin menyatakan pelaku dengan von + Dativ; wird ... geprüft adalah pasif proses."
       },
       {
         "q": "Lengkapi: Das Formular ___ ausgefüllt.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil. Bentuk rujukan: wird."
+        "why": "Formular tunggal membutuhkan wird, kemudian Partizip II ausgefüllt di akhir."
       },
       {
         "q": "Lengkapi: Der Pass ___ gestern ausgestellt.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil. Bentuk rujukan: wurde."
+        "why": "gestern memerlukan bentuk lampau yang ditargetkan; wurde adalah Präteritum werden untuk Der Pass."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Formulir diserahkan di loket (pasif, Präsens).",
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil. Bentuk rujukan: wird · abgegeben."
+        "why": "wird cocok dengan Formular tunggal; abgeben memiliki Partizip II abgegeben."
       },
       {
         "q": "Pasangkan kalimat dengan artinya.",
@@ -90,15 +90,15 @@ LINGUAI.addStrings("id", {
       },
       {
         "q": "Terjemahkan: Permohonan sedang diperiksa.",
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil. Bentuk rujukan: Der Antrag wird geprüft."
+        "why": "Antrag tunggal; wird + geprüft, bukan wird prüfen, menyatakan bahwa permohonan sedang diperiksa."
       },
       {
         "tr": "Selamat pagi, saya ingin mendaftarkan alamat. Formulir diserahkan di loket. Dokumen diperiksa dan surat keterangan langsung diterbitkan.",
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil."
+        "why": "sich anmelden berarti mendaftarkan diri/alamat; wird abgegeben, geprüft, ausgestellt menekankan langkah administrasi."
       },
       {
         "tr": "Selamat pagi, saya ingin mendaftarkan alamat. Formulirnya sudah diisi.",
-        "why": "Vorgangspassiv = werden yang dikonjugasikan + Partizip II. Präteritum: wurde/wurden. Pelaku bila diperlukan: von + Dativ. sein + Partizip II menggambarkan keadaan hasil."
+        "why": "wurde schon ausgefüllt menandai pengisian formulir yang telah dilakukan, berbeda dari ist ausgefüllt yang menggambarkan keadaan."
       }
     ],
     "grammar": {
@@ -225,22 +225,22 @@ LINGUAI.addStrings("id", {
           "Die Höhe den Miete steht im Vertrag.",
           "Die Höhe Miete steht im Vertrag."
         ],
-        "why": "Genitiv artikel: des (maskulin/netral), der (feminin/jamak). Nomina maskulin/netral umumnya -(e)s. Dalam bahasa formal gunakan wegen, während, innerhalb + Genitiv. Bentuk rujukan: Die Höhe der Miete steht im Vertrag.."
+        "why": "Miete feminin; artikel Genitiv der menyatakan hubungan besaran uang sewa."
       },
       {
         "q": "Lengkapi: Das ist der Vertrag ___ Vermieters.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Genitiv artikel: des (maskulin/netral), der (feminin/jamak). Nomina maskulin/netral umumnya -(e)s. Dalam bahasa formal gunakan wegen, während, innerhalb + Genitiv. Bentuk rujukan: des."
+        "why": "Vermieter maskulin; Genitiv memakai des dan akhiran -s pada Vermieters."
       },
       {
         "q": "Lengkapi: Die Höhe ___ Miete steht im Vertrag.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Genitiv artikel: des (maskulin/netral), der (feminin/jamak). Nomina maskulin/netral umumnya -(e)s. Dalam bahasa formal gunakan wegen, während, innerhalb + Genitiv. Bentuk rujukan: der."
+        "why": "Miete feminin memakai der dalam Genitiv; tidak mendapat akhiran tambahan."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Selama liburan saya banyak membaca.",
-        "why": "Genitiv artikel: des (maskulin/netral), der (feminin/jamak). Nomina maskulin/netral umumnya -(e)s. Dalam bahasa formal gunakan wegen, während, innerhalb + Genitiv. Bentuk rujukan: Während · gelesen."
+        "why": "während + des Urlaubs menggunakan Genitiv; lesen memiliki Partizip II gelesen."
       },
       {
         "q": "Pasangkan ungkapan dengan artinya.",
@@ -254,11 +254,11 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Karena pindah rumah saya membutuhkan rekening baru.",
-        "why": "Genitiv artikel: des (maskulin/netral), der (feminin/jamak). Nomina maskulin/netral umumnya -(e)s. Dalam bahasa formal gunakan wegen, während, innerhalb + Genitiv. Bentuk rujukan: Wegen des Umzugs brauche ich ein neues Konto."
+        "why": "Wegen des Umzugs mengisi posisi pertama, sehingga brauche langsung menyusul; Umzug mendapat -s dalam Genitiv."
       },
       {
         "q": "Terjemahkan: Ini rekening saudara laki-laki saya.",
-        "why": "Genitiv artikel: des (maskulin/netral), der (feminin/jamak). Nomina maskulin/netral umumnya -(e)s. Dalam bahasa formal gunakan wegen, während, innerhalb + Genitiv. Bentuk rujukan: Das ist das Konto meines Bruders."
+        "why": "Bruder maskulin; posesif mein menjadi meines dalam Genitiv dan Bruder mendapat -s."
       },
       {
         "q": "Kamu di bank, berbicara dengan petugas.",
@@ -289,11 +289,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Selamat pagi, saya ingin membuka rekening. Ini perjanjian sewanya. Karena pindah rumah saya membutuhkan rekening baru. Saya akan menerima kartu dalam waktu satu minggu.",
-        "why": "Genitiv artikel: des (maskulin/netral), der (feminin/jamak). Nomina maskulin/netral umumnya -(e)s. Dalam bahasa formal gunakan wegen, während, innerhalb + Genitiv."
+        "why": "wegen des Umzugs menyatakan alasan; innerhalb einer Woche menyatakan batas waktu. Ein Konto eröffnen berarti membuka rekening."
       },
       {
         "tr": "Uang sewa dibayar melalui transfer bank pada tanggal satu setiap bulan.",
-        "why": "Genitiv artikel: des (maskulin/netral), der (feminin/jamak). Nomina maskulin/netral umumnya -(e)s. Dalam bahasa formal gunakan wegen, während, innerhalb + Genitiv."
+        "why": "wird ... überwiesen adalah pasif; am Ersten des Monats berarti tanggal satu bulan tersebut, dengan Genitiv Monats."
       }
     ],
     "grammar": {
@@ -406,7 +406,7 @@ LINGUAI.addStrings("id", {
           "damit",
           "weil"
         ],
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan. Bentuk rujukan: um."
+        "why": "um ... zu menyatakan tujuan karena subjek yang menelepon dan mengeluh sama; mich mengikuti sich beschweren."
       },
       {
         "q": "Lengkapi untuk menyatakan tujuan: Ich schicke ein Foto, ___ der Vermieter den Schaden sieht. (Saya mengirim foto agar pemilik rumah melihat kerusakan.)",
@@ -415,22 +415,22 @@ LINGUAI.addStrings("id", {
           "um",
           "weil"
         ],
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan. Bentuk rujukan: damit."
+        "why": "damit diperlukan untuk tujuan dengan subjek berbeda: saya mengirim, pemilik melihat; sieht di akhir."
       },
       {
         "q": "Lengkapi: Ich schreibe eine E-Mail, ___ der Vermieter die Heizung repariert.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan. Bentuk rujukan: damit."
+        "why": "damit menghubungkan tujuan agar pemilik memperbaiki; repariert berada di akhir klausa."
       },
       {
         "q": "Lengkapi: Ich rufe an, um mich ___ beschweren.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan. Bentuk rujukan: zu."
+        "why": "um memerlukan zu sebelum infinitif beschweren; mich adalah pronomina refleksif ich."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya pergi ke kantor untuk mendaftarkan alamat (sich anmelden).",
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan. Bentuk rujukan: um · anzumelden."
+        "why": "um menunjukkan tujuan subjek sama; anmelden adalah verba terpisah sehingga zu disisipkan: anzumelden."
       },
       {
         "q": "Pasangkan ungkapan dengan fungsinya.",
@@ -444,19 +444,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata (awali dengan Ich).",
         "tr": "Saya mengirim foto agar dia melihat kerusakan.",
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan. Bentuk rujukan: Ich schicke ein Foto, damit er den Schaden sieht."
+        "why": "damit memperkenalkan tujuan; er den Schaden sieht menempatkan sieht di akhir."
       },
       {
         "q": "Terjemahkan: Saya menelepon untuk mengeluh. (gunakan anrufen dan um ... zu)",
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan. Bentuk rujukan: Ich rufe an, um mich zu beschweren."
+        "why": "anrufen terpisah: rufe ... an; um mich zu beschweren menerangkan tujuan."
       },
       {
         "tr": "Selamat pagi, saya menelepon untuk mengeluh. Pemanas rusak. Saya mengirim foto agar Anda dapat melihat kerusakannya. Bisakah Anda segera mengirim seseorang?",
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan."
+        "why": "um ... zu untuk tujuan menelepon; damit untuk tujuan dengan subjek Sie; Könnten Sie ...? memperhalus permintaan."
       },
       {
         "tr": "Saya ingin berbicara dengan atasan Anda untuk mengajukan keluhan.",
-        "why": "um ... zu + infinitif untuk tujuan dengan subjek sama; damit + klausa dengan verba akhir dapat memakai subjek sama atau berbeda. weil menyatakan sebab. Konjunktiv II membantu menyampaikan permintaan sopan."
+        "why": "würde gern sprechen adalah keinginan sopan; Ihrem Chef dalam Dativ setelah mit; um mich zu beschweren menunjukkan tujuan."
       }
     ],
     "grammar": {
@@ -568,7 +568,7 @@ LINGUAI.addStrings("id", {
           "Das Gehalt wird am Ende des Monats bezahlen.",
           "Das Gehalt wird am Ende der Monat bezahlt."
         ],
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal. Bentuk rujukan: Das Gehalt wird am Ende des Monats bezahlt.."
+        "why": "Gehalt tunggal memakai wird + bezahlt; am Ende des Monats menggunakan Genitiv Monats."
       },
       {
         "q": "Kemarin kontrak ditandatangani kedua belah pihak. Kalimat mana yang tepat?",
@@ -577,7 +577,7 @@ LINGUAI.addStrings("id", {
           "Der Vertrag wird gestern von beiden Seiten unterschrieben.",
           "Der Vertrag hat gestern von beiden Seiten unterschrieben."
         ],
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal. Bentuk rujukan: Der Vertrag wurde gestern von beiden Seiten unterschrieben.."
+        "why": "wurde ... unterschrieben adalah pasif lampau; von beiden Seiten menunjukkan kedua pihak sebagai pelaku."
       },
       {
         "q": "Lengkapi: Die Probezeit ___ dauert sechs Monate.",
@@ -586,17 +586,17 @@ LINGUAI.addStrings("id", {
           "dem Arbeitnehmer",
           "den Arbeitnehmers"
         ],
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal. Bentuk rujukan: des Arbeitnehmers."
+        "why": "Arbeitnehmer maskulin, Genitiv des Arbeitnehmers; Probezeit adalah subjek feminin tunggal."
       },
       {
         "q": "Lengkapi: Die Kündigungsfrist ___ Vertrags beträgt vier Wochen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal. Bentuk rujukan: des."
+        "why": "Vertrag maskulin: des Vertrags; Genitiv menandai jangka pemberitahuan kontrak itu."
       },
       {
         "q": "Lengkapi kalimat.",
         "tr": "Pekerja direkrut pada bulan Mei (pasif dalam Präteritum).",
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal. Bentuk rujukan: wurde · eingestellt."
+        "why": "wurde + eingestellt adalah pasif Präteritum dari einstellen, dengan Partizip II eingestellt."
       },
       {
         "q": "Pasangkan kata dengan artinya.",
@@ -610,19 +610,19 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Masa percobaan pekerja berlangsung enam bulan.",
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal. Bentuk rujukan: Die Probezeit des Arbeitnehmers dauert sechs Monate."
+        "why": "des Arbeitnehmers menyatakan milik/terkait pekerja; dauert cocok dengan Probezeit tunggal."
       },
       {
         "q": "Terjemahkan: Gaji dibayar pada akhir bulan.",
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal. Bentuk rujukan: Das Gehalt wird am Ende des Monats bezahlt."
+        "why": "wird bezahlt menyatakan pasif proses; am Ende des Monats memakai Genitiv Monats."
       },
       {
         "tr": "Kontrak kerja ditandatangani kemarin oleh kedua belah pihak. Masa percobaan berlangsung enam bulan dan gaji dibayar pada akhir bulan. Jangka pemberitahuan pengakhiran kontrak adalah empat minggu.",
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal."
+        "why": "wurde unterschrieben menandai penandatanganan lampau; wird bezahlt proses berkala; des Vertrags hubungan Genitiv. Durasi hanya contoh bahasa."
       },
       {
         "tr": "Gaji pekerja dibayar pada akhir bulan.",
-        "why": "Passiv menyatakan tindakan tanpa berfokus pada pelaku; Genitiv menyatakan hubungan seperti die Probezeit des Arbeitnehmers. Istilah kontrak dipelajari sebagai kosakata, bukan aturan hukum universal."
+        "why": "des Arbeitnehmers adalah Genitiv; wird ... bezahlt adalah pasif; am Monatsende berarti pada akhir bulan."
       }
     ],
     "grammar": {
@@ -714,22 +714,22 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi: Das Formular ___ am Schalter abgegeben.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan. Bentuk rujukan: wird."
+        "why": "Formular tunggal → wird dalam pasif Präsens; abgegeben adalah Partizip II abgeben."
       },
       {
         "q": "Lengkapi: Der Mietvertrag ___ gestern unterschrieben.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan. Bentuk rujukan: wurde."
+        "why": "Mietvertrag tunggal dan gestern → wurde + unterschrieben, pasif Präteritum."
       },
       {
         "q": "Lengkapi: Die Höhe ___ Miete steht im Vertrag.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan. Bentuk rujukan: der."
+        "why": "Miete feminin, maka Genitiv der Miete."
       },
       {
         "q": "Lengkapi: Ich schicke ein Foto, ___ er den Schaden sieht.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan. Bentuk rujukan: damit."
+        "why": "damit memperkenalkan tujuan dengan subjek berbeda; sieht berada di akhir."
       },
       {
         "q": "Kemarin rekening dibuka. Kalimat mana yang tepat?",
@@ -738,7 +738,7 @@ LINGUAI.addStrings("id", {
           "Das Konto wird gestern eröffnet.",
           "Das Konto haben gestern eröffnet."
         ],
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan. Bentuk rujukan: Das Konto wurde gestern eröffnet.."
+        "why": "Konto tunggal; gestern menunjukkan pasif Präteritum wurde eröffnet."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -747,7 +747,7 @@ LINGUAI.addStrings("id", {
           "Während der Urlaub bin ich nicht im Büro.",
           "Während des Urlaubs ich bin nicht im Büro."
         ],
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan. Bentuk rujukan: Während des Urlaubs bin ich nicht im Büro.."
+        "why": "während + Genitiv: des Urlaubs; setelah frasa awal, bin langsung menyusul."
       },
       {
         "q": "Lengkapi: Er schickt eine E-Mail, ___ der Chef Bescheid weiß.",
@@ -756,7 +756,7 @@ LINGUAI.addStrings("id", {
           "um",
           "ohne"
         ],
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan. Bentuk rujukan: damit."
+        "why": "damit menyatakan tujuan agar atasan mengetahui; Bescheid wissen adalah ungkapan mengetahui informasi."
       },
       {
         "q": "Pasangkan ungkapan dengan artinya.",
@@ -769,11 +769,11 @@ LINGUAI.addStrings("id", {
       },
       {
         "tr": "Formulir diserahkan di loket. Karena pindah rumah saya membutuhkan rekening. Saya menelepon agar seseorang memperbaiki pemanas.",
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan."
+        "why": "wird abgegeben pasif; wegen des Umzugs sebab; damit jemand ... repariert tujuan dengan subjek berbeda."
       },
       {
         "tr": "Perjanjian sewa ditandatangani dan uang jaminan dibayar melalui transfer bank.",
-        "why": "Periksa werden + Partizip II, artikel dan akhiran Genitiv, serta perbedaan sebab dan tujuan."
+        "why": "wurde unterschrieben menunjukkan tindakan lampau; wird überwiesen menunjukkan pasif proses transfer."
       }
     ]
   }

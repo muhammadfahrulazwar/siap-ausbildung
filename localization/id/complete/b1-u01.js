@@ -35,15 +35,15 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan sein dalam Konjunktiv II untuk semua persona.",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran."
+        "why": "sein memiliki bentuk khusus wäre, wärst, wäre, wären, wärt, wären; bukan würde sein untuk pola ini."
       },
       {
         "tr": "Konjugasikan haben dalam Konjunktiv II untuk semua persona.",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran."
+        "why": "haben memakai hätte, hättest, hätte, hätten, hättet, hätten. Umlaut membedakannya dari hatte."
       },
       {
         "tr": "Konjugasikan werden dalam Konjunktiv II untuk semua persona (bentuk verba bantu).",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran."
+        "why": "werden dalam Konjunktiv II berbentuk würde, würdest, würde, würden, würdet, würden; gunakan sebagai verba bantu sebelum infinitif."
       },
       {
         "q": "Bagaimana mengatakan saya ingin menjadi dokter?",
@@ -52,7 +52,7 @@ LINGUAI.addStrings("id", {
           "Ich war gern Arzt.",
           "Ich werde gern Arzt."
         ],
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran. Bentuk rujukan: Ich wäre gern Arzt.."
+        "why": "wäre gern menyatakan profesi yang diinginkan, bukan profesi aktual; Arzt tanpa artikel dalam pola ini."
       },
       {
         "q": "Kalimat mana berarti kalau saya jadi kamu, saya akan pindah rumah?",
@@ -61,34 +61,34 @@ LINGUAI.addStrings("id", {
           "An deiner Stelle werde ich umziehen.",
           "An deiner Stelle wurde ich umziehen."
         ],
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran. Bentuk rujukan: An deiner Stelle würde ich umziehen.."
+        "why": "An deiner Stelle mengisi posisi pertama, würde segera menyusul, dan umziehen tetap infinitif di akhir."
       },
       {
         "q": "Lengkapi dengan Konjunktiv II haben: Ich ___ gern ein Haus am Meer. (ingin memiliki)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran. Bentuk rujukan: hätte."
+        "why": "hätte adalah Konjunktiv II haben untuk ich. Gern memperhalus keinginan memiliki rumah."
       },
       {
         "q": "Lengkapi dengan Konjunktiv II sein: Das ___ eine gute Idee. (akan menjadi)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran. Bentuk rujukan: wäre."
+        "why": "Das sebagai subjek tunggal memakai wäre; eine gute Idee adalah pelengkap sein."
       },
       {
         "q": "Lengkapi kalimat (gunakan würde pada bagian pertama).",
         "tr": "Saya ingin bekerja di luar negeri.",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran. Bentuk rujukan: würde · arbeiten."
+        "why": "würde untuk ich di posisi kedua, arbeiten tetap infinitif di akhir; im Ausland berarti di luar negeri."
       },
       {
         "q": "Terjemahkan: Kalau saya jadi kamu, saya akan pergi ke dokter. (gunakan würde)",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran. Bentuk rujukan: An deiner Stelle würde ich zum Arzt gehen."
+        "why": "An deiner Stelle adalah frasa Dativ tetap; zum Arzt = zu dem Arzt; gehen adalah infinitif setelah würde."
       },
       {
         "tr": "Saya ingin menjadi pilot dan bekerja di luar negeri. Itu akan menjadi pekerjaan impian saya.",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran."
+        "why": "wäre gern Pilot menyatakan cita-cita, würde gern arbeiten menyatakan keinginan melakukan tindakan; Traumberuf berarti pekerjaan impian."
       },
       {
         "tr": "Kalau saya jadi kamu, saya akan bepergian. Itu akan menjadi ide yang bagus.",
-        "why": "Konjunktiv II: sein → wäre, haben → hätte, können → könnte. Untuk banyak verba lain gunakan würde + infinitif. An deiner Stelle würde ich ... menyampaikan saran."
+        "why": "würde eine Reise machen adalah saran hipotetis; wäre eine gute Idee menyatakan penilaian secara halus."
       }
     ],
     "grammar": {
@@ -210,7 +210,7 @@ LINGUAI.addStrings("id", {
           "Wenn ich Zeit hatte, würde ich mehr reisen.",
           "Wenn ich hätte Zeit, würde ich mehr reisen."
         ],
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma. Bentuk rujukan: Wenn ich Zeit hätte, würde ich mehr reisen.."
+        "why": "hätte menandai waktu yang dibayangkan tersedia; würde + reisen menyatakan akibat hipotetis kini. Setelah koma, würde mendahului ich."
       },
       {
         "q": "Kalimat mana menggambarkan kemungkinan nyata, bukan pengandaian?",
@@ -219,7 +219,7 @@ LINGUAI.addStrings("id", {
           "Wenn es morgen regnet, bleiben wir zu Hause.",
           "Wenn ich du wäre, würde ich ihn anrufen."
         ],
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma. Bentuk rujukan: Wenn es morgen regnet, bleiben wir zu Hause.."
+        "why": "regnet dan bleiben adalah Präsens karena hujan besok masih mungkin terjadi, bukan keadaan yang dipastikan bertentangan dengan fakta."
       },
       {
         "q": "Lengkapi: Wenn ich mehr Geld hätte, ___ ich ein Auto kaufen.",
@@ -228,7 +228,7 @@ LINGUAI.addStrings("id", {
           "wurde",
           "werde"
         ],
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma. Bentuk rujukan: würde."
+        "why": "würde adalah bentuk untuk ich; kaufen tetap infinitif di akhir. Klausa wenn berakhir dengan hätte."
       },
       {
         "q": "Kalimat mana saja yang benar?",
@@ -239,34 +239,34 @@ LINGUAI.addStrings("id", {
           "Wenn ich reich wäre, ich würde weniger arbeiten.",
           "Ich würde weniger arbeiten, wenn wäre ich reich."
         ],
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma. Bentuk rujukan: Wenn ich reich wäre, würde ich weniger arbeiten.; Ich würde weniger arbeiten, wenn ich reich wäre.."
+        "why": "Kedua urutan klausa sah: jika wenn di awal, würde menyusul koma; jika di belakang, klausa utama tetap Ich würde ..."
       },
       {
         "q": "Lengkapi dengan Präsens regnen: Wenn es morgen ___, bleiben wir zu Hause.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma. Bentuk rujukan: regnet."
+        "why": "Es adalah subjek tunggal untuk cuaca; regnen menjadi regnet dalam Präsens."
       },
       {
         "q": "Lengkapi dengan Konjunktiv II haben: Wenn ich viel Geld ___, würde ich um die Welt reisen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma. Bentuk rujukan: hätte."
+        "why": "haben dalam Konjunktiv II untuk ich adalah hätte; berada di akhir klausa wenn."
       },
       {
         "q": "Lengkapi kalimat (gunakan würde di bagian kedua).",
         "tr": "Seandainya punya lebih banyak waktu, saya akan lebih sering ke bioskop.",
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma. Bentuk rujukan: hätte · würde."
+        "why": "hätte mengakhiri klausa syarat; würde segera menyusul koma, dan gehen menutup klausa utama."
       },
       {
         "q": "Terjemahkan: Seandainya kaya, saya akan membeli rumah.",
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma. Bentuk rujukan: Wenn ich reich wäre, würde ich ein Haus kaufen."
+        "why": "reich wäre memakai sein dalam Konjunktiv II; würde ... kaufen menyampaikan hasil hipotetis."
       },
       {
         "tr": "Seandainya punya lebih banyak uang, saya akan berkeliling dunia. Seandainya kaya, saya juga akan membeli rumah dengan taman.",
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma."
+        "why": "hätte mehr Geld dan reich wäre menggambarkan pengandaian, sementara würde ... machen/kaufen menunjukkan hasil. Mit Garten berarti dengan taman."
       },
       {
         "tr": "Seandainya punya lebih banyak waktu, saya akan belajar bahasa baru.",
-        "why": "Kondisi nyata: wenn + Präsens. Pengandaian: wenn + Konjunktiv II, sering diikuti würde + infinitif. Jika klausa wenn di depan, verba utama langsung sesudah koma."
+        "why": "hätte menandai kondisi hipotetis; würde ... lernen menandai hasil. Neue Sprache adalah objek Akkusativ feminin."
       }
     ],
     "grammar": {
@@ -383,7 +383,7 @@ LINGUAI.addStrings("id", {
           "Ich finde, dass das ist eine gute Idee.",
           "Ich finde, dass ist das eine gute Idee."
         ],
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi. Bentuk rujukan: Ich finde, dass das eine gute Idee ist.."
+        "why": "dass memperkenalkan klausa subordinat dengan ist di akhir. Das sesudah dass adalah pronomina yang merujuk ide."
       },
       {
         "q": "Kalimat mana yang tata bahasa dan ejaan dass-nya benar?",
@@ -392,17 +392,17 @@ LINGUAI.addStrings("id", {
           "Ich glaube, das er recht hat.",
           "Ich glaube, dass er hat recht."
         ],
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi. Bentuk rujukan: Ich glaube, dass er recht hat.."
+        "why": "dass ditulis dengan ss sebagai konjungsi; recht hat berada di akhir klausa laporan."
       },
       {
         "q": "Lengkapi: Ich finde, ___ wir mehr Zeit brauchen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi. Bentuk rujukan: dass."
+        "why": "dass menyatakan isi pendapat; brauchen adalah verba finit untuk wir dan berada di akhir."
       },
       {
         "q": "Lengkapi: Meiner ___ nach ist das zu teuer.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi. Bentuk rujukan: Meinung."
+        "why": "Meiner Meinung nach adalah ungkapan tetap dengan Meinung dalam Dativ feminin."
       },
       {
         "q": "Pasangkan ungkapan dengan artinya.",
@@ -416,24 +416,24 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi kalimat (gunakan dass dan verba funktionieren).",
         "tr": "Saya rasa itu tidak berhasil.",
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi. Bentuk rujukan: dass · funktioniert."
+        "why": "dass bukan artikel das. Das adalah subjek klausa dan funktioniert adalah verba finit di akhir."
       },
       {
         "q": "Susun kata-kata.",
         "tr": "Menurut saya itu ide bagus.",
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi. Bentuk rujukan: Ich finde, dass das eine gute Idee ist."
+        "why": "Ich finde membuka klausa utama, dass das eine gute Idee ist menutup isi pendapat dengan verba ist."
       },
       {
         "q": "Terjemahkan: Menurut saya ini terlalu mahal. (gunakan meiner Meinung nach)",
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi. Bentuk rujukan: Meiner Meinung nach ist das zu teuer."
+        "why": "Meiner Meinung nach mengisi posisi pertama; ist segera menyusul sebelum das."
       },
       {
         "tr": "Menurut saya itu ide bagus. Saya rasa kita butuh lebih banyak waktu, tetapi saya rasa itu tidak mungkin.",
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi."
+        "why": "Perhatikan tiga pola: dass + verba akhir, Meiner Meinung nach + verba kedua, dan aber yang menghubungkan dua klausa utama."
       },
       {
         "tr": "Saya berpendapat bahwa kita membutuhkan lebih banyak waktu.",
-        "why": "dass adalah konjungsi dengan verba finit di akhir. Meiner Meinung nach menempati posisi pertama, langsung diikuti verba finit. das adalah artikel atau pronomina, bukan konjungsi."
+        "why": "Ich bin der Meinung, dass ... memakai dass untuk isi pendapat; brauchen mengikuti objek mehr Zeit."
       }
     ],
     "grammar": {
@@ -546,7 +546,7 @@ LINGUAI.addStrings("id", {
           "Obwohl es regnet, wir gehen spazieren.",
           "Obwohl es regnet, trotzdem wir gehen spazieren."
         ],
-        "why": "obwohl mengawali klausa subordinat dengan verba akhir; trotzdem adalah adverbia penghubung dalam klausa utama dengan verba posisi kedua. weil menyatakan sebab, bukan pertentangan. Bentuk rujukan: Obwohl es regnet, gehen wir spazieren.."
+        "why": "obwohl mengirim regnet ke akhir klausa subordinat; gehen langsung menyusul koma pada klausa utama."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -555,17 +555,17 @@ LINGUAI.addStrings("id", {
           "Es regnet, trotzdem gehen wir spazieren.",
           "Es regnet, trotzdem wir spazieren gehen."
         ],
-        "why": "obwohl mengawali klausa subordinat dengan verba akhir; trotzdem adalah adverbia penghubung dalam klausa utama dengan verba posisi kedua. weil menyatakan sebab, bukan pertentangan. Bentuk rujukan: Es regnet, trotzdem gehen wir spazieren.."
+        "why": "trotzdem adalah adverbia penghubung, bukan konjungsi subordinat; gehen langsung sesudahnya."
       },
       {
         "q": "Lengkapi dengan trotzdem: Sie ist krank, ___ geht sie zur Arbeit.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "obwohl mengawali klausa subordinat dengan verba akhir; trotzdem adalah adverbia penghubung dalam klausa utama dengan verba posisi kedua. weil menyatakan sebab, bukan pertentangan. Bentuk rujukan: trotzdem."
+        "why": "trotzdem menyatakan hasil yang berlawanan dengan harapan; setelahnya verba geht mendahului sie."
       },
       {
         "q": "Lengkapi kalimat (gunakan obwohl).",
         "tr": "Meskipun lelah, dia tetap bekerja.",
-        "why": "obwohl mengawali klausa subordinat dengan verba akhir; trotzdem adalah adverbia penghubung dalam klausa utama dengan verba posisi kedua. weil menyatakan sebab, bukan pertentangan. Bentuk rujukan: Obwohl · war."
+        "why": "Obwohl memperkenalkan konsesi dan war berada di akhir; hat langsung mengikuti koma."
       },
       {
         "q": "Pasangkan kata dengan artinya.",
@@ -579,11 +579,11 @@ LINGUAI.addStrings("id", {
       {
         "q": "Susun kata-kata.",
         "tr": "Meskipun lelah, dia tetap bekerja.",
-        "why": "obwohl mengawali klausa subordinat dengan verba akhir; trotzdem adalah adverbia penghubung dalam klausa utama dengan verba posisi kedua. weil menyatakan sebab, bukan pertentangan. Bentuk rujukan: Obwohl er müde war, hat er noch gearbeitet."
+        "why": "Obwohl er müde war menempati posisi pertama; hat langsung menyusul sebelum er, gearbeitet di akhir."
       },
       {
         "q": "Terjemahkan: Meskipun hujan, kami berjalan-jalan. (gunakan obwohl)",
-        "why": "obwohl mengawali klausa subordinat dengan verba akhir; trotzdem adalah adverbia penghubung dalam klausa utama dengan verba posisi kedua. weil menyatakan sebab, bukan pertentangan. Bentuk rujukan: Obwohl es regnet, gehen wir spazieren."
+        "why": "obwohl + es regnet menyatakan fakta yang berlawanan dengan tindakan; gehen wir adalah urutan verba-subjek sesudah klausa depan."
       },
       {
         "q": "Teman melihatmu keluar saat cuaca buruk.",
@@ -613,12 +613,12 @@ LINGUAI.addStrings("id", {
         ]
       },
       {
-        "tr": "Meskipun cuaca buruk, kami berjalan-jalan. Melelahkan, tetapi kami tetap melanjutkan.",
-        "why": "obwohl mengawali klausa subordinat dengan verba akhir; trotzdem adalah adverbia penghubung dalam klausa utama dengan verba posisi kedua. weil menyatakan sebab, bukan pertentangan."
+        "tr": "Meskipun cuacanya buruk, kami berjalan-jalan. Ini melelahkan, tetapi kami tetap melanjutkan.",
+        "why": "ist berada di akhir klausa obwohl; machen ... weiter memisahkan weiter pada klausa utama. Trotzdem memperkuat tindakan yang tetap berlangsung."
       },
       {
         "tr": "Meskipun lelah, saya tidak menyerah.",
-        "why": "obwohl mengawali klausa subordinat dengan verba akhir; trotzdem adalah adverbia penghubung dalam klausa utama dengan verba posisi kedua. weil menyatakan sebab, bukan pertentangan."
+        "why": "gebe ... auf adalah verba terpisah aufgeben; obwohl ich müde bin mengakui kondisi tanpa mengubah keputusan."
       }
     ],
     "grammar": {
@@ -709,31 +709,31 @@ LINGUAI.addStrings("id", {
     "exercises": [
       {
         "tr": "Konjugasikan können dalam Konjunktiv II untuk semua persona.",
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama."
+        "why": "können memakai könnte, könntest, könnte, könnten, könntet, könnten. Perhatikan ö."
       },
       {
         "tr": "Konjugasikan müssen dalam Konjunktiv II untuk semua persona.",
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama."
+        "why": "müssen dalam Konjunktiv II memakai müsste, müsstest, müsste, müssten, müsstet, müssten."
       },
       {
         "q": "Lengkapi dengan Konjunktiv II werden: An deiner Stelle ___ ich umziehen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama. Bentuk rujukan: würde."
+        "why": "würde adalah bentuk werden untuk ich, lalu umziehen sebagai infinitif di akhir."
       },
       {
         "q": "Lengkapi dengan Konjunktiv II sein: Wenn ich du ___, würde ich ihn anrufen.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama. Bentuk rujukan: wäre."
+        "why": "sein dalam Konjunktiv II untuk ich adalah wäre; dalam klausa wenn, letakkan di akhir."
       },
       {
         "q": "Lengkapi: Ich glaube nicht, ___ er recht hat.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama. Bentuk rujukan: dass."
+        "why": "dass menghubungkan isi pikiran; er recht hat berakhir dengan hat."
       },
       {
         "q": "Lengkapi dengan konjungsi yang tepat: ___ es regnet, gehen wir spazieren. (meskipun)",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama. Bentuk rujukan: Obwohl."
+        "why": "obwohl menyatakan konsesi; regnet berada di akhir dan gehen langsung sesudah koma."
       },
       {
         "q": "Kalimat mana yang benar?",
@@ -742,7 +742,7 @@ LINGUAI.addStrings("id", {
           "Es ist spät, trotzdem ich arbeite noch.",
           "Es ist spät, obwohl arbeite ich noch."
         ],
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama. Bentuk rujukan: Es ist spät, trotzdem arbeite ich noch.."
+        "why": "trotzdem menduduki posisi pertama pada klausa kedua; arbeite mendahului ich."
       },
       {
         "q": "Kalimat mana saja yang benar?",
@@ -753,15 +753,15 @@ LINGUAI.addStrings("id", {
           "Wenn ich hätte mehr Zeit, würde ich Sport machen.",
           "Ich finde, dass das ist zu teuer."
         ],
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama. Bentuk rujukan: Wenn ich mehr Zeit hätte, würde ich Sport machen.; Ich finde, dass das zu teuer ist.; Obwohl ich müde bin, gehe ich zur Arbeit.."
+        "why": "Pola benar: wenn + verba akhir dan inversi hasil; dass + verba akhir; obwohl + verba akhir dan inversi hasil."
       },
       {
         "tr": "Kalau saya jadi kamu, saya tidak akan mengundurkan diri. Saya pikir pekerjaan itu bagus meskipun melelahkan.",
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama."
+        "why": "Wenn ich du wäre memperhalus saran; nicht kündigen berarti tidak mengundurkan diri; dass dan obwohl masing-masing menempatkan ist di akhir."
       },
       {
         "tr": "Seandainya punya lebih banyak uang, saya akan membeli rumah meskipun mahal.",
-        "why": "Periksa Konjunktiv II dan letak verba dalam klausa subordinat maupun klausa utama."
+        "why": "hätte menunjukkan uang hipotetis; würde ... kaufen hasil hipotetis, obwohl das teuer ist memberi konsesi."
       }
     ]
   }

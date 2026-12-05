@@ -91,3 +91,6 @@ Status: preview; all 106 main lessons and 28 unit assessments now have Indonesia
 
 ## Phase 2 — B2 question-specific rationale review (V16, batch 1)
 - Reviewed all 252 B2 prompts and source reference forms; replaced 242 existing explanation fields with question-specific Indonesian grammar/usage notes. Ten matching/dialogue tasks lack a source rationale field and retain their original shape; per-part reference feedback remains available. Corrected selected reported-speech time expressions and removed residual English direct-speech cues. No German core or option ordering changed. Independent bilingual review remains pending; no claim of exhaustive semantic certification.
+
+## Phase 2 — B1 question-specific rationale review (V16, batch 2)
+- Reviewed all 203 B1 prompts and source answer references; replaced 189 rationale fields with question-specific Indonesian notes. Fourteen source tasks lack a rationale field and retain per-part feedback. Corrected selected translation nuances. Source answer keys and option indices unchanged. Offline cache bumped to v16 for B1/B2 corrections. Full CI and independent review pending.
