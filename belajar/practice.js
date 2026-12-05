@@ -13,6 +13,12 @@ function gradeExam(questions,answers){
  const valid=questions.map((q,i)=>Number.isInteger(answers?.[i])&&answers[i]>=0&&answers[i]<q.opts.length?answers[i]:null);
  return {hit:questions.reduce((n,q,i)=>n+(valid[i]===q.a?1:0),0),answered:valid.filter(a=>a!==null).length,total:questions.length,answers:valid};
 }
+// Shuffle presentation only; answers and backup references stay canonical.
+function shuffledIndices(length,random=Math.random){
+ const indices=Array.from({length},(_,i)=>i);
+ for(let i=indices.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[indices[i],indices[j]]=[indices[j],indices[i]];}
+ return indices;
+}
 function remainingSeconds(deadline,now){return Math.max(0,Math.ceil((deadline-now)/1000));}
 function clockText(seconds){return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");}
 function validResult(raw,m){
@@ -114,9 +120,9 @@ function create(ctx){
   const m=examModules.get(key);if(!m||!objectiveKinds.includes(m.kind))return;
   stopTimer();stopAudio?.();
   const started=Date.now(),deadline=started+m.module.seconds*1000;
-  examRun={key,m,started,deadline,answers:m.module.questions.map(()=>null)};
+  examRun={key,m,started,deadline,answers:m.module.questions.map(()=>null),orders:m.module.questions.map(q=>shuffledIndices(q.opts.length))};
   const block=(t,i)=>`<section class="card"><h2 lang="de">${esc(t.title)}</h2>${m.kind==="reading"?`<p lang="de">${esc(t.body)}</p>`:listen(t.body,false,"Putar audio "+(i+1))}</section>`+
-   m.module.questions.map((q,j)=>q.textIndex===i?`<section class="card" data-exam-question="${j}"><h3 lang="de">${j+1}. ${esc(q.q)}</h3><div class="stack" role="group" aria-label="Soal ${j+1}">${q.opts.map((o,k)=>`<button class="option" lang="de" data-exam-answer="${k}" data-exam-index="${j}" aria-pressed="false">${esc(o)}</button>`).join("")}</div></section>`:"").join("");
+   m.module.questions.map((q,j)=>q.textIndex===i?`<section class="card" data-exam-question="${j}"><h3 lang="de">${j+1}. ${esc(q.q)}</h3><div class="stack" role="group" aria-label="Soal ${j+1}">${examRun.orders[j].map(k=>`<button class="option" lang="de" data-exam-answer="${k}" data-exam-index="${j}" aria-pressed="false">${esc(q.opts[k])}</button>`).join("")}</div></section>`:"").join("");
   root.innerHTML=button("exampack","← Keluar dari sesi",m.pack.id)+title(skillNames[m.kind],m.pack.level+" · "+m.pack.title)+
    `<section class="hero"><h2>Sisa waktu</h2><p id="examTimer" role="timer" aria-label="Sisa waktu simulasi" class="flash-face">${clockText(m.module.seconds)}</p><p id="examAnswered" role="status">0/${m.module.questions.length} dijawab</p><p>Jawaban dan pembahasan baru muncul setelah dikirim.</p></section>`+
    m.module.texts.map(block).join("")+`<section class="card"><button class="primary" data-exam-submit="1">Kirim jawaban</button></section>`;
@@ -182,5 +188,5 @@ function create(ctx){
  return false;}
  return {supports:page=>["placement","placementquiz","ausbildung","job","b2","b2module","b2task","examcenter","exampack","examobjective","examscore","examtask"].includes(page),render,handle,summary,stopTimer};
 }
-global.SiapPractice={empty,restore,recommend,evaluate,jobProgress,gradeExam,examProgress,remainingSeconds,create};
+global.SiapPractice={empty,restore,recommend,evaluate,jobProgress,gradeExam,examProgress,remainingSeconds,shuffledIndices,create};
 })(window);

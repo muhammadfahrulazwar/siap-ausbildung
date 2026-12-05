@@ -79,3 +79,14 @@ test("all exam packs, introduction pages, and open task pages render without exp
   for(const k of ["writing","speaking"]){ui.render("examtask",p.id+":"+k);assert(root.innerHTML.includes('data-draft="practice:exam:'+p.id+":"+k+'"'));assert(root.innerHTML.includes("data-practice-seconds"));}
  }
 });
+
+test("exam presentation shuffle preserves every canonical answer index",()=>{
+ for(let n=2;n<=12;n++){
+  const out=P.shuffledIndices(n,()=>0);
+  assert.equal(out.length,n);assert.deepEqual(Array.from(out).sort((a,b)=>a-b),Array.from({length:n},(_,i)=>i));
+  assert.notEqual(out.join(","),Array.from({length:n},(_,i)=>i).join(","));
+ }
+ assert.equal(P.shuffledIndices(3,()=>.999).join(","),"0,1,2");
+ const m=D.examPacks[0].reading,order=P.shuffledIndices(3,()=>0);
+ assert.equal(P.gradeExam(m.questions,m.questions.map(q=>order[order.indexOf(q.a)])).hit,6);
+});

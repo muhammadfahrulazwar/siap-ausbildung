@@ -26,6 +26,7 @@ function storageWarning(){
  storageOK=storageMode==="ready";
  const warning=document.getElementById("storageWarning");
  if(warning){warning.hidden=storageOK;warning.textContent=storageMessages[storageMode]||"";}
+ const apply=root.querySelector("[data-apply-update]");if(apply&&!storageOK)apply.disabled=true;
 }
 function save(){
  if(storageMode==="conflict"||storageMode==="recover"){storageWarning();return;}
@@ -93,7 +94,7 @@ function mountQuiz(id,questions){
   answers.set(i,choice===q.a);study.record(id,i,q,choice===q.a);
   const card=b.closest("[data-question]");for(const x of card.querySelectorAll("button")){x.disabled=true;if(Number(x.dataset.choice)===q.a)x.classList.add("correct");else if(x===b)x.classList.add("wrong");}
   const f=card.querySelector(".feedback");f.classList.add(choice===q.a?"good":"bad");f.textContent=(choice===q.a?"Benar. ":"Belum tepat. Jawaban: "+q.opts[q.a]+". ")+(q.why||"");
-  if(answers.size===questions.length){const hit=[...answers.values()].filter(Boolean).length;const old=state.scores[id];if(!old||old.total!==questions.length||hit>old.hit){state.scores[id]={hit,total:questions.length};save();}document.getElementById("quizResult").innerHTML=`<section class="card"><h2>${hit}/${questions.length} benar</h2><p>${hit>=Math.ceil(questions.length*.7)?"Target latihan pengantar tercapai.":"Ulangi bagian yang masih sulit."}</p><button data-repeat="1" class="primary">Ulangi latihan</button></section>`;}
+  if(answers.size===questions.length){const hit=[...answers.values()].filter(Boolean).length;const old=state.scores[id];if(!old||old.total!==questions.length||hit>old.hit){state.scores[id]={hit,total:questions.length};save();}document.getElementById("quizResult").innerHTML=`<section class="card"><h2>${hit}/${questions.length} benar</h2><p>${hit>=Math.ceil(questions.length*.7)?"Target latihan tercapai.":"Ulangi bagian yang masih sulit."}</p><button data-repeat="1" class="primary">Ulangi latihan</button></section>`;}
  });
 }
 function lesson(id){
@@ -167,7 +168,7 @@ root.addEventListener("click",e=>{
  }
  if(b.dataset.soundAnswer!==undefined){const box=document.getElementById("soundquiz-"+b.dataset.pair);box.querySelector("p").textContent=b.dataset.soundAnswer===b.dataset.correct?"Benar!":"Belum tepat. Dengarkan kedua bunyi lalu coba kembali.";box.querySelectorAll("[data-sound-answer]").forEach(x=>x.disabled=true);return;}
  if(b.dataset.reloadLocal){if(storageOK||window.confirm("Muat ulang data tersimpan? Perubahan yang belum disimpan pada tab ini dapat hilang."))location.reload();return;}
- if(b.dataset.export){const u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="siap-ausbildung-cadangan.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+ if(b.dataset.export){const u=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="siap-ausbildung-cadangan.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 });
 root.addEventListener("input",e=>{if(e.target.id==="courseSearch"){study.filter(e.target.value);return;}const key=e.target.dataset.draft;if(validId(key)){state.drafts[key]=e.target.value.slice(0,12000);save();updateWordCount();}});
 root.addEventListener("change",async e=>{
@@ -187,7 +188,7 @@ root.addEventListener("change",async e=>{
   document.getElementById("backupStatus").textContent="Cadangan berhasil dipulihkan dan disimpan.";
  }catch(_e){if(output?.isConnected){output.textContent="Berkas cadangan tidak valid atau terlalu besar (maksimal 2 MiB).";input.value="";}}
 });
-let registration=null,cacheError=false,checking=false,updateMessage="",updateRequested=false;
+let registration=null,cacheError=false,checking=false,updateMessage="",updateRequested=false,controllerSeen=!!navigator.serviceWorker?.controller,externalUpdate=false;
 function updateConnectionUI(){
  const connection=document.getElementById("connectionStatus");
  if(connection)connection.textContent=navigator.onLine?"Online":"Offline";
@@ -195,7 +196,8 @@ function updateConnectionUI(){
  const ready=!!navigator.serviceWorker?.controller,waiting=!!registration?.waiting;
  if(o)o.textContent=(ready?"Cache teks aktif.":cacheError?"Cache belum berhasil dipasang.":"Cache belum terkonfirmasi.")+" "+(waiting?"Pembaruan siap dipasang.":updateMessage);
  if(check)check.disabled=!registration||checking||!navigator.onLine;
- if(apply)apply.hidden=!waiting;
+ if(apply){apply.hidden=!waiting;apply.disabled=!storageOK||externalUpdate;}
+ const warning=document.getElementById("updateWarning");if(warning)warning.hidden=!externalUpdate;
 }
 function watchRegistration(reg){
  registration=reg;
@@ -208,12 +210,17 @@ async function checkUpdate(){
  try{await registration.update();updateMessage=registration.installing?"Pembaruan sedang diunduh.":registration.waiting?"":"Tidak ada pembaruan yang terdeteksi.";}catch(_e){updateMessage="Pemeriksaan gagal. Coba kembali saat online.";}finally{checking=false;updateConnectionUI();}
 }
 function applyUpdate(){
- if(!registration?.waiting||updateRequested)return;
+ if(!registration?.waiting||updateRequested||externalUpdate)return;
+ if(!storageOK){updateMessage="Ekspor cadangan dan pulihkan penyimpanan sebelum memasang pembaruan.";updateConnectionUI();return;}
  updateRequested=true;registration.waiting.postMessage({type:"SIAP_SKIP_WAITING"});
 }
 window.addEventListener("online",updateConnectionUI);window.addEventListener("offline",updateConnectionUI);
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(updateRequested){location.reload();return;}updateConnectionUI();});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(updateRequested&&storageOK){location.reload();return;}
+  if(controllerSeen){externalUpdate=true;updateMessage="Versi baru aktif. Selesaikan sesi, ekspor cadangan jika diperlukan, lalu muat ulang.";}
+  controllerSeen=!!navigator.serviceWorker.controller;updateConnectionUI();
+ });
  navigator.serviceWorker.register("./sw.js").then(watchRegistration).catch(()=>{cacheError=true;updateConnectionUI();});
 }
 render();

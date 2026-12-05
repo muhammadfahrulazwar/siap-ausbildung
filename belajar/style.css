@@ -47,3 +47,6 @@ summary{cursor:pointer;min-height:44px;padding-block:9px;font-weight:650}summary
 @media(min-width:680px){.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{left:50%;right:auto;width:min(780px,100%);transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}.dashboard-hero{padding:24px}.dashboard-top h2{font-size:1.8rem}}
 @media(max-width:340px){header{padding-inline:10px}.header-status{gap:3px}.preview-label{display:none}.level-emblem{width:50px;height:50px;font-size:1.3rem}.dashboard-metrics>div{padding:8px}.dashboard-metrics strong{font-size:1.25rem}.unit-card{padding:12px}.bottom button{font-size:.69rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Preserve line breaks in multi-paragraph model answers; avoid long words overflowing on mobile. */
+.model{white-space:pre-wrap;overflow-wrap:anywhere}

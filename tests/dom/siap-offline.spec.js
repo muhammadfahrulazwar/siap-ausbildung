@@ -57,6 +57,9 @@ test("PWA explicit update waits, replaces old shell, preserves progress and relo
   await page.getByRole("button",{name:"Gelap",exact:true}).click();
   await expect(page.getByRole("button",{name:"Pasang pembaruan"})).toBeHidden();
   expect(await page.evaluate(()=>caches.keys())).toContain(first);
+  const other=await context.newPage();await other.goto(url);
+  await other.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});
+  await other.evaluate(()=>{window.__qaOtherTab=true;});
   current=second;
   await page.getByRole("button",{name:"Periksa pembaruan"}).click();
   await expect(page.getByRole("button",{name:"Pasang pembaruan"})).toBeVisible({timeout:30000});
@@ -68,6 +71,9 @@ test("PWA explicit update waits, replaces old shell, preserves progress and relo
   await page.waitForFunction(async({first,second})=>{const keys=await caches.keys();return keys.includes(second)&&!keys.includes(first);},{first,second},{timeout:30000});
   await expect(page.locator('[data-level="B2"]')).toHaveAttribute("aria-pressed","true");
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(other.locator("#updateWarning")).toBeVisible();
+  expect(await other.evaluate(()=>window.__qaOtherTab)).toBe(true);
+  await other.reload();await expect(other.locator("#updateWarning")).toBeHidden();
   await context.setOffline(true);
   await page.reload();await expect(page.locator(".unit-card")).toHaveCount(6);
  }finally{await context.close();await new Promise(resolve=>server.close(resolve));}
