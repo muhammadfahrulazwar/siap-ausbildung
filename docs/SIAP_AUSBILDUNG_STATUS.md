@@ -72,3 +72,8 @@ Status: preview; not a fully localized B2 course.
 ## B1 content completion (V12)
 - Added all four B1 units: 16 main lessons, four unit assessments, 203 original exercises. Covers hypothetical conditions, opinions, fixed prepositions, relative clauses, administration, passive voice, contracts, media and argumentation. Indonesian contrastive adaptations were checked against source overlay shape; original core answer keys unchanged. Contract examples teach language, not universal legal rules.
 - Bridge, HTML and offline cache now load B1; cache v12. Combined regression target increased to 1,106 exercises, 22 units, 110 lesson/assessment IDs. Added B1 availability and mobile-browser grading tests. A2 CI #15 passed unit, mutation and coverage gates; browser gate was still running at last check. B1 full CI and independent linguistic/device review pending.
+
+## B2 content completion (V13)
+- B1 CI #16 completed successfully, including unit, mutation, coverage and browser gates.
+- All six B2 units authored: 18 main lessons, six assessments, 252 source exercises. Covers past Konjunktiv II, conditionals, advanced passive, narrative tense, n-declension, debate, reported speech, and concession. Source-shaped adaptation preserves German core and answer keys; explanations are concise, not verbatim translations.
+- Bridge, HTML and offline cache now include B2 (cache v13). Combined regression target is 1,358 exercises, 28 units and 134 lesson/assessment IDs (106 main lessons and 28 assessments). Added B2 availability and mobile browser tests. Full V13 CI and independent linguistic/device review pending.
