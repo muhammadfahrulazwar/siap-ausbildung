@@ -1,6 +1,6 @@
 # Siap Ausbildung — development report: vocabulary and review
 
-Status: preview; not a fully localized B2 course.
+Status: preview; all 106 main lessons and 28 unit assessments now have Indonesian overlays (V13). Linguistic review and release QA remain pending.
 
 ## Completed in this batch
 - The full 28-unit, 106-lesson index and 1,268 vocabulary entries are linked to Indonesian UI; original German terms and source order are retained.
@@ -77,3 +77,9 @@ Status: preview; not a fully localized B2 course.
 - B1 CI #16 completed successfully, including unit, mutation, coverage and browser gates.
 - All six B2 units authored: 18 main lessons, six assessments, 252 source exercises. Covers past Konjunktiv II, conditionals, advanced passive, narrative tense, n-declension, debate, reported speech, and concession. Source-shaped adaptation preserves German core and answer keys; explanations are concise, not verbatim translations.
 - Bridge, HTML and offline cache now include B2 (cache v13). Combined regression target is 1,358 exercises, 28 units and 134 lesson/assessment IDs (106 main lessons and 28 assessments). Added B2 availability and mobile browser tests. Full V13 CI and independent linguistic/device review pending.
+
+## Phase 2 — curriculum quality baseline (V14)
+- Compared Indonesian overlay keys, field types and array lengths against English source overlays for all 28 units. No structural mismatches found. Reviewed the ten translated MCQ option lists against source ordering; unchanged German choices remain unchanged. These checks validate structure, not complete semantic accuracy.
+- Fixed cloze tasks so their Indonesian meaning is visible before answering, with numbered blanks. Dictation translations remain hidden until feedback. Per-part feedback now identifies correct and incorrect entries, submitted answer and references, and flags capitalization without changing existing lenient scoring. Corrected the mistake notebook description to reflect its actual single-choice-only scope.
+- Added automated full-overlay parity and reviewed-option-order checks, all-alternative answer acceptance and wrong-answer rejection, cue/feedback unit tests, and mobile cloze feedback test. Cache v14. V13 unit, mutation and coverage gates passed; browser test was running at last check. V14 full CI pending.
+- Remaining Phase 2: independent bilingual linguistic review, more specific rationales for each question, broader mistake-review exercise support and pedagogical/device validation. The overall course is a learning resource, not a validated proficiency certification.

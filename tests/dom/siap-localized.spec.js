@@ -9,3 +9,18 @@ test("A2 final units render lessons and grade a German answer",async({page})=>{c
 test("B1 lessons and assessments are accessible and preserve German grading",async({page})=>{const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.goto("/belajar/");await page.locator('[data-level="B1"]').click();await expect(page.locator('[data-open="localizedunit"]')).toHaveCount(4);await page.locator('[data-open="localizedunit"][data-id="b1-u03"]').click();await page.locator('[data-open="detail"][data-id="b1-u03-l1"]').click();await expect(page.locator("#localizedQuiz .loc-ex")).toHaveCount(10);const ex=page.locator('[data-loc-ex="3"]');await ex.locator("input").fill("wird");await ex.getByRole("button",{name:"Periksa jawaban"}).click();await expect(ex.locator(".loc-feedback")).toContainText("Benar.");await page.getByRole("button",{name:"Belajar",exact:true}).click();await page.locator('[data-open="localizedunit"][data-id="b1-u04"]').click();await page.locator('[data-open="detail"][data-id="b1-u04-test"]').click();await expect(page.locator("#localizedQuiz .loc-ex")).toHaveCount(12);expect(errors).toEqual([]);});
 
 test("B2 lessons and final assessment are accessible and grade German answers",async({page})=>{const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.goto("/belajar/");await page.locator('[data-level="B2"]').click();await expect(page.locator('[data-open="localizedunit"]')).toHaveCount(6);await page.locator('[data-open="localizedunit"][data-id="b2-u03"]').click();await page.locator('[data-open="detail"][data-id="b2-u03-l1"]').click();await expect(page.locator("#localizedQuiz .loc-ex")).toHaveCount(10);const ex=page.locator('[data-loc-ex="3"]');await ex.locator("input").fill("worden");await ex.getByRole("button",{name:"Periksa jawaban"}).click();await expect(ex.locator(".loc-feedback")).toContainText("Benar.");await page.getByRole("button",{name:"Belajar",exact:true}).click();await page.locator('[data-open="localizedunit"][data-id="b2-u06"]').click();await page.locator('[data-open="detail"][data-id="b2-u06-test"]').click();await expect(page.locator("#localizedQuiz .loc-ex")).toHaveCount(12);expect(errors).toEqual([]);});
+
+test("cloze context and per-part feedback support learning without changing scoring",async({page})=>{
+ await page.goto("/belajar/");
+ await page.locator('[data-open="localizedunit"][data-id="a1-u02"]').click();
+ await page.locator('[data-open="detail"][data-id="a1-u02-l1"]').click();
+ const ex=page.locator('[data-loc-ex="4"]');
+ await expect(ex.locator(".loc-cue")).toContainText("Hai! Nama saya Paolo. Siapa namamu?");
+ await ex.locator("input").nth(0).fill("ich");
+ await ex.locator("input").nth(1).fill("er");
+ await ex.getByRole("button",{name:"Periksa jawaban"}).click();
+ await expect(ex.locator(".loc-feedback")).toContainText("Bagian 1: benar.");
+ await expect(ex.locator(".loc-feedback")).toContainText("kapitalisasi");
+ await expect(ex.locator(".loc-feedback")).toContainText("Bagian 2: belum tepat");
+ await expect(ex.locator(".loc-feedback")).toContainText("Bentuk rujukan: du");
+});
