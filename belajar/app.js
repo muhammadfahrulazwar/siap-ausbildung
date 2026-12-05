@@ -159,8 +159,24 @@ function progress(){
 function stopAudio(){document.body.classList.remove("audio-open");audioSeq++;player.pause();player.removeAttribute("src");player.load();player.hidden=true;if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl="";}if("speechSynthesis" in window)speechSynthesis.cancel();playerbox.hidden=true;}
 async function play(text,recordOnly=false){
  stopAudio();const seq=audioSeq;playerbox.hidden=false;document.body.classList.add("audio-open");status.textContent="Menyiapkan audio Jerman...";
- if(window.Recordings?.has(text)){
-  try{const path="../"+Recordings.url(Recordings.hash(Recordings.norm(text)));const res=await fetch(path);if(!res.ok)throw Error("audio");const blob=await res.blob();if(seq!==audioSeq)return;audioUrl=URL.createObjectURL(blob);player.src=audioUrl;player.hidden=false;status.textContent="Rekaman Jerman asli";try{await player.play();}catch(_e){status.textContent="Tekan tombol putar pada pemutar audio.";}return;}catch(_e){if(seq!==audioSeq)return;}
+ let recordings;
+ try{
+  // The recording helper reads the index when it runs.
+  await supplement.load("audioIndex");
+  await supplement.load("recordings");
+  recordings=window.Recordings;
+ }catch(_e){/* The next audio request can retry. */}
+ if(seq!==audioSeq)return;
+ if(recordings?.has(text)){
+  try{
+   const path="../"+recordings.url(recordings.hash(recordings.norm(text)));
+   const res=await fetch(path);if(!res.ok)throw Error("audio");
+   const blob=await res.blob();if(seq!==audioSeq)return;
+   audioUrl=URL.createObjectURL(blob);player.src=audioUrl;player.hidden=false;
+   status.textContent="Rekaman Jerman asli";
+   try{await player.play();}catch(_e){if(seq===audioSeq)status.textContent="Tekan tombol putar pada pemutar audio.";}
+   return;
+  }catch(_e){if(seq!==audioSeq)return;}
  }
  if(recordOnly){status.textContent="Rekaman belum tersedia offline atau gagal dimuat. Sambungkan internet dan coba lagi.";return;}
  if(!("speechSynthesis" in window)){status.textContent="Perangkat tidak mendukung sintesis suara.";return;}

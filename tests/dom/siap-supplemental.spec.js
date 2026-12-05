@@ -4,7 +4,7 @@ const supplemental=/\/(?:data\/core|localization\/id\/complete)\/(?:readings(?:-
 test("supplement data is not fetched on the dashboard; all three pages load on demand without duplicates",async({page})=>{
  const requests=[],errors=[];page.on("request",r=>{const path=new URL(r.url()).pathname;if(supplemental.test(path))requests.push(path);});page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/belajar/");await expect(page.locator(".unit-card")).toHaveCount(10);expect(requests).toEqual([]);
- for(const [label,heading,target,expected] of [["Bacaan","Lesen","read",10],["Menulis","Schreiben","write",12],["Bunyi","Aussprache","sound",14]]){
+ for(const [label,heading,target,expected] of [["Bacaan","Membaca & mendengarkan","read",10],["Menulis","Schreiben","write",12],["Bunyi","Aussprache","sound",14]]){
   await page.getByRole("button",{name:label,exact:true}).click();
   await expect(page.getByRole("heading",{name:heading,exact:true})).toBeVisible();
   await expect(page.locator('[data-open="'+target+'"]').first()).toBeVisible();

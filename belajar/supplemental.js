@@ -1,4 +1,4 @@
-/* Lazy-load supplementary pages without changing the curriculum or offline shell. */
+/* Lazy-load supplementary pages and recordings from the same offline shell. */
 (function(global){
 "use strict";
 const groups={
@@ -21,7 +21,9 @@ const groups={
   "sounds": [
     "../data/core/phonetics.js",
     "../localization/id/complete/phonetics.js"
-  ]
+  ],
+  audioIndex: ["../data/audio-index.js"],
+  recordings: ["../assets/js/recordings.js"]
 };
 function create(loadScript){
  const files=new Map(),runs=new Map(),states=new Map();
