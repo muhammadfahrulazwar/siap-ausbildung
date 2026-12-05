@@ -45,3 +45,7 @@ Status: preview; not a fully localized B2 course.
 ## A1 units 3–4
 - Indonesian overlays for preferences, food orders, accusative, negation, clothing, prices and demonstratives; original German keys retained. Eight additional main lessons and two assessments. Theory is a concise contrastive adaptation, not a word-for-word translation.
 - Combined coverage: 4/10 A1 units, 16/40 A1 main lessons, 195 original exercises, 295 gradeable parts. Exact source shape and answer-key checks passed in isolated JavaScript; browser CI and linguistic review pending.
+
+## A1 units 5–7 (V7)
+- Added 12 main lessons and 3 original unit assessments: routines, time, modal verbs, frequency, transit, dative, directions, existence, restaurant orders and payments. Concise Indonesian adaptations preserve the source overlay shape and German answer keys; English-language answer choices are localized where needed.
+- Combined coverage: 7/10 A1 units, 28/40 A1 lessons, 344 exercises and 512 gradeable parts. Source schema, key acceptance, blank rejection and precache consistency verified in isolated JavaScript. Browser CI and independent language review pending.
