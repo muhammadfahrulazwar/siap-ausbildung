@@ -7,7 +7,11 @@ const source=readFileSync(resolve(dir,"sw.js"),"utf8");
 const shell=vm.runInNewContext(source+"\n;({name:CACHE,paths:PRECACHE})",{self:{addEventListener(){}}});
 const html=readFileSync(resolve(dir,"index.html"),"utf8");
 const paths=new Map(shell.paths.map(path=>[path,resolve(dir,path==="./"?"index.html":path)]));
-const required=["./index.html",...Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g),m=>m[1]),...Array.from(html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g),m=>m[1])];
+// The canonical URL is crawler metadata and is never fetched as a shell asset.
+const links=Array.from(html.matchAll(/<link\b[^>]*>/g),m=>m[0])
+ .filter(tag=>!/\brel="canonical"/i.test(tag))
+ .flatMap(tag=>Array.from(tag.matchAll(/\bhref="([^"]+)"/g),m=>m[1]));
+const required=["./index.html",...Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g),m=>m[1]),...links];
 const extra={};vm.runInNewContext(readFileSync(resolve(dir,"supplemental.js"),"utf8"),{window:extra});
 const lazy=Object.values(extra.SiapSupplemental.groups).flat();
 const initial=new Set(required.map(path=>resolve(dir,path)));
