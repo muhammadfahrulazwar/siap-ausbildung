@@ -3,6 +3,7 @@
 const source=window.SIAP_SOURCE||{units:[],readings:[],strings:{}};
 const strings=source.strings, lessons=window.SIAP_LESSONS||[], levels=["A1","A2","B1","B2"];
 const root=document.getElementById("main"), player=document.getElementById("audioPlayer"), playerbox=document.getElementById("playerbox"), status=document.getElementById("audioStatus");
+const homeTitle=document.title;
 const STORAGE="siap-ausbildung.preview.v1";
 const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x]);
 const validId=s=>typeof s==="string"&&/^[a-z0-9:-]{1,100}$/.test(s);
@@ -146,7 +147,7 @@ function render(focus=true){
  else settings();
  addContextRail();
  for(const p of root.querySelectorAll("progress:not([aria-label])"))p.setAttribute("aria-label","Progres latihan");
- const heading=root.querySelector("h1");document.title=heading?heading.textContent+" · Siap Ausbildung":"Siap Ausbildung · Belajar bahasa Jerman";
+ const heading=root.querySelector("h1");document.title=page==="home"||!heading?homeTitle:heading.textContent+" · Siap Ausbildung";
  updateConnectionUI();
  if(focus){root.focus({preventScroll:true});window.scrollTo(0,0);}
 }
@@ -415,10 +416,9 @@ function updateConnectionUI(){
   if(welcome.dataset.online!==online){
    welcome.dataset.online=online;
    welcome.innerHTML=navigator.onLine?
-    hero("Halo, siap belajar?","Belajar bahasa Jerman, satu langkah kecil setiap hari.","Perjalanan menuju Ausbildung","journey",true):
+    hero("Halo, siap belajar?","Belajar bahasa Jerman A1–B2 dengan penjelasan bahasa Indonesia, latihan untuk Ausbildung, dan simulasi ujian.","Perjalanan menuju Ausbildung","journey",true):
     title("Kamu sedang offline","Akses materi bergantung pada cache perangkat ini.","Status jaringan")+
     `<div id="homeOffline" class="notice yellow" role="status"></div><div id="homeOfflineHero">${hero("Belajar tetap bisa","Buka kurikulum atau lanjutkan pelajaran yang tersedia di perangkat.","Akses offline")}<button type="button" class="primary orange wide" data-open="course">Buka kurikulum</button></div>`;
-   document.title=welcome.querySelector("h1").textContent+" · Siap Ausbildung";
   }
   const banner=document.getElementById("homeOffline");
   if(banner)banner.textContent=learningControls()?"Materi teks tersedia dari cache.":"Cache belajar belum terkonfirmasi.";

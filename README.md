@@ -191,7 +191,7 @@ Unit tests run the real engine files inside a `node:vm` sandbox with time and `l
 
 `.github/workflows/ci.yml` runs on every push and pull request, cheapest checks first: lint, data validation, porting progress, language parity, precache list, link-preview tags, the 404 page, service worker version, unit tests, mutation check, engine coverage (minimum 99%) and browser tests. On `main` it also commits the test and coverage badge data in `badges/`.
 
-The site is published with GitHub Pages at <https://andreabonn.github.io/lerne-deutsch/>. The address is set in one place, the `homepage` field of `package.json`.
+This fork publishes the [Indonesian Siap Ausbildung app](https://muhammadfahrulazwar.github.io/siap-ausbildung/belajar/) and the [multilingual course](https://muhammadfahrulazwar.github.io/siap-ausbildung/) on GitHub Pages. The original Deutsch lernen course is maintained by [Andrea Bonacci](https://andreabonn.github.io/lerne-deutsch/). See the [search visibility setup](./docs/SEARCH_DISCOVERABILITY.md) for metadata checks and webmaster tools.
 
 ## Privacy
 

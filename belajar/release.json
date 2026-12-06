@@ -1,7 +1,7 @@
 {
   "version": 31,
-  "fingerprint": "07febc68fa14",
-  "cache": "siap-ausbildung-preview-v31.07febc68fa14",
+  "fingerprint": "175b1558b94e",
+  "cache": "siap-ausbildung-preview-v31.175b1558b94e",
   "assets": {
     "../assets/icons/icon-192.png": "c3b790c798d5d904add2cbe592191dd01d4c8aeafe5d4d1e5157608ebeb1392d",
     "../assets/icons/icon-512.png": "971bc96b741d9aa3242a178eca5a5597491649f7bc2d5e48802dec0c40637926",
@@ -63,7 +63,7 @@
     "../localization/id/complete/phonetics.js": "0671f8481aa9254a21d44dacb1923e3639d0d7a4dc3b1077da0c597a43963ead",
     "../localization/id/complete/readings-a1-b2.js": "484073e554b800b4dedeac9de1e202f83a55be150c42c9afabe6ffef039b3513",
     "../localization/id/complete/writing.js": "33ee4a80710649ea3a322f4e172b0668dfe01e8827f6c1534a25259e519c2a2e",
-    "app.js": "6b8be9b76903678581f7c8a564c6e9c69a2812560a0b6d96a22c009f9d82ced8",
+    "app.js": "31277be312f3d82348e235bce3dbcf53660b3f309401dc83f1f01064e99a386a",
     "art/icon-alert.svg": "8a742796b10d46ea0207ee32f43b21ad4162d53f2ad20a9bb028169125f7702c",
     "art/icon-arrow.svg": "83cfe0ea3554652c540ea7b8b0b5527b401cd46fe437700594736395732b9059",
     "art/icon-back.svg": "fb8794c10f91959a01109833a43ac858ee6ed9118b07ebf416f59153e3419667",
@@ -111,7 +111,7 @@
     "course-a2.js": "bf597793b0ad6b86c44a23b8758ec001104a7a1bcda7566589558f957835bff2",
     "course-b1.js": "3251288e26373e83180c82c994fdee66b5798ad3d2da4df2955ab1806a3190a2",
     "course-b2.js": "b45f8ad5bfe83b3e2f1c98f7de4690951e8da7e5f30b50d431689773c7ccf72a",
-    "index.html": "af9d529f48569854c25e7c4949ed312068536f907578f55c6f825e0e0d7430e3",
+    "index.html": "b3e697873d04ea17fe00800634af5a36fc8b397054ccc1f12064dc0158dae1a2",
     "lessons.js": "f75e86cc8a800089b76c7668cf72344b02b67605d87e17c6ffcc7e9026b5eb91",
     "localized.js": "f35d3ebc9744ffc4e8769edf2ad428f3f5e97d140724af4a124148396acb718a",
     "manifest.webmanifest": "e80d01539706b77bcfb491834f2825800a7a33082876a714bb17318f85411662",
@@ -121,6 +121,6 @@
     "style.css": "5babc2d9cf9deb1202670c897ea13fbcd8b9c498403b671a633a9afa8e1a47a1",
     "supplemental.js": "593ab8d4770c0af0167495a061906a6de5c63253db750db7adabfadaadc65a42",
     "ui.js": "a5896f19bb16acc9e094a47bf1fe4bee70eaf1b912bbb3f81a297f8ca97d2716",
-    "sw.js": "04e1ad106ec750a5bc51f84631c46f08eb382f7e18b730d8ca75ac2b48a01bb2"
+    "sw.js": "341117ed867ad752efb34b59d941bb6178f915308ddd7f42d1da810362ae8cb4"
   }
 }

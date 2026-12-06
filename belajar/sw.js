@@ -1,7 +1,7 @@
 /* Scope: /belajar/ only; no interference with the upstream course. */
 const VERSION = 31;
-const CACHE = "siap-ausbildung-preview-v31.07febc68fa14";
-const SHELL_FINGERPRINT = "07febc68fa14";
+const CACHE = "siap-ausbildung-preview-v31.175b1558b94e";
+const SHELL_FINGERPRINT = "175b1558b94e";
 const AUDIO = "siap-ausbildung-audio-v1";
 const PRECACHE = [
   "./",

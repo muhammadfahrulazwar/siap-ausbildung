@@ -27,39 +27,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title data-i18n="app.title">Deutsch lernen · Tedesco da A1 a C2</title>
 <meta name="description" data-i18n-content="app.description" content="Un corso completo di tedesco con spiegazioni in italiano: grammatica, esercizi, ascolto e conversazione. Da A1 a C2.">
-<!-- The preview a shared link shows. Three things about it are deliberate.
-
-     STATIC, with no `data-i18n`. Every other string on this page is rewritten
-     by I18n.apply() at runtime; these are not, and could not be: a crawler
-     reads the markup and never runs a line of our code, so a translated tag
-     would reach it in whatever language the file was saved in. Marking them
-     up as translatable would look right and change nothing.
-
-     ENGLISH, while <title> above defaults to Italian. The two serve different
-     people. The title belongs to a student who has already chosen a language;
-     the preview belongs to whoever is being handed the link for the first
-     time, and English is the one language this course can assume of someone
-     who has not opened it yet. It is the same call manifest.webmanifest makes
-     with "lang": "en-US". The course name itself stays German, as it does in
-     the rail and in every language of the interface.
-
-     ABSOLUTE URLs, which is the only place in this project where one appears.
-     Crawlers do not resolve relative addresses. The prefix is not written by
-     hand twice: it lives in "homepage" in package.json, and
-     scripts/check_ogtags.mjs fails the build if these tags drift away from
-     it, if the image is missing, or if it stops being exactly 1200x630. -->
+<link rel="canonical" href="https://muhammadfahrulazwar.github.io/siap-ausbildung/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deutsch lernen">
-<meta property="og:url" content="https://andreabonn.github.io/lerne-deutsch/">
-<meta property="og:title" content="Deutsch lernen · a free German course, A1 to C2">
-<meta property="og:description" content="A German course that runs in your browser, works offline, and explains the grammar in the language you already speak. No account, no tracking.">
-<meta property="og:image" content="https://andreabonn.github.io/lerne-deutsch/assets/og/cover.png">
+<meta property="og:url" content="https://muhammadfahrulazwar.github.io/siap-ausbildung/">
+<meta property="og:title" content="Deutsch lernen · A free German course, A1–C2">
+<meta property="og:description" content="Learn German from A1 to C2 with grammar, exercises and listening practice. The course works in your browser and supports offline study.">
+<meta property="og:image" content="https://muhammadfahrulazwar.github.io/siap-ausbildung/assets/og/cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The name Deutsch lernen over a warm cream background, next to a badge reading A1 to C2.">
+<meta property="og:image:alt" content="Deutsch lernen on a cream background beside an A1 to C2 badge.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://andreabonn.github.io/lerne-deutsch/assets/og/cover.png">
+<meta name="twitter:title" content="Deutsch lernen · A free German course, A1–C2">
+<meta name="twitter:description" content="Learn German from A1 to C2 with grammar, exercises and listening practice. The course works in your browser and supports offline study.">
+<meta name="twitter:image" content="https://muhammadfahrulazwar.github.io/siap-ausbildung/assets/og/cover.png">
+<meta name="twitter:image:alt" content="Deutsch lernen on a cream background beside an A1 to C2 badge.">
 
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#292420">
@@ -176,7 +159,8 @@
          rewrites. -->
     <footer class="site-foot">
       <p>© <a href="https://github.com/AndreaBonn" target="_blank" rel="noopener">Andrea Bonacci</a>
-        · <a href="#/privacy" data-i18n="privacy.title">Prywatność</a></p>
+        · <a href="#/privacy" data-i18n="privacy.title">Prywatność</a>
+        · <a href="belajar/" lang="id">Belajar bahasa Jerman dalam bahasa Indonesia</a></p>
     </footer>
   </div>
 </div>
