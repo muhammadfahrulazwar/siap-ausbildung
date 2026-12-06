@@ -6,28 +6,28 @@
 <meta name="description" content="Periksa dan pulihkan versi Siap Ausbildung tanpa menghapus progres belajar.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="belajar/style.css">
-<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="icon" href="belajar/art/logo-book-de.svg">
 <title>Perbarui Siap Ausbildung</title>
-<script src="belajar/recovery.js?release=30" defer></script>
+<script src="belajar/recovery.js?release=31" defer></script>
 </head>
-<body>
-<header><div class="brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><div><strong>Siap Ausbildung</strong><small>Pemulihan aplikasi</small></div></div></header>
-<main>
-<h1>Perbarui tampilan belajar</h1>
-<p>Halaman ini berada di luar cakupan cache aplikasi belajar. Pemeriksaan memuat ulang file aplikasi melalui jaringan.</p>
+<body class="recovery">
+<header><div class="brand"><img src="belajar/art/logo-book-de.svg" width="47" height="47" alt=""><div><strong>Siap Ausbildung</strong><small>Pemulihan aplikasi</small></div></div></header>
+<main class="main recovery-main">
+<div class="pagehead"><p class="kicker">Pemulihan</p><h1>Pulihkan versi aplikasi</h1>
+<p>Halaman ini berada di luar cakupan cache aplikasi belajar. Pemeriksaan memuat ulang file aplikasi melalui jaringan.</p></div><div class="columns"><div class="primarycol">
 <section class="card">
-<h2>Status versi di server</h2>
+<h2 class="headingicon"><span class="symbol green" aria-hidden="true"><span class="icon icon-shield"></span></span>Pemeriksaan versi</h2>
 <p id="recoveryStatus" role="status">Memeriksa file terbaru…</p>
 <button id="recheck" class="secondary" type="button" disabled>Periksa lagi</button>
 </section>
 <section class="card">
-<h2>Pemulihan cache aplikasi</h2>
-<p>Selesaikan latihan dan tutup tab Siap Ausbildung lainnya sebelum melanjutkan. Jika ada perubahan yang belum tersimpan, unduh cadangan melalui menu Progres terlebih dahulu.</p>
-<p>Hanya cache tampilan dan pendaftaran service worker Siap Ausbildung yang dipulihkan. Progres, draf, pengaturan dan cache audio tidak dihapus.</p>
-<button id="recover" class="primary wide" type="button" disabled>Segarkan aplikasi dan buka versi terbaru</button>
+<h2 class="headingicon"><span class="symbol green" aria-hidden="true"><span class="icon icon-refresh"></span></span>Pemulihan cache aplikasi</h2>
+<p>Selesaikan latihan dan tutup tab Siap Ausbildung lainnya sebelum melanjutkan. Jika ada perubahan yang belum tersimpan, unduh cadangan melalui Pengaturan → Cadangan data terlebih dahulu.</p>
+<p class="notice blue">Hanya cache tampilan dan pendaftaran service worker Siap Ausbildung yang dipulihkan. Progres, draf, pengaturan dan cache audio tidak dihapus.</p>
+<button id="recover" class="primary orange wide" type="button" disabled>Segarkan aplikasi dan buka versi terbaru</button>
 </section>
 <a href="belajar/" class="button secondary">Kembali tanpa mengubah cache</a>
 <noscript>Aktifkan JavaScript untuk memeriksa versi dan memulihkan cache.</noscript>
-</main>
+</div><aside class="rail"><section class="card"><h2>Halaman pemulihan</h2><p>File rilis diperiksa melalui jaringan sebelum cache dipulihkan.</p></section></aside></div></main>
 </body>
 </html>

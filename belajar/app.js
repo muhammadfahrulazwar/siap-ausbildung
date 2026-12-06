@@ -38,7 +38,7 @@ function applyTheme(){
  const theme=state.ui.theme;
  if(theme==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",theme);
  const dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
- document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#101913":"#f5f6f1");
+ document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#131D23":"#FAF7F0");
 }
 applyTheme();window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 storageWarning();
@@ -62,44 +62,164 @@ function loadSupplement(group){
 function supplementPage(group){
  const state=supplement.status(group),label={reading:"Bacaan",writing:"Menulis",sounds:"Bunyi"}[group];
  const error=state==="error";
- root.innerHTML=title(label,error?"Materi belum berhasil dimuat.":"Memuat materi tambahan…")+
- (error?'<section class="card"><p role="alert">Periksa koneksi atau pastikan cache offline aktif. Jika masalah berlanjut, muat ulang aplikasi.</p><button class="primary" data-retry-supplement="1">Coba lagi</button></section>':'<p role="status">Menyiapkan materi. Kamu dapat membuka bagian lain sambil menunggu.</p>');
+ const body=error?
+  `<section class="card empty"><img src="art/illustration-empty.svg" width="104" alt=""><h2>Gagal memuat materi</h2><p role="alert">Periksa koneksi atau pastikan cache offline aktif. Progres tersimpan tetap tersedia.</p><button type="button" class="primary orange wide" data-retry-supplement="1">Coba lagi</button></section><button type="button" class="secondary" data-go="practice">Kembali ke latihan</button>`:
+  `<section class="card">${heading("Sedang memuat…","clock","blue")}<p role="status">Menyiapkan materi. Kamu dapat membuka bagian lain sambil menunggu.</p><div class="loading-placeholder" aria-hidden="true"><div></div><span></span><span></span></div></section>`;
+ root.innerHTML=back("practice")+title(error?"Materi belum bisa dimuat":"Memuat materi",label,"Status aplikasi")+
+  columns(body,`<section class="card">${heading("Akses offline","cloud")}<p>Materi teks dapat dibuka setelah cache belajar aktif.</p><button type="button" class="secondary" data-open="update">Periksa status aplikasi</button></section>`);
+ if(!error)root.setAttribute("aria-busy","true");
  if(state==="idle")loadSupplement(group);
 }
-const title=(t,s="")=>`<h1>${esc(t)}</h1>${s?`<p class="muted">${esc(s)}</p>`:""}`;
-const notice=t=>`<div class="notice" role="note">${esc(t)}</div>`;
-const back=(p)=>`<button class="back secondary" data-go="${p}">← Kembali</button>`;
-const listen=(t,recordOnly=false,label="Dengar")=>`<button type="button" class="listen secondary" data-audio="${esc(t)}"${recordOnly?' data-record-only="1"':""} aria-label="${esc(label)}">${esc(label)}</button>`;
+const icon=name=>`<span class="icon icon-${name}" aria-hidden="true"></span>`;
+const symbol=(name,tone)=>`<span class="symbol ${tone}">${icon(name)}</span>`;
+const heading=(text,name,tone="green")=>`<h2 class="headingicon">${symbol(name,tone)}${esc(text)}</h2>`;
+const title=(t,s="",kicker="")=>`<div class="pagehead">${kicker?`<p class="kicker">${esc(kicker)}</p>`:""}<h1>${esc(t)}</h1>${s?`<p>${esc(s)}</p>`:""}</div>`;
+const notice=(t,tone="blue")=>`<div class="notice ${tone}" role="note">${icon("info")}<span>${esc(t)}</span></div>`;
+const back=(p,id="")=>`<button type="button" class="back" data-go="${p}"${id?` data-id="${esc(id)}"`:""}>${icon("back")}Kembali</button>`;
+const listen=(t,recordOnly=false,label="Dengar")=>`<button type="button" class="listen secondary" data-audio="${esc(t)}"${recordOnly?' data-record-only="1"':""} aria-label="${esc(label)}">${icon("sound")}${esc(label)}</button>`;
+const columns=(primary,rail)=>`<div class="columns"><div class="primarycol">${primary}</div><aside class="rail">${rail}</aside></div>`;
+const entry=(page,label,description,name,tone="green",id="",className="entry")=>`<button type="button" class="${className} tone-icon-${tone}" data-open="${page}"${id?` data-id="${esc(id)}"`:""}>${symbol(name,tone)}<span class="grow"><strong>${esc(label)}</strong>${description?`<small>${esc(description)}</small>`:""}</span>${className==="entry"?icon("arrow"):""}</button>`;
+const tile=(page,label,description,name,tone,id="")=>entry(page,label,description,name,tone,id,`tile tone-${tone}`);
+const hero=(label,summary,kicker,img="study",home=false)=>`<section class="hero ${home?"welcome":"unit"}"><div class="herotext"><p class="kicker">${esc(kicker)}</p><${home?"h1":"h2"}>${esc(label)}</${home?"h1":"h2"}><p>${esc(summary)}</p></div><img alt="" src="art/illustration-${img}.svg"></section>`;
+const percent=(value,max)=>max?Math.round(100*value/max):0;
+const meter=(value,max,label)=>`<progress aria-label="${esc(label)}" value="${Math.min(value,max)}" max="${max||1}"></progress><div class="meterbar"><span>${value} dari ${max}</span><strong>${percent(value,max)}%</strong></div>`;
+const empty=(label,description)=>`<section class="card empty"><img src="art/illustration-empty.svg" width="104" alt=""><h2>${esc(label)}</h2><p>${esc(description)}</p></section>`;
+const dashboard=level=>window.SiapUI.dashboard(window.SiapLocalized.units,window.SiapLocalized.lessons,state.scores,level,state.ui.resume);
+const views={heading,columns,entry,tile,hero,meter,empty,dashboard,icon,symbol};
 const scoreText=id=>state.scores[id]?`${state.scores[id].hit}/${state.scores[id].total} benar`:"Belum dilatih";
 const tabs=()=>`<div class="levels" role="group" aria-label="Pilih level">${levels.map(l=>`<button class="level" data-level="${l}" aria-pressed="${l===state.level}">${l}</button>`).join("")}</div>`;
-const study=SiapStudy.create({root,esc,listen,back,title,notice,tabs,save,go:setPage,rerender:()=>render(false),getState:()=>state});
-const localized=window.SiapLocalized.create({root,esc,listen,back,title,save,go:setPage,getState:()=>state,record:(id,i,q,ok)=>study.record(id,i,q,ok)});
-const practice=window.SiapPractice.create({root,esc,listen,back,title,notice,save,go:setPage,rerender:()=>render(false),mountQuiz,stopAudio,getState:()=>state});
-function setPage(next,id="",focus=true){
+const study=SiapStudy.create({views,vocabBack:()=>back(vocabOrigin.page,vocabOrigin.id),root,esc,listen,back,title,notice,tabs,save,go:setPage,rerender:()=>render(false),getState:()=>state});
+const localized=window.SiapLocalized.create({views,root,esc,listen,back,title,save,go:setPage,getState:()=>state,record:(id,i,q,ok)=>study.record(id,i,q,ok)});
+const practice=window.SiapPractice.create({views,decorate:addContextRail,root,esc,listen,back,title,notice,save,go:setPage,rerender:()=>render(false),mountQuiz,stopAudio,getState:()=>state});
+const courseRoutes=["course","localizedunit","detail","lesson"];
+const settingsRoutes=["settings","backup","backup-confirm","update"];
+const returnPoints=new Map();
+let pendingBackup=null,vocabOrigin={page:"vocabulary",id:""};
+function setPage(next,id="",focus=true,returning=false){
+ if(next!=="backup-confirm")pendingBackup=null;
+ if(next==="vocab"&&page!=="vocab")vocabOrigin={page,id:currentId};
+ if(focus&&!returning&&next!==page&&document.activeElement instanceof HTMLElement&&root.contains(document.activeElement)){
+  const sourceButton=document.activeElement;
+  returnPoints.set(page+":"+currentId,{scroll:window.scrollY,open:sourceButton.dataset.open,id:sourceButton.dataset.id});
+ }
+ if(next==="localizedunit"&&window.SiapLocalized.units.has(id)){
+  const level=id.slice(0,2).toUpperCase();
+  if(state.level!==level){state.level=level;save();}
+ }
  practice.stopTimer();page=next;currentId=id;stopAudio();
  if(next==="detail"){
   const e=window.SiapLocalized.lessons.get(id),lv=e?.core.cefr;
   if(levels.includes(lv)&&e.unit.lessons.some(l=>l.id===id)){state.ui.resume[lv]=id;state.level=lv;save();}
  }
  render(focus);
+ if(returning){
+  const point=returnPoints.get(page+":"+currentId);
+  if(point){
+   const trigger=[...root.querySelectorAll("[data-open]")].find(b=>b.dataset.open===point.open&&b.dataset.id===point.id);
+   trigger?.focus({preventScroll:true});window.scrollTo(0,point.scroll);
+  }
+ }
 }
 function render(focus=true){
  root.dataset.view=page;
- document.querySelectorAll("nav [data-page]").forEach(b=>{const selected=b.dataset.page===(page==="lesson"||page==="detail"||page==="localizedunit"||study.supports(page)||practice.supports(page)?"home":page==="read"?"reading":page==="write"?"writing":page==="sound"?"sounds":page);if(selected)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+ delete root.dataset.noResults;
+ root.removeAttribute("aria-busy");
+ const parent=courseRoutes.includes(page)?"course":settingsRoutes.includes(page)?"settings":["home","progress"].includes(page)?page:"practice";
+ document.querySelectorAll("nav [data-page]").forEach(b=>{
+  if(b.dataset.page===parent)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+ });
  const group=groupFor(page);
- if(group&&supplement.status(group)!=="ready")supplementPage(group);else if(page==="home")home();else if(page==="lesson")lesson(currentId);else if(page==="detail"||page==="localizedunit")localized.render(page,currentId);else if(page==="reading")readingList();else if(page==="read")reading(currentId);else if(page==="writing")writingList();else if(page==="write")write(currentId);else if(page==="sounds")soundList();else if(page==="sound")sound(currentId);else if(study.supports(page))study.render(page,currentId);else if(practice.supports(page))practice.render(page,currentId);else progress();
+ if(group&&supplement.status(group)!=="ready")supplementPage(group);
+ else if(page==="home")home();
+ else if(page==="lesson")lesson(currentId);
+ else if(page==="detail"||page==="localizedunit")localized.render(page,currentId);
+ else if(page==="reading")readingList();
+ else if(page==="read")reading(currentId);
+ else if(page==="writing")writingList();
+ else if(page==="write")write(currentId);
+ else if(page==="sounds")soundList();
+ else if(page==="sound")sound(currentId);
+ else if(page==="practice")practiceHub();
+ else if(study.supports(page))study.render(page,currentId);
+ else if(practice.supports(page))practice.render(page,currentId);
+ else if(page==="progress")progress();
+ else settings();
+ addContextRail();
  for(const p of root.querySelectorAll("progress:not([aria-label])"))p.setAttribute("aria-label","Progres latihan");
  const heading=root.querySelector("h1");document.title=heading?heading.textContent+" · Siap Ausbildung":"Siap Ausbildung · Belajar bahasa Jerman";
  updateConnectionUI();
  if(focus){root.focus({preventScroll:true});window.scrollTo(0,0);}
 }
 function home(){
- const ls=lessons.filter(l=>l.level===state.level),lv=strings["level:"+state.level],d=window.SiapUI.dashboard(window.SiapLocalized.units,window.SiapLocalized.lessons,state.scores,state.level,state.ui.resume);
- const units=d.summaries.map(({unit:u,done,test})=>`<article class="card unit-card"><div class="unit-card-heading"><span class="unit-number"><small>Unit</small>${esc(u.id.split("-u")[1])}</span><div><h3>${esc(strings["unit:"+u.id].title)}</h3><p class="muted small">${done}/${u.lessons.length} pelajaran mencapai target · ${test?.passed?"Evaluasi tercapai":test?"Evaluasi belum mencapai target":"Evaluasi belum dikerjakan"}</p></div></div><progress aria-label="Progres pelajaran unit" value="${done}" max="${u.lessons.length}"></progress><button class="secondary" data-open="localizedunit" data-id="${esc(u.id)}">Buka unit <span aria-hidden="true">→</span></button></article>`).join("");
- root.innerHTML=title("Belajar bahasa Jerman","Pilih levelmu dan belajar langkah demi langkah.")+`<div class="home-level-heading"><strong>Pilih level belajar</strong><small>A1–B2</small></div>`+tabs()+
- `<div class="home-layout"><div class="home-primary"><section class="hero dashboard-hero"><div class="dashboard-top"><div><span class="eyebrow">LEVEL ${state.level}</span><h2>${esc(lv?.name||state.level)}</h2><p>${esc(lv?.desc||"")}</p></div><div class="level-emblem" aria-hidden="true">${state.level}</div></div>${d.next?`<div class="resume-card"><small>${d.next.completed?"Ulangi pelajaran":"Pelajaran berikutnya"}</small><strong>${esc(d.next.title)}</strong><button class="primary" data-open="detail" data-id="${esc(d.next.id)}" data-resume="1">${d.next.completed?"Ulangi pelajaran":"Lanjut belajar"}</button></div>`:""}<div class="dashboard-metrics"><div><strong>${d.done}/${d.total}</strong><small>Pelajaran mencapai target</small></div><div><strong>${d.tests}/${d.testTotal}</strong><small>Evaluasi mencapai target</small></div></div><progress aria-label="Progres pelajaran utama" value="${d.done}" max="${d.total||1}"></progress><p class="home-target small">Target latihan objektif: 70% benar. Bukan sertifikasi level.</p></section>`+
- `<button class="secondary home-tool-jump wide" data-jump="homeTools">Alat belajar & persiapan <span aria-hidden="true">↓</span></button><section class="home-units" aria-labelledby="units-title"><div class="section-heading"><h2 id="units-title">Unit pembelajaran ${state.level}</h2><span class="tag">${d.summaries.length} unit</span></div><div class="unit-grid">${units}</div></section></div><aside class="home-tools" id="homeTools" aria-label="Alat belajar dan persiapan" tabindex="-1">`+
- study.summary()+practice.summary()+`<details class="card"><summary>Materi pengantar ${state.level} · ${ls.length} topik ringkas</summary><p class="muted small">Gunakan sebagai pengenalan atau pengulangan cepat. Kurikulum lengkap ada di daftar unit.</p>${ls.map(l=>`<article class="card item"><div><strong>${esc(l.title)}</strong><br><small>${esc(scoreText("lesson:"+l.id))}</small></div><button class="primary" data-open="lesson" data-id="${esc(l.id)}">Mulai</button></article>`).join("")}</details><section class="card"><h2>Kursus asli lengkap</h2><p>Kursus sumber dengan pengantar Inggris dan bahasa lain tersedia terpisah. Progres tidak tersinkron.</p><a class="button secondary" href="../index.html">Buka kursus asli</a></section></aside></div>`;
+ const d=dashboard(state.level),a=SiapStudy.stats(state.study);
+ const welcome='<div id="homeWelcome"></div>';
+ const levelsCard=`<section class="card levelcard"><div class="headingicon">${symbol("layers","green")}<div><h2>Pilih level belajar</h2><small>Mulai dari level yang sesuai</small></div></div>${tabs()}</section>`;
+ const resume=d.next?`<button type="button" class="resume" data-open="detail" data-id="${esc(d.next.id)}" data-resume="1">${symbol("book","orange")}<span class="grow"><strong>${d.next.completed?"Ulangi pelajaran":"Lanjut belajar"}</strong><small>${state.level} · ${esc(d.next.title)}</small></span>${icon("arrow")}</button>`:"";
+ const daily=`<section class="card daycard"><div class="row between"><div class="headingicon">${symbol("target","orange")}<div><h2>Target belajar hari ini</h2><small>Jawaban & pengulangan</small></div></div><strong>${a.today}/${a.goal}</strong></div>${meter(a.today,a.goal,"Target aktivitas harian")}<button type="button" class="textlink" data-open="today">Atur target harian ${icon("arrow")}</button></section>`;
+ const quick=`<section class="quicktools"><div class="section"><h2>Akses cepat</h2><button type="button" class="textlink" data-open="practice">Semua latihan ${icon("arrow")}</button></div><div class="grid2">${
+  tile("course","Kurikulum","Daftar unit & materi","book","blue")+
+  tile("vocabulary","Kosakata","Daftar kata & kartu","cards","green")+
+  tile("ausbildung","Ausbildung","Latihan dunia kerja","bag","orange")+
+  tile("examcenter","Simulasi ujian","Paket mini A1–B2","clipboard","purple")
+ }</div></section>`;
+ const summary=`<section class="card homenotes">${heading("Ringkasan "+state.level,"chart")}${meter(d.done,d.total,"Pelajaran mencapai target")}<button type="button" class="secondary" data-open="progress">Lihat progres</button></section>`;
+ root.innerHTML=columns(welcome+levelsCard+resume+daily,quick+summary+
+  `<section class="card tone-yellow desktopnote">${heading("Mulai dari mana?","bulb","yellow")}<p>Tes penempatan membantu memperkirakan level latihan awal.</p><button type="button" class="secondary" data-open="placement">Tes penempatan</button></section>`);
+}
+function practiceHub(){
+ const a=SiapStudy.stats(state.study);
+ const skills=tile("reading","Bacaan","Teks & pemahaman","book","blue")+tile("writing","Menulis","Karangan & terjemahan","pen","purple")+
+  tile("sounds","Bunyi","Pelafalan dan menyimak","ear","green")+tile("vocabulary","Kosakata","Daftar kata & flashcard","cards","orange");
+ const preparation=entry("ausbildung","Latihan Ausbildung","Latihan dunia kerja","bag","orange")+
+  entry("examcenter","Simulasi ujian A1–B2","Paket mini","clipboard","purple")+
+  entry("b2","Latihan empat keterampilan B2","Paket latihan bebas","layers","blue")+
+  entry("placement","Tes penempatan level","Kosakata dan tata bahasa A1–B2","target");
+ const review=entry("review","Ulangi kosakata",a.due+" kartu jatuh tempo","cards")+
+  entry("mistakes","Catatan kesalahan",a.mistakes+" perlu diperkuat","alert","orange")+
+  entry("today","Belajar hari ini",a.today+" dari "+a.goal+" aktivitas","clock","blue");
+ root.innerHTML=title("Latihan","Pilih keterampilan atau latihan yang ingin diperkuat.","Ruang latihan")+columns(
+  `<h2>Keterampilan bahasa</h2><div class="grid2">${skills}</div><h2>Persiapan Ausbildung</h2><div class="stack">${preparation}</div>`,
+  `<section class="card">${heading("Review belajar","refresh")}<div class="stack">${review}</div></section><section class="card tone-yellow desktopnote">${heading("Belajar sesuai ritmemu","bulb","yellow")}<p>Gunakan materi, latihan, dan pembahasan. Target internal untuk latihan objektif adalah 70% benar.</p></section>`);
+}
+function addContextRail(){
+ if(root.querySelector(".columns"))return;
+ const head=root.querySelector(".pagehead");
+ if(!head)return;
+ const rails={
+  reading:["Bacaan","book","Gunakan teks, terjemahan, dan pertanyaan untuk melatih pemahaman.","sounds","Latihan menyimak"],
+  read:["Pemahaman bacaan","book","Baca teks sebelum menjawab pertanyaan.","reading","Daftar bacaan"],
+  writing:["Menulis","pen","Pilih karangan atau terjemahan sesuai level.","reading","Daftar bacaan"],
+  write:["Draf tulisan","file","Draf tersimpan di browser ini.","writing","Daftar latihan menulis"],
+  sounds:["Pelafalan","ear","Dengarkan perbedaan bunyi sebelum memilih jawaban.","reading","Daftar bacaan"],
+  sound:["Rekaman asli","sound","Ketersediaan rekaman bergantung pada jaringan dan cache audio.","sounds","Daftar latihan bunyi"],
+  vocab:["Kartu kosakata","cards","Simpan kata untuk mengulangnya dengan flashcard.","review","Ulangi kosakata"],
+  review:["Jadwal review","clock","Jadwal mengikuti penilaianmu setelah membalik kartu.","vocabulary","Daftar kosakata"],
+  flashcard:["Cara menilai","cards","Ingat jawabannya, lalu pilih tingkat kesulitan setelah kartu dibalik.","review","Kembali ke review"],
+  mistakes:["Catatan latihan","list","Jawaban keliru dari latihan objektif dapat diulang ketika waktunya tiba.","today","Target harian"],
+  mistake:["Latihan ulang","refresh","Kerjakan kembali soal sebelum melihat pembahasan.","mistakes","Catatan kesalahan"],
+  today:["Aktivitas harian","target","Jawaban kuis, pengulangan kartu, dan latihan kesalahan menambah aktivitas.","progress","Lihat progres"],
+  lesson:["Kurikulum","book","Buka daftar unit untuk mempelajari materi lengkap.","course","Lihat kurikulum"],
+  ausbildung:["Persiapan kerja","bag","Gunakan tugas dan evaluasi mandiri sesuai situasi kerja.","examcenter","Simulasi ujian"],
+  job:["Evaluasi mandiri","clipboard","Gunakan rubrik untuk meninjau hasil latihan.","ausbildung","Modul Ausbildung"],
+  placement:["Tes penempatan","target","Hasil memberikan saran level belajar.","course","Pilih level"],
+  placementquiz:["Tes penempatan","target","Hasil akan muncul setelah semua soal dijawab."],
+  examcenter:["Pilih keterampilan","clipboard","Paket mini mencakup empat keterampilan.","b2","Latihan bebas B2"],
+  exampack:["Hasil latihan","chart","Sesi objektif dan evaluasi mandiri ditampilkan secara terpisah."],
+  examobjective:["Waktu latihan","clock","Timer mulai saat kamu memilih Mulai sesi. Pembahasan tampil setelah pengiriman."],
+  examscore:["Pembahasan","list","Tinjau pilihanmu dan jawaban yang benar."],
+  examtask:["Evaluasi mandiri","clipboard","Tinjau tugas dengan rubrik yang disediakan."],
+  b2:["Empat keterampilan","layers","Pilih membaca, menyimak, menulis, atau berbicara.","examcenter","Simulasi ujian"],
+  b2module:["Latihan B2","layers","Baca instruksi setiap tugas sebelum memulai.","b2","Pilih keterampilan"],
+  b2task:["Evaluasi mandiri","clipboard","Gunakan rubrik untuk meninjau tugas.","b2","Latihan B2"]
+ };
+ const context=rails[page];
+ if(!context)return;
+ const [name,image,summary,target,label]=context;
+ const grid=document.createElement("div");grid.className="columns contextual";
+ grid.innerHTML=`<div class="primarycol"></div><aside class="rail"><section class="card">${heading(name,image)}<p>${esc(summary)}</p>${target?`<button type="button" class="secondary" data-open="${target}">${esc(label)}</button>`:""}</section></aside>`;
+ const commandArea=grid.firstElementChild;
+ while(head.nextSibling)commandArea.append(head.nextSibling);
+ head.after(grid);
 }
 function normalize(s){return String(s??"").normalize("NFC").trim().toLocaleLowerCase("de-DE").replace(/[.!?]+$/u,"").replace(/\s+/g," ").trim();}
 function shuffledOptions(opts){
@@ -122,53 +242,110 @@ function mountQuiz(id,questions){
 function lesson(id){
  const l=lessons.find(x=>x.id===id);if(!l){setPage("home");return;}
  const listening=l.examples[l.examples.length-1][0];
- root.innerHTML=back("home")+title(l.title,l.level+" · Materi pengantar")+`<section class="card"><h2>Penjelasan</h2><p>${esc(l.theory)}</p></section><h2>Contoh dan kosakata</h2>${l.examples.map(([de,id])=>`<div class="card item"><div><strong lang="de">${esc(de)}</strong><br><small>${esc(id)}</small></div>${listen(de)}</div>`).join("")}<section class="card"><h2>Mendengarkan</h2><p>Dengarkan kalimat terakhir tanpa melihat transkrip. Ulangi dengan suara keras, lalu periksa.</p>${listen(listening,false,"Putar audio")}<details><summary>Tampilkan transkrip</summary><p lang="de">${esc(listening)}</p></details></section><section class="card"><h2>Berbicara</h2><p>${esc(l.speaking)}</p><p class="muted">Latihan mandiri: tidak ada penilaian pelafalan otomatis.</p></section><section class="card"><h2>Menulis</h2><p>${esc(l.writing)}</p><label for="lessonDraft">Catatan jawaban (tersimpan di perangkat)</label><textarea id="lessonDraft" data-draft="lesson:${id}" maxlength="12000">${esc(state.drafts["lesson:"+id]||"")}</textarea></section><section id="quiz"></section>`;
+ root.innerHTML=back("course")+title(l.title,l.level+" · Materi pengantar","Kurikulum")+`<section class="card"><h2>Penjelasan</h2><p>${esc(l.theory)}</p></section><h2>Contoh dan kosakata</h2>${l.examples.map(([de,id])=>`<div class="card item"><div><strong lang="de">${esc(de)}</strong><br><small>${esc(id)}</small></div>${listen(de)}</div>`).join("")}<section class="card"><h2>Mendengarkan</h2><p>Dengarkan kalimat terakhir tanpa melihat transkrip. Ulangi dengan suara keras, lalu periksa.</p>${listen(listening,false,"Putar audio")}<details><summary>Tampilkan transkrip</summary><p lang="de">${esc(listening)}</p></details></section><section class="card"><h2>Berbicara</h2><p>${esc(l.speaking)}</p><p class="muted">Latihan mandiri: tidak ada penilaian pelafalan otomatis.</p></section><section class="card"><h2>Menulis</h2><p>${esc(l.writing)}</p><label for="lessonDraft">Catatan jawaban (tersimpan di perangkat)</label><textarea id="lessonDraft" data-draft="lesson:${id}" maxlength="12000">${esc(state.drafts["lesson:"+id]||"")}</textarea></section><section id="quiz"></section>`;
  mountQuiz("lesson:"+id,l.questions);
 }
 function readingList(){
  const list=readings.filter(r=>r.cefr===state.level);
- root.innerHTML=title("Membaca & mendengarkan","Bacaan Jerman asli dengan glosarium bahasa Indonesia.")+tabs()+list.map(r=>`<article class="card item"><div><strong>${esc(strings["read:"+r.id].title)}</strong><br><small>${esc(r.titleIt)} · ${esc(scoreText("read:"+r.id))}</small></div><button data-open="read" data-id="${r.id}" class="primary">Buka</button></article>`).join("")+(!list.length?notice("Materi belum tersedia. Periksa koneksi pertama kali."): "");
+ root.innerHTML=back("practice")+title("Membaca & mendengarkan","Bacaan Jerman asli dengan glosarium bahasa Indonesia.","Keterampilan bahasa")+`<section class="card"><h2>Level belajar</h2>${tabs()}</section><h2>Bacaan untuk ${state.level}</h2>`+list.map(r=>entry("read",strings["read:"+r.id].title,r.titleIt+" · "+scoreText("read:"+r.id),"book","blue",r.id)).join("")+(!list.length?notice("Materi belum tersedia. Periksa koneksi pertama kali."): "");
 }
 function reading(id){
  const r=readings.find(x=>x.id===id);if(!r){setPage("reading");return;}const t=strings["read:"+id];
  const questions=(r.questions||[]).filter(q=>q.t==="mcq"||q.t==="truefalse").map(q=>({q:q.q,opts:q.t==="truefalse"?["Richtig (benar)","Falsch (salah)"]:q.opts,a:q.a,why:""}));
- root.innerHTML=back("reading")+title(t.title,r.cefr+" · "+r.titleIt)+`<section class="card"><h2>Hören / Lesen</h2><p class="muted">Dengarkan setiap kalimat, lalu baca teks dan jawab pertanyaan dalam bahasa Jerman.</p><div class="sentences">${r.sentences.map(s=>`<div class="sentence"><span lang="de">${esc(s)}</span>${listen(s,true)}</div>`).join("")}</div></section><section class="card"><h2>Glosarium</h2>${(r.glossIt||[]).map((g,i)=>`<p><strong lang="de">${esc(g)}</strong> — ${esc(t.gloss?.[i]||"")}</p>`).join("")}<details><summary>Kosakata tambahan</summary>${(r.lexIt||[]).map((g,i)=>`<p><strong lang="de">${esc(g)}</strong> — ${esc(t.lex?.[i]||"")}</p>`).join("")}</details></section><section id="quiz"></section><p class="source">Bacaan dari Deutsch lernen, CC BY-SA 4.0; glosarium diadaptasi ke bahasa Indonesia.</p>`;
+ root.innerHTML=back("reading")+title(t.title,r.cefr+" · "+r.titleIt)+`<section class="card">${heading("Hören / Lesen","book","blue")}<p class="muted">Dengarkan setiap kalimat, lalu baca teks dan jawab pertanyaan dalam bahasa Jerman.</p><div class="sentences">${r.sentences.map(s=>`<div class="sentence"><span lang="de">${esc(s)}</span>${listen(s,true)}</div>`).join("")}</div></section><section class="card">${heading("Glosarium","cards")}<div class="glossary">${(r.glossIt||[]).map((g,i)=>`<div class="card item"><div><strong lang="de">${esc(g)}</strong><br><small>${esc(t.gloss?.[i]||"")}</small></div></div>`).join("")}</div><details><summary>Kosakata tambahan</summary>${(r.lexIt||[]).map((g,i)=>`<p><strong lang="de">${esc(g)}</strong> — ${esc(t.lex?.[i]||"")}</p>`).join("")}</details></section><section id="quiz"></section><p class="source">Bacaan dari Deutsch lernen, CC BY-SA 4.0; glosarium diadaptasi ke bahasa Indonesia.</p>`;
  mountQuiz("read:"+id,questions);
 }
 function writingList(){
- root.innerHTML=title("Schreiben","Tugas menulis dan terjemahan dengan instruksi Indonesia.")+tabs()+writings.filter(w=>w.cefr===state.level).map(w=>`<article class="card item"><div><strong>${esc(strings["write:"+w.id].title)}</strong><br><small>${w.kind==="compose"?"Karangan":"Terjemahan"}</small></div><button class="primary" data-open="write" data-id="${w.id}">Buka</button></article>`).join("");
+ root.innerHTML=back("practice")+title("Schreiben","Tugas menulis dan terjemahan dengan instruksi Indonesia.","Keterampilan bahasa")+`<section class="card"><h2>Level belajar</h2>${tabs()}</section><h2>Latihan menulis ${state.level}</h2>`+writings.filter(w=>w.cefr===state.level).map(w=>entry("write",strings["write:"+w.id].title,w.kind==="compose"?"Karangan":"Terjemahan","pen","purple",w.id)).join("");
 }
 function write(id){
  const w=writings.find(x=>x.id===id);if(!w){setPage("writing");return;}const t=strings["write:"+id];const key="write:"+id;
- let inner=back("writing")+title(t.title,w.cefr+" · "+w.titleIt)+`<section class="card"><p>${esc(t.brief)}</p><h2>Daftar periksa</h2><ul>${(t.checklist||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul></section>`;
- if(w.kind==="compose")inner+=`<section class="card"><label for="composition">Jawabanmu (target asli minimal ${w.minWords} kata)</label><textarea id="composition" data-draft="${key}" maxlength="12000">${esc(state.drafts[key]||"")}</textarea><p id="wordCount" aria-live="polite"></p><p class="muted">Bandingkan sendiri dengan rubrik dan contoh. Aplikasi tidak menilai kualitas karangan secara otomatis.</p><details><summary>Contoh jawaban setelah selesai</summary><p class="model" lang="de">${esc(w.model)}</p></details></section>`;
- else inner+=`<section class="card"><h2>Terjemahkan ke Jerman</h2>${w.items.map((x,i)=>`<div class="card"><label for="trans-${i}">${esc(t.items?.[i]?.q)}</label><input type="text" id="trans-${i}" data-draft="${key}:${i}" value="${esc(state.drafts[key+":"+i]||"")}" maxlength="2000" autocomplete="off"><button class="secondary" data-trans="${i}">Periksa</button><p id="transfb-${i}" role="status"></p></div>`).join("")}<p class="muted">Pemeriksaan hanya mencocokkan contoh jawaban yang tersedia. Kalimat lain yang benar mungkin tidak dikenali.</p></section>`;
+ let inner=back("writing")+title(t.title,w.cefr+" · "+w.titleIt)+`<section class="card tone-purple">${heading("Tugas","pen","purple")}<p>${esc(t.brief)}</p><h3>Daftar periksa</h3><ul>${(t.checklist||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul></section>`;
+ if(w.kind==="compose")inner+=`<section class="card"><label for="composition">Jawabanmu (target asli minimal ${w.minWords} kata)</label><textarea id="composition" lang="de" data-draft="${key}" maxlength="12000">${esc(state.drafts[key]||"")}</textarea><p id="wordCount" aria-live="polite"></p><p class="muted">Bandingkan sendiri dengan rubrik dan contoh. Aplikasi tidak menilai kualitas karangan secara otomatis.</p><details><summary>Contoh jawaban setelah selesai</summary><p class="model" lang="de">${esc(w.model)}</p></details></section>`;
+ else inner+=`<section class="card"><h2>Terjemahkan ke Jerman</h2>${w.items.map((x,i)=>`<div class="card"><label for="trans-${i}">${esc(t.items?.[i]?.q)}</label><input type="text" id="trans-${i}" lang="de" data-draft="${key}:${i}" value="${esc(state.drafts[key+":"+i]||"")}" maxlength="2000" autocomplete="off"><button class="primary orange" data-trans="${i}">Periksa</button><p id="transfb-${i}" role="status"></p></div>`).join("")}<p class="muted">Pemeriksaan hanya mencocokkan contoh jawaban yang tersedia. Kalimat lain yang benar mungkin tidak dikenali.</p></section>`;
  root.innerHTML=inner;updateWordCount();
 }
 function updateWordCount(){for(const [input,output] of [["composition","wordCount"],["practiceAnswer","examWordCount"]]){const a=document.getElementById(input),b=document.getElementById(output);if(a&&b)b.textContent="Jumlah kata: "+(a.value.trim()?a.value.trim().split(/\s+/).length:0);}}
 function soundList(){
- root.innerHTML=title("Aussprache","Latih telinga membedakan bunyi Jerman dengan pasangan kata asli.")+sounds.map(s=>`<article class="card item"><div><strong>${esc(strings["ph:"+s.id].title)}</strong><br><small>${s.cefr} · ${s.pairs.length} pasangan</small></div><button class="primary" data-open="sound" data-id="${s.id}">Latihan</button></article>`).join("")+notice("Rekaman minimal pair menggunakan audio asli. Dengarkan dahulu, lalu tirukan; tidak ada penilaian suara otomatis.");
+ root.innerHTML=back("practice")+title("Aussprache","Latih telinga membedakan bunyi Jerman dengan pasangan kata asli.","Keterampilan bahasa")+notice("Latihan pasangan bunyi menggunakan rekaman asli.")+`<h2>Pilih latihan</h2>`+sounds.map(s=>entry("sound",strings["ph:"+s.id].title,s.cefr+" · "+s.pairs.length+" pasangan","ear","blue",s.id)).join("")+notice("Rekaman minimal pair menggunakan audio asli. Dengarkan dahulu, lalu tirukan; tidak ada penilaian suara otomatis.");
 }
 function sound(id){
  const s=sounds.find(x=>x.id===id);if(!s){setPage("sounds");return;}const t=strings["ph:"+id];
- root.innerHTML=back("sounds")+title(t.title,s.cefr+" · Pelafalan")+`<section class="card"><p>${esc(t.note)}</p><p>${esc(t.contrast)}</p></section>${s.pairs.map((p,i)=>`<section class="card"><h2>Pasangan ${i+1}</h2><div class="item"><div><strong lang="de">${esc(p.a)}</strong><br><small>${esc(t.pairs?.[i]?.glossA)}</small></div>${listen(p.a,true)}</div><div class="item"><div><strong lang="de">${esc(p.b)}</strong><br><small>${esc(t.pairs?.[i]?.glossB)}</small></div>${listen(p.b,true)}</div><button class="secondary" data-soundquiz="${i}">Tebak bunyi</button><div id="soundquiz-${i}" role="group" aria-label="Tebak bunyi"></div></section>`).join("")}`;
+ root.innerHTML=back("sounds")+title(t.title,s.cefr+" · Pelafalan")+`<section class="card tone-blue">${heading("Dengarkan bunyi","ear","blue")}<p>${esc(t.note)}</p><p>${esc(t.contrast)}</p></section>${s.pairs.map((p,i)=>`<section class="card"><h2>Pasangan ${i+1}</h2><div class="item"><div><strong lang="de">${esc(p.a)}</strong><br><small>${esc(t.pairs?.[i]?.glossA)}</small></div>${listen(p.a,true)}</div><div class="item"><div><strong lang="de">${esc(p.b)}</strong><br><small>${esc(t.pairs?.[i]?.glossB)}</small></div>${listen(p.b,true)}</div><button class="secondary" data-soundquiz="${i}">Tebak bunyi</button><div id="soundquiz-${i}" role="group" aria-label="Tebak bunyi"></div></section>`).join("")}`;
 }
 function progress(){
- const entries=Object.entries(state.scores),completed=entries.filter(([,s])=>s.hit>=Math.ceil(s.total*.7)).length;
- root.innerHTML=title("Progres belajar","Data tersimpan di browser ini.")+(!storageOK?notice(storageMessages[storageMode]+" Cadangan JSON tersedia di bawah."):"")+`<div class="stats"><div class="stat"><strong>${entries.length}</strong>Latihan dikerjakan</div><div class="stat"><strong>${completed}</strong>Target 70% tercapai</div></div><section class="card"><h2>Cadangan progres</h2><p>Unduh data pribadi secara lokal. Cadangan dapat memuat jawaban dan catatan pribadi; simpan secara aman dan jangan unggah ke layanan publik. Gunakan satu tab belajar aktif. Tidak ada akun atau sinkronisasi.</p><button class="secondary" data-export="1">Unduh cadangan</button> <button class="secondary" data-reload-local="1">Muat ulang data tersimpan</button><p><label for="backup">Pulihkan dari berkas JSON</label></p><input type="file" id="backup" accept=".json,application/json"><p id="backupStatus" role="status"></p></section><section class="card"><h2>Tampilan</h2><p>Pilih tema. Preferensi tersimpan bersama progres pada perangkat.</p><div class="theme-options" role="group" aria-label="Tema tampilan">${[["system","Sistem"],["light","Terang"],["dark","Gelap"]].map(([id,label])=>`<button class="secondary" data-theme-choice="${id}" aria-pressed="${state.ui.theme===id}">${label}</button>`).join("")}</div></section><section class="card"><h2>Pemasangan dan akses offline</h2><p>Buka melalui Chrome Android, lalu pilih Instal aplikasi atau Tambahkan ke layar utama jika tersedia. Materi teks tersedia offline setelah cache aktif; rekaman audio perlu dimuat terlebih dahulu. Suara perangkat tidak dijamin tersedia offline.</p><p id="offlineStatus" role="status"></p><div class="row"><button class="secondary" data-check-update="1">Periksa pembaruan</button><button class="primary" data-apply-update="1" hidden>Pasang pembaruan</button></div><p class="muted small">Pemasangan pembaruan memuat ulang aplikasi. Selesaikan latihan yang sedang berlangsung di semua tab terlebih dahulu.</p></section><section class="card"><h2>Persiapan ujian A1–B2</h2><p>Paket latihan mini bukan simulasi sertifikasi resmi. Gunakan materi resmi Goethe untuk format ujian yang sesuai.</p><a href="https://www.goethe.de/en/spr/prf/ueb.html" rel="noopener noreferrer">Materi latihan Goethe-Institut</a></section><section class="card"><h2>Sumber dan lisensi</h2><p>Adaptasi dan materi tambahan Siap Ausbildung. Kursus asli Deutsch lernen karya Andrea Bonacci (kode MIT, konten CC BY-SA 4.0). Penggunaan rekaman dan materi mempertahankan atribusi.</p><a href="https://github.com/AndreaBonn/lerne-deutsch" rel="noopener noreferrer">Repository sumber</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">Lisensi materi</a></section>`;
+ const d=dashboard(state.level),a=SiapStudy.stats(state.study);
+ const completed=Object.values(state.scores).filter(s=>s.hit>=Math.ceil(s.total*.7)).length;
+ const levelRows=levels.map(level=>{
+  const summary=dashboard(level);
+  const started=summary.summaries.some(({unit})=>[...unit.lessons,unit.test].some(l=>l&&state.scores["localized:"+l.id]));
+  return `<div><div class="row between"><strong>${level}</strong><small>${started?`${summary.done}/${summary.total} pelajaran · ${summary.tests}/${summary.testTotal} evaluasi`:"Belum mulai"}</small></div><progress aria-label="Target pelajaran ${level}" value="${summary.done}" max="${summary.total||1}"></progress></div>`;
+ }).join("");
+ const primary=`<section class="card">${heading("Perkembangan "+state.level,"chart")}<div class="level-metrics">
+ <div class="progresscircle"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="53"/><circle class="fill" cx="60" cy="60" r="53" pathLength="100" stroke-dasharray="${percent(d.done,d.total)} 100"/></svg><div><strong>${d.total?percent(d.done,d.total)+"%":"—"}</strong><small>Target pelajaran</small></div></div>
+ <ul class="metriclist"><li>${icon("book")}<span><b>${d.done}/${d.total}</b> pelajaran</span></li><li>${icon("check")}<span><b>${d.tests}/${d.testTotal}</b> evaluasi</span></li><li>${icon("target")}<span><b>${completed}</b> latihan mencapai target</span></li></ul></div>
+ <p>Target latihan objektif minimal 70% benar. Hasil ini tidak memberikan sertifikasi.</p></section>
+ <div class="stats"><div class="stat">${symbol("target","orange")}<strong>${a.today}/${a.goal}</strong>Aktivitas hari ini</div><div class="stat">${symbol("cards","green")}<strong>${a.saved}</strong>Kartu tersimpan</div></div>
+ <h2>Progres per level</h2><section class="card stack">${levelRows}</section>
+ ${entry("review","Ulangi kosakata",a.due+" kartu jatuh tempo","cards")}${entry("mistakes","Catatan kesalahan",a.mistakes+" perlu diperkuat","alert","orange")}`;
+ const rail=`<section class="card">${heading("Cadangan progres","cloud","blue")}<p>Unduh cadangan untuk memulihkan progres jika berpindah perangkat.</p><button type="button" class="secondary" data-open="backup">Kelola cadangan</button></section>${entry("settings","Pengaturan tampilan","Tema & akses offline","settings","purple")}`;
+ root.innerHTML=title("Progres belajar","Lihat perkembangan belajar pada perangkat ini.","Perjalananmu")+columns(primary,rail);
 }
-function stopAudio(){document.body.classList.remove("audio-open");audioSeq++;player.pause();player.removeAttribute("src");player.load();player.hidden=true;if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl="";}if("speechSynthesis" in window)speechSynthesis.cancel();playerbox.hidden=true;}
+function settings(){
+ const version=esc(document.getElementById("appVersion").textContent);
+ const personal=`<section class="card">${heading("Data pribadimu","shield")}<p>Cadangan dapat memuat jawaban dan catatan pribadi. Simpan secara aman dan jangan unggah ke layanan publik.</p></section>`;
+ const versionCard=`<section class="card">${heading("Versi aplikasi","info")}<p>Versi terpasang · ${version}</p><button type="button" class="secondary" data-open="update">Periksa pembaruan</button></section>`;
+ if(page==="backup"){
+  root.innerHTML=back("settings")+title("Cadangan data","Simpan progres dan pulihkan dari berkas JSON.","Pengaturan")+columns(
+   `<section class="card">${heading("Unduh cadangan","download","blue")}<p>Ekspor progres, draf, preferensi, dan data belajar dari penyimpanan lokal.</p><button type="button" class="secondary" data-export="1">Unduh cadangan JSON</button></section>
+   <section class="card">${heading("Pulihkan cadangan","upload")}<p>Pilih berkas JSON yang valid (maksimal 2 MiB).</p><label for="backup">Pulihkan dari berkas JSON</label><input type="file" id="backup" accept=".json,application/json"><p id="backupStatus" role="status"></p></section>
+   <section class="card">${heading("Muat ulang data lokal","refresh")}<p>Muat kembali progres dari penyimpanan lokal.</p><button type="button" class="secondary" data-reload-local="1">Muat ulang data tersimpan</button></section>`,personal);
+  return;
+ }
+ if(page==="backup-confirm"){
+  if(!pendingBackup){setPage("backup");return;}
+  root.innerHTML=back("backup")+title("Pulihkan data?","Tinjau sebelum mengimpor cadangan JSON.","Cadangan")+columns(
+   `<section class="card">${heading("Tinjau cadangan","alert","yellow")}<p>Pemulihan mengganti progres lokal dengan isi cadangan yang valid.</p>${notice("Berkas: "+pendingBackup.name)}<div class="row"><button type="button" class="secondary" data-go="backup">Batal</button><button type="button" class="primary orange" data-restore-backup="1">Pulihkan data</button></div></section>
+   <button type="button" class="entry" data-export="1">${symbol("download","blue")}<span>Unduh cadangan saat ini</span></button>`,personal);
+  return;
+ }
+ if(page==="update"){
+  root.innerHTML=back("settings")+title("Akses offline & pembaruan","Kelola cache aplikasi dan lihat status jaringan.","Pengaturan")+columns(
+   `<section class="card">${heading("Status aplikasi","cloud")}<dl class="status-list"><div><dt>Jaringan</dt><dd id="updateNetwork"></dd></div><div><dt>Cache teks</dt><dd id="offlineStatus" role="status"></dd></div><div><dt>Versi terpasang</dt><dd>${version}</dd></div></dl></section>
+   <section class="card">${heading("Pembaruan aplikasi","refresh")}<p>Selesaikan latihan di semua tab sebelum memasang pembaruan. Pemasangan memuat ulang aplikasi.</p><p id="releaseStatus" class="notice blue" role="status" hidden></p><div class="row"><button type="button" class="secondary" data-check-update="1">Periksa pembaruan</button><button type="button" class="primary orange" data-apply-update="1" hidden>Pasang pembaruan</button></div></section>
+   <a class="entry" href="../siap-perbarui-v29.html">${symbol("shield","blue")}<span class="grow"><strong>Pemulihan versi</strong><small>Verifikasi file rilis melalui jaringan</small></span>${icon("arrow")}</a>
+   ${notice("Rekaman audio perlu dimuat sebelum tersedia offline. Ketersediaan suara perangkat dapat berbeda.")}`,
+   `<section class="card">${heading("Pemasangan aplikasi","download")}<p>Di Chrome Android, pilih Instal aplikasi atau Tambahkan ke layar utama jika tersedia.</p></section>`);
+  return;
+ }
+ const themes=[["light","Terang","sun"],["dark","Gelap","moon"],["system","Sistem","monitor"]];
+ const primary=`<section class="card">${heading("Tema tampilan","sun","yellow")}<p>Pilih tampilan yang nyaman untuk belajar.</p><div class="theme-options" role="group" aria-label="Tema tampilan">${themes.map(([id,label,name])=>`<button type="button" class="themeitem" data-theme-choice="${id}" aria-pressed="${state.ui.theme===id}">${icon(name)}${label}</button>`).join("")}</div></section>
+ <h2>Data dan aplikasi</h2><div class="stack">${entry("backup","Cadangan data","Unduh / pulihkan progres","cloud","blue")}${entry("update","Akses offline & pembaruan","Kelola versi dan cache","refresh")}
+ <button type="button" class="entry" data-jump="settingsSources">${symbol("file","purple")}<span class="grow"><strong>Sumber & lisensi</strong><small>Deutsch lernen · MIT / CC BY-SA 4.0</small></span>${icon("arrow")}</button></div>
+ ${notice("Progres tersimpan di browser ini. Gunakan satu tab belajar aktif.")}
+ <details class="card" id="settingsSources"><summary>Sumber dan lisensi</summary><p>Adaptasi dan materi tambahan Siap Ausbildung. Kursus asli Deutsch lernen karya Andrea Bonacci (kode MIT, konten CC BY-SA 4.0). Penggunaan rekaman dan materi mempertahankan atribusi.</p><a href="../index.html">Buka kursus asli</a> · <a href="https://github.com/AndreaBonn/lerne-deutsch" rel="noopener noreferrer">Repositori sumber</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">Lisensi materi</a><p>Paket latihan mini tidak memberikan sertifikasi resmi.</p><a href="https://www.goethe.de/en/spr/prf/ueb.html" rel="noopener noreferrer">Materi latihan Goethe-Institut</a></details>`;
+ root.innerHTML=title("Pengaturan","Sesuaikan tampilan, data dan akses offline.","Preferensi aplikasi")+columns(primary,personal+versionCard);
+}
+const retryAudio=document.getElementById("retryAudio");
+let audioRequest=null;
+function audioFailed(message){
+ status.textContent=message;
+ status.classList.add("bad");
+ retryAudio.hidden=false;
+}
+function stopAudio(){audioRequest=null;retryAudio.hidden=true;status.classList.remove("bad");document.body.classList.remove("audio-open");audioSeq++;player.pause();player.removeAttribute("src");player.load();player.hidden=true;if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl="";}if("speechSynthesis" in window)speechSynthesis.cancel();playerbox.hidden=true;}
 async function play(text,recordOnly=false){
- stopAudio();const seq=audioSeq;playerbox.hidden=false;document.body.classList.add("audio-open");status.textContent="Menyiapkan audio Jerman...";
+ stopAudio();audioRequest={text,recordOnly};const seq=audioSeq;playerbox.hidden=false;document.body.classList.add("audio-open");status.textContent="Menyiapkan audio Jerman...";
  if(window.Recordings?.has(text)){
   try{const path="../"+Recordings.url(Recordings.hash(Recordings.norm(text)));const res=await fetch(path);if(!res.ok)throw Error("audio");const blob=await res.blob();if(seq!==audioSeq)return;audioUrl=URL.createObjectURL(blob);player.src=audioUrl;player.hidden=false;status.textContent="Rekaman Jerman asli";try{await player.play();}catch(_e){status.textContent="Tekan tombol putar pada pemutar audio.";}return;}catch(_e){if(seq!==audioSeq)return;}
  }
- if(recordOnly){status.textContent="Rekaman belum tersedia offline atau gagal dimuat. Sambungkan internet dan coba lagi.";return;}
- if(!("speechSynthesis" in window)){status.textContent="Perangkat tidak mendukung sintesis suara.";return;}
+ if(recordOnly){audioFailed("Rekaman belum tersedia offline atau gagal dimuat. Sambungkan internet dan coba lagi.");return;}
+ if(!("speechSynthesis" in window)){audioFailed("Perangkat tidak mendukung sintesis suara.");return;}
  const voices=speechSynthesis.getVoices();const voice=voices.find(v=>/^de[-_]DE$/i.test(v.lang))||voices.find(v=>/^de(?:[-_]|$)/i.test(v.lang));
- if(!voice){status.textContent="Suara Jerman belum tersedia. Instal atau aktifkan suara bahasa Jerman di pengaturan perangkat.";return;}
- const utterance=new SpeechSynthesisUtterance(text);utterance.lang="de-DE";utterance.voice=voice;utterance.rate=.9;utterance.onerror=()=>{if(seq===audioSeq)status.textContent="Suara perangkat gagal diputar.";};status.textContent="Suara Jerman dari perangkat (bukan rekaman asli).";speechSynthesis.speak(utterance);
+ if(!voice){audioFailed("Suara Jerman belum tersedia. Instal atau aktifkan suara bahasa Jerman di pengaturan perangkat.");return;}
+ const utterance=new SpeechSynthesisUtterance(text);utterance.lang="de-DE";utterance.voice=voice;utterance.rate=.9;utterance.onerror=()=>{if(seq===audioSeq)audioFailed("Suara perangkat gagal diputar.");};status.textContent="Suara Jerman dari perangkat (bukan rekaman asli).";speechSynthesis.speak(utterance);
 }
+retryAudio.addEventListener("click",()=>{if(audioRequest)play(audioRequest.text,audioRequest.recordOnly);});
 document.getElementById("stopAudio").addEventListener("click",stopAudio);
 document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();root.focus({preventScroll:true});root.scrollIntoView({block:"start"});});
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)setPage(b.dataset.page);});
@@ -181,9 +358,9 @@ root.addEventListener("click",e=>{
  if(b.dataset.checkUpdate){checkUpdate();return;}
  if(b.dataset.applyUpdate){applyUpdate();return;}
  if(b.dataset.level){if(levels.includes(b.dataset.level)){state.level=b.dataset.level;save();render(false);root.querySelector(`[data-level="${state.level}"]`)?.focus({preventScroll:true});}return;}
- if(b.dataset.go){setPage(b.dataset.go);return;}
- if(b.dataset.open){setPage(b.dataset.open,b.dataset.id||"");return;}
- if(["localizedQuiz","homeTools"].includes(b.dataset.jump)){const target=document.getElementById(b.dataset.jump);if(target){target.setAttribute("tabindex","-1");target.focus({preventScroll:true});target.scrollIntoView({block:"start"});}return;}
+ if(b.dataset.go){setPage(b.dataset.go,b.dataset.id||"",true,b.classList.contains("back"));return;}
+ if(b.dataset.open){setPage(b.dataset.open,b.dataset.id||"",true,b.classList.contains("back"));return;}
+ if(["localizedQuiz","lessonObjectives","settingsSources","courseSearch"].includes(b.dataset.jump)){const target=document.getElementById(b.dataset.jump);if(target){if(target instanceof HTMLDetailsElement)target.open=true;if(target.id!=="courseSearch")target.setAttribute("tabindex","-1");target.focus({preventScroll:true});target.scrollIntoView({block:"start"});}return;}
  if(b.dataset.repeat){render(false);return;}
  if(b.dataset.trans!==undefined){const w=writings.find(x=>x.id===currentId),i=Number(b.dataset.trans);const val=document.getElementById("trans-"+i)?.value||"",a=w?.items[i]?.a||[];const ok=a.some(x=>normalize(x)===normalize(val));const f=document.getElementById("transfb-"+i);if(f){f.textContent=ok?"Cocok dengan jawaban contoh.":"Belum cocok dengan contoh. Jawaban rujukan: "+(a[0]||"");f.className=ok?"good":"bad";}return;}
  if(b.dataset.soundquiz!==undefined){
@@ -192,6 +369,7 @@ root.addEventListener("click",e=>{
  }
  if(b.dataset.soundAnswer!==undefined){const box=document.getElementById("soundquiz-"+b.dataset.pair);box.querySelector("p").textContent=b.dataset.soundAnswer===b.dataset.correct?"Benar!":"Belum tepat. Dengarkan kedua bunyi lalu coba kembali.";box.querySelectorAll("[data-sound-answer]").forEach(x=>x.disabled=true);return;}
  if(b.dataset.reloadLocal){if(storageOK||window.confirm("Muat ulang data tersimpan? Perubahan yang belum disimpan pada tab ini dapat hilang."))location.reload();return;}
+ if(b.dataset.restoreBackup){restoreBackup();return;}
  if(b.dataset.export){const u=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="siap-ausbildung-cadangan.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 });
 root.addEventListener("input",e=>{if(e.target.id==="courseSearch"){study.filter(e.target.value);return;}const key=e.target.dataset.draft;if(validId(key)){state.drafts[key]=e.target.value.slice(0,12000);save();updateWordCount();}});
@@ -202,26 +380,64 @@ root.addEventListener("change",async e=>{
   if(f.size>window.SiapUI.BACKUP_LIMIT)throw Error("large");
   const raw=JSON.parse(await f.text());if(!window.SiapUI.validBackup(raw))throw Error("invalid");
   const next=validateState(raw);
-  if(!input.isConnected||page!=="progress")return;
-  if(!window.confirm("Ganti progres tersimpan pada perangkat ini dengan isi cadangan? Ekspor progres saat ini dahulu bila diperlukan.")){input.value="";return;}
-  // An explicit confirmed restore is the only path that may replace unreadable or externally changed data.
-  let result;
-  try{const current=disk.getItem(STORAGE);result=window.SiapUI.storeSnapshot(disk,STORAGE,current,next);}catch(_e){result={ok:false,mode:"quota"};}
-  if(!result.ok){storageMode=result.mode;storageWarning();output.textContent="Pemulihan tidak tersimpan. Progres tab ini dipertahankan.";input.value="";return;}
-  state=next;baseline=result.baseline;storageMode="ready";storageWarning();applyTheme();render(false);
-  document.getElementById("backupStatus").textContent="Cadangan berhasil dipulihkan dan disimpan.";
- }catch(_e){if(output?.isConnected){output.textContent="Berkas cadangan tidak valid atau terlalu besar (maksimal 2 MiB).";input.value="";}}
+  if(!input.isConnected||page!=="backup"||input.files?.[0]!==f)return;
+  pendingBackup={name:f.name,next};
+  setPage("backup-confirm");
+ }catch(_e){if(output?.isConnected&&input.files?.[0]===f){output.textContent="Berkas cadangan tidak valid atau terlalu besar (maksimal 2 MiB).";input.value="";}}
 });
+function restoreBackup(){
+ if(!pendingBackup||page!=="backup-confirm")return;
+ const {next}=pendingBackup;
+ // Confirmed restore may replace an unreadable or externally changed snapshot.
+ let result;
+ try{const current=disk.getItem(STORAGE);result=window.SiapUI.storeSnapshot(disk,STORAGE,current,next);}catch(_e){result={ok:false,mode:"quota"};}
+ if(result.ok){
+  state=next;baseline=result.baseline;storageMode="ready";applyTheme();
+ }else storageMode=result.mode;
+ storageWarning();
+ setPage("backup");
+ document.getElementById("backupStatus").textContent=result.ok?"Cadangan berhasil dipulihkan dan disimpan.":"Pemulihan tidak tersimpan. Progres tab ini dipertahankan.";
+}
+
 const learningWorkerURL=new URL("./sw.js",location.href).href;
 const learningControls=()=>navigator.serviceWorker?.controller?.scriptURL===learningWorkerURL;
 let registration=null,cacheError=false,checking=false,updateMessage="",updateRequested=false,controllerSeen=learningControls(),externalUpdate=false;
 function updateConnectionUI(){
  const connection=document.getElementById("connectionStatus");
- if(connection)connection.textContent=navigator.onLine?"Online":"Offline";
+ if(connection){
+  connection.textContent=navigator.onLine?"Online":"Offline";
+  connection.classList.toggle("offline",!navigator.onLine);
+ }
+ const online=document.getElementById("updateNetwork");if(online)online.textContent=navigator.onLine?"Online":"Offline";
+ const welcome=document.getElementById("homeWelcome");
+ if(welcome){
+  const online=String(navigator.onLine);
+  if(welcome.dataset.online!==online){
+   welcome.dataset.online=online;
+   welcome.innerHTML=navigator.onLine?
+    hero("Halo, siap belajar?","Belajar bahasa Jerman, satu langkah kecil setiap hari.","Perjalanan menuju Ausbildung","journey",true):
+    title("Kamu sedang offline","Akses materi bergantung pada cache perangkat ini.","Status jaringan")+
+    `<div id="homeOffline" class="notice yellow" role="status"></div><div id="homeOfflineHero">${hero("Belajar tetap bisa","Buka kurikulum atau lanjutkan pelajaran yang tersedia di perangkat.","Akses offline")}<button type="button" class="primary orange wide" data-open="course">Buka kurikulum</button></div>`;
+   document.title=welcome.querySelector("h1").textContent+" · Siap Ausbildung";
+  }
+  const banner=document.getElementById("homeOffline");
+  if(banner)banner.textContent=learningControls()?"Materi teks tersedia dari cache.":"Cache belajar belum terkonfirmasi.";
+ }
  const o=document.getElementById("offlineStatus"),check=root.querySelector("[data-check-update]"),apply=root.querySelector("[data-apply-update]");
  const ready=learningControls(),waiting=!!registration?.waiting;
  const coverage=ready?"Cache teks aktif.":cacheError?"Cache belum berhasil dipasang.":navigator.serviceWorker?.controller?"Worker kursus asli masih mengontrol halaman.":"Cache belum terkonfirmasi.";
- if(o)o.textContent=coverage+" "+(waiting?"Pembaruan siap dipasang.":updateMessage);
+ if(o)o.textContent=coverage;
+ const releaseStatus=document.getElementById("releaseStatus");
+ if(releaseStatus){
+  releaseStatus.textContent=!storageOK&&waiting?"Penyimpanan bermasalah. Unduh cadangan sebelum memasang pembaruan.":waiting?"Pembaruan siap dipasang.":updateMessage;
+  releaseStatus.classList.toggle("red",cacheError||!storageOK);
+  releaseStatus.hidden=!releaseStatus.textContent;
+  const heading=root.querySelector("h1");
+  if(heading&&page==="update"){
+   heading.textContent=cacheError?"Pembaruan belum berhasil":"Akses offline & pembaruan";
+   document.title=heading.textContent+" · Siap Ausbildung";
+  }
+ }
  if(check)check.disabled=!registration||checking||!navigator.onLine;
  if(apply){apply.hidden=!waiting;apply.disabled=!storageOK||externalUpdate;}
  const warning=document.getElementById("updateWarning");if(warning)warning.hidden=!externalUpdate;

@@ -6,7 +6,7 @@ test("recovery bypasses the learning worker and preserves progress and unrelated
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});
  await expect(page.locator("#appVersion")).toHaveText(/^V\d+$/);
  await page.locator('[data-level="B2"]').click();
- await page.getByRole("button",{name:"Progres",exact:true}).click();
+ await page.locator('nav [data-page="settings"]').click();
  await page.getByRole("button",{name:"Gelap",exact:true}).click();
  const before=await page.evaluate(async()=>{
   await caches.open("siap-ausbildung-preview-qa-stale");
@@ -28,7 +28,7 @@ test("recovery bypasses the learning worker and preserves progress and unrelated
  await expect(page.locator("#recoveryStatus")).toContainText("terverifikasi:",{timeout:20000});
  expect(await page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(false);
  await page.getByRole("button",{name:"Segarkan aplikasi dan buka versi terbaru"}).click();
- await expect(page.locator(".home-layout")).toBeVisible({timeout:20000});
+ await expect(page.locator('main[data-view="home"] .welcome')).toBeVisible({timeout:20000});
  await expect(page.locator('[data-level="B2"]')).toHaveAttribute("aria-pressed","true");
  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  const after=await page.evaluate(async()=>({saved:localStorage.getItem("siap-ausbildung.preview.v1"),names:await caches.keys()}));

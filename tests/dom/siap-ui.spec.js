@@ -6,20 +6,20 @@ test.use({locale:"id-ID",viewport:{width:320,height:740},serviceWorkers:"block"}
 test("curriculum first, resume and theme persist",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/belajar/");
- await expect(page.locator(".unit-card")).toHaveCount(10);
  await expect(page.locator("[data-resume]")).toHaveAttribute("data-id","a1-u01-l1");
+ await page.locator('nav [data-page="course"]').click();await expect(page.locator(".unit-card")).toHaveCount(10);
  await page.locator('[data-open="localizedunit"][data-id="a1-u02"]').click();
  await page.locator('[data-open="detail"][data-id="a1-u02-l2"]').click();
  await page.getByRole("button",{name:"Langsung ke latihan"}).click();
  await expect(page.locator("#localizedQuiz")).toBeFocused();
- await page.getByRole("button",{name:"Progres",exact:true}).click();
+ await page.locator('nav [data-page="settings"]').click();
  await page.getByRole("button",{name:"Gelap",exact:true}).click();
  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  await page.reload();
  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  await expect(page.locator("[data-resume]")).toHaveAttribute("data-id","a1-u02-l2");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await page.getByRole("button",{name:"Progres",exact:true}).click();
+ await page.locator('nav [data-page="settings"]').click();
  await page.getByRole("button",{name:"Terang",exact:true}).click();
  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
  expect(errors).toEqual([]);
@@ -34,19 +34,58 @@ test("dashboard keeps learning primary and study tools reachable on mobile and d
  await page.goto("/belajar/");
  await expect(page.locator("main")).toHaveAttribute("data-view","home");
  await expect(page.locator("[data-resume]")).toBeVisible();
- await expect(page.locator(".home-units .unit-card")).toHaveCount(10);
- await page.getByRole("button",{name:"Alat belajar & persiapan"}).click();
- await expect(page.locator("#homeTools")).toBeFocused();
- await expect(page.getByRole("button",{name:"Kurikulum & kosakata",exact:true})).toBeVisible();
- await page.getByRole("button",{name:"Belajar",exact:true}).click();
+ await expect(page.locator("nav button")).toHaveText(["Beranda","Belajar","Latihan","Progres","Pengaturan"]);
+ await page.locator('nav [data-page="practice"]').click();
+ await expect(page.locator('nav [aria-current="page"]')).toHaveText("Latihan");
+ await expect(page.locator("#main .tile")).toHaveCount(4);
+ await expect(page.locator("#main")).toBeFocused();
+ await page.locator('nav [data-page="home"]').click();
  await page.setViewportSize({width:1280,height:800});
- await expect(page.getByRole("button",{name:"Alat belajar & persiapan"})).toBeHidden();
- const primary=await page.locator(".home-primary").boundingBox(),tools=await page.locator(".home-tools").boundingBox();
+ const primary=await page.locator(".primarycol").boundingBox(),tools=await page.locator(".rail").boundingBox();
  expect(primary.x+primary.width).toBeLessThan(tools.x);
  await page.locator('[data-level="A2"]').click();
- await expect(page.locator(".home-units .unit-card")).toHaveCount(8);
+ await page.locator('nav [data-page="course"]').click();
+ await expect(page.locator(".unit-card")).toHaveCount(8);
+ await page.locator('nav [data-page="home"]').click();
  await expect(page.locator("[data-resume]")).toHaveAttribute("data-id","a2-u01-l1");
  await page.locator("[data-resume]").click();
  await expect(page.locator("#localizedQuiz")).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test("course search, focus, and responsive shell use the same five destinations",async({page},info)=>{
+ await page.goto("/belajar/");
+ const nav=page.getByRole("navigation",{name:"Navigasi utama"});
+ for(const width of [320,390,768,1000,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const colorScheme of ["light","dark"]){
+   await page.emulateMedia({colorScheme});
+   await nav.getByRole("button",{name:"Belajar",exact:true}).click();
+   await expect(nav.locator('[aria-current="page"]')).toHaveText("Belajar");
+   await expect(nav.getByRole("button")).toHaveCount(5);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+   const navBounds=await nav.boundingBox(),mainBounds=await page.locator("main").boundingBox();
+   if(width>=1000)expect(navBounds.x+navBounds.width).toBeLessThan(mainBounds.x);
+   else expect(navBounds.y+navBounds.height).toBeCloseTo(900,0);
+  }
+ }
+ const search=page.locator("#courseSearch");
+ await search.fill("zzzz tidak ditemukan");
+ await expect(page.locator("#courseEmpty")).toBeVisible();
+ await expect(page.locator(".unit-card:visible")).toHaveCount(0);
+ await search.fill("Kaffee");
+ await expect(page.locator(".unit-card:visible").first()).toBeVisible();
+ const unit=page.locator(".unit-card:visible").first(),id=await unit.getAttribute("data-id");
+ await unit.click();
+ await expect(page.locator("main")).toBeFocused();
+ await page.getByRole("button",{name:"Kembali",exact:true}).click();
+ await expect(search).toHaveValue("Kaffee");
+ await expect(page.locator('.unit-card[data-id="'+id+'"]')).toBeFocused();
+ await search.fill("");
+ await expect(page.locator(".unit-card:visible")).toHaveCount(10);
+ // A 640-CSS-pixel viewport exercises reflow at 200% zoom on a 1280px display.
+ await page.setViewportSize({width:640,height:450});
+ await expect(nav.getByRole("button",{name:"Pengaturan",exact:true})).toBeInViewport();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(640);
+ await info.attach("reflow-at-640-css-pixels",{body:await page.screenshot(),contentType:"image/png"});
 });

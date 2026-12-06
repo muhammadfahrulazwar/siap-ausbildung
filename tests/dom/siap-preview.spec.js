@@ -3,10 +3,10 @@ test.use({viewport:{width:360,height:800},locale:"id-ID",serviceWorkers:"block"}
 test("Indonesian mobile preview: course, FSRS and preserved progress",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/belajar/");
- await expect(page.getByRole("heading",{name:"Belajar bahasa Jerman",exact:true})).toBeVisible();
- await page.getByRole("button",{name:"Kurikulum & kosakata",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Halo, siap belajar?",exact:true})).toBeVisible();
+ await page.locator('[data-open="vocabulary"]').click();
  await page.locator(".course-unit").first().locator("summary").click();
- await page.locator('[data-course-lesson="a1-u01-l1"]').getByRole("button",{name:"Buka"}).click();
+ await page.locator('[data-course-lesson="a1-u01-l1"]').locator('[data-open="vocab"]').click();
  await expect(page.getByText("Guten Morgen",{exact:true})).toBeVisible();
  await page.getByRole("button",{name:"Simpan semua kartu"}).click();
  await expect(page.getByText("14/14 kosakata tersimpan sebagai kartu.")).toBeVisible();
@@ -15,7 +15,7 @@ test("Indonesian mobile preview: course, FSRS and preserved progress",async({pag
  await page.getByRole("button",{name:"Tampilkan jawaban"}).click();
  await page.getByRole("button",{name:"Ingat",exact:true}).click();
  await page.reload();
- await page.getByRole("button",{name:"Kurikulum & kosakata",exact:true}).click();
+ await page.locator('[data-open="vocabulary"]').click();
  await page.locator(".course-unit").first().locator("summary").click();
  await expect(page.getByText("14/14 kartu disimpan")).toBeVisible();
  expect(errors).toEqual([]);
@@ -23,18 +23,18 @@ test("Indonesian mobile preview: course, FSRS and preserved progress",async({pag
 });
 test("placement completes and saves recommendation; B2 and job modules accessible",async({page})=>{
  await page.goto("/belajar/");
- await page.getByRole("button",{name:"Tes penempatan level"}).click();
+ await page.locator('nav [data-page="practice"]').click();await page.locator('#main [data-open="placement"]').click();
  await page.getByRole("button",{name:"Mulai tes"}).click();
  for(let i=0;i<24;i++)await page.locator('[data-practice-answer="0"]').click();
  await expect(page.getByRole("heading",{name:"Mulai dari B2",exact:true})).toBeVisible();
  await page.getByRole("button",{name:"Gunakan level B2"}).click();
- await page.getByRole("button",{name:"Latihan Ausbildung"}).click();
+ await page.locator('#main [data-open="ausbildung"]').click();
  await page.locator('[data-open="job"][data-id="interview"]').click();
  await page.locator("#practiceAnswer").fill("Ich lerne gern.");
  await page.locator('[data-practice-check="job:interview"]').first().click();
  await expect(page.locator('[data-practice-check="job:interview"]').first()).toHaveAttribute("aria-pressed","true");
- await page.getByRole("button",{name:"Belajar",exact:true}).click();
- await page.getByRole("button",{name:"Latihan empat keterampilan B2"}).click();
+ await page.locator('nav [data-page="practice"]').click();
+ await page.locator('#main [data-open="b2"]').click();
  await page.locator('[data-id="reading"][data-open="b2module"]').click();
  await expect(page.locator("#quiz [data-question]")).toHaveCount(6);
  await page.getByRole("button",{name:"Kembali",exact:false}).click();
@@ -45,7 +45,7 @@ test("placement completes and saves recommendation; B2 and job modules accessibl
 
 test("Ausbildung CV practice saves quiz, rubric and draft across reload",async({page})=>{
  await page.goto("/belajar/");
- await page.getByRole("button",{name:"Latihan Ausbildung"}).click();
+ await page.locator('#main [data-open="ausbildung"]').click();
  await expect(page.locator("[data-job-summary]")).toHaveCount(18);
  await page.locator('[data-open="job"][data-id="cv"]').click();
  await expect(page.locator("#quiz [data-question]")).toHaveCount(4);
@@ -56,7 +56,7 @@ test("Ausbildung CV practice saves quiz, rubric and draft across reload",async({
  await page.getByRole("button",{name:"Kembali",exact:false}).click();
  await expect(page.locator('[data-job-summary="cv"]')).toContainText("Target tercapai");
  await page.reload();
- await page.getByRole("button",{name:"Latihan Ausbildung"}).click();
+ await page.locator('#main [data-open="ausbildung"]').click();
  await expect(page.locator('[data-job-summary="cv"]')).toContainText("4/4 benar");
  await page.locator('[data-open="job"][data-id="cv"]').click();
  await expect(page.locator("#practiceAnswer")).toHaveValue("Schulbildung: Beispielschule");
@@ -66,11 +66,11 @@ test("Ausbildung CV practice saves quiz, rubric and draft across reload",async({
 test("timed reading accepts changes, reveals feedback only after submission, and restores last result",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/belajar/");
- await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();
+ await page.locator('#main [data-open="examcenter"]').click();
  await expect(page.locator("[data-exam-pack]")).toHaveCount(5);
  await page.locator('[data-exam-pack="a1-start"]').getByRole("button",{name:"Buka paket"}).click();
  await page.locator('[data-exam-skill="a1-start:reading"]').getByRole("button",{name:"Buka"}).click();
- await page.getByRole("button",{name:"Mulai simulasi"}).click();
+ await page.getByRole("button",{name:"Mulai sesi"}).click();
  await expect(page.locator("[data-exam-question]")).toHaveCount(6);
  await expect(page.locator("[data-exam-review]")).toHaveCount(0);
  await page.locator('[data-exam-question="0"] [data-exam-answer="1"]').click();
@@ -78,10 +78,16 @@ test("timed reading accepts changes, reveals feedback only after submission, and
  await expect(page.locator("#examAnswered")).toHaveText("1/6 dijawab");
  for(let i=1;i<6;i++)await page.locator('[data-exam-question="'+i+'"] [data-exam-answer="'+(i%3)+'"]').click();
  await page.getByRole("button",{name:"Kirim jawaban"}).click();
+ const confirmation=page.getByRole("region",{name:"Kirim jawaban?"});
+ await expect(confirmation).toContainText("6 dari 6 dijawab");
+ await confirmation.getByRole("button",{name:"Kembali ke soal"}).click();
+ await expect(page.locator("#examAnswered")).toHaveText("6/6 dijawab");
+ await page.locator("[data-exam-submit]").click();
+ await confirmation.getByRole("button",{name:"Kirim jawaban"}).click();
  await expect(page.getByRole("heading",{name:"6/6 benar",exact:true})).toBeVisible();
  await expect(page.locator("[data-exam-review]")).toHaveCount(6);
  await page.reload();
- await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();
+ await page.locator('#main [data-open="examcenter"]').click();
  await page.locator('[data-exam-pack="a1-start"]').getByRole("button",{name:"Buka paket"}).click();
  await expect(page.locator('[data-exam-skill="a1-start:reading"]')).toContainText("6/6 benar");
  await page.locator('[data-exam-skill="a1-start:reading"]').getByRole("button",{name:"Buka"}).click();
@@ -92,13 +98,16 @@ test("timed reading accepts changes, reveals feedback only after submission, and
 test("timed listening hides transcripts and submits unanswered items at deadline",async({page})=>{
  await page.clock.install({time:new Date("2026-12-06T00:00:00Z")});
  await page.goto("/belajar/");
- await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();
+ await page.locator('#main [data-open="examcenter"]').click();
  await page.locator('[data-exam-pack="a1-start"]').getByRole("button",{name:"Buka paket"}).click();
  await page.locator('[data-exam-skill="a1-start:listening"]').getByRole("button",{name:"Buka"}).click();
  await page.getByRole("button",{name:"Mulai setelah audio terdengar"}).click();
  await expect(page.locator("details")).toHaveCount(0);
  await expect(page.getByRole("button",{name:"Putar audio 1"})).toBeVisible();
+ await page.locator("[data-exam-submit]").click();
+ await expect(page.getByRole("region",{name:"Kirim jawaban?"})).toContainText("6 kosong");
  await page.clock.fastForward(481000);
+ await expect(page.getByRole("region",{name:"Kirim jawaban?"})).toHaveCount(0);
  await expect(page.getByRole("heading",{name:"0/6 benar",exact:true})).toBeVisible();
  await expect(page.getByText("Waktu habis, jawaban dikirim otomatis.",{exact:false})).toBeVisible();
  await expect(page.locator("details")).toHaveCount(2);
@@ -106,7 +115,7 @@ test("timed listening hides transcripts and submits unanswered items at deadline
 });
 test("exam writing draft, word count and independent rubric survive reload",async({page})=>{
  await page.goto("/belajar/");
- const open=async()=>{await page.getByRole("button",{name:"Simulasi ujian A1–B2"}).click();await page.locator('[data-exam-pack="b2-future"]').getByRole("button",{name:"Buka paket"}).click();await page.locator('[data-exam-skill="b2-future:writing"]').getByRole("button",{name:"Buka"}).click();};
+ const open=async()=>{await page.locator('#main [data-open="examcenter"]').click();await page.locator('[data-exam-pack="b2-future"]').getByRole("button",{name:"Buka paket"}).click();await page.locator('[data-exam-skill="b2-future:writing"]').getByRole("button",{name:"Buka"}).click();};
  await open();await page.locator("#practiceAnswer").fill("Ich lerne jeden Tag.");
  await expect(page.locator("#examWordCount")).toHaveText("Jumlah kata: 4");
  await page.locator('[data-practice-check="exam:b2-future:writing"]').first().click();
