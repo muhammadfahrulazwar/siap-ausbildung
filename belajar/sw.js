@@ -1,9 +1,12 @@
 /* Scope: /belajar/ only; no interference with the upstream course. */
-const CACHE = "siap-ausbildung-preview-v29";
+const VERSION = 30;
+const CACHE = "siap-ausbildung-preview-v30.8f291a435d3b";
+const SHELL_FINGERPRINT = "8f291a435d3b";
 const AUDIO = "siap-ausbildung-audio-v1";
 const PRECACHE = [
   "./",
   "./index.html",
+  "./release.json",
   "./style.css",
   "./bridge.js",
   "./lessons.js",
@@ -80,8 +83,29 @@ const PRECACHE = [
   "../assets/icons/icon-512.png",
   "../assets/icons/icon-maskable-512.png"
 ];
-self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE.map(path=>new Request(new URL(path,self.location.href),{cache:"reload"})))));});
-self.addEventListener("message",event=>{if(event.data?.type==="SIAP_SKIP_WAITING")event.waitUntil(self.skipWaiting());});
+async function installShell(){
+ const cache=await caches.open(CACHE);
+ try{
+  await cache.addAll(PRECACHE.map(path=>new Request(new URL(path,self.location.href),{cache:"reload",redirect:"error"})));
+  const manifest=await (await cache.match("./release.json")).json();
+  if(manifest.version!==VERSION||manifest.fingerprint!==SHELL_FINGERPRINT)throw Error("Siap release mismatch");
+  await Promise.all(PRECACHE.filter(path=>path!=="./release.json").map(async path=>{
+   const name=path==="./"?"index.html":path.replace(/^\.\//,"");
+   const response=await cache.match(path);
+   const digest=await crypto.subtle.digest("SHA-256",await response.arrayBuffer());
+   const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");
+   if(hash!==manifest.assets[name])throw Error("Siap release asset mismatch: "+name);
+  }));
+ }catch(error){
+  await caches.delete(CACHE);
+  throw error;
+ }
+}
+self.addEventListener("install",event=>{event.waitUntil(installShell());});
+self.addEventListener("message",event=>{
+ if(event.data?.type==="SIAP_SKIP_WAITING")event.waitUntil(self.skipWaiting());
+ if(event.data?.type==="SIAP_RELEASE")event.ports[0]?.postMessage({version:VERSION,cache:CACHE});
+});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("siap-ausbildung-preview-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{
  const r=event.request, u=new URL(r.url);

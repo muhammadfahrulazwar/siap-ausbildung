@@ -600,7 +600,7 @@ LINGUAI.addStrings("id", {
         "why": "hätte menyatakan kondisi hipotetis kini; würde ... mitkommen menyatakan hasil yang tetap negatif."
       },
       {
-        "q": "Terjemahkan: Meskipun lalu lintas padat, kami tiba tepat waktu. (der Verkehr)",
+        "q": "Terjemahkan: Meski harus menghadapi lalu lintas, kami tiba tepat waktu. (der Verkehr)",
         "why": "Verkehr maskulin; trotz + Genitiv menjadi trotz des Verkehrs. Ankommen memakai sein dalam Perfekt atau kam ... an dalam Präteritum."
       },
       {

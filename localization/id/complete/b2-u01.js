@@ -46,7 +46,7 @@ LINGUAI.addStrings("id", {
         "why": "sein membentuk Perfekt dengan sein; gunakan wäre sesuai persona + gewesen."
       },
       {
-        "q": "Bagaimana mengatakan seandainya saya tahu, saya akan datang?",
+        "q": "Bagaimana mengatakan: Seandainya waktu itu saya tahu, saya pasti sudah datang?",
         "opts": [
           "Wenn ich das gewusst hätte, wäre ich gekommen.",
           "Wenn ich das gewusst habe, bin ich gekommen.",
@@ -234,7 +234,7 @@ LINGUAI.addStrings("id", {
       {
         "q": "Lengkapi kalimat.",
         "tr": "Saya seharusnya meneleponmu kemarin.",
-        "why": "Ich memakai hätte; anrufen diikuti sollen, bukan gesollt. Gestern menandai waktu lampau."
+        "why": "Gunakan hätte dan dua infinitif: anrufen sollen untuk kewajiban atau harapan yang tidak dipenuhi, atau anrufen müssen untuk keharusan yang lebih kuat. Gestern menandai waktu lampau."
       },
       {
         "q": "Lengkapi dalam Perfekt.",

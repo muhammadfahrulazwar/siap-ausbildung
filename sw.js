@@ -48,7 +48,7 @@
 
    A human raises "v35" when they want to name a release; the fingerprint
    is not their job. */
-var SW_VERSION = "v35.40c6ed97df77";
+var SW_VERSION = "v36.40c6ed97df77";
 
 var SHELL_CACHE = "impara-tedesco-shell-" + SW_VERSION;
 /* Recordings are content-addressed, so their cache survives a version change.
@@ -283,6 +283,12 @@ self.addEventListener("fetch", function (e) {
      extension attaches. */
   if (url.origin !== self.location.origin) return;
 
+  // The localized app and its recovery entry point own their release files.
+  // Never cache them or substitute the upstream shell for their routes.
+  var belajar = new URL("./belajar/", self.location.href).pathname;
+  if (url.pathname === belajar.slice(0, -1) || url.pathname.startsWith(belajar) ||
+      url.pathname === new URL("./siap-perbarui-v29.html", self.location.href).pathname) return;
+
   if (isAudio(url)) {
     e.respondWith(
       caches.open(AUDIO_CACHE).then(function (c) {
@@ -307,13 +313,13 @@ self.addEventListener("fetch", function (e) {
       }
       return res;
     }).catch(function () {
-      return caches.match(req).then(function (hit) {
-        if (hit) return hit;
-        /* A navigation with no network and no hit: we return the shell,
-           because the routes are on the hash and the page will find its own
-           way to where it should be. */
-        if (req.mode === "navigate") return caches.match("./index.html");
-        return Response.error();
+      return caches.open(SHELL_CACHE).then(function (cache) {
+        return cache.match(req).then(function (hit) {
+          if (hit) return hit;
+          /* Upstream routes live on the hash. */
+          if (req.mode === "navigate") return cache.match("./index.html");
+          return Response.error();
+        });
       });
     })
   );

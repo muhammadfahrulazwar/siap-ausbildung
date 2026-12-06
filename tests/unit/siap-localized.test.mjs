@@ -13,6 +13,34 @@ test("all four B1 units and assessments are available",()=>{for(let i=1;i<=4;i++
 
 test("all six B2 units and assessments are available",()=>{for(let i=1;i<=6;i++){const id="b2-u0"+i;assert(L.units.has(id));assert(L.available(id+"-test"));for(let j=1;j<=3;j++)assert(L.available(id+"-l"+j));}});
 
+test("B2 wording and feedback agree with the original German keys",()=>{
+ const describe=(id,n)=>{
+  const {core,overlay}=L.lessons.get(id);
+  return L.describe(core.exercises[n-1],overlay.exercises[n-1]);
+ };
+ const reported=describe("b2-u05-test",1);
+ assert.match(reported.prompt,/Konjunktiv I.*tuturan tak langsung.*gaya berita/);
+ assert(L.grade(reported.parts[0],"habe"));
+ assert(!L.grade(reported.parts[0],"hat"));
+
+ const traffic=describe("b2-u06-test",10);
+ assert.match(traffic.prompt,/Meski harus menghadapi lalu lintas, kami tiba tepat waktu/);
+ assert(L.grade(traffic.parts[0],"Trotz des Verkehrs sind wir pünktlich angekommen"));
+
+ const unreal=describe("b2-u01-l1",4);
+ assert.match(unreal.prompt,/waktu itu.*sudah datang/);
+ assert.equal(unreal.parts[0].opts[unreal.parts[0].answers[0]],"Wenn ich das gewusst hätte, wäre ich gekommen.");
+
+ const modals=describe("b2-u01-l2",6);
+ assert(L.grade(modals.parts[1],"sollen"));
+ assert(L.grade(modals.parts[1],"müssen"));
+ assert.match(modals.explain,/sollen.*harapan.*müssen.*keharusan/);
+
+ const minister=describe("b2-u05-l2",11);
+ assert.equal(minister.translation,"Menteri menegaskan bahwa ia tidak mengetahui apa pun tentang masalah itu.");
+ assert.equal(minister.audio,"Der Minister versicherte, er habe von dem Problem nichts gewusst.");
+});
+
 
 test("localized curriculum has complete source-shaped overlays",()=>{
  const en={},capture={LINGUAI:{addStrings(lang,map){assert.equal(lang,"en");Object.assign(en,map);}}};

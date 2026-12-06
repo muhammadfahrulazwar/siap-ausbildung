@@ -4,6 +4,7 @@ test("recovery bypasses the learning worker and preserves progress and unrelated
  test.setTimeout(60000);
  await page.goto("/belajar/");
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});
+ await expect(page.locator("#appVersion")).toHaveText(/^V\d+$/);
  await page.locator('[data-level="B2"]').click();
  await page.getByRole("button",{name:"Progres",exact:true}).click();
  await page.getByRole("button",{name:"Gelap",exact:true}).click();
@@ -11,7 +12,17 @@ test("recovery bypasses the learning worker and preserves progress and unrelated
   await caches.open("siap-ausbildung-preview-qa-stale");
   await caches.open("siap-ausbildung-audio-v1");
   await caches.open("qa-unrelated-cache");
-  return localStorage.getItem("siap-ausbildung.preview.v1");
+  const release=await (await fetch("./release.json")).json();
+  const shell=await caches.open(release.cache);
+  await shell.put("./app.js",new Response("/* stale app from the active cache */",{
+   headers:{"Content-Type":"text/javascript"}
+  }));
+  const key="siap-ausbildung.preview.v1",saved=JSON.parse(localStorage.getItem(key));
+  saved.drafts["qa-draft"]="Mein Entwurf";
+  saved.scores["localized:b2-u01-l1"]={hit:2,total:10};
+  const snapshot=JSON.stringify(saved);
+  localStorage.setItem(key,snapshot);
+  return snapshot;
  });
  await page.goto("/siap-perbarui-v29.html");
  await expect(page.locator("#recoveryStatus")).toContainText("terverifikasi:",{timeout:20000});
@@ -27,7 +38,7 @@ test("recovery bypasses the learning worker and preserves progress and unrelated
  expect(after.names).toContain("qa-unrelated-cache");
 });
 test("recovery refuses to clear cache when latest dashboard cannot be verified",async({page})=>{
- await page.route("**/belajar/app.js",route=>route.fulfill({status:200,contentType:"application/javascript",body:"/* stale dashboard */"}));
+ await page.route(url=>url.pathname.endsWith("/belajar/app.js"),route=>route.fulfill({status:200,contentType:"application/javascript",body:"/* stale dashboard */"}));
  await page.goto("/siap-perbarui-v29.html");
  await expect(page.locator("#recoveryStatus")).toContainText("File terbaru belum terkonfirmasi");
  await expect(page.getByRole("button",{name:"Segarkan aplikasi dan buka versi terbaru"})).toBeDisabled();

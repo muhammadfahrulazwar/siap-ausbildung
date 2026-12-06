@@ -212,26 +212,41 @@ root.addEventListener("change",async e=>{
   document.getElementById("backupStatus").textContent="Cadangan berhasil dipulihkan dan disimpan.";
  }catch(_e){if(output?.isConnected){output.textContent="Berkas cadangan tidak valid atau terlalu besar (maksimal 2 MiB).";input.value="";}}
 });
-let registration=null,cacheError=false,checking=false,updateMessage="",updateRequested=false,controllerSeen=!!navigator.serviceWorker?.controller,externalUpdate=false;
+const learningWorkerURL=new URL("./sw.js",location.href).href;
+const learningControls=()=>navigator.serviceWorker?.controller?.scriptURL===learningWorkerURL;
+let registration=null,cacheError=false,checking=false,updateMessage="",updateRequested=false,controllerSeen=learningControls(),externalUpdate=false;
 function updateConnectionUI(){
  const connection=document.getElementById("connectionStatus");
  if(connection)connection.textContent=navigator.onLine?"Online":"Offline";
  const o=document.getElementById("offlineStatus"),check=root.querySelector("[data-check-update]"),apply=root.querySelector("[data-apply-update]");
- const ready=!!navigator.serviceWorker?.controller,waiting=!!registration?.waiting;
- if(o)o.textContent=(ready?"Cache teks aktif.":cacheError?"Cache belum berhasil dipasang.":"Cache belum terkonfirmasi.")+" "+(waiting?"Pembaruan siap dipasang.":updateMessage);
+ const ready=learningControls(),waiting=!!registration?.waiting;
+ const coverage=ready?"Cache teks aktif.":cacheError?"Cache belum berhasil dipasang.":navigator.serviceWorker?.controller?"Worker kursus asli masih mengontrol halaman.":"Cache belum terkonfirmasi.";
+ if(o)o.textContent=coverage+" "+(waiting?"Pembaruan siap dipasang.":updateMessage);
  if(check)check.disabled=!registration||checking||!navigator.onLine;
  if(apply){apply.hidden=!waiting;apply.disabled=!storageOK||externalUpdate;}
  const warning=document.getElementById("updateWarning");if(warning)warning.hidden=!externalUpdate;
 }
 function watchRegistration(reg){
  registration=reg;
- const watch=worker=>{if(worker)worker.addEventListener("statechange",updateConnectionUI);};
+ const watch=worker=>{
+  if(!worker)return;
+  cacheError=false;
+  let installed=false;
+  worker.addEventListener("statechange",()=>{
+   if(worker.state==="installed"||worker.state==="activating"||worker.state==="activated")installed=true;
+   if(worker.state==="redundant"&&!installed){
+    cacheError=true;
+    updateMessage="Pemasangan pembaruan gagal. Coba lagi saat online.";
+   }
+   updateConnectionUI();
+  });
+ };
  watch(reg.installing);reg.addEventListener("updatefound",()=>{watch(reg.installing);updateConnectionUI();});
  updateConnectionUI();
 }
 async function checkUpdate(){
- if(!registration||checking||!navigator.onLine)return;checking=true;updateMessage="Memeriksa pembaruan…";updateConnectionUI();
- try{await registration.update();updateMessage=registration.installing?"Pembaruan sedang diunduh.":registration.waiting?"":"Tidak ada pembaruan yang terdeteksi.";}catch(_e){updateMessage="Pemeriksaan gagal. Coba kembali saat online.";}finally{checking=false;updateConnectionUI();}
+ if(!registration||checking||!navigator.onLine)return;checking=true;cacheError=false;updateMessage="Memeriksa pembaruan…";updateConnectionUI();
+ try{await registration.update();if(!cacheError)updateMessage=registration.installing?"Pembaruan sedang diunduh.":registration.waiting?"":"Tidak ada pembaruan yang terdeteksi.";}catch(_e){updateMessage="Pemeriksaan gagal. Coba kembali saat online.";}finally{checking=false;updateConnectionUI();}
 }
 function applyUpdate(){
  if(!registration?.waiting||updateRequested||externalUpdate)return;
@@ -243,9 +258,9 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
   if(updateRequested&&storageOK){location.reload();return;}
   if(controllerSeen){externalUpdate=true;updateMessage="Versi baru aktif. Selesaikan sesi, ekspor cadangan jika diperlukan, lalu muat ulang.";}
-  controllerSeen=!!navigator.serviceWorker.controller;updateConnectionUI();
+  controllerSeen=learningControls();updateConnectionUI();
  });
- navigator.serviceWorker.register("./sw.js").then(watchRegistration).catch(()=>{cacheError=true;updateConnectionUI();});
+ navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(watchRegistration).catch(()=>{cacheError=true;updateConnectionUI();});
 }
 // On initial load keep the natural tab order; only user navigation moves focus.
 render(false);

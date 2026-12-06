@@ -288,7 +288,7 @@ LINGUAI.addStrings("id", {
         "why": "werde ... geöffnet melaporkan pasif yang akan terjadi. Alle Arbeiten seien ... abgeschlossen menggambarkan keadaan pekerjaan yang kini selesai."
       },
       {
-        "tr": "Menteri meyakinkan kami bahwa ia tidak mengetahui apa pun tentang masalah itu.",
+        "tr": "Menteri menegaskan bahwa ia tidak mengetahui apa pun tentang masalah itu.",
         "why": "habe ... gewusst melaporkan keadaan pengetahuan sebelumnya; nichts von dem Problem wissen berarti sama sekali tidak mengetahui masalah itu."
       }
     ],
@@ -545,7 +545,7 @@ LINGUAI.addStrings("id", {
     ],
     "exercises": [
       {
-        "q": "Lengkapi: Sie sagte, sie ___ keine Zeit.",
+        "q": "Lengkapi dengan Konjunktiv I untuk tuturan tak langsung dalam gaya berita: Sie sagte, sie ___ keine Zeit.",
         "hint": "Perhatikan konteks dan petunjuk dalam soal.",
         "why": "habe adalah Konjunktiv I haben untuk sie tunggal dan menandai laporan gaya berita."
       },
