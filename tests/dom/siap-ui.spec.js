@@ -29,3 +29,24 @@ for(const theme of ["light","dark"])test("Indonesian dashboard accessibility: "+
  const report=await page.evaluate(async()=>{const r=await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});return {passes:r.passes.length,violations:r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))};});
  expect(report.passes).toBeGreaterThan(10);expect(report.violations,JSON.stringify(report.violations)).toEqual([]);
 });
+
+test("dashboard keeps learning primary and study tools reachable on mobile and desktop",async({page})=>{
+ await page.goto("/belajar/");
+ await expect(page.locator("main")).toHaveAttribute("data-view","home");
+ await expect(page.locator("[data-resume]")).toBeVisible();
+ await expect(page.locator(".home-units .unit-card")).toHaveCount(10);
+ await page.getByRole("button",{name:"Alat belajar & persiapan"}).click();
+ await expect(page.locator("#homeTools")).toBeFocused();
+ await expect(page.getByRole("button",{name:"Kurikulum & kosakata",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Belajar",exact:true}).click();
+ await page.setViewportSize({width:1280,height:800});
+ await expect(page.getByRole("button",{name:"Alat belajar & persiapan"})).toBeHidden();
+ const primary=await page.locator(".home-primary").boundingBox(),tools=await page.locator(".home-tools").boundingBox();
+ expect(primary.x+primary.width).toBeLessThan(tools.x);
+ await page.locator('[data-level="A2"]').click();
+ await expect(page.locator(".home-units .unit-card")).toHaveCount(8);
+ await expect(page.locator("[data-resume]")).toHaveAttribute("data-id","a2-u01-l1");
+ await page.locator("[data-resume]").click();
+ await expect(page.locator("#localizedQuiz")).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
