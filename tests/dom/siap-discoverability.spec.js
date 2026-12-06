@@ -1,8 +1,8 @@
 const { test, expect } = require("@playwright/test");
 const { homepage } = require("../../package.json");
 
-test("the Indonesian landing content and social image load without JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+test("the Indonesian landing content and social image load without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {
     const page = await context.newPage();
     const response = await page.goto("/belajar/");
