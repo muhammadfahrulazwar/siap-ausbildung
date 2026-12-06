@@ -1,7 +1,7 @@
 {
-  "version": 31,
-  "fingerprint": "175b1558b94e",
-  "cache": "siap-ausbildung-preview-v31.175b1558b94e",
+  "version": 32,
+  "fingerprint": "22353d2bffa4",
+  "cache": "siap-ausbildung-preview-v32.22353d2bffa4",
   "assets": {
     "../assets/icons/icon-192.png": "c3b790c798d5d904add2cbe592191dd01d4c8aeafe5d4d1e5157608ebeb1392d",
     "../assets/icons/icon-512.png": "971bc96b741d9aa3242a178eca5a5597491649f7bc2d5e48802dec0c40637926",
@@ -111,7 +111,7 @@
     "course-a2.js": "bf597793b0ad6b86c44a23b8758ec001104a7a1bcda7566589558f957835bff2",
     "course-b1.js": "3251288e26373e83180c82c994fdee66b5798ad3d2da4df2955ab1806a3190a2",
     "course-b2.js": "b45f8ad5bfe83b3e2f1c98f7de4690951e8da7e5f30b50d431689773c7ccf72a",
-    "index.html": "b3e697873d04ea17fe00800634af5a36fc8b397054ccc1f12064dc0158dae1a2",
+    "index.html": "2df98c2890d543418c292a6e67e750d21669fe4f3b7020e017cde4b0ff44e305",
     "lessons.js": "f75e86cc8a800089b76c7668cf72344b02b67605d87e17c6ffcc7e9026b5eb91",
     "localized.js": "f35d3ebc9744ffc4e8769edf2ad428f3f5e97d140724af4a124148396acb718a",
     "manifest.webmanifest": "e80d01539706b77bcfb491834f2825800a7a33082876a714bb17318f85411662",
@@ -121,6 +121,6 @@
     "style.css": "5babc2d9cf9deb1202670c897ea13fbcd8b9c498403b671a633a9afa8e1a47a1",
     "supplemental.js": "593ab8d4770c0af0167495a061906a6de5c63253db750db7adabfadaadc65a42",
     "ui.js": "a5896f19bb16acc9e094a47bf1fe4bee70eaf1b912bbb3f81a297f8ca97d2716",
-    "sw.js": "341117ed867ad752efb34b59d941bb6178f915308ddd7f42d1da810362ae8cb4"
+    "sw.js": "9d1ca37c96bf7bde2b3202d9b4f2fb4155dcee26d3a301c78a49ab280d129e54"
   }
 }
