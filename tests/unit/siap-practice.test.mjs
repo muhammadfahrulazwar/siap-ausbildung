@@ -3,7 +3,7 @@ import vm from "node:vm";
 import test from "node:test";
 import assert from "node:assert/strict";
 const ctx={};ctx.window=ctx;vm.createContext(ctx);
-for(const name of ["practice-data.js","practice.js"])vm.runInContext(fs.readFileSync(new URL("../../belajar/"+name,import.meta.url),"utf8"),ctx,{filename:name});
+for(const name of ["bridge.js","practice-data.js","practice.js","localized.js"])vm.runInContext(fs.readFileSync(new URL("../../belajar/"+name,import.meta.url),"utf8"),ctx,{filename:name});
 const P=ctx.SiapPractice,D=ctx.SIAP_PRACTICE_DATA;
 test("placement coverage and conservative recommendation",()=>{assert.equal(Object.values(D.placement).flat().length,24);assert.equal(P.evaluate({}).level,"A1");assert.equal(P.recommend({A1:5,A2:4,B1:6,B2:6}),"A2");const a={};for(const l of Object.keys(D.placement))for(let i=0;i<6;i++)a[l+":"+i]=0;assert.equal(P.evaluate(a).level,"B2");});
 test("practice backup validates score ranges and rubric keys",()=>{assert.equal(P.restore({placement:{scores:{A1:9}}}).placement,null);const s=P.restore({checks:{"job:interview":[true,1,false,true,true],fake:[true]}});assert.equal(s.checks["job:interview"].filter(Boolean).length,2);assert(!s.checks.fake);});
@@ -38,7 +38,7 @@ test("all vocational pages render and mount their own quiz",()=>{
  const root={innerHTML:""},state={practice:P.empty(),scores:{},drafts:{}},calls=[];
  const ui=P.create({root,esc:String,listen:()=>"<button>Dengar</button>",back:()=>"",title:String,notice:String,save:()=>{},go:()=>{throw Error("unexpected navigation")},rerender:()=>{},mountQuiz:(id,qs)=>calls.push([id,qs.length]),getState:()=>state});
  ui.render("ausbildung");assert.equal((root.innerHTML.match(/data-job-summary=/g)||[]).length,18);
- for(const t of D.scenarios){ui.render("job",t.id);assert(root.innerHTML.includes('data-draft="practice:job:'+t.id+'"'));assert(root.innerHTML.includes('id="quiz"'));assert(root.innerHTML.includes("Makna dan struktur:"));}
+ for(const t of D.scenarios){ui.render("job",t.id);assert(root.innerHTML.includes('data-draft="practice:job:'+t.id+'"'));assert(root.innerHTML.includes('id="quiz"'));assert(root.innerHTML.includes("Makna dan struktur:"));assert.equal((root.innerHTML.match(/data-german-target="practiceAnswer"/g)||[]).length,8);assert(root.innerHTML.includes('data-german-char="ß"'));}
  assert.equal(calls.length,18);assert(calls.every(([id,n])=>id.startsWith("jobquiz:")&&n===4));
 });
 
@@ -76,7 +76,7 @@ test("all exam packs, introduction pages, and open task pages render without exp
  for(const p of D.examPacks){
   ui.render("exampack",p.id);assert.equal((root.innerHTML.match(/data-exam-skill=/g)||[]).length,4);
   for(const k of ["reading","listening"]){ui.render("examobjective",p.id+":"+k);assert(root.innerHTML.includes("data-exam-start"));assert(!root.innerHTML.includes(p[k].texts[0].body));assert(!root.innerHTML.includes("data-exam-review"));}
-  for(const k of ["writing","speaking"]){ui.render("examtask",p.id+":"+k);assert(root.innerHTML.includes('data-draft="practice:exam:'+p.id+":"+k+'"'));assert(root.innerHTML.includes("data-practice-seconds"));}
+  for(const k of ["writing","speaking"]){ui.render("examtask",p.id+":"+k);assert(root.innerHTML.includes('data-draft="practice:exam:'+p.id+":"+k+'"'));assert(root.innerHTML.includes("data-practice-seconds"));assert.equal((root.innerHTML.match(/data-german-target="practiceAnswer"/g)||[]).length,8);assert(root.innerHTML.includes('data-german-char="ü"'));}
  }
 });
 
