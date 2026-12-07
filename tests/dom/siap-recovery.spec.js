@@ -29,13 +29,18 @@ test("recovery bypasses the learning worker and preserves progress and unrelated
  expect(await page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(false);
  await page.getByRole("button",{name:"Segarkan aplikasi dan buka versi terbaru"}).click();
  await expect(page.locator('main[data-view="home"] .welcome-paint')).toBeVisible({timeout:20000});
- await expect(page.locator('[data-level="B2"]')).toHaveAttribute("aria-pressed","true");
+ // A returning learner sees the resume ticket rather than the initial level picker.
+ await expect(page.locator(".journey-ticket .level-label")).toHaveText("B2");
+ await expect(page.locator("[data-resume]")).toHaveAttribute("data-id","b2-u01-l1");
  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  const after=await page.evaluate(async()=>({saved:localStorage.getItem("siap-ausbildung.preview.v1"),names:await caches.keys()}));
  expect(after.saved).toBe(before);
  expect(after.names).not.toContain("siap-ausbildung-preview-qa-stale");
  expect(after.names).toContain("siap-ausbildung-audio-v1");
  expect(after.names).toContain("qa-unrelated-cache");
+ await page.locator('nav [data-page="course"]').click();
+ await expect(page.locator('[data-level="B2"]')).toHaveAttribute("aria-pressed","true");
+ await expect(page.locator(".unit-card")).toHaveCount(6);
 });
 test("recovery refuses to clear cache when latest dashboard cannot be verified",async({page})=>{
  await page.route(url=>url.pathname.endsWith("/belajar/app.js"),route=>route.fulfill({status:200,contentType:"application/javascript",body:"/* stale dashboard */"}));

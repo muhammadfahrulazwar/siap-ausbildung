@@ -16,7 +16,9 @@ for(const [level,unitCount,mainCount,exerciseCount] of [["A1",10,40,498],["A2",8
    await expect(page.locator("#localizedQuiz")).toBeVisible();
    const count=await page.locator("#localizedQuiz .loc-ex").count();expect(count).toBeGreaterThan(0);
    exercises+=count;if(lid.endsWith("-test"))tests++;else lessons++;
-   await expect(page.locator("h1")).toBeVisible();
+   // Focus Mode has a separate heading in the hidden toolbar. Require exactly one accessible page title.
+   await expect(page.getByRole("heading",{level:1})).toHaveCount(1);
+   await expect(page.getByRole("heading",{level:1})).toBeVisible();
    await page.locator('[data-open="localizedunit"][data-id="'+id+'"]').click();
   }
   await page.getByRole("button",{name:"Belajar",exact:true}).click();
