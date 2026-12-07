@@ -7,6 +7,44 @@ const available=id=>lessons.has(id);
 const clean=s=>String(s??"").replace(/<\/p>\s*<p>/gi,"\n\n").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&");
 const canonical=s=>String(s??"").normalize("NFC").trim().replace(/[.!?]+$/u,"").replace(/\s+/gu," ").trim();
 const norm=s=>canonical(s).toLocaleLowerCase("de-DE");
+// Keyboard substitutes are permitted only in the direction of the German reference.
+const keyboardAlternatives={"ä":"ae","ö":"oe","ü":"ue","ß":"ss"};
+function answerMatch(reference,submitted,strict=false){
+ const want=norm(reference),got=norm(submitted);
+ if(!got)return "";
+ if(want===got)return "exact";
+ if(strict)return "";
+ let positions=new Set([0]);
+ for(const ch of want){
+  const next=new Set();
+  for(const pos of positions){
+   if(got.startsWith(ch,pos))next.add(pos+ch.length);
+   const alt=keyboardAlternatives[ch];
+   if(alt&&got.startsWith(alt,pos))next.add(pos+alt.length);
+  }
+  positions=next;
+  if(!positions.size)return "";
+ }
+ return positions.has(got.length)?"keyboard":"";
+}
+const germanChars=["ä","ö","ü","ß","Ä","Ö","Ü","ẞ"];
+function germanKeys(id,esc){
+ return '<div class="german-keys" role="group" aria-label="Karakter bahasa Jerman untuk '+esc(id)+'">'+germanChars.map(ch=>'<button type="button" lang="de" class="german-key" data-german-target="'+esc(id)+'" data-german-char="'+ch+'" aria-label="Sisipkan '+ch+'">'+ch+'</button>').join("")+'</div>';
+}
+function insertGermanKey(button,root){
+ const ch=button.dataset.germanChar;
+ if(!ch)return false;
+ if(!germanChars.includes(ch))return true;
+ const field=root.ownerDocument.getElementById(button.dataset.germanTarget);
+ if(!field||!root.contains(field)||field.disabled||field.readOnly||!field.matches('input[type="text"],textarea'))return true;
+ const start=field.selectionStart??field.value.length,end=field.selectionEnd??start;
+ if(field.maxLength>=0&&field.value.length-(end-start)+ch.length>field.maxLength)return true;
+ field.focus({preventScroll:true});
+ field.setRangeText(ch,start,end,"end");
+ field.dispatchEvent(new Event("input",{bubbles:true}));
+ return true;
+}
+
 const textPart=(label,answers)=>({kind:"text",label,answers});
 const pickPart=(label,opts,a,multi=false)=>({kind:multi?"multi":"pick",label,opts,answers:multi?a:[a]});
 function describe(x,t){
@@ -29,10 +67,11 @@ function describe(x,t){
  case "speak":d.prompt="Dengarkan dan ucapkan kalimat berikut dengan suara keras.";d.audio=x.it;d.translation=clean(t.tr);d.self=true;break;
  default:throw Error("Unsupported localized exercise: "+x.t);
  }
+ for(const part of d.parts)if(part.kind==="text")part.strict=d.kind==="listen"||/\b(ejaan|mengeja|dieja|ortografi)\b/i.test(d.prompt);
  return d;
 }
 function grade(part,value){
- if(part.kind==="text")return typeof value==="string"&&value.trim()!==""&&part.answers.some(a=>norm(a)===norm(value));
+ if(part.kind==="text")return typeof value==="string"&&value.trim()!==""&&part.answers.some(a=>answerMatch(a,value,part.strict));
  if(!Array.isArray(value))return false;const want=[...part.answers].sort((a,b)=>a-b),got=[...value].sort((a,b)=>a-b);
  return got.length===want.length&&got.every((x,i)=>x===want[i]);
 }
@@ -43,12 +82,14 @@ function feedback(d,values){
  const parts=d.parts.flatMap((p,j)=>{
   if(p.kind==="line")return [];
   const v=values[j],ok=grade(p,v),reference=answerText(p);
-  const casing=p.kind==="text"&&ok&&!p.answers.some(a=>canonical(a)===canonical(v));
+  const exact=p.kind==="text"&&p.answers.some(a=>answerMatch(a,v,true)==="exact");
+  const keyboard=p.kind==="text"&&ok&&!exact;
+  const casing=exact&&!p.answers.some(a=>canonical(a)===canonical(v));
   const submitted=p.kind==="text"?String(v??""):(Array.isArray(v)?v.map(i=>p.opts[i]).join(" · "):"");
-  return [{label:p.label||"Jawaban",ok,reference,submitted,casing}];
+  return [{label:p.label||"Jawaban",ok,reference,submitted,casing,keyboard}];
  });
  const ok=parts.length>0&&parts.every(p=>p.ok);
- const details=parts.map(p=>p.label+": "+(p.ok?"benar.":"belum tepat. Jawabanmu: "+p.submitted+". Bentuk rujukan: "+p.reference+".")+(p.casing?" Perhatikan kapitalisasi bentuk rujukan: "+p.reference+". Skor tidak dikurangi.":""));
+ const details=parts.map(p=>p.label+": "+(p.ok?"benar.":"belum tepat. Jawabanmu: "+p.submitted+". Bentuk rujukan: "+p.reference+".")+(p.keyboard?" Alternatif keyboard diterima. Ejaan rujukan: "+p.reference+".":p.casing?" Perhatikan kapitalisasi bentuk rujukan: "+p.reference+". Skor tidak dikurangi.":"")+(!p.ok&&/[äöüßÄÖÜẞ]/u.test(p.reference)?" Gunakan tombol karakter Jerman untuk menulis ejaan rujukan.":""));
  return {ok,parts,text:[ok?"Benar.":"Belum tepat.",...details,d.explain,d.kind!=="cloze"&&d.translation?"Arti: "+d.translation:""].filter(Boolean).join("\n")};
 }
 
@@ -81,7 +122,7 @@ function reviewHTML(q,key,esc,listen){return exerciseHTML(q.desc,q.index,esc,lis
  function partHTML(p,i,j,esc,listen){
   const key=`loc-${i}-${j}`;
   if(p.kind==="line")return `<div class="loc-dialogue"><b lang="de">${esc(p.label)}</b><p>${esc(p.translation)}</p>${listen(p.label)}</div>`;
-  if(p.kind==="text")return `<label for="${key}">${esc(p.label)}</label><input id="${key}" data-loc-part="${j}" type="text" lang="de" autocomplete="off" spellcheck="false" maxlength="1000">`;
+  if(p.kind==="text")return `<label for="${key}">${esc(p.label)}</label><input id="${key}" data-loc-part="${j}" type="text" lang="de" autocomplete="off" spellcheck="false" maxlength="1000">${germanKeys(key,esc)}`;
   if(p.kind==="multi")return `<fieldset class="loc-options"><legend>${esc(p.label||"Pilih semua jawaban benar")}</legend>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<label class="loc-choice"><input type="checkbox" data-loc-part="${j}" value="${k}"> <span>${esc(v)}</span></label>`).join("")}</fieldset>`;
   if(p.label)return `<label for="${key}">${esc(p.label)}</label><select id="${key}" data-loc-part="${j}"><option value="">Pilih jawaban</option>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<option value="${k}">${esc(v)}</option>`).join("")}</select>`;
   return `<fieldset class="loc-options"><legend>Pilih satu jawaban</legend>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<label class="loc-choice"><input type="radio" name="${key}" data-loc-part="${j}" value="${k}"> <span>${esc(v)}</span></label>`).join("")}</fieldset>`;
@@ -131,7 +172,7 @@ function create(ctx){
   const translations=l.dialogue?.lines?.length?t.dialogue:l.grammar?.examples?t.grammar?.examples:t.vocab;
   const jump=`<button type="button" class="primary orange wide" data-jump="localizedQuiz">Langsung ke latihan ${icon("arrow")}</button>`;
   const spread=`<section class="lesson-spread">${art("lesson-street","lesson-art")}<div class="phrase-sheet">${phrases.length?`<h2>Ungkapan penting</h2><div class="stack">${rows(phrases.slice(0,3),translations||[])}</div>`:""}<button type="button" class="primary orange wide" data-loc-focus="1">Mulai latihan ${icon("arrow")}</button></div></section>`;
-  const exercises=`<div class="focus-bar" hidden><button type="button" class="secondary" data-loc-exit="1" aria-label="Keluar dari mode fokus">${icon("close")}</button><div class="grow"><h1>Latihan pelajaran</h1><p class="focus-count"></p><progress aria-label="Progres mode fokus"></progress></div><span class="level-label">${esc(l.cefr)}</span></div><section id="localizedQuiz" class="stack" aria-labelledby="exerciseHeading"><h2 id="exerciseHeading">Latihan</h2><p class="muted">Jawaban ketik dicocokkan dengan bentuk rujukan tanpa membedakan kapitalisasi. Alternatif yang benar mungkin tidak dikenali. Pelafalan dinilai secara mandiri.</p>${active.descs.map((d,i)=>exerciseHTML(d,i,esc,listen)).join("")}</section><div id="localizedResult" role="status"></div><p class="source">Deutsch lernen, Andrea Bonacci · adaptasi Indonesia CC BY-SA 4.0.</p>`;
+  const exercises=`<div class="focus-bar" hidden><button type="button" class="secondary" data-loc-exit="1" aria-label="Keluar dari mode fokus">${icon("close")}</button><div class="grow"><h1>Latihan pelajaran</h1><p class="focus-count"></p><progress aria-label="Progres mode fokus"></progress></div><span class="level-label">${esc(l.cefr)}</span></div><section id="localizedQuiz" class="stack" aria-labelledby="exerciseHeading"><h2 id="exerciseHeading">Latihan</h2><p class="muted">Gunakan tombol karakter Jerman (ä, ö, ü, ß) jika tidak ada di keyboard. Pada latihan biasa, ae, oe, ue, dan ss dapat diterima sebagai pengganti karakter rujukan. Latihan ejaan dan dikte tetap memerlukan karakter yang tepat. Kapitalisasi diberi masukan tanpa mengurangi skor.</p>${active.descs.map((d,i)=>exerciseHTML(d,i,esc,listen)).join("")}</section><div id="localizedResult" role="status"></div><p class="source">Deutsch lernen, Andrea Bonacci · adaptasi Indonesia CC BY-SA 4.0.</p>`;
   const rail=`<section class="card">${heading("Isi pelajaran","list")}<div class="stack"><button type="button" class="entry" data-jump="lessonObjectives">${icon("target")} Tujuan & teori</button>${vocab?entry("vocab","Kosakata","Dengar dan simpan kata","cards","green",l.id):""}<button type="button" class="primary orange wide" data-loc-focus="1">Mode fokus</button></div></section>`;
   const position=u.lessons.findIndex(x=>x.id===id);
   root.innerHTML=`<button type="button" class="back" data-open="localizedunit" data-id="${esc(u.id)}">${icon("back")}Kembali ke unit</button>`+
@@ -157,7 +198,7 @@ function create(ctx){
    label.classList.add(correct?"correct":"wrong");
    label.append(badge);
   }
-  for(const token of node.querySelectorAll("[data-loc-token]"))token.disabled=true;
+  for(const token of node.querySelectorAll("[data-loc-token], [data-german-char]"))token.disabled=true;
   b.disabled=true;
   const f=node.querySelector(".loc-feedback");f.classList.toggle("good",ok);f.classList.toggle("bad",!ok);f.textContent=report.text;
   node.dataset.feedback=ok?"correct":"incorrect";
@@ -242,5 +283,5 @@ function create(ctx){
 if(b.dataset.locCheck!==undefined){check(Number(b.dataset.locCheck),b);return true;}if(b.dataset.locSpeak!==undefined){const i=Number(b.dataset.locSpeak);if(active?.descs[i]?.self){spoken.add(i);b.disabled=true;b.textContent="Sudah berlatih ✓";b.closest("[data-loc-ex]").querySelector(".loc-feedback").textContent="Latihan mandiri ditandai. Tidak memengaruhi nilai objektif.";finish();if(focusIndex===i)readyToAdvance(b.closest("[data-loc-ex]"));}return true;}return false;}
  return {render:(page,id)=>page==="localizedunit"?unitPage(id):lessonPage(id||"a1-u01-l1"),handle,closeFocus};
 }
-global.SiapLocalized={available,units,lessons,describe,grade,cue,feedback,reviewQuestion,answered,readValues,reviewHTML,create};
+global.SiapLocalized={available,units,lessons,describe,grade,cue,feedback,reviewQuestion,answered,readValues,reviewHTML,answerMatch,germanKeys,insertGermanKey,create};
 })(window);
