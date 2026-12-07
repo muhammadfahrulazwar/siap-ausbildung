@@ -28,7 +28,7 @@ test("recovery bypasses the learning worker and preserves progress and unrelated
  await expect(page.locator("#recoveryStatus")).toContainText("terverifikasi:",{timeout:20000});
  expect(await page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(false);
  await page.getByRole("button",{name:"Segarkan aplikasi dan buka versi terbaru"}).click();
- await expect(page.locator('main[data-view="home"] .welcome')).toBeVisible({timeout:20000});
+ await expect(page.locator('main[data-view="home"] .welcome-paint')).toBeVisible({timeout:20000});
  await expect(page.locator('[data-level="B2"]')).toHaveAttribute("aria-pressed","true");
  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
  const after=await page.evaluate(async()=>({saved:localStorage.getItem("siap-ausbildung.preview.v1"),names:await caches.keys()}));

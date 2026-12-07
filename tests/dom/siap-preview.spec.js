@@ -3,7 +3,7 @@ test.use({viewport:{width:360,height:800},locale:"id-ID",serviceWorkers:"block"}
 test("Indonesian mobile preview: course, FSRS and preserved progress",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/belajar/");
- await expect(page.getByRole("heading",{name:"Halo, siap belajar?",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Mulai perjalananmu.",exact:true})).toBeVisible();
  await page.locator('[data-open="vocabulary"]').click();
  await page.locator(".course-unit").first().locator("summary").click();
  await page.locator('[data-course-lesson="a1-u01-l1"]').locator('[data-open="vocab"]').click();

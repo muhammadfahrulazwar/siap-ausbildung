@@ -88,12 +88,12 @@ function reviewHTML(q,key,esc,listen){return exerciseHTML(q.desc,q.index,esc,lis
  }
  function exerciseHTML(d,i,esc,listen,reviewKey=""){
   if(d.self)return `<article class="card loc-ex speaking" data-loc-ex="${i}"><h3>${i+1}. Berbicara (mandiri)</h3><p>${esc(d.prompt)}</p><p class="word" lang="de">${esc(d.audio)}</p><p>${esc(d.translation)}</p>${listen(d.audio)} <button class="secondary" data-loc-speak="${i}">Sudah berlatih</button><p role="status" class="loc-feedback">Tidak dinilai otomatis.</p></article>`;
-  return `<article class="card loc-ex" data-loc-ex="${i}"><h3>${i+1}. ${esc(d.prompt||"Latihan")}</h3>${d.setting?`<p>${esc(d.setting)}</p>`:""}${cue(d)?`<p class="loc-cue"><strong>Arti kalimat:</strong> ${esc(cue(d))}</p>`:""}${d.hint?`<details><summary>Petunjuk</summary><p>${esc(d.hint)}</p></details>`:""}${d.tokens.length?`<p class="muted">Kata tersedia: ${shuffle(d.tokens).map(esc).join(" · ")}</p>`:""}${d.audio?listen(d.audio,false,"Putar audio"):""}${d.parts.map((p,j)=>partHTML(p,i,j,esc,listen)).join("")}<button class="primary orange loc-check" ${reviewKey?`data-study-localized="${esc(reviewKey)}"`:`data-loc-check="${i}"`}>Periksa jawaban</button><p role="status" class="loc-feedback"></p></article>`;
+  return `<article class="card loc-ex" data-loc-ex="${i}"><h3>${i+1}. ${esc(d.prompt||"Latihan")}</h3>${d.setting?`<p>${esc(d.setting)}</p>`:""}${cue(d)?`<p class="loc-cue"><strong>Arti kalimat:</strong> ${esc(cue(d))}</p>`:""}${d.hint?`<details><summary>Petunjuk</summary><p>${esc(d.hint)}</p></details>`:""}${d.tokens.length?`<div class="row word-bank" role="group" aria-label="Kata tersedia">${shuffle(d.tokens).map(token=>`<button type="button" lang="de" data-loc-token="${esc(token)}">${esc(token)}</button>`).join("")}</div>`:""}${d.audio?listen(d.audio,false,"Putar audio"):""}${d.parts.map((p,j)=>partHTML(p,i,j,esc,listen)).join("")}<button class="primary orange loc-check" ${reviewKey?`data-study-localized="${esc(reviewKey)}"`:`data-loc-check="${i}"`}>Periksa jawaban</button><p role="status" class="loc-feedback"></p></article>`;
  }
 
 function create(ctx){
  const {views,root,esc,listen,back,title,save,go,getState,record}=ctx;
- let active=null,results=new Map(),spoken=new Set();
+ let active=null,results=new Map(),spoken=new Set(),focusIndex=-1,focusTrigger=null;
  const button=(page,id,label,primary=false)=>`<button class="${primary?"primary":"secondary"}" data-open="${page}" data-id="${esc(id)}">${esc(label)}</button>`;
  const score=id=>getState().scores["localized:"+id];
  function unitPage(id){
@@ -117,7 +117,7 @@ function create(ctx){
   const data=lessons.get(id);if(!data){go("course");return;}
   const {core:l,overlay:t,unit:u}=data;active={id,descs:l.exercises.map((x,i)=>describe(x,t.exercises[i]))};results=new Map();spoken=new Set();
   const rows=(arr,tr)=>arr.map((v,i)=>`<article class="card item"><div><strong lang="de">${esc(v.it)}</strong><br><small>${esc(typeof tr[i]==="string"?tr[i]:tr[i]?.tr||"")}</small>${v.plural?`<br><small lang="de">${esc(v.plural)}</small>`:""}${tr[i]?.note?`<p class="small">${esc(clean(tr[i].note))}</p>`:""}</div>${listen(v.it)}</article>`).join("");
-  const {heading,columns,entry,icon}=views;
+  const {heading,columns,entry,icon,art}=views;
   const assessment=u.test?.id===id;
   const table=t.grammar?.table;
   const tableHTML=table?`<div class="loc-table-wrap" tabindex="0" role="region" aria-label="Tabel tata bahasa, dapat digulir"><table class="loc-table"><caption>Tabel bentuk dan contoh</caption><thead><tr>${table.head.map(h=>`<th scope="col">${esc(clean(h))}</th>`).join("")}</tr></thead><tbody>${table.rows.map(row=>`<tr>${row.map(v=>`<td>${esc(clean(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
@@ -127,13 +127,17 @@ function create(ctx){
   const vocab=l.vocab?.length?`<section class="card"><div class="section"><h2>Kosakata penting</h2>${button("vocab",l.id,"Simpan ke flashcard")}</div><div class="glossary">${rows(l.vocab,t.vocab)}</div></section>`:"";
   const dialogue=l.dialogue?`<section class="card">${heading("Contoh percakapan","chat","blue")}<div class="dialogue">${rows(l.dialogue.lines,t.dialogue)}</div></section>`:"";
   const culture=t.culture?`<section class="card"><h2>${esc(t.culture.title)}</h2><p class="model">${esc(clean(t.culture.text))}</p></section>`:"";
+  const phrases=l.dialogue?.lines?.length?l.dialogue.lines:l.grammar?.examples||l.vocab||[];
+  const translations=l.dialogue?.lines?.length?t.dialogue:l.grammar?.examples?t.grammar?.examples:t.vocab;
   const jump=`<button type="button" class="primary orange wide" data-jump="localizedQuiz">Langsung ke latihan ${icon("arrow")}</button>`;
-  const exercises=`<section id="localizedQuiz" class="stack" aria-labelledby="exerciseHeading"><h2 id="exerciseHeading">Latihan</h2><p class="muted">Jawaban ketik dicocokkan dengan bentuk rujukan tanpa membedakan kapitalisasi. Alternatif yang benar mungkin tidak dikenali. Pelafalan dinilai secara mandiri.</p>${active.descs.map((d,i)=>exerciseHTML(d,i,esc,listen)).join("")}</section><div id="localizedResult" role="status"></div><p class="source">Deutsch lernen, Andrea Bonacci · adaptasi Indonesia CC BY-SA 4.0.</p>`;
-  const rail=`<section class="card">${heading("Isi pelajaran","list")}<div class="stack"><button type="button" class="entry" data-jump="lessonObjectives">${icon("target")} Tujuan & teori</button>${vocab?entry("vocab","Kosakata","Dengar dan simpan kata","cards","green",l.id):""}<button type="button" class="primary orange wide" data-jump="localizedQuiz">Mulai latihan</button></div></section>`;
+  const spread=`<section class="lesson-spread">${art("lesson-street","lesson-art")}<div class="phrase-sheet">${phrases.length?`<h2>Ungkapan penting</h2><div class="stack">${rows(phrases.slice(0,3),translations||[])}</div>`:""}<button type="button" class="primary orange wide" data-loc-focus="1">Mulai latihan ${icon("arrow")}</button></div></section>`;
+  const exercises=`<div class="focus-bar" hidden><button type="button" class="secondary" data-loc-exit="1" aria-label="Keluar dari mode fokus">${icon("close")}</button><div class="grow"><h1>Latihan pelajaran</h1><p class="focus-count"></p><progress aria-label="Progres mode fokus"></progress></div><span class="level-label">${esc(l.cefr)}</span></div><section id="localizedQuiz" class="stack" aria-labelledby="exerciseHeading"><h2 id="exerciseHeading">Latihan</h2><p class="muted">Jawaban ketik dicocokkan dengan bentuk rujukan tanpa membedakan kapitalisasi. Alternatif yang benar mungkin tidak dikenali. Pelafalan dinilai secara mandiri.</p>${active.descs.map((d,i)=>exerciseHTML(d,i,esc,listen)).join("")}</section><div id="localizedResult" role="status"></div><p class="source">Deutsch lernen, Andrea Bonacci · adaptasi Indonesia CC BY-SA 4.0.</p>`;
+  const rail=`<section class="card">${heading("Isi pelajaran","list")}<div class="stack"><button type="button" class="entry" data-jump="lessonObjectives">${icon("target")} Tujuan & teori</button>${vocab?entry("vocab","Kosakata","Dengar dan simpan kata","cards","green",l.id):""}<button type="button" class="primary orange wide" data-loc-focus="1">Mode fokus</button></div></section>`;
   const position=u.lessons.findIndex(x=>x.id===id);
   root.innerHTML=`<button type="button" class="back" data-open="localizedunit" data-id="${esc(u.id)}">${icon("back")}Kembali ke unit</button>`+
    title(t.title,l.cefr+" · "+strings["unit:"+u.id].title+(position>=0?" · Pelajaran "+(position+1)+" dari "+u.lessons.length:""),assessment?"Evaluasi akhir unit":"Materi belajar")+
-   columns(objectives+jump+theory+grammar+vocab+dialogue+culture+exercises,rail);
+   columns(spread+objectives+jump+theory+grammar+vocab+dialogue+culture+exercises,rail)+
+   `<dialog class="card focus-dialog" aria-labelledby="focusExitHeading"><h2 id="focusExitHeading">Keluar dari mode fokus?</h2><p>Kamu akan kembali ke materi. Jawaban tetap tersedia selama pelajaran ini terbuka.</p><div class="row"><button type="button" class="secondary" data-loc-cancel="1" autofocus>Lanjut latihan</button><button type="button" class="primary orange" data-loc-leave="1">Keluar</button></div></dialog>`;
 
  }
  function check(i,b){
@@ -153,11 +157,13 @@ function create(ctx){
    label.classList.add(correct?"correct":"wrong");
    label.append(badge);
   }
+  for(const token of node.querySelectorAll("[data-loc-token]"))token.disabled=true;
   b.disabled=true;
   const f=node.querySelector(".loc-feedback");f.classList.toggle("good",ok);f.classList.toggle("bad",!ok);f.textContent=report.text;
   node.dataset.feedback=ok?"correct":"incorrect";
   record("localized:"+active.id,i,null,ok);
   finish();
+  if(focusIndex===i)readyToAdvance(node);
  }
  function finish(){
   const total=active.descs.filter(d=>!d.self).length,hit=[...results.values()].filter(Boolean).length;
@@ -165,8 +171,76 @@ function create(ctx){
   const u=lessons.get(active.id).unit;
   root.querySelector("#localizedResult").innerHTML=`<section class="card scorehero"><h2>${hit}/${total} jawaban objektif benar</h2><progress value="${hit}" max="${total||1}" aria-label="Skor objektif"></progress><p>${hit>=Math.ceil(total*.7)?"Target latihan objektif tercapai.":"Ulangi bagian yang masih sulit."}</p><p>Latihan berbicara: ${spoken.size}/${active.descs.filter(d=>d.self).length} ditandai (evaluasi mandiri).</p>${button("detail",active.id,"Ulangi pelajaran")} ${button("localizedunit",u.id,"Kembali ke unit",true)} ${button("mistakes","","Catatan kesalahan")}</section>`;
  }
- function handle(b){if(b.dataset.locCheck!==undefined){check(Number(b.dataset.locCheck),b);return true;}if(b.dataset.locSpeak!==undefined){const i=Number(b.dataset.locSpeak);if(active?.descs[i]?.self){spoken.add(i);b.disabled=true;b.textContent="Sudah berlatih ✓";b.closest("[data-loc-ex]").querySelector(".loc-feedback").textContent="Latihan mandiri ditandai. Tidak memengaruhi nilai objektif.";finish();}return true;}return false;}
- return {render:(page,id)=>page==="localizedunit"?unitPage(id):lessonPage(id||"a1-u01-l1"),handle};
+ function focusNodes(){return [...root.querySelectorAll("#localizedQuiz > [data-loc-ex]")];}
+ function updateFocusValidity(){
+  if(focusIndex<0||!active)return;
+  const node=focusNodes()[focusIndex],button=node?.querySelector("[data-loc-check]");
+  if(button)button.disabled=results.has(focusIndex)||!readValues(active.descs[focusIndex],node);
+ }
+ root.addEventListener("input",updateFocusValidity);
+ root.addEventListener("change",updateFocusValidity);
+ function readyToAdvance(node){
+  const next=node.querySelector("[data-loc-next]");
+  if(next)next.hidden=false;
+ }
+ function showFocus(index){
+  const nodes=focusNodes(),bar=root.querySelector(".focus-bar");
+  focusIndex=index;
+  document.body.classList.add("focus-running");
+  bar.hidden=false;
+  root.querySelector("#localizedQuiz").classList.toggle("focus-done",index===nodes.length);
+  root.querySelector("#localizedResult").classList.toggle("focus-current",index===nodes.length);
+  for(const [i,node] of nodes.entries())node.classList.toggle("focus-current",i===index);
+  bar.querySelector(".focus-count").textContent=index===nodes.length?"Sesi selesai":(index+1)+" / "+nodes.length;
+  const progress=bar.querySelector("progress");progress.max=nodes.length;progress.value=index;
+  if(index===nodes.length){
+   finish();
+   root.querySelector("#localizedResult h2")?.setAttribute("tabindex","-1");
+   root.querySelector("#localizedResult h2")?.focus({preventScroll:true});
+  }else{
+   const node=nodes[index],heading=node.querySelector("h3");
+   let next=node.querySelector("[data-loc-next]");
+   if(!next){
+    next=root.ownerDocument.createElement("button");next.type="button";next.className="primary orange focus-next";next.dataset.locNext="1";
+    next.textContent=index===nodes.length-1?"Lihat hasil":"Soal berikutnya";
+    node.append(next);
+   }
+   next.hidden=active.descs[index].self?!spoken.has(index):!results.has(index);
+   updateFocusValidity();
+   heading.tabIndex=-1;heading.focus({preventScroll:true});
+  }
+  window.scrollTo(0,0);
+ }
+ function closeFocus(restore=false){
+  if(focusIndex<0)return;
+  root.querySelector(".focus-dialog")?.close();
+  document.body.classList.remove("focus-running");
+  root.querySelector(".focus-bar").hidden=true;
+  for(const node of focusNodes()){
+   node.classList.remove("focus-current");
+   const check=node.querySelector("[data-loc-check]");
+   if(check)check.disabled=results.has(Number(node.dataset.locEx));
+   const next=node.querySelector("[data-loc-next]");if(next)next.hidden=true;
+  }
+  root.querySelector("#localizedQuiz").classList.remove("focus-done");
+  root.querySelector("#localizedResult").classList.remove("focus-current");
+  focusIndex=-1;
+  if(restore)focusTrigger?.focus();
+  focusTrigger=null;
+ }
+ function handle(b){
+  if(b.dataset.locToken!==undefined){
+   const input=b.closest("[data-loc-ex]")?.querySelector("input[type=text]");
+   if(input&&!input.disabled){input.value=[input.value.trim(),b.dataset.locToken].filter(Boolean).join(" ").slice(0,input.maxLength);updateFocusValidity();}
+   return true;
+  }
+  if(b.dataset.locFocus&&active?.descs.length){focusTrigger=b;showFocus(0);return true;}
+  if(b.dataset.locExit){if(focusIndex===active.descs.length)closeFocus(true);else root.querySelector(".focus-dialog").showModal();return true;}
+  if(b.dataset.locCancel){root.querySelector(".focus-dialog").close();return true;}
+  if(b.dataset.locLeave){closeFocus(true);return true;}
+  if(b.dataset.locNext){if(focusIndex>=0&&focusIndex<active.descs.length)showFocus(focusIndex+1);return true;}
+if(b.dataset.locCheck!==undefined){check(Number(b.dataset.locCheck),b);return true;}if(b.dataset.locSpeak!==undefined){const i=Number(b.dataset.locSpeak);if(active?.descs[i]?.self){spoken.add(i);b.disabled=true;b.textContent="Sudah berlatih ✓";b.closest("[data-loc-ex]").querySelector(".loc-feedback").textContent="Latihan mandiri ditandai. Tidak memengaruhi nilai objektif.";finish();if(focusIndex===i)readyToAdvance(b.closest("[data-loc-ex]"));}return true;}return false;}
+ return {render:(page,id)=>page==="localizedunit"?unitPage(id):lessonPage(id||"a1-u01-l1"),handle,closeFocus};
 }
 global.SiapLocalized={available,units,lessons,describe,grade,cue,feedback,reviewQuestion,answered,readValues,reviewHTML,create};
 })(window);

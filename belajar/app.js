@@ -39,7 +39,7 @@ function applyTheme(){
  const theme=state.ui.theme;
  if(theme==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",theme);
  const dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
- document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#131D23":"#FAF7F0");
+ document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#16232e":"#f8efdf");
 }
 applyTheme();window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 storageWarning();
@@ -74,7 +74,8 @@ function supplementPage(group){
 const icon=name=>`<span class="icon icon-${name}" aria-hidden="true"></span>`;
 const symbol=(name,tone)=>`<span class="symbol ${tone}">${icon(name)}</span>`;
 const heading=(text,name,tone="green")=>`<h2 class="headingicon">${symbol(name,tone)}${esc(text)}</h2>`;
-const title=(t,s="",kicker="")=>`<div class="pagehead">${kicker?`<p class="kicker">${esc(kicker)}</p>`:""}<h1>${esc(t)}</h1>${s?`<p>${esc(s)}</p>`:""}</div>`;
+const pageArtwork={reading:"book-watercolor",writing:"writing-watercolor",sounds:"sound-watercolor",vocabulary:"cards-watercolor",b2:"city-river",examcenter:"exam-watercolor"};
+const title=(t,s="",kicker="")=>pageArtwork[page]?paint(t,s,kicker,pageArtwork[page],"pagehead secondary-paint"):`<div class="pagehead">${kicker?`<p class="kicker">${esc(kicker)}</p>`:""}<h1>${esc(t)}</h1>${s?`<p>${esc(s)}</p>`:""}</div>`;
 const notice=(t,tone="blue")=>`<div class="notice ${tone}" role="note">${icon("info")}<span>${esc(t)}</span></div>`;
 const back=(p,id="")=>`<button type="button" class="back" data-go="${p}"${id?` data-id="${esc(id)}"`:""}>${icon("back")}Kembali</button>`;
 const listen=(t,recordOnly=false,label="Dengar")=>`<button type="button" class="listen secondary" data-audio="${esc(t)}"${recordOnly?' data-record-only="1"':""} aria-label="${esc(label)}">${icon("sound")}${esc(label)}</button>`;
@@ -86,12 +87,31 @@ const percent=(value,max)=>max?Math.round(100*value/max):0;
 const meter=(value,max,label)=>`<progress aria-label="${esc(label)}" value="${Math.min(value,max)}" max="${max||1}"></progress><div class="meterbar"><span>${value} dari ${max}</span><strong>${percent(value,max)}%</strong></div>`;
 const empty=(label,description)=>`<section class="card empty"><img src="art/illustration-empty.svg" width="104" alt=""><h2>${esc(label)}</h2><p>${esc(description)}</p></section>`;
 const dashboard=level=>window.SiapUI.dashboard(window.SiapLocalized.units,window.SiapLocalized.lessons,state.scores,level,state.ui.resume);
-const views={heading,columns,entry,tile,hero,meter,empty,dashboard,icon,symbol};
+const art=(name,className="")=>`<img class="${className}" src="art/watercolor/${name}.webp" alt="" decoding="async">`;
+const paint=(label,summary,kicker,artwork="city-river",kind="")=>`<section class="paint ${kind}">${art(artwork,"paint-art")}<div class="paint-copy">
+ ${kicker?`<p class="kicker">${esc(kicker)}</p>`:""}<h1>${esc(label)}</h1>${summary?`<p>${esc(summary)}</p>`:""}</div></section>`;
+const levelNames={A1:["Der Anfang","Awal perjalanan"],A2:["Entdecken","Mulai menjelajah"],B1:["Auf dem Weg","Semakin mandiri"],B2:["Bereit für Deutschland","Siap melangkah"]};
+const atlas=(home=false)=>`<div class="atlas${home?" atlas-home":""}" role="group" aria-label="Pilih tahap CEFR">${levels.map(level=>`<button type="button" class="atlas-step" data-stage="${level.toLowerCase()}" ${home?`data-course-level="${level}"`:`data-level="${level}" aria-pressed="${level===state.level}"`}><span class="stage-mark">${level}</span><span class="stage-copy"><strong lang="de">${levelNames[level][0]}</strong><small>${levelNames[level][1]}</small>${!home?`<small class="stage-status">${level===state.level?"✓ Level pilihan":"Tersedia"}</small>`:""}</span></button>`).join("")}</div>`;
+const artTile=(route,label,summary,artwork,tone)=>`<button type="button" class="tile art-tile tone-${tone}" data-open="${route}">${art(artwork)}<span class="grow"><strong>${esc(label)}</strong>${summary?`<small>${esc(summary)}</small>`:""}</span>${icon("arrow")}</button>`;
+const views={heading,columns,entry,tile,hero,meter,empty,dashboard,icon,symbol,art,paint,atlas};
 const scoreText=id=>state.scores[id]?`${state.scores[id].hit}/${state.scores[id].total} benar`:"Belum dilatih";
 const tabs=()=>`<div class="levels" role="group" aria-label="Pilih level">${levels.map(l=>`<button class="level" data-level="${l}" aria-pressed="${l===state.level}">${l}</button>`).join("")}</div>`;
 const study=SiapStudy.create({views,vocabBack:()=>back(vocabOrigin.page,vocabOrigin.id),root,esc,listen,back,title,notice,tabs,save,go:setPage,rerender:()=>render(false),getState:()=>state});
 const localized=window.SiapLocalized.create({views,root,esc,listen,back,title,save,go:setPage,getState:()=>state,record:(id,i,q,ok)=>study.record(id,i,q,ok)});
 const practice=window.SiapPractice.create({views,decorate:addContextRail,root,esc,listen,back,title,notice,save,go:setPage,rerender:()=>render(false),mountQuiz,stopAudio,getState:()=>state});
+const themeToggle=document.getElementById("themeToggle");
+const refreshThemeToggle=()=>{
+ const dark=state.ui.theme==="dark"||(state.ui.theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+ themeToggle.setAttribute("aria-label",dark?"Gunakan tema terang":"Gunakan tema gelap");
+ themeToggle.firstElementChild.className="icon icon-"+(dark?"sun":"moon");
+};
+function chooseTheme(theme){
+ state.ui.theme=theme;applyTheme();refreshThemeToggle();save();
+ for(const button of root.querySelectorAll("[data-theme-choice]"))button.setAttribute("aria-pressed",String(button.dataset.themeChoice===theme));
+}
+themeToggle.addEventListener("click",()=>chooseTheme(themeToggle.firstElementChild.classList.contains("icon-sun")?"light":"dark"));
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",refreshThemeToggle);
+refreshThemeToggle();
 const courseRoutes=["course","localizedunit","detail","lesson"];
 const settingsRoutes=["settings","backup","backup-confirm","update"];
 const returnPoints=new Map();
@@ -107,7 +127,7 @@ function setPage(next,id="",focus=true,returning=false){
   const level=id.slice(0,2).toUpperCase();
   if(state.level!==level){state.level=level;save();}
  }
- practice.stopTimer();page=next;currentId=id;stopAudio();
+ localized.closeFocus();practice.stopTimer();page=next;currentId=id;stopAudio();
  if(next==="detail"){
   const e=window.SiapLocalized.lessons.get(id),lv=e?.core.cefr;
   if(levels.includes(lv)&&e.unit.lessons.some(l=>l.id===id)){state.ui.resume[lv]=id;state.level=lv;save();}
@@ -125,7 +145,9 @@ function render(focus=true){
  root.dataset.view=page;
  delete root.dataset.noResults;
  root.removeAttribute("aria-busy");
- const parent=courseRoutes.includes(page)?"course":settingsRoutes.includes(page)?"settings":["home","progress"].includes(page)?page:"practice";
+ const parent=courseRoutes.includes(page)?"course":settingsRoutes.includes(page)?"settings":["home","progress"].includes(page)?page:page==="lernpass"?"progress":"practice";
+ const trail=document.getElementById("pageTrail");
+ trail.textContent={home:"Beranda",course:"Belajar",practice:"Latihan",progress:"Progres",settings:"Pengaturan"}[parent];
  document.querySelectorAll("nav [data-page]").forEach(b=>{
   if(b.dataset.page===parent)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
  });
@@ -144,6 +166,7 @@ function render(focus=true){
  else if(study.supports(page))study.render(page,currentId);
  else if(practice.supports(page))practice.render(page,currentId);
  else if(page==="progress")progress();
+ else if(page==="lernpass")lernpass();
  else settings();
  addContextRail();
  for(const p of root.querySelectorAll("progress:not([aria-label])"))p.setAttribute("aria-label","Progres latihan");
@@ -151,36 +174,39 @@ function render(focus=true){
  updateConnectionUI();
  if(focus){root.focus({preventScroll:true});window.scrollTo(0,0);}
 }
+function passCard(){
+ return `<section class="card pass-card"><div><p class="kicker">Paspor belajar</p><h2>Lernpass</h2><p>Lihat stempel unit yang telah kamu capai.</p><button type="button" class="secondary" data-open="lernpass">Buka Lernpass ${icon("arrow")}</button></div>${art("passport-watercolor")}</section>`;
+}
 function home(){
  const d=dashboard(state.level),a=SiapStudy.stats(state.study);
- const welcome='<div id="homeWelcome"></div>';
- const levelsCard=`<section class="card levelcard"><div class="headingicon">${symbol("layers","green")}<div><h2>Pilih level belajar</h2><small>Mulai dari level yang sesuai</small></div></div>${tabs()}</section>`;
- const resume=d.next?`<button type="button" class="resume" data-open="detail" data-id="${esc(d.next.id)}" data-resume="1">${symbol("book","orange")}<span class="grow"><strong>${d.next.completed?"Ulangi pelajaran":"Lanjut belajar"}</strong><small>${state.level} · ${esc(d.next.title)}</small></span>${icon("arrow")}</button>`:"";
- const daily=`<section class="card daycard"><div class="row between"><div class="headingicon">${symbol("target","orange")}<div><h2>Target belajar hari ini</h2><small>Jawaban & pengulangan</small></div></div><strong>${a.today}/${a.goal}</strong></div>${meter(a.today,a.goal,"Target aktivitas harian")}<button type="button" class="textlink" data-open="today">Atur target harian ${icon("arrow")}</button></section>`;
- const quick=`<section class="quicktools"><div class="section"><h2>Akses cepat</h2><button type="button" class="textlink" data-open="practice">Semua latihan ${icon("arrow")}</button></div><div class="grid2">${
-  tile("course","Kurikulum","Daftar unit & materi","book","blue")+
-  tile("vocabulary","Kosakata","Daftar kata & kartu","cards","green")+
-  tile("ausbildung","Ausbildung","Latihan dunia kerja","bag","orange")+
-  tile("examcenter","Simulasi ujian","Paket mini A1–B2","clipboard","purple")
+ const started=!!(state.ui.resume[state.level]||d.done||d.tests||d.summaries.some(({unit})=>unit.lessons.some(l=>state.scores["localized:"+l.id])));
+ const resume=started&&d.next?`<section class="card journey-ticket"><div><span class="level-label">${state.level}</span><h2>${esc(d.next.title)}</h2>${meter(d.done,d.total,"Pelajaran mencapai target")}</div>${art("lesson-book")}<button type="button" class="primary orange wide" data-open="detail" data-id="${esc(d.next.id)}" data-resume="1">${d.next.completed?"Ulangi pelajaran":"Lanjut belajar"} ${icon("arrow")}</button></section>`:
+  `<section class="card journey-ticket"><div><h2>Pilih level belajar</h2><p>Mulai dari tahap yang sesuai dengan kemampuanmu.</p>${tabs()}</div>${art("lesson-book")}${d.next?`<button type="button" class="primary orange wide" data-open="detail" data-id="${esc(d.next.id)}" data-resume="1">Mulai pelajaran ${icon("arrow")}</button>`:""}<button type="button" class="textlink" data-open="placement">Tes penempatan ${icon("arrow")}</button></section>`;
+ const daily=`<section class="card daycard"><div class="headingicon">${symbol("target","orange")}<div><h2>Target harian</h2><small>Jawaban & pengulangan</small></div></div>${meter(a.today,a.goal,"Target aktivitas harian")}<button type="button" class="textlink" data-open="today">Atur target harian ${icon("arrow")}</button></section>`;
+ const quick=`<section class="quicktools"><div class="section"><h2>Akses cepat</h2><button type="button" class="textlink" data-open="practice">Semua latihan ${icon("arrow")}</button></div><div class="quick-grid">${
+  artTile("course","Materi","","book-watercolor","green")+
+  artTile("vocabulary","Kosakata","","cards-watercolor","yellow")+
+  artTile("ausbildung","Ausbildung","","work-watercolor","orange")+
+  artTile("examcenter","Simulasi ujian","","exam-watercolor","blue")
  }</div></section>`;
- const summary=`<section class="card homenotes">${heading("Ringkasan "+state.level,"chart")}${meter(d.done,d.total,"Pelajaran mencapai target")}<button type="button" class="secondary" data-open="progress">Lihat progres</button></section>`;
- root.innerHTML=columns(welcome+levelsCard+resume+daily,quick+summary+
-  `<section class="card tone-yellow desktopnote">${heading("Mulai dari mana?","bulb","yellow")}<p>Tes penempatan membantu memperkirakan level latihan awal.</p><button type="button" class="secondary" data-open="placement">Tes penempatan</button></section>`);
+ root.innerHTML=`<div id="homeWelcome">${paint(started?"Selamat belajar kembali!":"Mulai perjalananmu.","Belajar bahasa Jerman A1–B2 untuk persiapan Ausbildung.","Dein Weg nach Deutschland","train-window","welcome-paint")}</div>
+ <div class="home-bento"><div class="home-main">${resume}${quick}</div><div class="home-side">${daily}${passCard()}</div></div>
+ <section class="home-route"><div class="section"><h2>Perjalanan belajarmu</h2><button type="button" class="textlink" data-open="course">Lihat kurikulum ${icon("arrow")}</button></div>${atlas(true)}</section>`;
 }
 function practiceHub(){
  const a=SiapStudy.stats(state.study);
- const skills=tile("reading","Bacaan","Teks & pemahaman","book","blue")+tile("writing","Menulis","Karangan & terjemahan","pen","purple")+
-  tile("sounds","Bunyi","Pelafalan dan menyimak","ear","green")+tile("vocabulary","Kosakata","Daftar kata & flashcard","cards","orange");
- const preparation=entry("ausbildung","Latihan Ausbildung","Latihan dunia kerja","bag","orange")+
-  entry("examcenter","Simulasi ujian A1–B2","Paket mini","clipboard","purple")+
-  entry("b2","Latihan empat keterampilan B2","Paket latihan bebas","layers","blue")+
-  entry("placement","Tes penempatan level","Kosakata dan tata bahasa A1–B2","target");
+ const skills=artTile("reading","Bacaan","Teks dan pemahaman","book-watercolor","green")+
+  artTile("writing","Menulis","Karangan dan terjemahan","writing-watercolor","yellow")+
+  artTile("sounds","Menyimak","Pelafalan dan bunyi","sound-watercolor","blue")+
+  artTile("vocabulary","Kosakata","Daftar kata dan flashcard","cards-watercolor","yellow")+
+  artTile("ausbildung","Ausbildung","Latihan dunia kerja","work-watercolor","orange")+
+  artTile("examcenter","Simulasi ujian","Paket mini A1–B2","exam-watercolor","purple");
  const review=entry("review","Ulangi kosakata",a.due+" kartu jatuh tempo","cards")+
   entry("mistakes","Catatan kesalahan",a.mistakes+" perlu diperkuat","alert","orange")+
   entry("today","Belajar hari ini",a.today+" dari "+a.goal+" aktivitas","clock","blue");
- root.innerHTML=title("Latihan","Pilih keterampilan atau latihan yang ingin diperkuat.","Ruang latihan")+columns(
-  `<h2>Keterampilan bahasa</h2><div class="grid2">${skills}</div><h2>Persiapan Ausbildung</h2><div class="stack">${preparation}</div>`,
-  `<section class="card">${heading("Review belajar","refresh")}<div class="stack">${review}</div></section><section class="card tone-yellow desktopnote">${heading("Belajar sesuai ritmemu","bulb","yellow")}<p>Gunakan materi, latihan, dan pembahasan. Target internal untuk latihan objektif adalah 70% benar.</p></section>`);
+ root.innerHTML=paint("Latihan","Pilih keterampilan atau persiapan yang ingin diperkuat.","Ruang latihan")+columns(
+  `<div class="practice-grid">${skills}</div><div class="stack">${entry("b2","Latihan empat keterampilan B2","Paket latihan bebas","layers","blue")}${entry("placement","Tes penempatan level","Kosakata dan tata bahasa A1–B2","target")}</div>`,
+  `<section class="card">${heading("Review belajar","refresh")}<div class="stack">${review}</div></section>`);
 }
 function addContextRail(){
  if(root.querySelector(".columns"))return;
@@ -277,20 +303,37 @@ function sound(id){
 function progress(){
  const d=dashboard(state.level),a=SiapStudy.stats(state.study);
  const completed=Object.values(state.scores).filter(s=>s.hit>=Math.ceil(s.total*.7)).length;
+ const activity=Object.entries(state.study.days).sort(([a],[b])=>b.localeCompare(a)).flatMap(([day,count])=>{
+  const date=new Date(day+"T00:00:00Z");
+  return count>0&&Number.isFinite(+date)&&date.toISOString().slice(0,10)===day?[[date,count]]:[];
+ }).slice(0,7);
+ const dateFormat=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"long",timeZone:"UTC"});
  const levelRows=levels.map(level=>{
   const summary=dashboard(level);
   const started=summary.summaries.some(({unit})=>[...unit.lessons,unit.test].some(l=>l&&state.scores["localized:"+l.id]));
-  return `<div><div class="row between"><strong>${level}</strong><small>${started?`${summary.done}/${summary.total} pelajaran · ${summary.tests}/${summary.testTotal} evaluasi`:"Belum mulai"}</small></div><progress aria-label="Target pelajaran ${level}" value="${summary.done}" max="${summary.total||1}"></progress></div>`;
+  return `<div data-stage="${level.toLowerCase()}"><div class="row between"><strong class="stage-chip">${level}</strong><small>${started?`${summary.done}/${summary.total} pelajaran · ${summary.tests}/${summary.testTotal} evaluasi`:"Belum mulai"}</small></div><progress aria-label="Target pelajaran ${level}" value="${summary.done}" max="${summary.total||1}"></progress></div>`;
  }).join("");
  const primary=`<section class="card">${heading("Perkembangan "+state.level,"chart")}<div class="level-metrics">
  <div class="progresscircle"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="53"/><circle class="fill" cx="60" cy="60" r="53" pathLength="100" stroke-dasharray="${percent(d.done,d.total)} 100"/></svg><div><strong>${d.total?percent(d.done,d.total)+"%":"—"}</strong><small>Target pelajaran</small></div></div>
  <ul class="metriclist"><li>${icon("book")}<span><b>${d.done}/${d.total}</b> pelajaran</span></li><li>${icon("check")}<span><b>${d.tests}/${d.testTotal}</b> evaluasi</span></li><li>${icon("target")}<span><b>${completed}</b> latihan mencapai target</span></li></ul></div>
  <p>Target latihan objektif minimal 70% benar. Hasil ini tidak memberikan sertifikasi.</p></section>
  <div class="stats"><div class="stat">${symbol("target","orange")}<strong>${a.today}/${a.goal}</strong>Aktivitas hari ini</div><div class="stat">${symbol("cards","green")}<strong>${a.saved}</strong>Kartu tersimpan</div></div>
- <h2>Progres per level</h2><section class="card stack">${levelRows}</section>
+ <h2>Progres per level</h2><section class="card stack level-rows">${levelRows}</section>
+ <section class="card">${heading("Aktivitas terbaru","clock","blue")}${activity.length?`<dl class="status-list">${activity.map(([date,count])=>`<div><dt>${dateFormat.format(date)}</dt><dd>${count} aktivitas</dd></div>`).join("")}</dl>`:"<p>Belum ada aktivitas yang tersimpan.</p>"}</section>
  ${entry("review","Ulangi kosakata",a.due+" kartu jatuh tempo","cards")}${entry("mistakes","Catatan kesalahan",a.mistakes+" perlu diperkuat","alert","orange")}`;
- const rail=`<section class="card">${heading("Cadangan progres","cloud","blue")}<p>Unduh cadangan untuk memulihkan progres jika berpindah perangkat.</p><button type="button" class="secondary" data-open="backup">Kelola cadangan</button></section>${entry("settings","Pengaturan tampilan","Tema & akses offline","settings","purple")}`;
- root.innerHTML=title("Progres belajar","Lihat perkembangan belajar pada perangkat ini.","Perjalananmu")+columns(primary,rail);
+ const rail=passCard()+`<section class="card">${heading("Cadangan progres","cloud","blue")}<p>Unduh cadangan untuk memulihkan progres jika berpindah perangkat.</p><button type="button" class="secondary" data-open="backup">Kelola cadangan</button></section>${entry("settings","Pengaturan tampilan","Tema & akses offline","settings","purple")}`;
+ root.innerHTML=paint("Progres belajar","Lihat perkembangan belajar pada perangkat ini.","Perjalananmu")+columns(primary,rail);
+}
+function lernpass(){
+ const stages=levels.map(level=>{
+  const {summaries}=dashboard(level);
+  return `<section class="card passport-stage" data-stage="${level.toLowerCase()}"><h2><span class="stage-mark">${level}</span> <span lang="de">${levelNames[level][0]}</span></h2><div class="stamp-grid">${summaries.map(({unit,done,test})=>{
+   const earned=done===unit.lessons.length&&(!unit.test||test?.passed);
+   const started=[...unit.lessons,unit.test].some(lesson=>lesson&&state.scores["localized:"+lesson.id])||unit.lessons.some(lesson=>state.ui.resume[level]===lesson.id);
+   return `<button type="button" class="stamp${earned?" earned":""}" data-open="localizedunit" data-id="${esc(unit.id)}">${icon(earned?"check":"book")}<strong>Unit ${Number(unit.id.split("-u")[1])}</strong><small>${earned?"Stempel diraih":started?"Sedang belajar":"Belum mulai"}</small></button>`;
+  }).join("")}</div></section>`;
+ }).join("");
+ root.innerHTML=back("progress")+paint("Lernpass","Raih stempel dengan mencapai target semua pelajaran dan evaluasi pada setiap unit.","Paspor belajar","stamp-watercolor","pass-paint")+`<div class="passport-grid">${stages}</div>`;
 }
 function settings(){
  const version=esc(document.getElementById("appVersion").textContent);
@@ -321,7 +364,7 @@ function settings(){
  }
  const themes=[["light","Terang","sun"],["dark","Gelap","moon"],["system","Sistem","monitor"]];
  const primary=`<section class="card">${heading("Tema tampilan","sun","yellow")}<p>Pilih tampilan yang nyaman untuk belajar.</p><div class="theme-options" role="group" aria-label="Tema tampilan">${themes.map(([id,label,name])=>`<button type="button" class="themeitem" data-theme-choice="${id}" aria-pressed="${state.ui.theme===id}">${icon(name)}${label}</button>`).join("")}</div></section>
- <h2>Data dan aplikasi</h2><div class="stack">${entry("backup","Cadangan data","Unduh / pulihkan progres","cloud","blue")}${entry("update","Akses offline & pembaruan","Kelola versi dan cache","refresh")}
+ <h2>Data dan aplikasi</h2><div class="stack">${entry("today","Target harian","Atur target aktivitas","target","orange")}${entry("backup","Cadangan data","Unduh / pulihkan progres","cloud","blue")}${entry("update","Akses offline & pembaruan","Kelola versi dan cache","refresh")}
  <button type="button" class="entry" data-jump="settingsSources">${symbol("file","purple")}<span class="grow"><strong>Sumber & lisensi</strong><small>Deutsch lernen · MIT / CC BY-SA 4.0</small></span>${icon("arrow")}</button></div>
  ${notice("Progres tersimpan di browser ini. Gunakan satu tab belajar aktif.")}
  <details class="card" id="settingsSources"><summary>Sumber dan lisensi</summary><p>Adaptasi dan materi tambahan Siap Ausbildung. Kursus asli Deutsch lernen karya Andrea Bonacci (kode MIT, konten CC BY-SA 4.0). Penggunaan rekaman dan materi mempertahankan atribusi.</p><a href="../index.html">Buka kursus asli</a> · <a href="https://github.com/AndreaBonn/lerne-deutsch" rel="noopener noreferrer">Repositori sumber</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">Lisensi materi</a><p>Paket latihan mini tidak memberikan sertifikasi resmi.</p><a href="https://www.goethe.de/en/spr/prf/ueb.html" rel="noopener noreferrer">Materi latihan Goethe-Institut</a></details>`;
@@ -349,15 +392,16 @@ async function play(text,recordOnly=false){
 retryAudio.addEventListener("click",()=>{if(audioRequest)play(audioRequest.text,audioRequest.recordOnly);});
 document.getElementById("stopAudio").addEventListener("click",stopAudio);
 document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();root.focus({preventScroll:true});root.scrollIntoView({block:"start"});});
-document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)setPage(b.dataset.page);});
+document.querySelector(".sidebar").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)setPage(b.dataset.page);});
 root.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.retrySupplement){const group=groupFor(page);if(group){loadSupplement(group);render(false);}return;}
  if(b.dataset.audio!==undefined){play(b.dataset.audio,b.dataset.recordOnly==="1");return;}
  if(localized.handle(b)||practice.handle(b)||study.handle(b))return;
- if(b.dataset.themeChoice){if(["system","light","dark"].includes(b.dataset.themeChoice)){state.ui.theme=b.dataset.themeChoice;applyTheme();save();for(const btn of root.querySelectorAll("[data-theme-choice]"))btn.setAttribute("aria-pressed",String(btn.dataset.themeChoice===state.ui.theme));}return;}
+ if(b.dataset.themeChoice){if(["system","light","dark"].includes(b.dataset.themeChoice))chooseTheme(b.dataset.themeChoice);return;}
  if(b.dataset.checkUpdate){checkUpdate();return;}
  if(b.dataset.applyUpdate){applyUpdate();return;}
+ if(levels.includes(b.dataset.courseLevel)){state.level=b.dataset.courseLevel;save();setPage("course");return;}
  if(b.dataset.level){if(levels.includes(b.dataset.level)){state.level=b.dataset.level;save();render(false);root.querySelector(`[data-level="${state.level}"]`)?.focus({preventScroll:true});}return;}
  if(b.dataset.go){setPage(b.dataset.go,b.dataset.id||"",true,b.classList.contains("back"));return;}
  if(b.dataset.open){setPage(b.dataset.open,b.dataset.id||"",true,b.classList.contains("back"));return;}
@@ -393,7 +437,7 @@ function restoreBackup(){
  let result;
  try{const current=disk.getItem(STORAGE);result=window.SiapUI.storeSnapshot(disk,STORAGE,current,next);}catch(_e){result={ok:false,mode:"quota"};}
  if(result.ok){
-  state=next;baseline=result.baseline;storageMode="ready";applyTheme();
+  state=next;baseline=result.baseline;storageMode="ready";applyTheme();refreshThemeToggle();
  }else storageMode=result.mode;
  storageWarning();
  setPage("backup");
@@ -412,16 +456,11 @@ function updateConnectionUI(){
  const online=document.getElementById("updateNetwork");if(online)online.textContent=navigator.onLine?"Online":"Offline";
  const welcome=document.getElementById("homeWelcome");
  if(welcome){
-  const online=String(navigator.onLine);
-  if(welcome.dataset.online!==online){
-   welcome.dataset.online=online;
-   welcome.innerHTML=navigator.onLine?
-    hero("Halo, siap belajar?","Belajar bahasa Jerman A1–B2 dengan penjelasan bahasa Indonesia, latihan untuk Ausbildung, dan simulasi ujian.","Perjalanan menuju Ausbildung","journey",true):
-    title("Kamu sedang offline","Akses materi bergantung pada cache perangkat ini.","Status jaringan")+
-    `<div id="homeOffline" class="notice yellow" role="status"></div><div id="homeOfflineHero">${hero("Belajar tetap bisa","Buka kurikulum atau lanjutkan pelajaran yang tersedia di perangkat.","Akses offline")}<button type="button" class="primary orange wide" data-open="course">Buka kurikulum</button></div>`;
-  }
-  const banner=document.getElementById("homeOffline");
-  if(banner)banner.textContent=learningControls()?"Materi teks tersedia dari cache.":"Cache belajar belum terkonfirmasi.";
+  let banner=welcome.querySelector("#homeOffline");
+  if(!navigator.onLine){
+   if(!banner){banner=document.createElement("p");banner.id="homeOffline";banner.className="notice yellow";banner.setAttribute("role","status");welcome.prepend(banner);}
+   banner.textContent=learningControls()?"Kamu sedang offline. Materi teks tersedia dari cache.":"Kamu sedang offline. Cache belajar belum terkonfirmasi.";
+  }else banner?.remove();
  }
  const o=document.getElementById("offlineStatus"),check=root.querySelector("[data-check-update]"),apply=root.querySelector("[data-apply-update]");
  const ready=learningControls(),waiting=!!registration?.waiting;

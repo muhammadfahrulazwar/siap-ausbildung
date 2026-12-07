@@ -24,7 +24,8 @@ test("curriculum first, resume and theme persist",async({page})=>{
  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
  expect(errors).toEqual([]);
 });
-for(const theme of ["light","dark"])test("Indonesian dashboard accessibility: "+theme,async({page})=>{
+for(const width of [320,1440])for(const theme of ["light","dark"])test("Indonesian dashboard accessibility: "+width+"px "+theme,async({page})=>{
+ await page.setViewportSize({width,height:900});
  await page.addInitScript(AXE);await page.emulateMedia({colorScheme:theme});await page.goto("/belajar/");
  const report=await page.evaluate(async()=>{const r=await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});return {passes:r.passes.length,violations:r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))};});
  expect(report.passes).toBeGreaterThan(10);expect(report.violations,JSON.stringify(report.violations)).toEqual([]);
@@ -37,11 +38,11 @@ test("dashboard keeps learning primary and study tools reachable on mobile and d
  await expect(page.locator("nav button")).toHaveText(["Beranda","Belajar","Latihan","Progres","Pengaturan"]);
  await page.locator('nav [data-page="practice"]').click();
  await expect(page.locator('nav [aria-current="page"]')).toHaveText("Latihan");
- await expect(page.locator("#main .tile")).toHaveCount(4);
+ await expect(page.locator("#main .art-tile")).toHaveCount(6);
  await expect(page.locator("#main")).toBeFocused();
  await page.locator('nav [data-page="home"]').click();
  await page.setViewportSize({width:1280,height:800});
- const primary=await page.locator(".primarycol").boundingBox(),tools=await page.locator(".rail").boundingBox();
+ const primary=await page.locator(".journey-ticket").boundingBox(),tools=await page.locator(".daycard").boundingBox();
  expect(primary.x+primary.width).toBeLessThan(tools.x);
  await page.locator('[data-level="A2"]').click();
  await page.locator('nav [data-page="course"]').click();
@@ -88,4 +89,30 @@ test("course search, focus, and responsive shell use the same five destinations"
  await expect(nav.getByRole("button",{name:"Pengaturan",exact:true})).toBeInViewport();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(640);
  await info.attach("reflow-at-640-css-pixels",{body:await page.screenshot(),contentType:"image/png"});
+});
+
+test("focus mode validates, grades and restores the lesson controls",async({page})=>{
+ await page.goto("/belajar/");
+ await page.locator("[data-resume]").click();
+ const trigger=page.locator(".phrase-sheet [data-loc-focus]");
+ await trigger.click();
+ const active=page.locator("#localizedQuiz .loc-ex:visible");
+ await expect(active).toHaveCount(1);
+ const check=active.getByRole("button",{name:"Periksa jawaban"});
+ await expect(check).toBeDisabled();
+ await active.getByRole("radio").first().check();
+ await expect(check).toBeEnabled();
+ await check.click();
+ await expect(active.locator(".loc-feedback")).toContainText(/Benar|Belum tepat/);
+ await active.getByRole("button",{name:"Soal berikutnya"}).click();
+ await expect(active).toHaveAttribute("data-loc-ex","1");
+ await page.getByRole("button",{name:"Keluar dari mode fokus"}).click();
+ const dialog=page.getByRole("dialog",{name:"Keluar dari mode fokus?"});
+ await expect(dialog).toBeVisible();
+ await dialog.getByRole("button",{name:"Lanjut latihan"}).click();
+ await expect(active).toHaveAttribute("data-loc-ex","1");
+ await page.getByRole("button",{name:"Keluar dari mode fokus"}).click();
+ await dialog.getByRole("button",{name:"Keluar",exact:true}).click();
+ await expect(trigger).toBeFocused();
+ await expect(page.locator("#localizedQuiz [data-loc-ex='0'] .loc-feedback")).toContainText(/Benar|Belum tepat/);
 });

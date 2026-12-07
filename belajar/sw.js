@@ -1,9 +1,23 @@
 /* Scope: /belajar/ only; no interference with the upstream course. */
-const VERSION = 32;
-const CACHE = "siap-ausbildung-preview-v32.22353d2bffa4";
-const SHELL_FINGERPRINT = "22353d2bffa4";
+const VERSION = 35;
+const CACHE = "siap-ausbildung-preview-v35.9e2c829dfd45";
+const SHELL_FINGERPRINT = "9e2c829dfd45";
 const AUDIO = "siap-ausbildung-audio-v1";
 const PRECACHE = [
+  "./art/watercolor/book-watercolor.webp",
+  "./art/watercolor/cards-watercolor.webp",
+  "./art/watercolor/city-river.webp",
+  "./art/watercolor/exam-watercolor.webp",
+  "./art/watercolor/landscape.webp",
+  "./art/watercolor/lesson-book.webp",
+  "./art/watercolor/lesson-street.webp",
+  "./art/watercolor/paper.webp",
+  "./art/watercolor/passport-watercolor.webp",
+  "./art/watercolor/sound-watercolor.webp",
+  "./art/watercolor/stamp-watercolor.webp",
+  "./art/watercolor/train-window.webp",
+  "./art/watercolor/work-watercolor.webp",
+  "./art/watercolor/writing-watercolor.webp",
   "./",
   "./index.html",
   "./release.json",

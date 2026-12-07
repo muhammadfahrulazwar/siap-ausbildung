@@ -28,7 +28,7 @@ test("CSP allows the learning app with structured data and the search title surv
     }
   });
   await page.goto("/belajar/");
-  await expect(page.getByRole("heading", { name: "Halo, siap belajar?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mulai perjalananmu." })).toBeVisible();
   await expect(page).toHaveTitle("Belajar Bahasa Jerman A1–B2 untuk Ausbildung | Siap Ausbildung");
   const script = await page.locator('script[type="application/ld+json"]').textContent();
   expect(JSON.parse(script)).toMatchObject({ "@type": "WebApplication", url: homepage + "belajar/" });

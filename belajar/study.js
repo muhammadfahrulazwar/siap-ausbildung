@@ -76,9 +76,8 @@ function create(ctx){
  const flash=(key)=>`<button class="secondary study-add" data-study-add="${esc(key)}" ${Object.hasOwn(s().deck,key)?"disabled":""}>${Object.hasOwn(s().deck,key)?"Tersimpan":"+ Kartu"}</button>`;
  const summary=()=>{const a=stats(s());return `<div class="study-overview"><div class="study-head"><div><span class="study-kicker">TARGET HARI INI</span><h2>${a.today} / ${a.goal} aktivitas</h2></div><span class="study-pill">${a.today>=a.goal?"Tercapai":"Belajar rutin"}</span></div><progress aria-label="Target aktivitas harian" value="${Math.min(a.today,a.goal)}" max="${a.goal}"></progress><div class="study-actions">${link("today","Belajar hari ini","primary")}${link("review",`Ulangi · ${a.due}`)}</div><div class="study-actions">${link("course","Kurikulum & kosakata")}${link("mistakes",`Kesalahan · ${a.mistakes}`)}</div></div>`;};
  function renderCourse(vocabulary=false){
-  const {heading,entry,hero,columns,meter,empty,icon,dashboard}=views;
+  const {heading,entry,columns,meter,empty,icon,dashboard,paint,atlas}=views;
   const lv=state().level,list=units.filter(u=>u.level===lv),d=dashboard(lv);
-  const sourceLevel=global.SIAP_SOURCE.strings["level:"+lv];
   const search=`<section class="card course-search">${heading("Cari materi","search","blue")}<label for="courseSearch">Judul pelajaran atau kosakata</label><input id="courseSearch" type="search" placeholder="Misalnya Bahnhof atau stasiun" value="${esc(query)}"></section>`;
   const levelsCard=`<section class="card levelcard"><div class="section"><h2>Level belajar</h2><button type="button" class="textlink mobile-search" data-jump="courseSearch">${icon("search")}Cari materi</button></div>${tabs()}</section>`;
   const intro=(global.SIAP_LESSONS||[]).filter(l=>l.level===lv);
@@ -95,10 +94,10 @@ function create(ctx){
    return `<article class="course-unit" data-unit="${esc(u.id)}">${unitEntry}${words}</article>`;
   }).join("");
   const context=`<section class="card">${heading("Progres level","chart")}${meter(d.done,d.total,"Pelajaran mencapai target")}${link("progress","Lihat progres")}</section>`;
-  const body=(vocabulary?"":hero(sourceLevel?.name||lv,sourceLevel?.desc?.split(". ")[0]||"",lv+" · "+d.summaries.length+" unit · "+d.total+" pelajaran"))+levelsCard+
+  const body=(vocabulary?levelsCard:`<section class="course-atlas">${atlas()}<button type="button" class="textlink mobile-search" data-jump="courseSearch">${icon("search")}Cari materi</button></section>`)+
    `<h2>${vocabulary?"Daftar kosakata":"Daftar unit "+lv}</h2><div class="stack" id="courseList">${items}</div><div id="courseEmpty" hidden>${empty("Tidak ada hasil pencarian","Coba kata lain atau pilih level berbeda.")}<button type="button" class="secondary wide" data-course-clear="1">Lihat seluruh ${vocabulary?"kosakata":"unit"}</button></div>`+
    (vocabulary?"":introHTML+entry("vocabulary","Kosakata","Daftar kata sesuai level","cards"));
-  root.innerHTML=title((vocabulary?"Kosakata ":"Kurikulum ")+lv,vocabulary?"Pilih daftar kata yang ingin disimpan atau didengarkan.":"Pilih unit dan pelajaran yang ingin dipelajari.",vocabulary?"Ruang latihan":"Jalur belajar")+
+  root.innerHTML=(vocabulary?title("Kosakata "+lv,"Pilih daftar kata yang ingin disimpan atau didengarkan.","Ruang latihan"):paint("Perjalanan Belajar","Pilih level yang sesuai. Semua level tetap terbuka.","Jalur belajar"))+
    columns(body,context+search+entry("placement","Tes penempatan","Belum yakin memilih level?","target","purple"));
   filter(query);
  }
