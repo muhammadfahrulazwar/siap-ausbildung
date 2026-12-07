@@ -248,7 +248,6 @@ function addContextRail(){
  while(head.nextSibling)commandArea.append(head.nextSibling);
  head.after(grid);
 }
-function normalize(s){return String(s??"").normalize("NFC").trim().toLocaleLowerCase("de-DE").replace(/[.!?]+$/u,"").replace(/\s+/g," ").trim();}
 function shuffledOptions(opts){
  const order=opts.map((x,i)=>({text:x,index:i}));
  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}return order;
@@ -269,7 +268,7 @@ function mountQuiz(id,questions){
 function lesson(id){
  const l=lessons.find(x=>x.id===id);if(!l){setPage("home");return;}
  const listening=l.examples[l.examples.length-1][0];
- root.innerHTML=back("course")+title(l.title,l.level+" · Materi pengantar","Kurikulum")+`<section class="card"><h2>Penjelasan</h2><p>${esc(l.theory)}</p></section><h2>Contoh dan kosakata</h2>${l.examples.map(([de,id])=>`<div class="card item"><div><strong lang="de">${esc(de)}</strong><br><small>${esc(id)}</small></div>${listen(de)}</div>`).join("")}<section class="card"><h2>Mendengarkan</h2><p>Dengarkan kalimat terakhir tanpa melihat transkrip. Ulangi dengan suara keras, lalu periksa.</p>${listen(listening,false,"Putar audio")}<details><summary>Tampilkan transkrip</summary><p lang="de">${esc(listening)}</p></details></section><section class="card"><h2>Berbicara</h2><p>${esc(l.speaking)}</p><p class="muted">Latihan mandiri: tidak ada penilaian pelafalan otomatis.</p></section><section class="card"><h2>Menulis</h2><p>${esc(l.writing)}</p><label for="lessonDraft">Catatan jawaban (tersimpan di perangkat)</label><textarea id="lessonDraft" data-draft="lesson:${id}" maxlength="12000">${esc(state.drafts["lesson:"+id]||"")}</textarea></section><section id="quiz"></section>`;
+ root.innerHTML=back("course")+title(l.title,l.level+" · Materi pengantar","Kurikulum")+`<section class="card"><h2>Penjelasan</h2><p>${esc(l.theory)}</p></section><h2>Contoh dan kosakata</h2>${l.examples.map(([de,id])=>`<div class="card item"><div><strong lang="de">${esc(de)}</strong><br><small>${esc(id)}</small></div>${listen(de)}</div>`).join("")}<section class="card"><h2>Mendengarkan</h2><p>Dengarkan kalimat terakhir tanpa melihat transkrip. Ulangi dengan suara keras, lalu periksa.</p>${listen(listening,false,"Putar audio")}<details><summary>Tampilkan transkrip</summary><p lang="de">${esc(listening)}</p></details></section><section class="card"><h2>Berbicara</h2><p>${esc(l.speaking)}</p><p class="muted">Latihan mandiri: tidak ada penilaian pelafalan otomatis.</p></section><section class="card"><h2>Menulis</h2><p>${esc(l.writing)}</p><label for="lessonDraft">Catatan jawaban (tersimpan di perangkat)</label><textarea id="lessonDraft" lang="de" data-draft="lesson:${id}" maxlength="12000">${esc(state.drafts["lesson:"+id]||"")}</textarea>${window.SiapLocalized.germanKeys("lessonDraft",esc)}</section><section id="quiz"></section>`;
  mountQuiz("lesson:"+id,l.questions);
 }
 function readingList(){
@@ -288,8 +287,8 @@ function writingList(){
 function write(id){
  const w=writings.find(x=>x.id===id);if(!w){setPage("writing");return;}const t=strings["write:"+id];const key="write:"+id;
  let inner=back("writing")+title(t.title,w.cefr+" · "+w.titleIt)+`<section class="card tone-purple">${heading("Tugas","pen","purple")}<p>${esc(t.brief)}</p><h3>Daftar periksa</h3><ul>${(t.checklist||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul></section>`;
- if(w.kind==="compose")inner+=`<section class="card"><label for="composition">Jawabanmu (target asli minimal ${w.minWords} kata)</label><textarea id="composition" lang="de" data-draft="${key}" maxlength="12000">${esc(state.drafts[key]||"")}</textarea><p id="wordCount" aria-live="polite"></p><p class="muted">Bandingkan sendiri dengan rubrik dan contoh. Aplikasi tidak menilai kualitas karangan secara otomatis.</p><details><summary>Contoh jawaban setelah selesai</summary><p class="model" lang="de">${esc(w.model)}</p></details></section>`;
- else inner+=`<section class="card"><h2>Terjemahkan ke Jerman</h2>${w.items.map((x,i)=>`<div class="card"><label for="trans-${i}">${esc(t.items?.[i]?.q)}</label><input type="text" id="trans-${i}" lang="de" data-draft="${key}:${i}" value="${esc(state.drafts[key+":"+i]||"")}" maxlength="2000" autocomplete="off"><button class="primary orange" data-trans="${i}">Periksa</button><p id="transfb-${i}" role="status"></p></div>`).join("")}<p class="muted">Pemeriksaan hanya mencocokkan contoh jawaban yang tersedia. Kalimat lain yang benar mungkin tidak dikenali.</p></section>`;
+ if(w.kind==="compose")inner+=`<section class="card"><label for="composition">Jawabanmu (target asli minimal ${w.minWords} kata)</label><textarea id="composition" lang="de" data-draft="${key}" maxlength="12000">${esc(state.drafts[key]||"")}</textarea>${window.SiapLocalized.germanKeys("composition",esc)}<p id="wordCount" aria-live="polite"></p><p class="muted">Bandingkan sendiri dengan rubrik dan contoh. Aplikasi tidak menilai kualitas karangan secara otomatis.</p><details><summary>Contoh jawaban setelah selesai</summary><p class="model" lang="de">${esc(w.model)}</p></details></section>`;
+ else inner+=`<section class="card"><h2>Terjemahkan ke Jerman</h2>${w.items.map((x,i)=>`<div class="card"><label for="trans-${i}">${esc(t.items?.[i]?.q)}</label><input type="text" id="trans-${i}" lang="de" data-draft="${key}:${i}" value="${esc(state.drafts[key+":"+i]||"")}" maxlength="2000" autocomplete="off">${window.SiapLocalized.germanKeys("trans-"+i,esc)}<button class="primary orange" data-trans="${i}">Periksa</button><p id="transfb-${i}" role="status"></p></div>`).join("")}<p class="muted">Pemeriksaan hanya mencocokkan contoh jawaban yang tersedia. Kalimat lain yang benar mungkin tidak dikenali.</p></section>`;
  root.innerHTML=inner;updateWordCount();
 }
 function updateWordCount(){for(const [input,output] of [["composition","wordCount"],["practiceAnswer","examWordCount"]]){const a=document.getElementById(input),b=document.getElementById(output);if(a&&b)b.textContent="Jumlah kata: "+(a.value.trim()?a.value.trim().split(/\s+/).length:0);}}
@@ -395,6 +394,7 @@ document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefau
 document.querySelector(".sidebar").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)setPage(b.dataset.page);});
 root.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
+ if(window.SiapLocalized.insertGermanKey(b,root))return;
  if(b.dataset.retrySupplement){const group=groupFor(page);if(group){loadSupplement(group);render(false);}return;}
  if(b.dataset.audio!==undefined){play(b.dataset.audio,b.dataset.recordOnly==="1");return;}
  if(localized.handle(b)||practice.handle(b)||study.handle(b))return;
@@ -407,7 +407,7 @@ root.addEventListener("click",e=>{
  if(b.dataset.open){setPage(b.dataset.open,b.dataset.id||"",true,b.classList.contains("back"));return;}
  if(["localizedQuiz","lessonObjectives","settingsSources","courseSearch"].includes(b.dataset.jump)){const target=document.getElementById(b.dataset.jump);if(target){if(target instanceof HTMLDetailsElement)target.open=true;if(target.id!=="courseSearch")target.setAttribute("tabindex","-1");target.focus({preventScroll:true});target.scrollIntoView({block:"start"});}return;}
  if(b.dataset.repeat){render(false);return;}
- if(b.dataset.trans!==undefined){const w=writings.find(x=>x.id===currentId),i=Number(b.dataset.trans);const val=document.getElementById("trans-"+i)?.value||"",a=w?.items[i]?.a||[];const ok=a.some(x=>normalize(x)===normalize(val));const f=document.getElementById("transfb-"+i);if(f){f.textContent=ok?"Cocok dengan jawaban contoh.":"Belum cocok dengan contoh. Jawaban rujukan: "+(a[0]||"");f.className=ok?"good":"bad";}return;}
+ if(b.dataset.trans!==undefined){const w=writings.find(x=>x.id===currentId),i=Number(b.dataset.trans);const val=document.getElementById("trans-"+i)?.value||"",a=w?.items[i]?.a||[];const match=a.find(x=>window.SiapLocalized.answerMatch(x,val,true))??a.find(x=>window.SiapLocalized.answerMatch(x,val));const ok=match!==undefined;const keyboard=ok&&window.SiapLocalized.answerMatch(match,val)==="keyboard";const f=document.getElementById("transfb-"+i);if(f){f.textContent=ok?(keyboard?"Alternatif keyboard diterima. Ejaan rujukan: "+match:"Cocok dengan jawaban contoh."):"Belum cocok dengan contoh. Jawaban rujukan: "+(a[0]||"");f.className=ok?"good":"bad";}return;}
  if(b.dataset.soundquiz!==undefined){
   const i=Number(b.dataset.soundquiz),s=sounds.find(x=>x.id===currentId),p=s?.pairs[i],box=document.getElementById("soundquiz-"+i);if(!p||!box)return;
   const answer=Math.random()<.5?"a":"b";box.innerHTML=`<div class="row"><button data-audio="${esc(p[answer])}" data-record-only="1">Ulang audio</button>${["a","b"].map(k=>`<button data-sound-answer="${k}" data-correct="${answer}" data-pair="${i}" lang="de">${esc(p[k])}</button>`).join("")}</div><p role="status"></p>`;play(p[answer],true);return;
