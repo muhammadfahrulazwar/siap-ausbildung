@@ -773,3 +773,8 @@ body > header, .sidebar nav, .sidebar, .player { background: var(--paper); }
 .focus-bar h1 { display: inline; font: 750 1rem/1.2 system-ui, sans-serif; letter-spacing: 0; }
 .secondary-paint .paint-art { width: min(45%, 320px); height: 100%; object-fit: contain; }
 .secondary-paint .paint-copy { max-width: 68%; }
+
+/* V36: accessible German character input, without a system keyboard install. */
+.german-keys { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 10px; align-items: center; }
+.german-keys .german-key { flex: 0 0 44px; width: 44px; min-width: 44px; min-height: 44px; padding: 3px; border-radius: 9px; background: var(--soft); color: var(--ink); font-weight: 700; }
+.german-keys .german-key:focus-visible { position: relative; z-index: 1; }
