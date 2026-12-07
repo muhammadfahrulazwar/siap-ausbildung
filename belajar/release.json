@@ -1,7 +1,7 @@
 {
-  "version": 35,
-  "fingerprint": "9e2c829dfd45",
-  "cache": "siap-ausbildung-preview-v35.9e2c829dfd45",
+  "version": 36,
+  "fingerprint": "449d1b55bfdc",
+  "cache": "siap-ausbildung-preview-v36.449d1b55bfdc",
   "assets": {
     "../assets/icons/icon-192.png": "c3b790c798d5d904add2cbe592191dd01d4c8aeafe5d4d1e5157608ebeb1392d",
     "../assets/icons/icon-512.png": "971bc96b741d9aa3242a178eca5a5597491649f7bc2d5e48802dec0c40637926",
@@ -63,7 +63,7 @@
     "../localization/id/complete/phonetics.js": "0671f8481aa9254a21d44dacb1923e3639d0d7a4dc3b1077da0c597a43963ead",
     "../localization/id/complete/readings-a1-b2.js": "484073e554b800b4dedeac9de1e202f83a55be150c42c9afabe6ffef039b3513",
     "../localization/id/complete/writing.js": "33ee4a80710649ea3a322f4e172b0668dfe01e8827f6c1534a25259e519c2a2e",
-    "app.js": "1e48b8926f4a3b0331920690bdb78b8d3f3ed57b4041b12894320945278f906e",
+    "app.js": "86d6b6cd47c2524220c09a329dd278dedae2d45dbbfd2a7cdc93e12daeb2a703",
     "art/icon-alert.svg": "8a742796b10d46ea0207ee32f43b21ad4162d53f2ad20a9bb028169125f7702c",
     "art/icon-arrow.svg": "83cfe0ea3554652c540ea7b8b0b5527b401cd46fe437700594736395732b9059",
     "art/icon-back.svg": "fb8794c10f91959a01109833a43ac858ee6ed9118b07ebf416f59153e3419667",
@@ -125,16 +125,16 @@
     "course-a2.js": "bf597793b0ad6b86c44a23b8758ec001104a7a1bcda7566589558f957835bff2",
     "course-b1.js": "3251288e26373e83180c82c994fdee66b5798ad3d2da4df2955ab1806a3190a2",
     "course-b2.js": "b45f8ad5bfe83b3e2f1c98f7de4690951e8da7e5f30b50d431689773c7ccf72a",
-    "index.html": "8ee142cff8635c3d30086af672d5058cb9e9e3c1a3b91b0e5926bce022898075",
+    "index.html": "b358a42573ce63cf1643fdcc47dd32b84f3ed110c57a35a017479af571fa494d",
     "lessons.js": "f75e86cc8a800089b76c7668cf72344b02b67605d87e17c6ffcc7e9026b5eb91",
-    "localized.js": "adedc7b1d9985e3c47f09756bcd25ce5f3631ee7ff1ce117a2beeb7f18ec85ff",
+    "localized.js": "fa0a1ffea6eb54632f9629a6bd8b502253195f61bcf4f3a27e869f6e169fb601",
     "manifest.webmanifest": "e80d01539706b77bcfb491834f2825800a7a33082876a714bb17318f85411662",
     "practice-data.js": "0e7c58e79e844ead447a5693fab4bc9f46e25be45034d9d92880d6d29471502d",
-    "practice.js": "11fe29336a9c8ffa7b247e22bb80c772fa98a8d630351992da7b8d94840b7e04",
+    "practice.js": "c620cae65720e3498e18c61c4f6c7f944e43cd329874191bf21d38ff136b04b1",
     "study.js": "26593bbb9ef8ca782b2695e58d89beabbb3934b3d39e7304696347a1b0d65521",
-    "style.css": "39d855fd37c97653f6a8aa5d05c3ee7e8a0e271e0b6ed8c025deb731af986ed7",
+    "style.css": "de45bc482cc5a08dc88f96ce857eded9f8c20a3fa6bd0c4a2e49bc5c019ed166",
     "supplemental.js": "593ab8d4770c0af0167495a061906a6de5c63253db750db7adabfadaadc65a42",
     "ui.js": "a5896f19bb16acc9e094a47bf1fe4bee70eaf1b912bbb3f81a297f8ca97d2716",
-    "sw.js": "246c788dbd3aba8d81ab6afe34aa95678957799d477c4caf5b87aac1c609a3b0"
+    "sw.js": "0d5c9f88e2f4bf2c924ca421f47b9edfec5cd892c08a4cbb3a5bc764b62302a9"
   }
 }

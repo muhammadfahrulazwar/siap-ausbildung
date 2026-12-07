@@ -1,7 +1,7 @@
 /* Scope: /belajar/ only; no interference with the upstream course. */
-const VERSION = 35;
-const CACHE = "siap-ausbildung-preview-v35.9e2c829dfd45";
-const SHELL_FINGERPRINT = "9e2c829dfd45";
+const VERSION = 36;
+const CACHE = "siap-ausbildung-preview-v36.449d1b55bfdc";
+const SHELL_FINGERPRINT = "449d1b55bfdc";
 const AUDIO = "siap-ausbildung-audio-v1";
 const PRECACHE = [
   "./art/watercolor/book-watercolor.webp",

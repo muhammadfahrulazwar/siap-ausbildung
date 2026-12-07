@@ -28,8 +28,8 @@ function answerMatch(reference,submitted,strict=false){
  return positions.has(got.length)?"keyboard":"";
 }
 const germanChars=["ä","ö","ü","ß","Ä","Ö","Ü","ẞ"];
-function germanKeys(id,esc){
- return '<div class="german-keys" role="group" aria-label="Karakter bahasa Jerman untuk '+esc(id)+'">'+germanChars.map(ch=>'<button type="button" lang="de" class="german-key" data-german-target="'+esc(id)+'" data-german-char="'+ch+'" aria-label="Sisipkan '+ch+'">'+ch+'</button>').join("")+'</div>';
+function germanKeys(id,esc,label="Jawaban"){
+ return '<div class="german-keys" role="group" aria-label="Karakter bahasa Jerman untuk '+esc(label)+'">'+germanChars.map(ch=>'<button type="button" class="german-key" aria-controls="'+esc(id)+'" data-german-target="'+esc(id)+'" data-german-char="'+ch+'" aria-label="Sisipkan '+ch+'"><span lang="de">'+ch+'</span></button>').join("")+'</div>';
 }
 function insertGermanKey(button,root){
  const ch=button.dataset.germanChar;
@@ -122,7 +122,7 @@ function reviewHTML(q,key,esc,listen){return exerciseHTML(q.desc,q.index,esc,lis
  function partHTML(p,i,j,esc,listen){
   const key=`loc-${i}-${j}`;
   if(p.kind==="line")return `<div class="loc-dialogue"><b lang="de">${esc(p.label)}</b><p>${esc(p.translation)}</p>${listen(p.label)}</div>`;
-  if(p.kind==="text")return `<label for="${key}">${esc(p.label)}</label><input id="${key}" data-loc-part="${j}" type="text" lang="de" autocomplete="off" spellcheck="false" maxlength="1000">${germanKeys(key,esc)}`;
+  if(p.kind==="text")return `<label for="${key}">${esc(p.label)}</label><input id="${key}" data-loc-part="${j}" type="text" lang="de" autocomplete="off" spellcheck="false" maxlength="1000">${germanKeys(key,esc,p.label)}`;
   if(p.kind==="multi")return `<fieldset class="loc-options"><legend>${esc(p.label||"Pilih semua jawaban benar")}</legend>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<label class="loc-choice"><input type="checkbox" data-loc-part="${j}" value="${k}"> <span>${esc(v)}</span></label>`).join("")}</fieldset>`;
   if(p.label)return `<label for="${key}">${esc(p.label)}</label><select id="${key}" data-loc-part="${j}"><option value="">Pilih jawaban</option>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<option value="${k}">${esc(v)}</option>`).join("")}</select>`;
   return `<fieldset class="loc-options"><legend>Pilih satu jawaban</legend>${shuffle(p.opts.map((v,k)=>({v,k}))).map(({v,k})=>`<label class="loc-choice"><input type="radio" name="${key}" data-loc-part="${j}" value="${k}"> <span>${esc(v)}</span></label>`).join("")}</fieldset>`;

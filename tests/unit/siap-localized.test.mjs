@@ -145,3 +145,39 @@ test("localized mistakes restore from validated source references and retain old
  assert.equal(S.revisit(out,key,["Ich","er"],now+600000),false);
  assert.equal(out.mistakes[key].wrong,2);
 });
+
+test("German keyboard alternatives are directional, limited to reference characters, and preserve strict exercises",()=>{
+ const m=L.answerMatch;
+ for(const [reference,submitted] of [["heiße","heisse"],["heißt","heisst"],["heißen","heissen"],["Mädchen","Maedchen"],["schön","schoen"],["müssen","muessen"],["Grüße","Grü sse".replace(" ","")],["Grüße","Gruesse"],["Übung","Uebung"]]){
+  assert.equal(m(reference,submitted),"keyboard",reference);
+  assert.equal(m(reference,submitted,true),"",reference+" strict");
+  assert.equal(m(reference,reference,true),"exact");
+ }
+ for(const [reference,submitted] of [["heiße","heise"],["heißt","heist"],["schön","schon"],["Mädchen","Madchen"],["müssen","mussen"],["reisen","reißen"],["Masse","Maße"],["heissen","heißen"],["schon","schön"],["schön","schoenn"],["heißen",""]])assert.equal(m(reference,submitted),"",reference+" vs "+submitted);
+ assert.equal(m("grün","gru\u0308n"),"exact");
+ assert.equal(m("Straße","STRAẞE"),"exact");
+ assert.equal(m("  grüßen. ","GRUESSEN!"),"keyboard");
+ const dictation=L.describe({t:"listen",it:"Ich heiße Anna."},{tr:"Nama saya Anna."});
+ assert(dictation.parts[0].strict);
+ assert(!L.grade(dictation.parts[0],"Ich heisse Anna."));
+ assert(L.grade(dictation.parts[0],"Ich heiße Anna."));
+ const spelling=L.describe({t:"fill",a:["schön"]},{q:"Tulis ejaan yang tepat."});
+ assert(spelling.parts[0].strict);
+ assert(!L.grade(spelling.parts[0],"schoen"));
+});
+
+test("the six heißen conjugation fields accept keyboard equivalents with German reference feedback",()=>{
+ const lesson=L.lessons.get("a1-u01-l1");
+ const d=L.describe(lesson.core.exercises[2],lesson.overlay.exercises[2]);
+ assert.equal(d.kind,"conj");
+ assert.equal(d.parts.length,6);
+ const values=["heisse","heisst","heisst","heissen","heisst","heissen"];
+ const result=L.feedback(d,values);
+ assert(result.ok);
+ assert(result.parts.every(p=>p.keyboard&&!p.casing));
+ assert.match(result.text,/Alternatif keyboard diterima/);
+ assert.match(result.text,/Ejaan rujukan: heiße/);
+ assert(!L.feedback(d,["heise","heist","heist","heisen","heist","heisen"]).ok);
+ const exact=L.feedback(d,d.parts.map(p=>p.answers[0]));
+ assert(exact.ok&&exact.parts.every(p=>!p.keyboard));
+});

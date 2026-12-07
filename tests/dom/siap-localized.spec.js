@@ -48,3 +48,55 @@ test("wrong cloze is scheduled and can be reviewed in its original format",async
  await page.getByRole("button",{name:"Kembali ke catatan"}).click();
  await expect(btn).toBeDisabled();await expect(btn.locator("..")).toContainText("1/2 benar berurutan");
 });
+
+for(const width of [320,1280])test("German character keys reproduce heißen feedback and keep field selection at "+width+"px",async({page})=>{
+ await page.setViewportSize({width,height:800});
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto("/belajar/");
+ await page.locator('nav [data-page="course"]').click();
+ await page.locator('[data-open="localizedunit"][data-id="a1-u01"]').click();
+ await page.locator('[data-open="detail"][data-id="a1-u01-l1"]').click();
+ const ex=page.locator('[data-loc-ex="2"]'),fields=ex.locator('input[type="text"]');
+ await expect(fields).toHaveCount(6);
+ await expect(ex.locator(".german-key")).toHaveCount(48);
+ const first=fields.nth(0),firstKeys=ex.getByRole("group",{name:"Karakter bahasa Jerman untuk ich",exact:true});
+ await first.fill("heise");
+ await first.evaluate(el=>{el.focus();el.setSelectionRange(3,4);});
+ await firstKeys.getByRole("button",{name:"Sisipkan ß",exact:true}).click();
+ await expect(first).toHaveValue("heiße");
+ await expect(first).toBeFocused();
+ await expect(fields.nth(1)).toHaveValue("");
+ const dimensions=await firstKeys.locator("button").evaluateAll(keys=>keys.map(key=>({width:key.getBoundingClientRect().width,height:key.getBoundingClientRect().height})));
+ expect(dimensions.every(d=>d.width>=44&&d.height>=44)).toBe(true);
+ for(const [i,value] of ["heisst","heißt","heissen","heißt","heissen"].entries())await fields.nth(i+1).fill(value);
+ const keyboardKey=ex.getByRole("group",{name:"Karakter bahasa Jerman untuk du",exact:true}).getByRole("button",{name:"Sisipkan ß",exact:true});
+ await fields.nth(1).fill("heit");
+ await fields.nth(1).evaluate(el=>{el.focus();el.setSelectionRange(3,3);});
+ await keyboardKey.focus();
+ await page.keyboard.press("Enter");
+ await expect(fields.nth(1)).toHaveValue("heißt");
+ await expect(fields.nth(1)).toBeFocused();
+ await ex.getByRole("button",{name:"Periksa jawaban"}).click();
+ await expect(ex.locator(".loc-feedback")).toContainText("Benar.");
+ await expect(ex.locator(".loc-feedback")).toContainText("Alternatif keyboard diterima");
+ await expect(firstKeys.getByRole("button",{name:"Sisipkan ß",exact:true})).toBeDisabled();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});
+
+test("German character keys save practice drafts without adding an external keyboard",async({page})=>{
+ await page.goto("/belajar/");
+ await page.locator('nav [data-page="practice"]').click();
+ await page.locator('#main [data-open="ausbildung"]').click();
+ await page.locator('[data-open="job"][data-id="cv"]').click();
+ const field=page.locator("#practiceAnswer");
+ await field.fill("Grue");
+ await field.evaluate(el=>{el.focus();el.setSelectionRange(2,4);});
+ await page.locator('[data-german-target="practiceAnswer"][data-german-char="ü"]').click();
+ await page.locator('[data-german-target="practiceAnswer"][data-german-char="ß"]').click();
+ await field.press("End");
+ await field.press("e");
+ await expect(field).toHaveValue("Grüße");
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("siap-ausbildung.preview.v1")).drafts["practice:job:cv"]);
+ expect(saved).toBe("Grüße");
+});
